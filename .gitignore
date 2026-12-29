@@ -1,0 +1,16 @@
+# Python
+__pycache__/
+*.pyc
+*.egg-info/
+build/
+dist/
+.venv/
+
+# results and built documentation
+/results*/
+/site/_build/
+/site/_generated/
+
+# operating systems
+.DS_Store
+Thumbs.db

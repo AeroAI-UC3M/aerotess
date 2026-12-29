@@ -1,0 +1,15 @@
+AeroTESS - Aeronautical Tool for Engineering Sizing and Synthesis
+AeroTESS additions and modifications: Copyright 2026 Rodrigo Castellanos
+
+This product includes VAMPzero 0.8.1b0, developed at the German Aerospace
+Center (Deutsches Zentrum fuer Luft- und Raumfahrt e.V., DLR).
+Copyright: Deutsches Zentrum fuer Luft- und Raumfahrt e.V., 2015-2016 (c),
+as stated in the headers of its source files.
+VAMPzero is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+The VAMPzero source (import package VAMPzero) was modified in 2026 for
+Python 3, without changes to the scientific models. Each modified file
+carries a one-line notice; the modifications are described in
+VAMPzero/MODIFICATIONS.md.
+
+AeroTESS is not a DLR product and is not supported by DLR.

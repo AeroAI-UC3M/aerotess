@@ -1,0 +1,24 @@
+{% extends "!page.html" %}
+{# the footer of the theme without its links to other sites, and in the language of the page #}
+{% block footer %}
+<div class="related-pages">
+  {% if next -%}
+  <a class="next-page" href="{{ next.link }}">
+    <div class="page-info"><div class="context"><span>{{ "Siguiente" if spanish else "Next" }}</span></div><div class="title">{{ next.title }}</div></div>
+    <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+  </a>
+  {%- endif %}
+  {% if prev -%}
+  <a class="prev-page" href="{{ prev.link }}">
+    <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+    <div class="page-info"><div class="context"><span>{{ "Anterior" if spanish else "Previous" }}</span></div><div class="title">{{ prev.title }}</div></div>
+  </a>
+  {%- endif %}
+</div>
+<div class="bottom-of-page">
+  <div class="left-details">
+    <div>AeroTESS {{ release }} &#183; &#169; {{ copyright }} &#183; Apache License 2.0</div>
+    <div>{{ "Hecho con Sphinx y Furo" if spanish else "Made with Sphinx and Furo" }} (<a href="{{ pathto('_static/third-party.txt', 1) }}">{{ "licencias" if spanish else "licences" }}</a>)</div>
+  </div>
+</div>
+{% endblock footer %}

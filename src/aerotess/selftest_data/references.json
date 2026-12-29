@@ -1,0 +1,473 @@
+{
+ "cases": {
+  "CASE_UC3MX_2018": {
+   "exact_keys": [
+    "aircraft.altCR",
+    "aircraft.desRange",
+    "aircraft.machCR",
+    "aircraft.sTOFL",
+    "engine.OPR",
+    "engine.TET",
+    "engine.bypassRatio",
+    "engine.nEngine",
+    "payload.mCargo",
+    "payload.mSinglePax",
+    "payload.paxSeats",
+    "wing.aspectRatio",
+    "wing.phi25",
+    "wing.refArea"
+   ],
+   "exit": 0,
+   "files": {
+    "PRpoints.csv": "d09ad5f71c3bac8c47616a1824a295be7866952c6a73aa87c030657ff4a0da8b",
+    "VAMPzero.m": "72d137e42e088180873f22fb62c009bbf33ed6409625f7fec3d199cbba5a8157",
+    "statuses.csv": "12d7fca27bb756ca0225c16c5ce5412720d332ab2f1a2ea1603b8573e3795bae",
+    "toolOutput_cpacs3.xml": "b839b490270a1f8493bb4208e065310d30073309bd6fc7a8137c3e785cadccc5"
+   },
+   "input": "cases/CASE_UC3MX_2018/ToolInput/ToolInput.xml",
+   "outcome": "converged",
+   "sweeps": [
+    464,
+    6,
+    6,
+    8
+   ]
+  },
+  "DC01_odd7_seats": {
+   "exact_keys": [
+    "aircraft.altCR",
+    "aircraft.desRange",
+    "aircraft.machCR",
+    "aircraft.sTOFL",
+    "engine.OPR",
+    "engine.TET",
+    "engine.bypassRatio",
+    "engine.nEngine",
+    "payload.mCargo",
+    "payload.mSinglePax",
+    "payload.paxSeats",
+    "wing.aspectRatio",
+    "wing.phi25",
+    "wing.refArea"
+   ],
+   "exit": 0,
+   "files": {
+    "PRpoints.csv": "b59bc007df7d7de23d15b1f26b28fcbb635b6447daa302e538f4262a30cd306c",
+    "VAMPzero.m": "958ca6aa496ff3085efa514851b226968aabacb96ec13d4ce7e29b4bdbf16234",
+    "statuses.csv": "12d7fca27bb756ca0225c16c5ce5412720d332ab2f1a2ea1603b8573e3795bae",
+    "toolOutput_cpacs3.xml": "75eec69b4c0ba5ed24afc7aa51d9bcc46987939f1c1cebf9279a395e72867088"
+   },
+   "input": "cases/DC01_odd7_seats/ToolInput/toolInput.xml",
+   "outcome": "converged",
+   "sweeps": [
+    446,
+    8,
+    8,
+    10
+   ]
+  },
+  "DC02_small_odd5": {
+   "exact_keys": [
+    "aircraft.altCR",
+    "aircraft.desRange",
+    "aircraft.machCR",
+    "aircraft.sTOFL",
+    "engine.OPR",
+    "engine.TET",
+    "engine.bypassRatio",
+    "engine.nEngine",
+    "payload.mCargo",
+    "payload.mSinglePax",
+    "payload.paxSeats",
+    "wing.aspectRatio",
+    "wing.phi25",
+    "wing.refArea"
+   ],
+   "exit": 0,
+   "files": {
+    "PRpoints.csv": "735215cf18207bfefeebfb5c7d1013af4f135269fe6bbca5a6ca7b1d60698abf",
+    "VAMPzero.m": "09581627b023f06c27f64f15da8c02df994137c91305c99d260d7360f94ba08b",
+    "statuses.csv": "12d7fca27bb756ca0225c16c5ce5412720d332ab2f1a2ea1603b8573e3795bae",
+    "toolOutput_cpacs3.xml": "fa28064654f8665d0a209a9e22794641a6d70b1f3327450219f81df3e42dc889"
+   },
+   "input": "cases/DC02_small_odd5/ToolInput/toolInput.xml",
+   "outcome": "converged",
+   "sweeps": [
+    429,
+    6,
+    7,
+    8
+   ]
+  },
+  "DC03_large_longrange": {
+   "exact_keys": [
+    "aircraft.altCR",
+    "aircraft.desRange",
+    "aircraft.machCR",
+    "aircraft.sTOFL",
+    "engine.OPR",
+    "engine.TET",
+    "engine.bypassRatio",
+    "engine.nEngine",
+    "payload.mCargo",
+    "payload.mSinglePax",
+    "payload.paxSeats",
+    "wing.aspectRatio",
+    "wing.phi25",
+    "wing.refArea"
+   ],
+   "exit": 3,
+   "files": {
+    "ResultOnError.m": "32330dfa4c69566b56d19a90c10bd4f17c768b5a8d98040ce2754271c2303496"
+   },
+   "input": "cases/DC03_large_longrange/ToolInput/toolInput.xml",
+   "outcome": "NotConvergingError",
+   "sweeps": [
+    1001
+   ]
+  },
+  "DC04_wing_unfixed": {
+   "exact_keys": [
+    "aircraft.altCR",
+    "aircraft.desRange",
+    "aircraft.machCR",
+    "aircraft.sTOFL",
+    "engine.OPR",
+    "engine.TET",
+    "engine.bypassRatio",
+    "engine.nEngine",
+    "payload.mCargo",
+    "payload.mSinglePax",
+    "payload.paxSeats"
+   ],
+   "exit": 3,
+   "files": {
+    "ResultOnError.m": "014bd48bbafe0bf1bed8279af62f510d412e53a9e9d82da3cab693ab8ae131c3"
+   },
+   "input": "cases/DC04_wing_unfixed/ToolInput/toolInput.xml",
+   "outcome": "NotConvergingError",
+   "sweeps": [
+    1001
+   ]
+  },
+  "DC05_sLFL_limited": {
+   "exact_keys": [
+    "aircraft.altCR",
+    "aircraft.desRange",
+    "aircraft.machCR",
+    "aircraft.sLFL",
+    "aircraft.sTOFL",
+    "engine.OPR",
+    "engine.TET",
+    "engine.bypassRatio",
+    "engine.nEngine",
+    "payload.mCargo",
+    "payload.mSinglePax",
+    "payload.paxSeats",
+    "wing.aspectRatio",
+    "wing.phi25"
+   ],
+   "exit": 0,
+   "files": {
+    "PRpoints.csv": "8ab265fb0fc1f23cbf6a33162d097892570311a66c2751a02927d0274d0dea63",
+    "VAMPzero.m": "332b362bef3c7b0072b571acca8584db2aa5a852ba479b08f329993b10aec6e6",
+    "statuses.csv": "eea1301c16af7c1279434ea1c48c80f60b34c1962650998f5c6c38adb7e33dd3",
+    "toolOutput_cpacs3.xml": "fa5ef56e9bbbf2748ec1d05218b24cfb8f9e9f337a686bffee6632d60e969b9e"
+   },
+   "input": "cases/DC05_sLFL_limited/ToolInput/toolInput.xml",
+   "outcome": "converged",
+   "sweeps": [
+    573,
+    6,
+    7,
+    6
+   ]
+  },
+  "DC06_mTOM_fixed_no_range": {
+   "exact_keys": [
+    "aircraft.altCR",
+    "aircraft.mTOM",
+    "aircraft.machCR",
+    "aircraft.sTOFL",
+    "engine.OPR",
+    "engine.TET",
+    "engine.bypassRatio",
+    "engine.nEngine",
+    "payload.mCargo",
+    "payload.mSinglePax",
+    "payload.paxSeats",
+    "wing.aspectRatio",
+    "wing.phi25",
+    "wing.refArea"
+   ],
+   "exit": 0,
+   "files": {
+    "PRpoints.csv": "16418ee9c333850b2a127d8f3e54d90ce2d374a314069b470f54a02e2608b527",
+    "VAMPzero.m": "ed7e5f9161351726fbbd419d1113257c14ae12e1d30609c6c2efcb250d996711",
+    "statuses.csv": "2fe627cd3ee70ddef8a36e3b55c49d3e7c756ea933b418a9226fb765582397ad",
+    "toolOutput_cpacs3.xml": "22d993d368a827a34cfc1e6f8e5f2533279b5dbf8c6f975e676053e5e83cc98e"
+   },
+   "input": "cases/DC06_mTOM_fixed_no_range/ToolInput/toolInput.xml",
+   "outcome": "converged",
+   "sweeps": [
+    803,
+    7,
+    7,
+    8
+   ]
+  },
+  "DC07_strut": {
+   "exact_keys": [
+    "aircraft.altCR",
+    "aircraft.desRange",
+    "aircraft.machCR",
+    "aircraft.sTOFL",
+    "engine.OPR",
+    "engine.TET",
+    "engine.bypassRatio",
+    "engine.nEngine",
+    "payload.mCargo",
+    "payload.mSinglePax",
+    "payload.paxSeats",
+    "wing.aspectRatio",
+    "wing.phi25",
+    "wing.refArea"
+   ],
+   "exit": 0,
+   "files": {
+    "PRpoints.csv": "e38a2dfd9cd08414e8e7ac4649c69df3822a5829e13c3aae031936f033eeb5d0",
+    "VAMPzero.m": "39fb29e762e89d013d94fe7991d76ad2b0a8df9f912b1bc6093fb6379ca28a29",
+    "statuses.csv": "53feff96084d97f0537db8531458d5e87760990d3f6cd11751efa8557dbaca88",
+    "toolOutput_cpacs3.xml": "80802e349e65e58b15f26fa87372f79dd69bc992a58ee6373d9fbf0fcae2c12f"
+   },
+   "input": "cases/DC07_strut/ToolInput/toolInput.xml",
+   "outcome": "converged",
+   "sweeps": [
+    427,
+    6,
+    6,
+    8
+   ]
+  },
+  "DC08_ttail": {
+   "exact_keys": [
+    "aircraft.altCR",
+    "aircraft.desRange",
+    "aircraft.machCR",
+    "aircraft.sTOFL",
+    "engine.OPR",
+    "engine.TET",
+    "engine.bypassRatio",
+    "engine.nEngine",
+    "htp.location",
+    "payload.mCargo",
+    "payload.mSinglePax",
+    "payload.paxSeats",
+    "wing.aspectRatio",
+    "wing.phi25",
+    "wing.refArea"
+   ],
+   "exit": 0,
+   "files": {
+    "PRpoints.csv": "a944a90a4fc13c7b0ec20a0ce27681923520dca2eb43c7f80214b8e04632ddf7",
+    "VAMPzero.m": "6f2ecd9ca7c0ad0e141237f2d48aaf45859f314ebd399795e365a24d6ba7fc5a",
+    "statuses.csv": "d54df00f45041706f11556b0a088200f53973e7f98ef2c018d8ad7ca6eaea85f",
+    "toolOutput_cpacs3.xml": "b3b8e79247c8a9632141a45fd4acf92d17aef54b8b38ef5cb0351119d263724f"
+   },
+   "input": "cases/DC08_ttail/ToolInput/toolInput.xml",
+   "outcome": "converged",
+   "sweeps": [
+    462,
+    6,
+    6,
+    8
+   ]
+  },
+  "DC09_low_alt_mach": {
+   "exact_keys": [
+    "aircraft.altCR",
+    "aircraft.desRange",
+    "aircraft.machCR",
+    "aircraft.sTOFL",
+    "engine.OPR",
+    "engine.TET",
+    "engine.bypassRatio",
+    "engine.nEngine",
+    "payload.mCargo",
+    "payload.mSinglePax",
+    "payload.paxSeats",
+    "wing.aspectRatio",
+    "wing.phi25",
+    "wing.refArea"
+   ],
+   "exit": 0,
+   "files": {
+    "PRpoints.csv": "409345b81c905e67e9d1496894e6e2a65ec83c99ce16732b0cd58ed85ae044bf",
+    "VAMPzero.m": "ab96e07ad7d2793aac9b62ec36f7c5b75a30f15baa1bb466b74cbe85968132c7",
+    "statuses.csv": "12d7fca27bb756ca0225c16c5ce5412720d332ab2f1a2ea1603b8573e3795bae",
+    "toolOutput_cpacs3.xml": "931d26af016f3e1caa467d6c02684b02ad28b9f46a687060b26abe598fb5b178"
+   },
+   "input": "cases/DC09_low_alt_mach/ToolInput/toolInput.xml",
+   "outcome": "converged",
+   "sweeps": [
+    461,
+    6,
+    6,
+    7
+   ]
+  },
+  "DC10_high_mach": {
+   "exact_keys": [
+    "aircraft.altCR",
+    "aircraft.desRange",
+    "aircraft.machCR",
+    "aircraft.sTOFL",
+    "engine.OPR",
+    "engine.TET",
+    "engine.bypassRatio",
+    "engine.nEngine",
+    "payload.mCargo",
+    "payload.mSinglePax",
+    "payload.paxSeats",
+    "wing.aspectRatio",
+    "wing.phi25",
+    "wing.refArea"
+   ],
+   "exit": 0,
+   "files": {
+    "PRpoints.csv": "aa32d4407966efd180d6b3d6c0f1ba776a8cb1cdf9f45d83332b1cbab0942e0b",
+    "VAMPzero.m": "03e2b6f06c34eacdd1e143e0ef06ec3b032475e62cce81dcc226157b82f11241",
+    "statuses.csv": "12d7fca27bb756ca0225c16c5ce5412720d332ab2f1a2ea1603b8573e3795bae",
+    "toolOutput_cpacs3.xml": "f6fcfff9d3fb193c7e8f301b94109ff28f49e352be2b9683156c36d6b73d6bb9"
+   },
+   "input": "cases/DC10_high_mach/ToolInput/toolInput.xml",
+   "outcome": "converged",
+   "sweeps": [
+    469,
+    7,
+    6,
+    8
+   ]
+  },
+  "DC11_bpr_high": {
+   "exact_keys": [
+    "aircraft.altCR",
+    "aircraft.desRange",
+    "aircraft.machCR",
+    "aircraft.sTOFL",
+    "engine.OPR",
+    "engine.TET",
+    "engine.bypassRatio",
+    "engine.nEngine",
+    "payload.mCargo",
+    "payload.mSinglePax",
+    "payload.paxSeats",
+    "wing.aspectRatio",
+    "wing.phi25",
+    "wing.refArea"
+   ],
+   "exit": 0,
+   "files": {
+    "PRpoints.csv": "ae9e97f3a256b4a2d360d89f93c0f69147d2248082bc89b754a8c708a38b5d5a",
+    "VAMPzero.m": "0623935e04d2eca17e735d704aee1b0274a136328bafc1f5454cc627584de4a1",
+    "statuses.csv": "12d7fca27bb756ca0225c16c5ce5412720d332ab2f1a2ea1603b8573e3795bae",
+    "toolOutput_cpacs3.xml": "8584ded7d05a1c7f2fe79fb86243412f65b67d8fa1e3723e76199216afb6896e"
+   },
+   "input": "cases/DC11_bpr_high/ToolInput/toolInput.xml",
+   "outcome": "converged",
+   "sweeps": [
+    460,
+    6,
+    7,
+    8
+   ]
+  },
+  "DC12_sTOFL_free": {
+   "exact_keys": [
+    "aircraft.altCR",
+    "aircraft.desRange",
+    "aircraft.machCR",
+    "engine.OPR",
+    "engine.TET",
+    "engine.bypassRatio",
+    "engine.nEngine",
+    "payload.mCargo",
+    "payload.mSinglePax",
+    "payload.paxSeats",
+    "wing.aspectRatio",
+    "wing.phi25",
+    "wing.refArea"
+   ],
+   "exit": 0,
+   "files": {
+    "PRpoints.csv": "dca70e8d4e9acc1c25531b71e28cda8df7a755cd3f3bbde3a40b0a3db6069e93",
+    "VAMPzero.m": "714fbaf63fa51ba4b8e67ba3c5a3b820d06fd1f7f5080daa1c53efca1b8b12dc",
+    "statuses.csv": "a3dc299e7f7457d716c59def06d0ac71c8b6c3c89ba25a6379a6478f19128b1e",
+    "toolOutput_cpacs3.xml": "2540183a07b1cea827891324371971159347d061039cc6871af8d76933432d26"
+   },
+   "input": "cases/DC12_sTOFL_free/ToolInput/toolInput.xml",
+   "outcome": "converged",
+   "sweeps": [
+    431,
+    6,
+    7,
+    8
+   ]
+  }
+ },
+ "label": "AeroTess self-test references (AT-0017, AT-0033): generated by tools/release/make_selftest_data.py from tests/fixtures (hash-checked); reference build macOS arm64 with numpy 2.5.4",
+ "reference_build": {
+  "label": "macOS arm64",
+  "machine": "arm64",
+  "numpy": "2.5.4",
+  "sys_platform": "darwin"
+ },
+ "texts": {
+  "CASE_UC3MX_2018/PRpoints.csv": "d09ad5f71c3bac8c47616a1824a295be7866952c6a73aa87c030657ff4a0da8b",
+  "CASE_UC3MX_2018/VAMPzero.m": "72d137e42e088180873f22fb62c009bbf33ed6409625f7fec3d199cbba5a8157",
+  "CASE_UC3MX_2018/statuses.csv": "12d7fca27bb756ca0225c16c5ce5412720d332ab2f1a2ea1603b8573e3795bae",
+  "CASE_UC3MX_2018/toolOutput_cpacs3.xml": "b839b490270a1f8493bb4208e065310d30073309bd6fc7a8137c3e785cadccc5",
+  "DC01_odd7_seats/PRpoints.csv": "b59bc007df7d7de23d15b1f26b28fcbb635b6447daa302e538f4262a30cd306c",
+  "DC01_odd7_seats/VAMPzero.m": "958ca6aa496ff3085efa514851b226968aabacb96ec13d4ce7e29b4bdbf16234",
+  "DC01_odd7_seats/statuses.csv": "12d7fca27bb756ca0225c16c5ce5412720d332ab2f1a2ea1603b8573e3795bae",
+  "DC01_odd7_seats/toolOutput_cpacs3.xml": "75eec69b4c0ba5ed24afc7aa51d9bcc46987939f1c1cebf9279a395e72867088",
+  "DC02_small_odd5/PRpoints.csv": "735215cf18207bfefeebfb5c7d1013af4f135269fe6bbca5a6ca7b1d60698abf",
+  "DC02_small_odd5/VAMPzero.m": "09581627b023f06c27f64f15da8c02df994137c91305c99d260d7360f94ba08b",
+  "DC02_small_odd5/statuses.csv": "12d7fca27bb756ca0225c16c5ce5412720d332ab2f1a2ea1603b8573e3795bae",
+  "DC02_small_odd5/toolOutput_cpacs3.xml": "fa28064654f8665d0a209a9e22794641a6d70b1f3327450219f81df3e42dc889",
+  "DC03_large_longrange/ResultOnError.m": "32330dfa4c69566b56d19a90c10bd4f17c768b5a8d98040ce2754271c2303496",
+  "DC04_wing_unfixed/ResultOnError.m": "014bd48bbafe0bf1bed8279af62f510d412e53a9e9d82da3cab693ab8ae131c3",
+  "DC05_sLFL_limited/PRpoints.csv": "8ab265fb0fc1f23cbf6a33162d097892570311a66c2751a02927d0274d0dea63",
+  "DC05_sLFL_limited/VAMPzero.m": "332b362bef3c7b0072b571acca8584db2aa5a852ba479b08f329993b10aec6e6",
+  "DC05_sLFL_limited/statuses.csv": "eea1301c16af7c1279434ea1c48c80f60b34c1962650998f5c6c38adb7e33dd3",
+  "DC05_sLFL_limited/toolOutput_cpacs3.xml": "fa5ef56e9bbbf2748ec1d05218b24cfb8f9e9f337a686bffee6632d60e969b9e",
+  "DC06_mTOM_fixed_no_range/PRpoints.csv": "16418ee9c333850b2a127d8f3e54d90ce2d374a314069b470f54a02e2608b527",
+  "DC06_mTOM_fixed_no_range/VAMPzero.m": "ed7e5f9161351726fbbd419d1113257c14ae12e1d30609c6c2efcb250d996711",
+  "DC06_mTOM_fixed_no_range/statuses.csv": "2fe627cd3ee70ddef8a36e3b55c49d3e7c756ea933b418a9226fb765582397ad",
+  "DC06_mTOM_fixed_no_range/toolOutput_cpacs3.xml": "22d993d368a827a34cfc1e6f8e5f2533279b5dbf8c6f975e676053e5e83cc98e",
+  "DC07_strut/PRpoints.csv": "e38a2dfd9cd08414e8e7ac4649c69df3822a5829e13c3aae031936f033eeb5d0",
+  "DC07_strut/VAMPzero.m": "39fb29e762e89d013d94fe7991d76ad2b0a8df9f912b1bc6093fb6379ca28a29",
+  "DC07_strut/statuses.csv": "53feff96084d97f0537db8531458d5e87760990d3f6cd11751efa8557dbaca88",
+  "DC07_strut/toolOutput_cpacs3.xml": "80802e349e65e58b15f26fa87372f79dd69bc992a58ee6373d9fbf0fcae2c12f",
+  "DC08_ttail/PRpoints.csv": "a944a90a4fc13c7b0ec20a0ce27681923520dca2eb43c7f80214b8e04632ddf7",
+  "DC08_ttail/VAMPzero.m": "6f2ecd9ca7c0ad0e141237f2d48aaf45859f314ebd399795e365a24d6ba7fc5a",
+  "DC08_ttail/statuses.csv": "d54df00f45041706f11556b0a088200f53973e7f98ef2c018d8ad7ca6eaea85f",
+  "DC08_ttail/toolOutput_cpacs3.xml": "b3b8e79247c8a9632141a45fd4acf92d17aef54b8b38ef5cb0351119d263724f",
+  "DC09_low_alt_mach/PRpoints.csv": "409345b81c905e67e9d1496894e6e2a65ec83c99ce16732b0cd58ed85ae044bf",
+  "DC09_low_alt_mach/VAMPzero.m": "ab96e07ad7d2793aac9b62ec36f7c5b75a30f15baa1bb466b74cbe85968132c7",
+  "DC09_low_alt_mach/statuses.csv": "12d7fca27bb756ca0225c16c5ce5412720d332ab2f1a2ea1603b8573e3795bae",
+  "DC09_low_alt_mach/toolOutput_cpacs3.xml": "931d26af016f3e1caa467d6c02684b02ad28b9f46a687060b26abe598fb5b178",
+  "DC10_high_mach/PRpoints.csv": "aa32d4407966efd180d6b3d6c0f1ba776a8cb1cdf9f45d83332b1cbab0942e0b",
+  "DC10_high_mach/VAMPzero.m": "03e2b6f06c34eacdd1e143e0ef06ec3b032475e62cce81dcc226157b82f11241",
+  "DC10_high_mach/statuses.csv": "12d7fca27bb756ca0225c16c5ce5412720d332ab2f1a2ea1603b8573e3795bae",
+  "DC10_high_mach/toolOutput_cpacs3.xml": "f6fcfff9d3fb193c7e8f301b94109ff28f49e352be2b9683156c36d6b73d6bb9",
+  "DC11_bpr_high/PRpoints.csv": "ae9e97f3a256b4a2d360d89f93c0f69147d2248082bc89b754a8c708a38b5d5a",
+  "DC11_bpr_high/VAMPzero.m": "0623935e04d2eca17e735d704aee1b0274a136328bafc1f5454cc627584de4a1",
+  "DC11_bpr_high/statuses.csv": "12d7fca27bb756ca0225c16c5ce5412720d332ab2f1a2ea1603b8573e3795bae",
+  "DC11_bpr_high/toolOutput_cpacs3.xml": "8584ded7d05a1c7f2fe79fb86243412f65b67d8fa1e3723e76199216afb6896e",
+  "DC12_sTOFL_free/PRpoints.csv": "dca70e8d4e9acc1c25531b71e28cda8df7a755cd3f3bbde3a40b0a3db6069e93",
+  "DC12_sTOFL_free/VAMPzero.m": "714fbaf63fa51ba4b8e67ba3c5a3b820d06fd1f7f5080daa1c53efca1b8b12dc",
+  "DC12_sTOFL_free/statuses.csv": "a3dc299e7f7457d716c59def06d0ac71c8b6c3c89ba25a6379a6478f19128b1e",
+  "DC12_sTOFL_free/toolOutput_cpacs3.xml": "2540183a07b1cea827891324371971159347d061039cc6871af8d76933432d26"
+ }
+}

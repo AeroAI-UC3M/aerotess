@@ -1,0 +1,40 @@
+<svg viewBox="0 0 760 560" role="img" aria-labelledby="loop-title loop-desc" xmlns="http://www.w3.org/2000/svg">
+<title id="loop-title">The sizing loop</title>
+<desc id="loop-desc">Your input gives payload, range, wing and field length. The take-off mass sets the wing mass, the thrust and the lift. The thrust sets the engine mass. The lift sets the drag, and the drag sets the fuel. Empty mass, payload and fuel add up to a new take-off mass, and the loop starts again until nothing changes.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="context-stroke"/></marker></defs>
+<rect class="box" x="230" y="14" width="300" height="62" rx="8"/>
+<text x="380" y="40" text-anchor="middle">your input</text>
+<text class="small" x="380" y="61" text-anchor="middle">payload, range, wing, take-off field, engine type</text>
+<path class="line" d="M380 76 V118" marker-end="url(#arrow)"/>
+<rect class="box key" x="230" y="120" width="300" height="50" rx="8"/>
+<text x="380" y="151" text-anchor="middle">take-off mass</text>
+<path class="line" d="M270 170 V188 H130 V216" marker-end="url(#arrow)"/>
+<path class="line" d="M380 170 V216" marker-end="url(#arrow)"/>
+<path class="line" d="M490 170 V188 H630 V216" marker-end="url(#arrow)"/>
+<rect class="box" x="30" y="218" width="200" height="62" rx="8"/>
+<text x="130" y="244" text-anchor="middle">wing mass</text>
+<text class="small" x="130" y="265" text-anchor="middle">and other components</text>
+<rect class="box" x="280" y="218" width="200" height="62" rx="8"/>
+<text x="380" y="244" text-anchor="middle">thrust</text>
+<text class="small" x="380" y="265" text-anchor="middle">take-off, one engine out</text>
+<rect class="box" x="530" y="218" width="200" height="62" rx="8"/>
+<text x="630" y="244" text-anchor="middle">lift and drag</text>
+<text class="small" x="630" y="265" text-anchor="middle">in cruise</text>
+<path class="line" d="M130 280 V398" marker-end="url(#arrow)"/>
+<path class="line" d="M380 280 V308" marker-end="url(#arrow)"/>
+<path class="line" d="M630 280 V398" marker-end="url(#arrow)"/>
+<rect class="box" x="280" y="310" width="200" height="44" rx="8"/>
+<text x="380" y="338" text-anchor="middle">engine mass</text>
+<path class="line" d="M280 332 H200 V398" marker-end="url(#arrow)"/>
+<rect class="box" x="30" y="400" width="250" height="44" rx="8"/>
+<text x="155" y="428" text-anchor="middle">operating empty mass</text>
+<rect class="box" x="530" y="400" width="200" height="44" rx="8"/>
+<text x="630" y="428" text-anchor="middle">mission fuel</text>
+<path class="line" d="M155 444 V492 H228" marker-end="url(#arrow)"/>
+<path class="line" d="M630 444 V492 H532" marker-end="url(#arrow)"/>
+<rect class="box key" x="230" y="466" width="300" height="62" rx="8"/>
+<text x="380" y="492" text-anchor="middle">new take-off mass</text>
+<text class="small" x="380" y="513" text-anchor="middle">empty mass + payload + fuel</text>
+<path class="back" d="M530 512 H750 V145 H532" marker-end="url(#arrow)"/>
+<text class="small" x="744" y="106" text-anchor="end">repeat until nothing changes</text>
+</svg>

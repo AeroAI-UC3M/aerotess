@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use AeroTESS, please cite it with these data."
+type: software
+title: "AeroTESS: Aeronautical Tool for Engineering Sizing and Synthesis"
+abstract: >-
+  Conceptual sizing of conventional transport aircraft from the command line, with CPACS 3.5.1 output. The calculation core is
+  built on VAMPzero 0.8.1b0, developed at the German Aerospace Center (DLR).
+version: 0.1.2
+date-released: "2026-12-29"
+license: Apache-2.0
+authors:
+  - family-names: Castellanos
+    given-names: Rodrigo
+    affiliation: "Universidad Carlos III de Madrid"
+url: "https://pypi.org/project/aerotess"
+repository-code: "https://github.com/AeroAI-UC3M/aerotess"
+keywords:
+  - aircraft design
+  - conceptual design
+  - sizing
+  - CPACS

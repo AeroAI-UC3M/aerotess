@@ -1,0 +1,67 @@
+"""
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+
+Copyright: Deutsches Zentrum fuer Luft- und Raumfahrt e.V., 2015 (c)
+Contact: daniel.boehnke@dlr.de and jonas.jepsen@dlr.de
+"""
+# Modified by the AeroTess project (UC3M) for Python 3: see src/VAMPzero/MODIFICATIONS.md
+from VAMPzero._py3exp_compat import py2_div, py2_pow
+from cmath import pi
+from VAMPzero.Handler.Parameter import parameter
+
+class twFAR25121b(parameter):
+    """
+    The thrust to weight ratio for the second segment climb 
+    
+    The configuration is:
+     
+     * Take-off Flaps extended
+     * Landing Gear is up
+     * Full thrust on remaining engines
+     * V = V2
+     * mTOM 
+    
+    :Unit: [-]
+    :Wiki: http://en.wikipedia.org/wiki/Thrust-to-weight_ratio
+    """
+
+    def __init__(self, value=0.0, unit='', parent='', cpacsPath=''):
+        super(twFAR25121b, self).__init__(value=value, unit=unit, doc=self.__doc__, status='init', parent=parent, cpacsPath=cpacsPath)
+
+    def calc(self):
+        """
+        Calculates the Thrust to Weight ratio for the second segment climb 
+        
+        :Source: Airplane Design Part I, J. Roskam, DARCorporation, 2005, Fourth Edition, p.142
+        """
+        nEngine = self.parent.engine.nEngine.getValue()
+        cLTO = self.parent.cLTO.getValue()
+        cD0 = self.parent.cD0.getValue()
+        dCDOEI = self.parent.engine.dCDOEI.getValue()
+        dCDTO = self.parent.wing.flap.dCDTO.getValue()
+        oswald = self.parent.oswald.getValue()
+        aspectRatio = self.parent.wing.aspectRatio.getValue()
+        if nEngine == 2.0:
+            climbGradient = 0.024
+        elif nEngine == 3.0:
+            climbGradient = 0.027
+        elif nEngine == 4.0:
+            climbGradient = 0.03
+        elif nEngine == 0.0:
+            climbGradient = 0.0
+        else:
+            self.log.warning('VAMPzero Sizing: Could not determine suitable number of engines for OEI sizing!')
+        cL = py2_div(cLTO, py2_pow(1.2, 2.0))
+        cD = cD0 + dCDTO + dCDOEI + py2_div(py2_pow(cL, 2.0), aspectRatio * pi * oswald)
+        tw = py2_div(nEngine, nEngine - 1.0) * (py2_div(cD, cL) + climbGradient)
+        return tw

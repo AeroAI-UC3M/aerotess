@@ -1,0 +1,83 @@
+# Output
+
+A run writes its results into the folder that you give after `--out`. The files appear together at the end, when the run has finished.
+
+## The files
+
+| file | content |
+|---|---|
+| `VAMPzero.m` | **all the results**, one per line: `wing.span=…;`. It is plain text and follows the MATLAB syntax |
+| `statuses.csv` | for each quantity, where its value comes from: `fix` (kept: your inputs, and a few values that the program sets itself), `calc` (computed) or `init` (a start value that was not computed). `occurrence` counts the quantities that have the same name |
+| `PRpoints.csv` | the four corners of the payload-range diagram, ranges in km and payloads in kg |
+| `toolOutput_cpacs3.xml` | the aircraft in the format CPACS 3.5.1: geometry, engines and masses |
+| `cpacs3_repairs.json` | what the conversion to CPACS added, changed or left out |
+| `run_summary.json` | how the run went: versions, input, how each input was read, number of sweeps |
+| `VAMPzero.log`, `VAMPzero_console.log` | the messages of the calculation. You seldom need them |
+| `ResultOnError.m` | only when the design does not converge. **Its numbers have no meaning** |
+
+What each quantity means, and its unit, is in the [parameter browser](parameters.md).
+
+## Read the results in a program
+
+In Python:
+
+```python
+from pathlib import Path
+
+results = {}
+for line in Path("first/VAMPzero.m").read_text(encoding="latin-1").splitlines():
+    name, equals, value = line.strip().rstrip(";").partition("=")
+    if equals:
+        results[name] = value
+
+print(float(results["aircraft.mTOM"]))
+```
+
+Each line is also a MATLAB assignment: `aircraft.mTOM=…;` fills the field `mTOM` of the structure `aircraft`.
+
+## The payload-range diagram
+
+It shows how much payload the finished aircraft can carry over which distance. For the aircraft of the tutorial, `PRpoints.csv` gives:
+
+```text
+@{console:payload_range}
+```
+
+1. **Range 0**, full payload.
+2. **Point A**: full payload, and fuel up to the maximum take-off mass (or until the tanks are full).
+3. **Point B**: full tanks. The payload is what the maximum take-off mass still allows.
+4. **Point C**: full tanks, no payload. This is the ferry range.
+
+"Full payload" is the payload of your input, not a structural limit. Point A is not exactly your design range, because the program computes these points in a second step, with the masses
+frozen.
+
+## How a run ends
+
+A program can read the *exit status* of a run, a number that each command returns.
+
+| exit status | meaning | what is written |
+|---:|---|---|
+| 0 | converged | all the results |
+| 2 | the input was refused, or a file or a package is missing | nothing |
+| 3 | the design did not converge ([what to do](tutorial.md#when-a-design-does-not-converge)) | `ResultOnError.m`, `run_summary.json` and the logs |
+| 4 | a number became too large to compute with | `run_summary.json` and the logs |
+| 5 | an error in the calculation or in the CPACS export | nothing; the line names a log file |
+| 130 | you stopped it with Ctrl-C | nothing |
+
+**Status 0 means that the numbers stopped changing, not that the design is good.** [Check it](tutorial.md#check-the-result) every time.
+
+To start AeroTESS from your own program, call the command once for each design. Several runs can work at the same time, each with its own output folder. The
+[range study](tutorial.md#study-the-range) of the tutorial shows how.
+
+## What the CPACS file contains
+
+- the outer shape of the fuselage, the wing, the two tails and, if there is one, the strut;
+- the engine positions, with length and diameter, and the engine pylons;
+- flaps, slats and ailerons;
+- the masses and the centre of gravity;
+- the number of seats and the cruise Mach number.
+
+It leaves out what the calculation does not provide in the form that CPACS 3.5.1 requires: the inner structure and the fuel tanks, the spoilers, the landing gear and the
+aerodynamic tables. `cpacs3_repairs.json` lists every item. CPACS also asks for a maximum *ramp* mass, the mass at the gate. AeroTESS does not compute it, so the file repeats the take-off mass there and says so.
+
+You can open the file with the programs in [See your aircraft](viewer.md).

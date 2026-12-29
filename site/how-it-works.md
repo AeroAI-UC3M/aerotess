@@ -1,0 +1,68 @@
+# How it works
+
+An aircraft is a chain of questions that all wait for each other. The wing mass depends on the take-off mass. The take-off mass contains the wing mass. AeroTESS answers in the simplest way: it starts
+from rough values, computes everything, and repeats with the new values until nothing changes any more.
+
+## The sizing loop
+
+```{raw} html
+<div class="diagram">
+```
+
+```{raw} html
+:file: _diagrams/loop.svg
+```
+
+```{raw} html
+</div>
+```
+
+The diagram shows the main path when you give a design range and a take-off field length:
+
+1. **Take-off mass** is the sum of operating empty mass, payload and mission fuel.
+2. **Thrust.** The program computes three thrust-to-weight ratios and keeps the largest: one from the take-off field length, and two from the climb after an engine failure, just after take-off with the landing gear
+   down and a little later with the gear up. Each ratio is rounded to three decimals. Times the weight, it gives the thrust.
+3. **Engine mass** follows from the thrust. The masses of the wing and of the other components follow from the take-off mass and the geometry.
+4. **Operating empty mass** is the sum of wing, tails, fuselage, engines, pylons (the arms that hold the engines), landing gear, systems and, if there is one, the strut. The items
+   of the operator are added: seats, galleys, catering, crew and more. The program derives their mass from the number of seats.
+5. **Lift and drag.** In steady cruise, lift equals weight. The lift tells the drag, and both give the lift-to-drag ratio.
+6. **Fuel.** The cruise is flown on paper in steps of 10 km. In each step the engine burns fuel, and the aircraft becomes lighter. Fuel for take-off, climb, descent and reserves is added.
+7. Then it starts again with the new take-off mass.
+
+If you fix other quantities, the path changes. With a fixed `aircraft.mTOM`, the fuel is what the other masses leave free. With a fixed thrust, the field length no longer sizes the engine.
+
+## One sweep
+
+One pass over all quantities is a *sweep*. You might expect an order such as geometry, aerodynamics, masses. **There is none.** The program goes through the quantities in alphabetical order: first those of the
+aircraft as a whole, then its parts, from `atmosphere`, `engine`, `fuel` and `fuselage` to `systems`, `vtp` and `wing`. Inside a part the order is alphabetical too.
+
+So a formula often uses a value of the sweep before. That is not a mistake: at the end, when nothing changes, the order no longer matters. But it takes more sweeps than a well-chosen order would.
+
+- A quantity that you fixed is never computed.
+- A formula that fails, for example because of a division by zero in the first sweeps, is skipped, and the old value stays.
+
+## When it stops
+
+The first six sweeps are always made. After that, the program compares each computed quantity with its value in the sweep before. When **every** relative change is smaller than 0.000 01, it stops and says `converged`.
+The aircraft of the tutorial needs several hundred sweeps, because each one closes only a small part of the distance.
+
+- The remaining error is larger than the last change. For slow quantities, trust three digits, not six.
+- After 1 000 sweeps the program gives up, with exit status 3. In most cases the masses have been growing all the time: [the circle does not close](tutorial.md#when-a-design-does-not-converge).
+
+After convergence, the program freezes the aircraft and makes three more calculations for the payload-range diagram. This is why the line `checked sweeps per calcAuto run` shows four numbers.
+
+## Rules that make steps
+
+Some quantities change in steps. Two designs that are almost equal can then give visibly different results:
+
+| rule | effect |
+|---|---|
+| class of range (`aircraft.rangeType`), with limits at 5 550, 8 325 and 13 875 km | mass of a passenger, length of the cabin, cabin layout. The [tutorial](tutorial.md#study-the-range) shows one step |
+| the thrust-to-weight ratio is rounded to three decimals | small jumps in thrust and engine mass |
+| whole numbers: seats in a row, crew, engines | jumps in fuselage width or crew mass |
+
+## Where the formulas come from
+
+They come from textbooks, handbooks and reports on aircraft design. The page [Model: masses and fuel](model-masses.md) gives the
+equations of that part with their sources; the other parts will follow. The [parameter browser](parameters.md) shows, for each quantity, the method and the source that the code states.
+Some sources are missing, and some formulas are [wrong](limitations.md).

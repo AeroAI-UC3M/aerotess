@@ -1,0 +1,18 @@
+{
+ "first": {
+  "title": "Your first aircraft",
+  "note": "The aircraft of the tutorial. It is an example, not a validated design."
+ },
+ "case_a": {
+  "title": "Case A",
+  "note": "A teaching case: 175 seats, 4 100 km. It is an example, not a validated design."
+ },
+ "dc07": {
+  "title": "High wing with a strut",
+  "note": "A test case of the package. It is an example, not a validated design."
+ },
+ "dc08": {
+  "title": "T-tail",
+  "note": "A test case of the package. It is an example, not a validated design. The mass of the horizontal tail is missing in the results: a known error."
+ }
+}

@@ -1,0 +1,1444 @@
+{
+ "about": "Corrections of texts of the source code, for the page only. 'code' is literally in the code (check), 'evidence' lines are paths below VAMPzero/AircraftTypes/Conventional (check_evidence). 'field' of an item overrides that of its note: description, unit, wiki or method:<name>.",
+ "notes": [
+  {
+   "id": "fl1",
+   "title": "Flight level 1 is 100 ft, flight level 15 is 1500 ft.",
+   "field": "description",
+   "items": [
+    {
+     "parameter": "atmosphere.aFL1",
+     "code": "speed of sound at FL100",
+     "shown": "speed of sound at FL1 (100 ft)"
+    },
+    {
+     "parameter": "atmosphere.EASFL1",
+     "code": "equivalent airspeed at FL100",
+     "shown": "equivalent airspeed at FL1 (100 ft)"
+    },
+    {
+     "parameter": "atmosphere.hFL1",
+     "code": "height at FL100",
+     "shown": "height at FL1 (100 ft)"
+    },
+    {
+     "parameter": "atmosphere.MaFL1",
+     "code": "machNumber at FL100",
+     "shown": "Mach number at FL1 (100 ft)"
+    },
+    {
+     "parameter": "atmosphere.TFL1",
+     "code": "temperature at TFL100",
+     "shown": "temperature at FL1 (100 ft)"
+    },
+    {
+     "parameter": "atmosphere.aFL15",
+     "code": "speed of sound at FL1500",
+     "shown": "speed of sound at FL15 (1500 ft)"
+    }
+   ],
+   "why": "A flight level counts hundreds of feet. The code calculates these values at 100 ft and 1500 ft, so FL100 (10 000 ft) and FL1500 are wrong.",
+   "evidence": [
+    {
+     "at": "Atmosphere/FL1/hFL1.py:39",
+     "code": "return 100 * 0.3048"
+    },
+    {
+     "at": "Atmosphere/FL15/hFL15.py:39",
+     "code": "return 1500 * 0.3048"
+    }
+   ]
+  },
+  {
+   "id": "fl160",
+   "title": "These values belong to flight level 160 (16 000 ft), not 15.",
+   "field": "description",
+   "items": [
+    {
+     "parameter": "atmosphere.aFL160",
+     "code": "speed of sound at FL1500",
+     "shown": "speed of sound at FL160 (16 000 ft)"
+    },
+    {
+     "parameter": "atmosphere.EASFL160",
+     "code": "equivalent airspeed at FL15",
+     "shown": "equivalent airspeed at FL160 (16 000 ft)"
+    },
+    {
+     "parameter": "atmosphere.hFL160",
+     "code": "height at FL15",
+     "shown": "height at FL160 (16 000 ft)"
+    },
+    {
+     "parameter": "atmosphere.MaFL160",
+     "code": "machNumber at FL15",
+     "shown": "Mach number at FL160 (16 000 ft)"
+    },
+    {
+     "parameter": "atmosphere.TASFL160",
+     "code": "true airspeed at FL15",
+     "shown": "true airspeed at FL160 (16 000 ft)"
+    },
+    {
+     "parameter": "atmosphere.TFL160",
+     "code": "temperature at TFL15",
+     "shown": "temperature at FL160 (16 000 ft)"
+    }
+   ],
+   "why": "The texts were copied from flight level 15. The code calculates the height as 16 000 ft and the other values from that height.",
+   "evidence": [
+    {
+     "at": "Atmosphere/FL160/hFL160.py:39",
+     "code": "return 16000 * 0.3048"
+    }
+   ]
+  },
+  {
+   "id": "viscosity",
+   "title": "“my” and “ny” are the Greek letters mu and nu: the viscosities.",
+   "field": "description",
+   "items": [
+    {
+     "parameter": "atmosphere.myCR",
+     "code": "my at Cruise Condition",
+     "shown": "dynamic viscosity at cruise"
+    },
+    {
+     "parameter": "atmosphere.myFL1",
+     "code": "my at FL1",
+     "shown": "dynamic viscosity at FL1 (100 ft)"
+    },
+    {
+     "parameter": "atmosphere.myFL15",
+     "code": "my at FL15",
+     "shown": "dynamic viscosity at FL15 (1500 ft)"
+    },
+    {
+     "parameter": "atmosphere.myFL160",
+     "code": "my at FL15",
+     "shown": "dynamic viscosity at FL160 (16 000 ft)"
+    },
+    {
+     "parameter": "atmosphere.nyCR",
+     "code": "ny at cruise condition",
+     "shown": "kinematic viscosity at cruise"
+    },
+    {
+     "parameter": "atmosphere.nyFL1",
+     "code": "ny at FL1",
+     "shown": "kinematic viscosity at FL1 (100 ft)"
+    },
+    {
+     "parameter": "atmosphere.nyFL15",
+     "code": "ny at FL15",
+     "shown": "kinematic viscosity at FL15 (1500 ft)"
+    },
+    {
+     "parameter": "atmosphere.nyFL160",
+     "code": "ny at FL15",
+     "shown": "kinematic viscosity at FL160 (16 000 ft)"
+    }
+   ],
+   "why": "The names follow the German spelling. The first formula is Sutherland's law for the dynamic viscosity, the second divides it by the density. The texts for FL160 also named the wrong level.",
+   "evidence": [
+    {
+     "at": "Atmosphere/Cruise/myCR.py:37",
+     "code": "TCR + S_Sutherland)"
+    },
+    {
+     "at": "Atmosphere/Cruise/nyCR.py:40",
+     "code": "return myCR / rhoCR"
+    },
+    {
+     "at": "Atmosphere/FL160/myFL160.py:37",
+     "code": "TFL160 + S_Sutherland)"
+    }
+   ]
+  },
+  {
+   "id": "q",
+   "title": "The dynamic pressure.",
+   "field": "description",
+   "items": [
+    {
+     "parameter": "atmosphere.qCR",
+     "code": "Staudruck",
+     "shown": "dynamic pressure at cruise"
+    },
+    {
+     "parameter": "atmosphere.qFL1",
+     "code": "q at FL1",
+     "shown": "dynamic pressure at FL1 (100 ft)"
+    },
+    {
+     "parameter": "atmosphere.qFL15",
+     "code": "q at FL15",
+     "shown": "dynamic pressure at FL15 (1500 ft)"
+    },
+    {
+     "parameter": "atmosphere.qFL160",
+     "code": "q at FL15",
+     "shown": "dynamic pressure at FL160 (16 000 ft)"
+    },
+    {
+     "parameter": "atmosphere.qCR",
+     "field": "unit",
+     "code": "N",
+     "shown": "N/m2"
+    },
+    {
+     "parameter": "atmosphere.qFL1",
+     "field": "unit",
+     "code": "N",
+     "shown": "N/m2"
+    },
+    {
+     "parameter": "atmosphere.qFL15",
+     "field": "unit",
+     "code": "N",
+     "shown": "N/m2"
+    },
+    {
+     "parameter": "atmosphere.qFL160",
+     "field": "unit",
+     "code": "N",
+     "shown": "N/m2"
+    }
+   ],
+   "why": "“Staudruck” is German for dynamic pressure. The formula is half the density times the square of the true airspeed, which is a pressure (N/m2) and not a force (N).",
+   "evidence": [
+    {
+     "at": "Atmosphere/Cruise/qCR.py:36",
+     "code": "return 0.5 * rhoCR * py2_pow(TASCR, 2)"
+    },
+    {
+     "at": "Atmosphere/FL160/qFL160.py:36",
+     "code": "return 0.5 * rhoFL160 * py2_pow(TASFL160, 2)"
+    }
+   ]
+  },
+  {
+   "id": "sigma",
+   "title": "The density ratio is not a speed.",
+   "field": "description",
+   "items": [
+    {
+     "parameter": "atmosphere.sigmaAP",
+     "code": "sigma at Airport height",
+     "shown": "density at the airport divided by the density at sea level"
+    },
+    {
+     "parameter": "atmosphere.sigmaCR",
+     "code": "sigma at cruise condition",
+     "shown": "density at cruise divided by the density at sea level"
+    },
+    {
+     "parameter": "atmosphere.sigmaFL1",
+     "code": "sigma at FL1",
+     "shown": "density at FL1 (100 ft) divided by the density at sea level"
+    },
+    {
+     "parameter": "atmosphere.sigmaFL15",
+     "code": "sigma at FL15",
+     "shown": "density at FL15 (1500 ft) divided by the density at sea level"
+    },
+    {
+     "parameter": "atmosphere.sigmaFL160",
+     "code": "sigma at FL15",
+     "shown": "density at FL160 (16 000 ft) divided by the density at sea level"
+    },
+    {
+     "parameter": "atmosphere.sigmaAP",
+     "field": "unit",
+     "code": "m/s",
+     "shown": "ratio"
+    },
+    {
+     "parameter": "atmosphere.sigmaCR",
+     "field": "unit",
+     "code": "m/s",
+     "shown": "ratio"
+    },
+    {
+     "parameter": "atmosphere.sigmaFL1",
+     "field": "unit",
+     "code": "m/s",
+     "shown": "ratio"
+    },
+    {
+     "parameter": "atmosphere.sigmaFL15",
+     "field": "unit",
+     "code": "m/s",
+     "shown": "ratio"
+    },
+    {
+     "parameter": "atmosphere.sigmaFL160",
+     "field": "unit",
+     "code": "m/s",
+     "shown": "ratio"
+    }
+   ],
+   "why": "The formula divides two densities, so the unit m/s is wrong.",
+   "evidence": [
+    {
+     "at": "Atmosphere/Airport/sigmaAP.py:36",
+     "code": "return py2_div(rhoAP, rhoA[0])"
+    },
+    {
+     "at": "Atmosphere/FL160/sigmaFL160.py:36",
+     "code": "return py2_div(rhoFL160, rhoA[0])"
+    },
+    {
+     "at": "Atmosphere/atmosphere.py:166",
+     "code": "self.rhoA = [1.225, 0.3637, 0.0879]"
+    }
+   ]
+  },
+  {
+   "id": "uid",
+   "title": "The identifier of the component in the output file.",
+   "field": "description",
+   "items": [
+    {
+     "parameter": "aircraft.uID",
+     "code": "description",
+     "shown": "Identifier (uID) of the component in the tool section of the CPACS file"
+    },
+    {
+     "parameter": "engine.uID",
+     "code": "description",
+     "shown": "Identifier (uID) of the component in the tool section of the CPACS file"
+    },
+    {
+     "parameter": "htp.uID",
+     "code": "description",
+     "shown": "Identifier (uID) of the component in the tool section of the CPACS file"
+    },
+    {
+     "parameter": "vtp.uID",
+     "code": "description",
+     "shown": "Identifier (uID) of the component in the tool section of the CPACS file"
+    },
+    {
+     "parameter": "wing.uID",
+     "code": "description",
+     "shown": "Identifier (uID) of the component in the tool section of the CPACS file"
+    }
+   ],
+   "why": "The code has only the placeholder “description”. The path in the output file shows the meaning.",
+   "evidence": [
+    {
+     "at": "Aircraft/aircraft.py:140",
+     "code": "uID(cpacsPath='/cpacs/toolspecific/vampZero/aircraftModelUID'"
+    },
+    {
+     "at": "Wing/wing.py:102",
+     "code": "cpacsPath='/cpacs/toolspecific/vampZero/wingUID'"
+    }
+   ]
+  },
+  {
+   "id": "approach",
+   "title": "The approach speed has no text and no unit in the code.",
+   "field": "description",
+   "items": [
+    {
+     "parameter": "aircraft.vAPPR",
+     "code": "",
+     "shown": "Approach speed. The calculation of the landing field length (`aircraft.sLFL`) sets it to 1.3 times the stall speed."
+    },
+    {
+     "parameter": "aircraft.vAPPR",
+     "field": "unit",
+     "code": "",
+     "shown": "km/h"
+    }
+   ],
+   "why": "The formula multiplies the stall speed in m/s by 1.3 and by 3.6, which gives km/h.",
+   "evidence": [
+    {
+     "at": "Aircraft/Performance/sLFL.py:42",
+     "code": "Vs = sqrt(py2_div(2 * wsL * 9.81, rhoAP * cLL))"
+    },
+    {
+     "at": "Aircraft/Performance/sLFL.py:43",
+     "code": "Va = 1.3 * Vs * 3.6"
+    },
+    {
+     "at": "Aircraft/Performance/sLFL.py:44",
+     "code": "self.parent.vAPPR = parameter(Va, name='vAPPR'"
+    }
+   ]
+  },
+  {
+   "id": "copies",
+   "title": "The text was copied from another parameter and names the wrong thing.",
+   "field": "description",
+   "items": [
+    {
+     "parameter": "aircraft.cDL",
+     "code": "Drag coefficient for take off condition",
+     "shown": "Drag coefficient for landing condition"
+    },
+    {
+     "parameter": "aircraft.costAircraftMaintenance",
+     "code": "The maintenance costs per flight hour",
+     "shown": "The maintenance costs of the airframe per flight hour"
+    },
+    {
+     "parameter": "aircraft.costEngineMaintenance",
+     "code": "The maintenance costs per flight hour",
+     "shown": "The maintenance costs of the engines per flight hour"
+    },
+    {
+     "parameter": "aircraft.gammaDESCENT",
+     "field": "method:calc",
+     "code": "gamma during climb",
+     "shown": "gamma during descent"
+    },
+    {
+     "parameter": "aircraft.priceAircraft",
+     "field": "method:calcPloetner",
+     "code": "Calculates the engine price",
+     "shown": "Calculates the aircraft price"
+    },
+    {
+     "parameter": "engine.sfcCLIMB",
+     "code": "SFC for cruise condition",
+     "shown": "SFC for climb"
+    },
+    {
+     "parameter": "fuselage.formFactor",
+     "field": "method:calc",
+     "code": "form factor for the engine",
+     "shown": "form factor for the fuselage"
+    },
+    {
+     "parameter": "htp.cRoot",
+     "code": "The root chord of the wing",
+     "shown": "The root chord of the horizontal tail"
+    },
+    {
+     "parameter": "htp.expArea",
+     "code": "The exposed area of the wing",
+     "shown": "The exposed area of the horizontal tail"
+    },
+    {
+     "parameter": "strut.twist",
+     "code": "The twist for the outer wing section.",
+     "shown": "The twist of the strut."
+    },
+    {
+     "parameter": "vtp.mVtp",
+     "field": "method:calc",
+     "code": "mass of the horizontal tail",
+     "shown": "mass of the vertical tail"
+    },
+    {
+     "parameter": "vtp.mVtp",
+     "field": "method:calcTTail",
+     "code": "mass for horizontal tail",
+     "shown": "mass of the vertical tail"
+    },
+    {
+     "parameter": "vtp.refAreaLanding",
+     "code": "for the Take Off.",
+     "shown": "for the landing with crosswind."
+    },
+    {
+     "parameter": "vtp.taperRatio",
+     "code": "The taper ratio of the wing",
+     "shown": "The taper ratio of the vertical tail"
+    },
+    {
+     "parameter": "wing.cM0CR",
+     "code": "during takeoff",
+     "shown": "at cruise"
+    }
+   ],
+   "why": "The formula of each parameter shows what it is.",
+   "evidence": [
+    {
+     "at": "Aircraft/Aerodynamic/cDL.py:54",
+     "code": "cLL = self.parent.cLL.getValue()"
+    },
+    {
+     "at": "Aircraft/DOC/costAircraftMaintenance.py:40",
+     "code": "costMaterial = py2_div(oEM, 1000.0)"
+    },
+    {
+     "at": "Aircraft/DOC/costEngineMaintenance.py:42",
+     "code": "cost = py2_div(nEngine * (1.5 * thrustTO"
+    },
+    {
+     "at": "Aircraft/Performance/gammaDESCENT.py:22",
+     "code": "class gammaDESCENT(parameter):"
+    },
+    {
+     "at": "Aircraft/DOC/priceAircraft.py:62",
+     "code": "d * log10(paxSeats) + eR * vcabin + f * sTOFL"
+    },
+    {
+     "at": "Fuel/Mass/mFuelCLIMB.py:83",
+     "code": "sfcCLIMB"
+    },
+    {
+     "at": "Fuselage/Aerodynamic/formFactor.py:42",
+     "code": "f = py2_div(lfus, dfus)"
+    },
+    {
+     "at": "Htp/Geometry/cRoot.py:50",
+     "code": "refArea = self.parent.refArea.getValue()"
+    },
+    {
+     "at": "Htp/Geometry/expArea.py:60",
+     "code": "result = refArea - py2_div(cRoot + cInter, 2) * yfus * 2.0"
+    },
+    {
+     "at": "Strut/Geometry/twist.py:39",
+     "code": "return 0."
+    },
+    {
+     "at": "Vtp/Mass/mVtp.py:81",
+     "code": "refArea = self.parent.refArea.getValue()"
+    },
+    {
+     "at": "Vtp/Geometry/refAreaLanding.py:52",
+     "code": "max_crosswind = 30.0"
+    },
+    {
+     "at": "Vtp/Geometry/taperRatio.py:75",
+     "code": "return 0.35"
+    },
+    {
+     "at": "Wing/Aerodynamic/cM0CR.py:22",
+     "code": "class cM0CR(parameter):"
+    }
+   ]
+  },
+  {
+   "id": "hourly",
+   "title": "Costs per flight hour, not per year.",
+   "field": "description",
+   "items": [
+    {
+     "parameter": "aircraft.C2",
+     "code": "Route dependent yearly costs",
+     "shown": "Route-dependent costs per flight hour"
+    },
+    {
+     "parameter": "aircraft.C2",
+     "field": "method:calc",
+     "code": "yearly route dependent costs",
+     "shown": "route-dependent costs per flight hour"
+    }
+   ],
+   "why": "The method adds five costs per hour, and the unit in the code is EU/hr.",
+   "evidence": [
+    {
+     "at": "Aircraft/DOC/C2.py:45",
+     "code": "# Fuel cost [EU/hr]"
+    },
+    {
+     "at": "Aircraft/DOC/C2.py:53",
+     "code": "C2 = costFuel + costLanding + costGround + costNavigation + costMaintenance"
+    },
+    {
+     "at": "Aircraft/DOC/costFuel.py:43",
+     "code": "* mFM, tFlight)"
+    }
+   ]
+  },
+  {
+   "id": "utilization",
+   "title": "Flight hours per year, not a share.",
+   "field": "description",
+   "items": [
+    {
+     "parameter": "aircraft.utilization",
+     "code": "defines the number of flight hours relative to the number of possible flight hours",
+     "shown": "is the number of flight hours per year"
+    }
+   ],
+   "why": "The formula gives hours per year, and so does the unit in the code (h/a).",
+   "evidence": [
+    {
+     "at": "Aircraft/DOC/utilization.py:43",
+     "code": "hourPerAnno = 365.0 * 24.0"
+    },
+    {
+     "at": "Aircraft/DOC/utilization.py:44",
+     "code": "utilization = py2_div(hourPerAnno - annualDowntime"
+    }
+   ]
+  },
+  {
+   "id": "inflation",
+   "title": "One number, not a matrix.",
+   "field": "description",
+   "items": [
+    {
+     "parameter": "aircraft.inflation",
+     "code": "The inflation matrix used",
+     "shown": "The price increase from 2001 to 2011, as a factor, used"
+    }
+   ],
+   "why": "The method returns the ratio of the consumer price indices of 2011 and 2001.",
+   "evidence": [
+    {
+     "at": "Aircraft/DOC/inflation.py:39",
+     "code": "year_origin = 2001"
+    },
+    {
+     "at": "Aircraft/DOC/inflation.py:40",
+     "code": "year_target = 2011"
+    },
+    {
+     "at": "Aircraft/DOC/inflation.py:54",
+     "code": "return py2_div(CPI_target, CPI_origin)"
+    }
+   ]
+  },
+  {
+   "id": "strips",
+   "title": "No drag of tail strips in the formula.",
+   "field": "method:calc",
+   "items": [
+    {
+     "parameter": "aircraft.cDL",
+     "code": "with consideration of the increase of the HTP zero-lift drag from T-strips/ L-Strips.",
+     "shown": "from the zero-lift drag, the flaps, the lift and the extended landing gear."
+    },
+    {
+     "parameter": "aircraft.cDTO",
+     "code": "with consideration of the increase of the HTP zero-lift drag from T-strips/ L-Strips.",
+     "shown": "from the zero-lift drag, the flaps, the lift and the extended landing gear."
+    }
+   ],
+   "why": "The formula has no term for strips on the horizontal tail.",
+   "evidence": [
+    {
+     "at": "Aircraft/Aerodynamic/cDL.py:56",
+     "code": "cDL = cD0 + dCDL + cLL * cDMINoffset + py2_div(py2_pow(cLL, 2), pi * AR * Oswald) + dCDextendedLG"
+    },
+    {
+     "at": "Aircraft/Aerodynamic/cDTO.py:56",
+     "code": "cDTO = cD0 + dCDTO + cLTO * cDMINoffset + py2_div(py2_pow(cLTO, 2), pi * AR * Oswald) + dCDextendedLG"
+    }
+   ]
+  },
+  {
+   "id": "neutral-point",
+   "title": "The neutral point is an absolute position.",
+   "field": "description",
+   "items": [
+    {
+     "parameter": "aircraft.posNP",
+     "code": "The x-position of the neutral point relative to cMAC",
+     "shown": "The x-position of the neutral point in the coordinates of the aircraft"
+    },
+    {
+     "parameter": "aircraft.posNP",
+     "field": "method:calc",
+     "code": "the neutral point relative to the mean aerodynamic chord",
+     "shown": "the neutral point in the coordinates of the aircraft"
+    },
+    {
+     "parameter": "aircraft.posNP",
+     "field": "unit",
+     "code": "",
+     "shown": "m"
+    }
+   ],
+   "why": "The last step turns the relative position into a position in metres: it multiplies by the chord `wing.cMAC` and adds `wing.xMAC`.",
+   "evidence": [
+    {
+     "at": "Aircraft/CoG/posNP.py:48",
+     "code": "return temp2 * cMAC + xMAC + 0.25 * cMAC"
+    }
+   ]
+  },
+  {
+   "id": "static-margin",
+   "title": "The static margin is a fixed value.",
+   "field": "description",
+   "items": [
+    {
+     "parameter": "aircraft.static_margin",
+     "code": "Calculated by the gradient of the moment to the lift coefficient.",
+     "shown": "The program does not calculate it: it uses the fixed value -0.05."
+    },
+    {
+     "parameter": "aircraft.static_margin",
+     "field": "method:calc",
+     "code": "Calculates the static margin",
+     "shown": "Sets the static margin to -0.05"
+    }
+   ],
+   "why": "The method only returns -0.05. The sizing of the horizontal tail multiplies it by the mean aerodynamic chord of the wing.",
+   "evidence": [
+    {
+     "at": "Aircraft/CoG/static_margin.py:41",
+     "code": "return -0.05"
+    },
+    {
+     "at": "Htp/Geometry/refAreaCruise.py:85",
+     "code": "static_margin * wingcMAC"
+    }
+   ]
+  },
+  {
+   "id": "alternate-climb",
+   "title": "The climb to the alternate airport ends at 16 000 ft.",
+   "field": "description",
+   "items": [
+    {
+     "parameter": "aircraft.timeCLIMBAlternate",
+     "code": "The time in the climb segment",
+     "shown": "The time of the climb to the alternate airport"
+    },
+    {
+     "parameter": "fuel.mFuelCLIMBAlternate",
+     "code": "The fuel used in the climb segment",
+     "shown": "The fuel for the climb to the alternate airport"
+    },
+    {
+     "parameter": "fuel.mFuelCLIMBAlternate",
+     "field": "method:calc",
+     "code": "continues up the cruise altitude",
+     "shown": "continues up to FL160 (16 000 ft)"
+    }
+   ],
+   "why": "The texts were copied from the main climb. The code uses the atmosphere at FL15 and FL160.",
+   "evidence": [
+    {
+     "at": "Aircraft/Performance/timeCLIMBAlternate.py:39",
+     "code": "hFL160"
+    },
+    {
+     "at": "Aircraft/Performance/timeCLIMBAlternate.py:40",
+     "code": "hFL15"
+    },
+    {
+     "at": "Fuel/Mass/mFuelCLIMBAlternate.py:48",
+     "code": "rhoFL160"
+    }
+   ]
+  },
+  {
+   "id": "reserves",
+   "title": "The three parts of the reserve fuel.",
+   "field": "description",
+   "items": [
+    {
+     "parameter": "fuel.mFuelALT",
+     "code": "The fuel used in the reserve segment",
+     "shown": "The part of the reserve fuel for the cruise to the alternate airport"
+    },
+    {
+     "parameter": "fuel.mFuelLOI",
+     "code": "The fuel used in the reserve segment",
+     "shown": "The part of the reserve fuel for 30 minutes of holding"
+    },
+    {
+     "parameter": "fuel.mFuelLOI",
+     "field": "method:calc",
+     "code": "It takes into account a climb from FL15 (1500ft) to cruise altitude and a cruise to alternate for 200nm",
+     "shown": "It takes into account 30 minutes of holding with a specific fuel consumption of 0.04 kg/h/N"
+    },
+    {
+     "parameter": "fuel.mFuelRES",
+     "code": "The fuel used in the reserve segment",
+     "shown": "The reserve fuel: climb to the alternate airport, cruise to it and holding"
+    },
+    {
+     "parameter": "fuel.mFuelRES",
+     "field": "method:calc",
+     "code": "It takes into account a climb from FL15 (1500ft) to cruise altitude and a cruise to alternate for 200nm",
+     "shown": "It adds the climb to the alternate airport (`fuel.mFuelCLIMBAlternate`), the cruise to it (`fuel.mFuelALT`) and the holding (`fuel.mFuelLOI`)"
+    }
+   ],
+   "why": "The code has the same text for the three parameters, but the formulas differ.",
+   "evidence": [
+    {
+     "at": "Fuel/Mass/mFuelALT.py:49",
+     "code": "distALT = 370000.0"
+    },
+    {
+     "at": "Fuel/Mass/mFuelLOI.py:72",
+     "code": "t = 30 * 60"
+    },
+    {
+     "at": "Fuel/Mass/mFuelLOI.py:73",
+     "code": "sfcLoiter = 0.04"
+    },
+    {
+     "at": "Fuel/Mass/mFuelRES.py:66",
+     "code": "mFuel = mFuelClimbAlternate + mFuelCRAlternate + mFuelLoiter"
+    }
+   ]
+  },
+  {
+   "id": "methods",
+   "title": "The text names the wrong method or the wrong condition.",
+   "field": "method:calc",
+   "items": [
+    {
+     "parameter": "aircraft.twTO",
+     "code": "depending on the status of the take-off field length",
+     "shown": "depending on the status of the take-off thrust"
+    },
+    {
+     "parameter": "aircraft.twTO",
+     "code": "If the take-off field length is fixed the method calcsTOFL is chosen else the method calcThrustTO is chosen",
+     "shown": "If `engine.thrustTO` is an input, the method calcThrustTO is chosen, else the method calcTWmax"
+    },
+    {
+     "parameter": "aircraft.wsL",
+     "code": "else calcWsTO is called",
+     "shown": "else calcWsL is called"
+    },
+    {
+     "parameter": "aircraft.wsL",
+     "field": "method:calcSizing",
+     "code": "from the wing loading for take-off and the landing mass",
+     "shown": "from the landing field length, the maximum lift coefficient for landing and the air density at the airport"
+    },
+    {
+     "parameter": "engine.thrustTO",
+     "code": "depending on the status of the takeoff field length",
+     "shown": "depending on the status of `engine.thrustTOISA`: if it is an input, calcThrustISA is used, else calctwTO"
+    },
+    {
+     "parameter": "engine.thrustTOISA",
+     "code": "chooses the appropriate calculation method for the thrust at takeoff depending on the status of the takeoff field length",
+     "shown": "always uses the method calctwTO"
+    },
+    {
+     "parameter": "engine.thrustTOISA",
+     "field": "method:calctwTO",
+     "code": "Calculates the takeoff thrust from the thrust to weight ratio!",
+     "shown": "Calculates the take-off thrust at sea level on a standard day from `engine.thrustTO` and from the pressure and temperature at the airport."
+    }
+   ],
+   "why": "The code decides in another way than the text says.",
+   "evidence": [
+    {
+     "at": "Aircraft/Sizing/twTO.py:41",
+     "code": "if thrustTOstatus == 'fix':"
+    },
+    {
+     "at": "Aircraft/Sizing/twTO.py:44",
+     "code": "self.calc = self.calcTWmax"
+    },
+    {
+     "at": "Aircraft/Sizing/wsL.py:51",
+     "code": "self.calc = self.calcWsL"
+    },
+    {
+     "at": "Aircraft/Sizing/wsL.py:73",
+     "code": "Va = py2_pow(py2_div(sLFL, 0.345569), 0.5)"
+    },
+    {
+     "at": "Aircraft/Sizing/wsL.py:75",
+     "code": "py2_pow(Vsl, 2) * CLmaxL * rhoAP"
+    },
+    {
+     "at": "Engine/Propulsion/thrustTO.py:37",
+     "code": "if self.parent.thrustTOISA.getStatus() == 'fix':"
+    },
+    {
+     "at": "Engine/Propulsion/thrustTOISA.py:46",
+     "code": "self.calc = self.calctwTO"
+    },
+    {
+     "at": "Engine/Propulsion/thrustTOISA.py:77",
+     "code": "thrustCorr = py2_div(thrustTO, py2_div(pAP, 101325.0)"
+    }
+   ]
+  },
+  {
+   "id": "sea-level",
+   "title": "The landing distance uses the density at the airport.",
+   "field": "method:calc",
+   "items": [
+    {
+     "parameter": "aircraft.sLFL",
+     "code": "All calculations are on sea level",
+     "shown": "All calculations use the air density at the airport"
+    }
+   ],
+   "why": "The formula reads `atmosphere.rhoAP`, which depends on the height of the airport and on the temperature offset.",
+   "evidence": [
+    {
+     "at": "Aircraft/Performance/sLFL.py:41",
+     "code": "rhoAP = self.parent.atmosphere.rhoAP.getValue()"
+    }
+   ]
+  },
+  {
+   "id": "engine-diameter",
+   "title": "The engine diameter does not depend on the Mach number.",
+   "field": "method:calc",
+   "items": [
+    {
+     "parameter": "engine.dEngine",
+     "code": "from Thrust and Mach No",
+     "shown": "from the take-off thrust and the bypass ratio"
+    }
+   ],
+   "why": "The formula has no Mach number.",
+   "evidence": [
+    {
+     "at": "Engine/Geometry/dEngine.py:40",
+     "code": "return 0.15 * py2_pow(py2_div(Tto, 1000.0), 0.5) * py2_pow(e, 0.04 * bPR)"
+    }
+   ]
+  },
+  {
+   "id": "engine-mass",
+   "title": "The mass of all engines together.",
+   "field": "method:calc",
+   "items": [
+    {
+     "parameter": "engine.mEngine",
+     "code": "Calculates the engine's mass",
+     "shown": "Calculates the mass of all engines together"
+    }
+   ],
+   "why": "The formula multiplies by the number of engines.",
+   "evidence": [
+    {
+     "at": "Engine/Mass/mEngine.py:71",
+     "code": "return nEngine * 0.2953 * py2_pow(thrustTOISA, 0.8063)"
+    }
+   ]
+  },
+  {
+   "id": "engine-length",
+   "title": "66 % of the engine length, not 0.65 %.",
+   "field": "method:calcWingMount",
+   "items": [
+    {
+     "parameter": "engine.xEngine",
+     "code": "at 0.65% of overall engine length",
+     "shown": "at 66% of overall engine length"
+    },
+    {
+     "parameter": "engine.xEngine",
+     "field": "method:calcFuselageMountEmpiric",
+     "code": "at 0.65% of overall engine length",
+     "shown": "at 66% of overall engine length"
+    },
+    {
+     "parameter": "engine.zEngine",
+     "code": "at 0.65% of overall engine length",
+     "shown": "at 66% of overall engine length"
+    }
+   ],
+   "why": "The code uses the factor 0.66.",
+   "evidence": [
+    {
+     "at": "Engine/Geometry/xEngine.py:95",
+     "code": "- 0.66 * lEngine"
+    },
+    {
+     "at": "Engine/Geometry/xEngine.py:131",
+     "code": "- 0.66 * lEngine"
+    }
+   ]
+  },
+  {
+   "id": "drag-area",
+   "title": "A drag area, not a coefficient.",
+   "field": "description",
+   "items": [
+    {
+     "parameter": "engine.cD0c",
+     "code": "Component zero lift drag coefficient of all engines",
+     "shown": "Zero-lift drag of all engines as a drag area: drag coefficient times area"
+    },
+    {
+     "parameter": "fuselage.cD0c",
+     "code": "Component zero lift drag coefficient of the fuselage",
+     "shown": "Zero-lift drag of the fuselage as a drag area: drag coefficient times area"
+    },
+    {
+     "parameter": "htp.cD0c",
+     "code": "Component zero lift drag coefficient of the wing",
+     "shown": "Zero-lift drag of the horizontal tail as a drag area: drag coefficient times area"
+    },
+    {
+     "parameter": "strut.cD0c",
+     "code": "Component zero lift drag coefficient of the wing",
+     "shown": "Zero-lift drag of the strut as a drag area: drag coefficient times area"
+    },
+    {
+     "parameter": "vtp.cD0c",
+     "code": "Component zero lift drag coefficient of the wing",
+     "shown": "Zero-lift drag of the vertical tail as a drag area: drag coefficient times area"
+    },
+    {
+     "parameter": "wing.cD0c",
+     "code": "Component zero lift drag coefficient of the wing",
+     "shown": "Zero-lift drag of the wing as a drag area: drag coefficient times area"
+    },
+    {
+     "parameter": "engine.cD0c",
+     "field": "unit",
+     "code": "",
+     "shown": "m2"
+    },
+    {
+     "parameter": "fuselage.cD0c",
+     "field": "unit",
+     "code": "",
+     "shown": "m2"
+    },
+    {
+     "parameter": "htp.cD0c",
+     "field": "unit",
+     "code": "",
+     "shown": "m2"
+    },
+    {
+     "parameter": "strut.cD0c",
+     "field": "unit",
+     "code": "",
+     "shown": "m2"
+    },
+    {
+     "parameter": "vtp.cD0c",
+     "field": "unit",
+     "code": "",
+     "shown": "m2"
+    },
+    {
+     "parameter": "wing.cD0c",
+     "field": "unit",
+     "code": "",
+     "shown": "m2"
+    }
+   ],
+   "why": "The formula multiplies the friction coefficient and the form factor by the wetted area in m2. Only `aircraft.cD0` divides the sum by the wing area.",
+   "evidence": [
+    {
+     "at": "Wing/Aerodynamic/cD0c.py:52",
+     "code": "return (nLam * Cflam + (1 - nLam) * Cfturb) * FF * wetArea * q"
+    },
+    {
+     "at": "Wing/Geometry/wetArea.py:30",
+     "code": "unit='m2'"
+    },
+    {
+     "at": "Fuselage/Aerodynamic/cD0c.py:52",
+     "code": "* formFactor * wetArea + dragArea"
+    },
+    {
+     "at": "Engine/Aerodynamic/cD0c.py:54",
+     "code": "* formFactor * wetArea * q"
+    },
+    {
+     "at": "Strut/Aerodynamic/cD0c.py:58",
+     "code": "* FF * wetArea * q + drag_interference"
+    },
+    {
+     "at": "Aircraft/Aerodynamic/cD0.py:50",
+     "code": "return py2_div(CD0c, Aref)"
+    }
+   ]
+  },
+  {
+   "id": "rows",
+   "title": "The number of seat rows is a whole number.",
+   "field": "method:calc",
+   "items": [
+    {
+     "parameter": "fuselage.nRow",
+     "code": "real values are allowed",
+     "shown": "rounded up to a whole number"
+    }
+   ],
+   "why": "The method rounds up.",
+   "evidence": [
+    {
+     "at": "Fuselage/Cabin/nRow.py:40",
+     "code": "nRow = np.ceil(py2_div(paxSeats, nPaxR))"
+    }
+   ]
+  },
+  {
+   "id": "floor",
+   "title": "The program sets a positive floor height.",
+   "field": "description",
+   "items": [
+    {
+     "parameter": "fuselage.zFloor",
+     "code": "this value is negative",
+     "shown": "one expects a negative value, but the program sets a positive one"
+    }
+   ],
+   "why": "The method returns 24 in, converted with 0.0252 m per inch.",
+   "evidence": [
+    {
+     "at": "Fuselage/Cabin/zFloor.py:40",
+     "code": "return 24. * 0.0252"
+    }
+   ]
+  },
+  {
+   "id": "tail-location",
+   "title": "The position of the horizontal tail decides, not that of the engine.",
+   "field": "method:calc",
+   "items": [
+    {
+     "parameter": "htp.cRoot",
+     "code": "If the location value of the engine is equal to 1, configuration is conventional.",
+     "shown": "If `htp.location` is equal to 1, configuration is conventional."
+    },
+    {
+     "parameter": "htp.expArea",
+     "code": "If the location value of the engine is equal to 1, configuration is conventional.",
+     "shown": "If `htp.location` is equal to 1, configuration is conventional."
+    },
+    {
+     "parameter": "htp.taperRatio",
+     "code": "If the location value of the engine is equal to 1, configuration is conventional.",
+     "shown": "If `htp.location` is equal to 1, configuration is conventional."
+    },
+    {
+     "parameter": "htp.xRoot",
+     "code": "If the location value of the engine is equal to 1, configuration is conventional.",
+     "shown": "If `htp.location` is equal to 1, configuration is conventional."
+    },
+    {
+     "parameter": "htp.zRoot",
+     "code": "If the location value of the engine is equal to 1, configuration is conventional.",
+     "shown": "If `htp.location` is equal to 1, configuration is conventional."
+    }
+   ],
+   "why": "The method reads the location of the horizontal tail.",
+   "evidence": [
+    {
+     "at": "Htp/Geometry/cRoot.py:37",
+     "code": "location = self.parent.location.getValue()"
+    },
+    {
+     "at": "Htp/Geometry/expArea.py:40",
+     "code": "location = self.parent.location.getValue()"
+    },
+    {
+     "at": "Htp/Geometry/taperRatio.py:75",
+     "code": "location = self.parent.location.getValue()"
+    },
+    {
+     "at": "Htp/Geometry/xRoot.py:56",
+     "code": "location = self.parent.location.getValue()"
+    },
+    {
+     "at": "Htp/Geometry/zRoot.py:55",
+     "code": "location = self.parent.location.getValue()"
+    }
+   ]
+  },
+  {
+   "id": "tail-areas",
+   "title": "The two sizing cases of the horizontal tail.",
+   "field": "description",
+   "items": [
+    {
+     "parameter": "htp.refAreaCruise",
+     "code": "The reference area of the horizontal tailplane",
+     "shown": "The reference area that the horizontal tailplane needs at cruise"
+    },
+    {
+     "parameter": "htp.refAreaLanding",
+     "code": "The reference area of the horizontal tailplane",
+     "shown": "The reference area that the horizontal tailplane needs for the landing"
+    }
+   ],
+   "why": "The code has the same text for both. The area of the tail itself is `htp.refArea`.",
+   "evidence": [
+    {
+     "at": "Htp/Geometry/refAreaCruise.py:42",
+     "code": "rhoCR = self.parent.aircraft.atmosphere.rhoCR.getValue()"
+    },
+    {
+     "at": "Htp/Geometry/refAreaLanding.py:65",
+     "code": "wsL = self.parent.aircraft.wsL.getValue()"
+    }
+   ]
+  },
+  {
+   "id": "downwash",
+   "title": "The downwash gradient is calculated.",
+   "field": "method:calc",
+   "items": [
+    {
+     "parameter": "htp.detadalpha",
+     "code": "Sets the downwash gradient to 0.45",
+     "shown": "Calculates the downwash gradient from the aspect ratio, sweep and span of the wing, the distance to the tail and the cruise Mach number"
+    }
+   ],
+   "why": "The method has a formula and no fixed value.",
+   "evidence": [
+    {
+     "at": "Htp/Aerodynamic/detadalpha.py:46",
+     "code": "x = xMAChtp - wingxMAC25"
+    },
+    {
+     "at": "Htp/Aerodynamic/detadalpha.py:47",
+     "code": "dalphaW_dalpha = 1 - py2_div(py2_pow(4 + py2_pow(aspectRatioWing, 2)"
+    }
+   ]
+  },
+  {
+   "id": "tail-volume",
+   "title": "The tail volumes come from the geometry.",
+   "field": "method:calc",
+   "items": [
+    {
+     "parameter": "htp.cHT",
+     "code": "cHT is derived from the T/W Ratio",
+     "shown": "from the length and diameter of the fuselage and the area and mean aerodynamic chord of the wing"
+    },
+    {
+     "parameter": "vtp.cVT",
+     "code": "cHT is derived from the T/W Ratio, sizing for engine failure",
+     "shown": "from the length and diameter of the fuselage and the area and span of the wing"
+    }
+   ],
+   "why": "The formulas have no thrust-to-weight ratio.",
+   "evidence": [
+    {
+     "at": "Htp/Geometry/cHT.py:42",
+     "code": "a = py2_div(lf * py2_pow(Df, 2), Sw * cMAC)"
+    },
+    {
+     "at": "Vtp/Geometry/cVT.py:43",
+     "code": "b = py2_div(py2_pow(Df, 2) * lf, Sw * span)"
+    }
+   ]
+  },
+  {
+   "id": "gear",
+   "title": "Only one criterion places the main landing gear.",
+   "field": "method:calc",
+   "items": [
+    {
+     "parameter": "landingGear.xLandingGear",
+     "code": "Two possible sizing criteria will be compared:",
+     "shown": "The code names two criteria and uses only the second one:"
+    }
+   ],
+   "why": "The method adds 10 % of the mean aerodynamic chord to the rearmost centre of gravity and compares nothing.",
+   "evidence": [
+    {
+     "at": "LandingGear/Position/xLandingGear.py:46",
+     "code": "xLG_cog = posCoGMax + 0.1 * cMAC"
+    },
+    {
+     "at": "LandingGear/Position/xLandingGear.py:47",
+     "code": "return xLG_cog"
+    }
+   ]
+  },
+  {
+   "id": "strut-sweep",
+   "title": "The sweep angles of the strut.",
+   "field": "description",
+   "items": [
+    {
+     "parameter": "strut.phiLE",
+     "code": "at the 50% chord line",
+     "shown": "at the leading edge"
+    },
+    {
+     "parameter": "strut.phiTE",
+     "code": "at the 50% chord line",
+     "shown": "at the trailing edge"
+    }
+   ],
+   "why": "The names say leading edge (LE) and trailing edge (TE). The code gives the three angles the same value.",
+   "evidence": [
+    {
+     "at": "Strut/Geometry/phiLE.py:49",
+     "code": "return phi25"
+    },
+    {
+     "at": "Strut/Geometry/phiTE.py:49",
+     "code": "return phi25"
+    }
+   ]
+  },
+  {
+   "id": "sweep",
+   "title": "Which line the sweep angle belongs to.",
+   "field": "description",
+   "items": [
+    {
+     "parameter": "htp.phiLE",
+     "code": "The angle of sweep which characterizes a swept wing is conventionally measured along the 25% chord line.",
+     "shown": "The sweep angle of the horizontal tail at the leading edge. In general, the sweep angle of a wing is measured along the 25% chord line."
+    },
+    {
+     "parameter": "htp.phiTE",
+     "code": "The angle of sweep which characterizes a swept wing is conventionally measured along the 25% chord line.",
+     "shown": "The sweep angle of the horizontal tail at the trailing edge. In general, the sweep angle of a wing is measured along the 25% chord line."
+    },
+    {
+     "parameter": "vtp.phi25",
+     "code": "The angle of sweep which characterizes a swept wing is conventionally measured along the 25% chord line.",
+     "shown": "The sweep angle of the vertical tail at the 25% chord line. In general, the sweep angle of a wing is measured along the 25% chord line."
+    },
+    {
+     "parameter": "vtp.phiLE",
+     "code": "The angle of sweep which characterizes a swept wing is conventionally measured along the 25% chord line.",
+     "shown": "The sweep angle of the vertical tail at the leading edge. In general, the sweep angle of a wing is measured along the 25% chord line."
+    },
+    {
+     "parameter": "vtp.phiTE",
+     "code": "The angle of sweep which characterizes a swept wing is conventionally measured along the 25% chord line.",
+     "shown": "The sweep angle of the vertical tail at the trailing edge. In general, the sweep angle of a wing is measured along the 25% chord line."
+    },
+    {
+     "parameter": "wing.phi25",
+     "code": "The angle of sweep which characterizes a swept wing is conventionally measured along the 25% chord line.",
+     "shown": "The sweep angle of the wing at the 25% chord line. In general, the sweep angle of a wing is measured along the 25% chord line."
+    },
+    {
+     "parameter": "wing.phiLE",
+     "code": "The angle of sweep which characterizes a swept wing is conventionally measured along the 25% chord line.",
+     "shown": "The sweep angle of the wing at the leading edge. In general, the sweep angle of a wing is measured along the 25% chord line."
+    },
+    {
+     "parameter": "wing.phiTE",
+     "code": "The angle of sweep which characterizes a swept wing is conventionally measured along the 25% chord line.",
+     "shown": "The sweep angle of the wing at the trailing edge. In general, the sweep angle of a wing is measured along the 25% chord line."
+    }
+   ],
+   "why": "The code has the same general text for all of them.",
+   "evidence": [
+    {
+     "at": "Wing/Geometry/phiLE.py:40",
+     "code": "Calculates the leading edge sweep"
+    },
+    {
+     "at": "Wing/Geometry/phiTE.py:40",
+     "code": "Calculates the trailing edge sweep"
+    },
+    {
+     "at": "Vtp/Geometry/phi25.py:61",
+     "code": "25% chord sweep"
+    },
+    {
+     "at": "Vtp/Geometry/phiTE.py:40",
+     "code": "Calculates the trailing edge sweep"
+    }
+   ]
+  },
+  {
+   "id": "fin-span",
+   "title": "The span of the vertical tail goes from root to tip.",
+   "field": "description",
+   "items": [
+    {
+     "parameter": "vtp.span",
+     "code": "The wingspan (or just span) of an airplane , is the distance from one wingtip to the other wingtip.",
+     "shown": "The span of the vertical tail is the distance from its root to its tip."
+    }
+   ],
+   "why": "The code puts the horizontal tail of a T-tail at the root of the vertical tail plus this span.",
+   "evidence": [
+    {
+     "at": "Htp/Geometry/zRoot.py:77",
+     "code": "return zRootVTP + spanVTP"
+    },
+    {
+     "at": "Vtp/Geometry/phiTE.py:45",
+     "code": "b2 = self.parent.span.getValue()"
+    }
+   ]
+  },
+  {
+   "id": "wave-drag",
+   "title": "Wave drag starts at the critical Mach number.",
+   "field": "method:calc",
+   "items": [
+    {
+     "parameter": "wing.cDw",
+     "code": "if the mach number exceeds the drag divergence mach number",
+     "shown": "if the cruise Mach number is not below the critical Mach number (`wing.machCrit`)"
+    }
+   ],
+   "why": "The code compares the cruise Mach number with the critical one. It reads the drag divergence Mach number but does not use it.",
+   "evidence": [
+    {
+     "at": "Wing/Aerodynamic/cDw.py:45",
+     "code": "if machCR >= machCrit:"
+    }
+   ]
+  },
+  {
+   "id": "wing-link",
+   "title": "The link leads to another subject.",
+   "field": "wiki",
+   "items": [
+    {
+     "parameter": "wing.location",
+     "code": "http://en.wikipedia.org/wiki/Aspect_ratio_(wing)",
+     "shown": ""
+    }
+   ],
+   "why": "The address in the code explains the aspect ratio. This parameter says whether the wing is high or low.",
+   "evidence": [
+    {
+     "at": "Wing/Geometry/location.py:45",
+     "code": "return 1."
+    },
+    {
+     "at": "Wing/Geometry/location.py:47",
+     "code": "return 0."
+    }
+   ]
+  },
+  {
+   "id": "twist",
+   "title": "The twist of the wing changes the results.",
+   "field": "description",
+   "items": [
+    {
+     "parameter": "wing.twist",
+     "code": "Twist is currently only integrated in VAMPzero for the export to CPACS.",
+     "shown": "The program uses it for the Oswald factor of the wing (`wing.oswald`) and for the export to CPACS."
+    }
+   ],
+   "why": "The formula for the Oswald factor of the wing reads the twist.",
+   "evidence": [
+    {
+     "at": "Wing/Aerodynamic/oswald.py:126",
+     "code": "twist = self.parent.twist.getValue() * rad"
+    }
+   ]
+  },
+  {
+   "id": "fuselage-side",
+   "title": "Half the fuselage diameter.",
+   "field": "method:calc",
+   "items": [
+    {
+     "parameter": "wing.yFuselage",
+     "code": "uses the zRoot location, the fuselage diameter and applies simple pythagoras",
+     "shown": "uses half of the fuselage diameter"
+    }
+   ],
+   "why": "The formula uses neither the height of the wing root nor the theorem of Pythagoras.",
+   "evidence": [
+    {
+     "at": "Wing/CPACS/yFuselage.py:39",
+     "code": "return py2_div(dfus, 2.0)"
+    }
+   ]
+  }
+ ]
+}
