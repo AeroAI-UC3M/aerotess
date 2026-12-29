@@ -1,0 +1,20 @@
+<cpacs><toolspecific><vampZero><components>
+  <component><name>aircraft</name><disciplines><discipline><name>Performance</name><parameters>
+    <parameter><name>desRange</name><value>4100000</value></parameter>
+    <parameter><name>sTOFL</name><value>2400</value></parameter>
+    <parameter><name>machCR</name><value>0.785</value></parameter>
+    <parameter><name>altCR</name><value>11000</value></parameter>
+  </parameters></discipline></disciplines></component>
+  <component><name>payload</name><disciplines><discipline><name>Mass</name><parameters>
+    <parameter><name>paxSeats</name><value>175</value></parameter>
+  </parameters></discipline></disciplines></component>
+  <component><name>wing</name><disciplines><discipline><name>Geometry</name><parameters>
+    <parameter><name>refArea</name><value>125</value></parameter>
+    <parameter><name>aspectRatio</name><value>9.5</value></parameter>
+    <parameter><name>phi25</name><value>25</value></parameter>
+  </parameters></discipline></disciplines></component>
+  <component><name>engine</name><disciplines><discipline><name>Propulsion</name><parameters>
+    <parameter><name>nEngine</name><value>2</value></parameter>
+    <parameter><name>bypassRatio</name><value>5.5</value></parameter>
+  </parameters></discipline></disciplines></component>
+</components></vampZero></toolspecific></cpacs>

@@ -1,0 +1,1065 @@
+<!doctype html>
+<html class="no-js" lang="en" data-content_root="./">
+  <head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="author" title="About these documents" href="about.html"><link rel="search" title="Search" href="search.html"><link rel="next" title="Limitations" href="limitations.html"><link rel="prev" title="How it works" href="how-it-works.html">
+        <link rel="prefetch" href="_static/logo-light.svg" as="image">
+        <link rel="prefetch" href="_static/logo-dark.svg" as="image">
+
+    <link rel="shortcut icon" href="_static/favicon.svg"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
+        <title>Model: masses and fuel - AeroTESS</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=d111a655" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/furo-extensions.css?v=8dab3a3b" />
+    <link rel="stylesheet" type="text/css" href="_static/site.css?v=59406304" />
+    <link rel="stylesheet" type="text/css" href="_static/params.css?v=18115647" />
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #f2f2f2;
+  --color-code-foreground: #1e1e1e;
+  --color-brand-primary: #011577;
+  --color-brand-content: #0b2bb0;
+  --color-brand-visited: #4a2f8f;
+  --color-accent: #EC6A1E;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  --color-brand-primary: #aebcff;
+  --color-brand-content: #9fb0ff;
+  --color-brand-visited: #c5b3ff;
+  --color-accent: #EC6A1E;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  --color-brand-primary: #aebcff;
+  --color-brand-content: #9fb0ff;
+  --color-brand-visited: #c5b3ff;
+  --color-accent: #EC6A1E;
+  
+      }
+    }
+  }
+</style></head>
+  <body>
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"/>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"/>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"/>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"/>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"/>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"/>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"/>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"/>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"/>
+      <circle cx="14.5" cy="9.55" r="3.6"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"/>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"/>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"/>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"/>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"/>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"/>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"/>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+      <path d="M13.5 6.5l4 4" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+      <path
+        d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle site navigation sidebar">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc" aria-label="Toggle table of contents sidebar">
+<label class="overlay sidebar-overlay" for="__navigation"></label>
+<label class="overlay toc-overlay" for="__toc"></label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+
+
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <span class="icon"><svg><use href="#svg-menu"></use></svg></span>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="index.html"><div class="brand">AeroTESS</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon" for="__toc">
+        <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><a class="sidebar-brand" href="index.html">
+  <div class="sidebar-logo-container">
+    <img class="sidebar-logo only-light" src="_static/logo-light.svg" alt="Light Logo"/>
+    <img class="sidebar-logo only-dark" src="_static/logo-dark.svg" alt="Dark Logo"/>
+  </div>
+  
+  
+</a><form class="sidebar-search-container" method="get" action="search.html" role="search">
+  <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
+  <p class="caption" role="heading"><span class="caption-text">Start</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="install.html">Install</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tutorial.html">Tutorial: your first aircraft</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Use</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="input.html">Input</a></li>
+<li class="toctree-l1"><a class="reference internal" href="output.html">Output</a></li>
+<li class="toctree-l1"><a class="reference internal" href="parameters.html">Parameters</a></li>
+<li class="toctree-l1"><a class="reference internal" href="viewer.html">See your aircraft</a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples.html">Examples</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Understand</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="how-it-works.html">How it works</a></li>
+<li class="toctree-l1 current current-page"><a class="current reference internal" href="#">Model: masses and fuel</a></li>
+<li class="toctree-l1"><a class="reference internal" href="limitations.html">Limitations</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">En español</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="es/instalacion.html">Instalación</a></li>
+<li class="toctree-l1"><a class="reference internal" href="es/tutorial.html">Tutorial: tu primer avión</a></li>
+<li class="toctree-l1"><a class="reference internal" href="es/limitaciones.html">Limitaciones</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">More</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="related.html">Related software</a></li>
+<li class="toctree-l1"><a class="reference internal" href="about.html">About</a></li>
+</ul>
+
+</div>
+</div>
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          <div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon" for="__toc">
+            <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          <section id="model-masses-and-fuel">
+<h1>Model: masses and fuel<a class="headerlink" href="#model-masses-and-fuel" title="Link to this heading">¶</a></h1>
+<p>This page describes how AeroTESS 0.1.2 calculates the masses of an aircraft. <strong>The equations are written as the program evaluates them, errors included.</strong> All known errors on this page are listed <a class="reference internal" href="#known-errors-on-this-page">at the end</a>, and those of the whole program in <a class="reference internal" href="limitations.html"><span class="std std-doc">Limitations</span></a>.</p>
+<p>The equations were compared with the results of the program: written as below, they give its numbers. Pages for aerodynamics, propulsion and the other parts will follow.</p>
+<section id="how-to-read-this-page">
+<h2>How to read this page<a class="headerlink" href="#how-to-read-this-page" title="Link to this heading">¶</a></h2>
+<p><strong>Names.</strong> Each quantity has the name used in the input and output files, for example <code class="docutils literal notranslate"><span class="pre">wing.mWing</span></code>. The equations use the short symbols of the tables. Angles are entered in degrees; an equation that needs radians says so. <code class="docutils literal notranslate"><span class="pre">ln</span></code> is the natural logarithm.</p>
+<p><strong>Constants.</strong> The program uses g = 9.81 m/s2.</p>
+<p><strong>Given or calculated.</strong> A value given in the input as fixed is never recalculated. All others are recalculated in every sweep until the design no longer changes.</p>
+<p><strong>Technology factor.</strong> Every calculated parameter can carry a <code class="docutils literal notranslate"><span class="pre">factor</span></code>. In this version the factor is applied twice to calculated values, so a factor of 0.9 acts as 0.81. Use its square root until this is corrected (<a class="reference internal" href="limitations.html#care-factor"><span class="std std-ref">more</span></a>).</p>
+<p><strong>Source status.</strong> Each source has one of these marks:</p>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Mark</p></th>
+<th class="head"><p>Meaning</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>Checked</strong></p></td>
+<td><p>The equation and its constants were compared with the page given.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Checked in a second source</strong></p></td>
+<td><p>The original is not public or was not available. The comparison was made with another publication, which is named.</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Not checked</strong></p></td>
+<td><p>The program names a source that could not be obtained.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Not stated</strong></p></td>
+<td><p>The program gives no source.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="mass-sum">
+<span id="how-the-masses-add-up"></span><h2>How the masses add up<a class="headerlink" href="#mass-sum" title="Link to this heading">¶</a></h2>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Quantity</p></th>
+<th class="head"><p>Parameter</p></th>
+<th class="head"><p>Definition in the program</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Take-off mass</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">aircraft.mTOM</span></code></p></td>
+<td><p>operating empty mass + mission fuel + payload</p></td>
+</tr>
+<tr class="row-odd"><td><p>Operating empty mass</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">aircraft.oEM</span></code></p></td>
+<td><p>wing + strut + horizontal tail + vertical tail + fuselage + main landing gear + engines + pylons + systems + operator items</p></td>
+</tr>
+<tr class="row-even"><td><p>Zero-fuel mass</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">aircraft.mZFW</span></code></p></td>
+<td><p>operating empty mass + payload</p></td>
+</tr>
+<tr class="row-odd"><td><p>Landing mass</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">aircraft.mLM</span></code></p></td>
+<td><p>statistical relation, <a class="reference internal" href="#landing-mass">below</a></p></td>
+</tr>
+<tr class="row-even"><td><p>Fuselage mass</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">fuselage.mFuselage</span></code></p></td>
+<td><p>structure + furnishings</p></td>
+</tr>
+<tr class="row-odd"><td><p>Payload</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">payload.mPayload</span></code></p></td>
+<td><p>passengers + cargo</p></td>
+</tr>
+<tr class="row-even"><td><p>Mission fuel</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">fuel.mFM</span></code></p></td>
+<td><p>take-off + climb + cruise + descent + reserve, <a class="reference internal" href="#fuel">below</a></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>All values are in kg.</p>
+<p><strong>What these terms mean here.</strong> The take-off mass is the mass needed for the design mission. The zero-fuel mass uses the design payload, not the structural limit of the aircraft. Certified maximum masses can therefore be higher.</p>
+<p><strong>Known error.</strong> The mass of the nose landing gear is calculated but not added to the operating empty mass.</p>
+<p><strong>Source.</strong> Component breakdown: <em>Luftfahrttechnisches Handbuch</em> (LTH). Checked in a second source: Pape (2018), p. 23, Eq. 2.17.</p>
+<section id="landing-mass">
+<span id="maximum-landing-mass-aircraft-mlm"></span><span id="maximum-landing-mass-aircraftmlm"></span><h3>Maximum landing mass, <code class="docutils literal notranslate"><span class="pre">aircraft.mLM</span></code><a class="headerlink" href="#landing-mass" title="Link to this heading">¶</a></h3>
+<p><strong>What it calculates.</strong> The landing mass as the zero-fuel mass plus a share of the fuel. The share falls with range, because long-range aircraft land with a small part of their take-off fuel.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>mLM = mZFW + (0.2 + 0.9 * exp(-R / 1854)) * (mTOM - mZFW)
+</pre></div>
+</div>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Symbol</p></th>
+<th class="head"><p>Parameter</p></th>
+<th class="head"><p>Unit</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>R</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">aircraft.desRange</span></code></p></td>
+<td><p>m (as used by the program; the source needs km)</p></td>
+</tr>
+<tr class="row-odd"><td><p>mTOM, mZFW</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">aircraft.mTOM</span></code>, <code class="docutils literal notranslate"><span class="pre">aircraft.mZFW</span></code></p></td>
+<td><p>kg</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>Valid for</strong> ranges above 320 km, according to the source.</p>
+<p><strong>Source.</strong> Torenbeek (1982), p. 275, Eq. 8-2. Checked.</p>
+<p><strong>Known error.</strong> The reference length 1854 is in km, but the program inserts the range in metres. The exponential term is then always zero and the share is 0.2 for every aircraft. The source gives:</p>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Range, km</p></th>
+<th class="head"><p>1000</p></th>
+<th class="head"><p>2000</p></th>
+<th class="head"><p>4000</p></th>
+<th class="head"><p>6000</p></th>
+<th class="head"><p>10 000</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Share of the fuel, source</p></td>
+<td><p>0.72</p></td>
+<td><p>0.51</p></td>
+<td><p>0.30</p></td>
+<td><p>0.24</p></td>
+<td><p>0.20</p></td>
+</tr>
+<tr class="row-odd"><td><p>Share of the fuel, program</p></td>
+<td><p>0.20</p></td>
+<td><p>0.20</p></td>
+<td><p>0.20</p></td>
+<td><p>0.20</p></td>
+<td><p>0.20</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The landing mass is too low, most of all for short ranges. The landing field length then comes out too short. If the landing field length is given, the wing comes out too small.</p>
+</section>
+<section id="passengers-and-payload">
+<h3>Passengers and payload<a class="headerlink" href="#passengers-and-payload" title="Link to this heading">¶</a></h3>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>mPax     = paxSeats * mSinglePax
+mPayload = mPax + mCargo
+</pre></div>
+</div>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Parameter</p></th>
+<th class="head"><p>Meaning</p></th>
+<th class="head"><p>Value if not given</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">payload.paxSeats</span></code></p></td>
+<td><p>number of seats</p></td>
+<td><p>from the cabin, see below</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">payload.mSinglePax</span></code></p></td>
+<td><p>passenger with baggage, kg</p></td>
+<td><p>95 for short range, 105 for medium and long range</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">payload.mCargo</span></code></p></td>
+<td><p>additional cargo, kg</p></td>
+<td><p>0; if <code class="docutils literal notranslate"><span class="pre">mPayload</span></code> and <code class="docutils literal notranslate"><span class="pre">mPax</span></code> are both given, their difference</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Short range means a design range below 5550 km, medium range below 8325 km.</p>
+<p><strong>Source of the passenger mass.</strong> Berdowski et al. (2009), a survey for EASA. Partly checked, by automatic text extraction: Table 0.2 (p. 14) gives 88 kg for an average adult with hand baggage and 17 kg for a checked bag, together 105 kg. The value of 95 kg was not found there. The program also names an internal cabin tool of DLR, which is not public.</p>
+<p><strong>Seats from the cabin.</strong> Only used if <code class="docutils literal notranslate"><span class="pre">paxSeats</span></code> is not given:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>paxSeats = g * f * lcabin * nPaxR * j
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">lcabin</span></code> is the cabin length in m and <code class="docutils literal notranslate"><span class="pre">nPaxR</span></code> the number of seats abreast. The factors are: f = 0.9, 0.8 or 0.7 for short, medium or long range; g = 1.15, 1.0 or 0.85 for one, two or three classes; j = 1.4 for a fuselage diameter above 6.2 m, otherwise 1.
+<strong>Source.</strong> Course notes, Airbus (2008), p. 13. Not checked.</p>
+</section>
+</section>
+<section id="structure">
+<h2>Structure<a class="headerlink" href="#structure" title="Link to this heading">¶</a></h2>
+<section id="wing-mass">
+<span id="wing-wing-mwing"></span><span id="wing-wingmwing"></span><h3>Wing, <code class="docutils literal notranslate"><span class="pre">wing.mWing</span></code><a class="headerlink" href="#wing-mass" title="Link to this heading">¶</a></h3>
+<p><strong>What it calculates.</strong> The mass of the complete wing from tip to tip, with centre box, flaps, slats, ailerons and spoilers, but without systems.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>f     = 353.9 * AR * (mTOM/S)^0.1699 * cos(2.178 * tc * ln(AR))
+        / ( cos(phi) * exp(1.96e-7 * phi * AR^3.452 / tc^2.918) )
+mWing = 0.0123 * f * S - 0.42 * f
+</pre></div>
+</div>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Symbol</p></th>
+<th class="head"><p>Parameter</p></th>
+<th class="head"><p>Unit</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>AR</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">wing.aspectRatio</span></code></p></td>
+<td><p>-</p></td>
+</tr>
+<tr class="row-odd"><td><p>S</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">wing.refArea</span></code></p></td>
+<td><p>m2</p></td>
+</tr>
+<tr class="row-even"><td><p>tc</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">wing.tcAVG</span></code>, average thickness ratio</p></td>
+<td><p>-</p></td>
+</tr>
+<tr class="row-odd"><td><p>phi</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">wing.phi25</span></code>, quarter-chord sweep</p></td>
+<td><p>rad</p></td>
+</tr>
+<tr class="row-even"><td><p>mTOM</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">aircraft.mTOM</span></code></p></td>
+<td><p>kg</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>Valid for</strong> the domain of the study behind it (Böhnke 2015, p. 112, Table 4.5): a low wing with two wing-mounted engines, wing loading 450-750 kg/m2, sweep -40 to 40 deg, aspect ratio 6-13, taper ratio 0.2-0.6, thickness ratio 0.10-0.16.</p>
+<p><strong>Source.</strong> Böhnke (2015), p. 117, Eqs. 4.37 and 4.38. Checked. The equation was fitted by symbolic regression to finite-element results. Against separate verification points its mean error is -2.1 % with a standard deviation of 7.3 % (p. 118, Table 4.6). That is a comparison with another calculation, not with real wings.</p>
+<p><strong>Notes</strong></p>
+<ul class="simple">
+<li><p>The thickness ratio of the study is the one at the wing root (p. 112). The program inserts the average, which is lower. This is a departure from the source; at 25 deg sweep it changes the mass by up to about 5 %.</p></li>
+<li><p>Taper ratio does not appear, because its effect was small in the study.</p></li>
+<li><p><strong>Do not use the equation to optimise the wing thickness.</strong> At 25 deg sweep the mass has a maximum at a thickness ratio of about 0.10 for aspect ratio 8 and about 0.13 for aspect ratio 13. Below that value a thinner wing comes out lighter.</p></li>
+</ul>
+</section>
+<section id="strut-braced-wing-wing-mwing-and-strut-mstrut">
+<span id="strut-braced-wing-wingmwing-and-strutmstrut"></span><h3>Strut-braced wing, <code class="docutils literal notranslate"><span class="pre">wing.mWing</span></code> and <code class="docutils literal notranslate"><span class="pre">strut.mStrut</span></code><a class="headerlink" href="#strut-braced-wing-wing-mwing-and-strut-mstrut" title="Link to this heading">¶</a></h3>
+<p>Used only if the strut is active (<code class="docutils literal notranslate"><span class="pre">strut.active</span></code>).</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>mWing  = (1.144e-4 * AR^2 * mTOM - 76.91 * AR) / (AR*tc*eta - tw*eta - 7.698e-3 * AR)
+         + 39.35 * S + 130.2 * phi * tc * S
+
+mStrut = 0.02061845578 * phi * mTOM + 87.70552679 * eta * c * sqrt(AR*S)
+         + S * eta * c * sqrt(AR*S) - 21790.78072 * phi * tc * eta
+</pre></div>
+</div>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Symbol</p></th>
+<th class="head"><p>Parameter</p></th>
+<th class="head"><p>Unit</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>eta</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">strut.etaStrut</span></code>, spanwise position of the joint</p></td>
+<td><p>-</p></td>
+</tr>
+<tr class="row-odd"><td><p>c</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">strut.depth</span></code>, strut chord divided by wing root chord</p></td>
+<td><p>-</p></td>
+</tr>
+<tr class="row-even"><td><p>tw</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">wing.twist</span></code></p></td>
+<td><p>deg</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The other symbols are those of <a class="reference internal" href="#wing-mass">the wing</a>.</p>
+<p><strong>Valid for</strong> (Böhnke 2015, p. 126, Table 4.7): wing area 100-160 m2, take-off mass 60-90 t, sweep 5-20 deg, aspect ratio 12-17, tip twist -6 to 0 deg, thickness ratio 0.08-0.13, joint position 0.2-0.7, strut chord 0.1-0.2. The configuration has a high wing, a T-tail and engines on the rear fuselage. The comments in the program give partly different limits; the table of the thesis is the reference.</p>
+<p><strong>Source.</strong> Böhnke (2015), p. 127, Eqs. 4.39 and 4.40. Checked; the thesis prints the strut constants with fewer digits. The thesis itself rates the strut equation as less precise than the wing equation (p. 129).</p>
+<p><strong>Note.</strong> The program does not warn when an input lies outside these limits.</p>
+</section>
+<section id="laws-of-the-lth-handbook">
+<h3>Laws of the LTH handbook<a class="headerlink" href="#laws-of-the-lth-handbook" title="Link to this heading">¶</a></h3>
+<p>Fuselage, tails, pylons, engines, systems, furnishings and operator items use the statistical laws of the LTH handbook for large civil jets with a take-off mass <strong>above 40 t</strong> (Dorbath and Gaida 2013, MA 401 12-01, Issue B). The program cites them as LTH UL-442.0(T); the constants are the same.</p>
+<p>The handbook has a restricted circulation and was not available. All constants below were <strong>checked in a second source</strong>: Pape (2018), who reprints the equations and compares them with real aircraft. He finds deviations that are normally below 5 % and only in exceptional cases above 10 %.</p>
+</section>
+<section id="fuselage-structure-fuselage-mstructure">
+<span id="fuselage-structure-fuselagemstructure"></span><h3>Fuselage structure, <code class="docutils literal notranslate"><span class="pre">fuselage.mStructure</span></code><a class="headerlink" href="#fuselage-structure-fuselage-mstructure" title="Link to this heading">¶</a></h3>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>mStructure = 12.7 * (l*d)^1.2982 * (1 - (-0.008*(l/d)^2 + 0.1664*(l/d) - 0.8501)) * k
+</pre></div>
+</div>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Symbol</p></th>
+<th class="head"><p>Parameter</p></th>
+<th class="head"><p>Unit</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>l</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">fuselage.lfus</span></code></p></td>
+<td><p>m</p></td>
+</tr>
+<tr class="row-odd"><td><p>d</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">fuselage.dfus</span></code></p></td>
+<td><p>m</p></td>
+</tr>
+<tr class="row-even"><td><p>k</p></td>
+<td><p>1 for engines on the wing; 1.2^0.367 = 1.069 for engines on the rear fuselage</p></td>
+<td><p>-</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>Source.</strong> Pape (2018), p. 17, Eq. 2.3. Checked in a second source. The factor k for rear engines cites LTH MA 508 12-02; not checked.</p>
+<p><strong>Note.</strong> The handbook has another factor for fuselages that are not circular, <code class="docutils literal notranslate"><span class="pre">max(height,</span> <span class="pre">width)/d</span></code>. The program sets it to 1, because it knows only circular fuselages.</p>
+</section>
+<section id="horizontal-tail-htp-mhtp">
+<span id="horizontal-tail-htpmhtp"></span><h3>Horizontal tail, <code class="docutils literal notranslate"><span class="pre">htp.mHtp</span></code><a class="headerlink" href="#horizontal-tail-htp-mhtp" title="Link to this heading">¶</a></h3>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>mHtp = 12.908 * Sh^1.1868 * (1 + (0.1 - tc)/tc)
+</pre></div>
+</div>
+<p>Sh is <code class="docutils literal notranslate"><span class="pre">htp.refArea</span></code> in m2 and tc is <code class="docutils literal notranslate"><span class="pre">htp.tcAVG</span></code>.</p>
+<p><strong>Source.</strong> Pape (2018), p. 18, Eq. 2.6. Checked in a second source.</p>
+<p><strong>Known error.</strong> For a T-tail (<code class="docutils literal notranslate"><span class="pre">htp.location</span></code> = 0) the program has another equation, <code class="docutils literal notranslate"><span class="pre">8.6068</span> <span class="pre">*</span> <span class="pre">Sh^1.3047</span></code>, but its result is lost. The mass of the horizontal tail stays at zero and is missing in the empty mass. For a T-tail, give <code class="docutils literal notranslate"><span class="pre">htp.mHtp</span></code> as a fixed input (<a class="reference internal" href="limitations.html#err-ttail"><span class="std std-ref">more</span></a>).</p>
+</section>
+<section id="vertical-tail-vtp-mvtp">
+<span id="vertical-tail-vtpmvtp"></span><h3>Vertical tail, <code class="docutils literal notranslate"><span class="pre">vtp.mVtp</span></code><a class="headerlink" href="#vertical-tail-vtp-mvtp" title="Link to this heading">¶</a></h3>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>conventional tail:  mVtp = 25.056 * Sv^1.0033
+T-tail:             mVtp = 6.8662 * Sv^1.3649
+</pre></div>
+</div>
+<p>Sv is <code class="docutils literal notranslate"><span class="pre">vtp.refArea</span></code> in m2.</p>
+<p><strong>Source.</strong> Conventional tail: Pape (2018), p. 18, Eq. 2.8. Checked in a second source. T-tail: the program states that it was derived from data of six aircraft (C-5A, C-141, HFB 320, 727-200, DH.121, DHC-5). No publication is named; not checked.</p>
+</section>
+<section id="landing-gear-landinggear-mlandinggear-and-landinggear-mnosegear">
+<span id="landing-gear-landinggearmlandinggear-and-landinggearmnosegear"></span><h3>Landing gear, <code class="docutils literal notranslate"><span class="pre">landingGear.mLandingGear</span></code> and <code class="docutils literal notranslate"><span class="pre">landingGear.mNoseGear</span></code><a class="headerlink" href="#landing-gear-landinggear-mlandinggear-and-landinggear-mnosegear" title="Link to this heading">¶</a></h3>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>mLandingGear = kw * (18.1 + 0.131*mTOM^0.75 + 0.019*mTOM + 2.23e-5*mTOM^1.5)
+mNoseGear    = kw * ( 9.1 + 0.082*mTOM^0.75              + 2.97e-6*mTOM^1.5)
+</pre></div>
+</div>
+<p>mTOM is <code class="docutils literal notranslate"><span class="pre">aircraft.mTOM</span></code> in kg. In the program, kw is 1.08 for a low wing and 1.0 for a high wing. A wing is low unless a strut is active or <code class="docutils literal notranslate"><span class="pre">wing.location</span></code> is set to 1.</p>
+<p><strong>Valid for</strong> civil transport aircraft with retractable gear, main gear on the wing and nose gear on the fuselage.</p>
+<p><strong>Source.</strong> The program cites Torenbeek (1982), p. 282, Eq. 8-17 and Table 8-6. This page was not available. Checked in a second source: Roskam, Part V, pp. 81-82, Eq. 5.42 and Table 5.1, which reprints the method in pounds. Converted to kilograms, all constants agree.</p>
+<p><strong>Known errors</strong></p>
+<ul class="simple">
+<li><p><strong>The wing factor is reversed.</strong> The source gives 1.0 for low wings and 1.08 for high wings. In the program, every low-wing aircraft gets a gear that is 8 % too heavy.</p></li>
+<li><p>The nose gear is not added to the <a class="reference internal" href="#mass-sum">empty mass</a>. The two errors act in opposite directions.</p></li>
+</ul>
+</section>
+<section id="pylons-pylon-mpylon">
+<span id="pylons-pylonmpylon"></span><h3>Pylons, <code class="docutils literal notranslate"><span class="pre">pylon.mPylon</span></code><a class="headerlink" href="#pylons-pylon-mpylon" title="Link to this heading">¶</a></h3>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>engines on the wing:           mPylon = n * 0.2648 * T^0.6517
+engines on the rear fuselage:  mPylon = n * mEngine * 0.066 * 0.7 * dEngine
+</pre></div>
+</div>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Symbol</p></th>
+<th class="head"><p>Parameter</p></th>
+<th class="head"><p>Unit</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>n</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">engine.nEngine</span></code></p></td>
+<td><p>-</p></td>
+</tr>
+<tr class="row-odd"><td><p>T</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">engine.thrustTOISA</span></code>, sea-level static thrust of one engine</p></td>
+<td><p>N</p></td>
+</tr>
+<tr class="row-even"><td><p>mEngine</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">engine.mEngine</span></code>, all engines together</p></td>
+<td><p>kg</p></td>
+</tr>
+<tr class="row-odd"><td><p>dEngine</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">engine.dEngine</span></code></p></td>
+<td><p>m</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>Source.</strong> Engines on the wing: Pape (2018), p. 20, Eq. 2.10, for box-beam pylons. Checked in a second source. Rear engines: the program states that the relation was derived from six aircraft and projects (F28, Fokker 70, Fokker 100, MPC 75, P316, P317). No publication is named; not checked.</p>
+<p><strong>Possible error (rear engines).</strong> <code class="docutils literal notranslate"><span class="pre">mEngine</span></code> already contains all engines and is multiplied by their number again. If the constant 0.066 was meant for one engine, the pylons of a twin are twice too heavy. This cannot be decided without the original data.</p>
+</section>
+</section>
+<section id="engines-systems-and-cabin">
+<h2>Engines, systems and cabin<a class="headerlink" href="#engines-systems-and-cabin" title="Link to this heading">¶</a></h2>
+<section id="engines-engine-mengine">
+<span id="engines-enginemengine"></span><h3>Engines, <code class="docutils literal notranslate"><span class="pre">engine.mEngine</span></code><a class="headerlink" href="#engines-engine-mengine" title="Link to this heading">¶</a></h3>
+<p><strong>What it calculates.</strong> The mass of <strong>all</strong> engines together, with nacelles, thrust reversers, bleed-air, engine-control and fuel systems.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>mEngine = n * 0.2953 * T^0.8063
+</pre></div>
+</div>
+<p>n is <code class="docutils literal notranslate"><span class="pre">engine.nEngine</span></code> and T is <code class="docutils literal notranslate"><span class="pre">engine.thrustTOISA</span></code> in N, for one engine.</p>
+<p><strong>Source.</strong> Pape (2018), p. 21, Eq. 2.12. Checked in a second source.</p>
+<p><strong>Note.</strong> Bypass ratio and year of design do not appear. The law cannot show the extra mass of an engine with a very high bypass ratio.</p>
+</section>
+<section id="systems-systems-msystems">
+<span id="systems-systemsmsystems"></span><h3>Systems, <code class="docutils literal notranslate"><span class="pre">systems.mSystems</span></code><a class="headerlink" href="#systems-systems-msystems" title="Link to this heading">¶</a></h3>
+<p><strong>What it calculates.</strong> Auxiliary power unit, hydraulics, air conditioning, de-icing, fire protection, flight controls, instruments, navigation, communication and electrical systems.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>mSystems = 42.059 * (l*d)^0.9414
+</pre></div>
+</div>
+<p>l and d are the fuselage length and diameter in m.</p>
+<p><strong>Source.</strong> Pape (2018), p. 21, Eq. 2.13. Checked in a second source.</p>
+<p><strong>Note.</strong> The mass depends on the size of the fuselage only. A change of the systems themselves, for example to electric actuation, has no effect. Use the technology factor for such studies.</p>
+</section>
+<section id="furnishings-fuselage-mfurn">
+<span id="furnishings-fuselagemfurn"></span><h3>Furnishings, <code class="docutils literal notranslate"><span class="pre">fuselage.mFurn</span></code><a class="headerlink" href="#furnishings-fuselage-mfurn" title="Link to this heading">¶</a></h3>
+<p><strong>What it calculates.</strong> The fixed part of the cabin: insulation, linings, partitions, toilets, bins, cargo loading system, oxygen, lighting and water installation.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>mFurn = 200 + 3.35 * (l*d)^1.3368
+</pre></div>
+</div>
+<p><strong>Source.</strong> Pape (2018), p. 22, Eq. 2.14. Checked in a second source. Not valid for business or VIP cabins.</p>
+</section>
+<section id="operator-items-aircraft-oim">
+<span id="operator-items-aircraftoim"></span><h3>Operator items, <code class="docutils literal notranslate"><span class="pre">aircraft.oIM</span></code><a class="headerlink" href="#operator-items-aircraft-oim" title="Link to this heading">¶</a></h3>
+<p><strong>What it calculates.</strong> The removable part: seats, galley equipment, catering, water, emergency equipment, engine oil, unusable fuel, documents and crew.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>one or two classes:  oIM = 32.907 * paxSeats^1.021
+three classes:       oIM = 35.782 * paxSeats^1.1141
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">paxSeats</span></code> is <code class="docutils literal notranslate"><span class="pre">payload.paxSeats</span></code>; the number of classes is <code class="docutils literal notranslate"><span class="pre">fuselage.nClasses</span></code> (default 2).</p>
+<p><strong>Source.</strong> Pape (2018), p. 23, Eqs. 2.15 and 2.16. Checked in a second source.</p>
+<p><strong>Notes</strong></p>
+<ul class="simple">
+<li><p>The source separates the two equations by <strong>range</strong>: the first for short and medium range, the second for long range. The program separates them by the number of classes. A long-range aircraft with two classes therefore gets the lighter equation.</p></li>
+<li><p>Use the number of seats of the typical layout, not the certified maximum.</p></li>
+<li><p>With four or more classes the program calculates nothing and writes a warning.</p></li>
+</ul>
+</section>
+</section>
+<section id="fuel">
+<span id="id1"></span><h2>Fuel<a class="headerlink" href="#fuel" title="Link to this heading">¶</a></h2>
+<section id="mission-fuel-fuel-mfm">
+<span id="mission-fuel-fuelmfm"></span><h3>Mission fuel, <code class="docutils literal notranslate"><span class="pre">fuel.mFM</span></code><a class="headerlink" href="#mission-fuel-fuel-mfm" title="Link to this heading">¶</a></h3>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>range given:          mFM = mFuelTO + mFuelCLIMB + mFuelCR + mFuelDESCENT + mFuelRES
+take-off mass given:  mFM = mTOM - oEM - mPayload
+</pre></div>
+</div>
+<p>If both are given, the second equation applies and the range is not enforced. If neither is given, the program warns that the calculation will probably not converge.</p>
+<p><strong>Method.</strong> The program does not use the Breguet equation for the mission. In each segment it finds the thrust from the balance of forces and multiplies it by time and specific fuel consumption. The method was adapted from a performance tool of DLR (2011), which is not public; not checked. The program also cites the Airbus brochure <em>Getting to Grips with Aircraft Performance</em> (2002), pp. 129, 149, 159 and 174. Its table of contents confirms the chapters on cruise, climb, descent and fuel planning; the equations on the pages were not checked.</p>
+<p><strong>Drag in all segments</strong></p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>CL = m * g / (q * S)
+CD = CD0 + k0 * CL + CL^2 / (pi * AR * e)          (cruise: + CDw)
+D  = q * S * CD
+</pre></div>
+</div>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Symbol</p></th>
+<th class="head"><p>Parameter</p></th>
+<th class="head"><p>Unit</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>q</p></td>
+<td><p>dynamic pressure of the segment</p></td>
+<td><p>Pa</p></td>
+</tr>
+<tr class="row-odd"><td><p>CD0, e</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">aircraft.cD0</span></code>, <code class="docutils literal notranslate"><span class="pre">aircraft.oswald</span></code></p></td>
+<td><p>-</p></td>
+</tr>
+<tr class="row-even"><td><p>k0</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">wing.cDMINoffset</span></code></p></td>
+<td><p>-</p></td>
+</tr>
+<tr class="row-odd"><td><p>CDw</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">wing.cDw</span></code>, wave drag; only in cruise</p></td>
+<td><p>-</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>These drag terms contain errors too. They pass directly into the fuel. <a class="reference internal" href="limitations.html"><span class="std std-doc">Limitations</span></a> names them.</p>
+</section>
+<section id="take-off-fuel-mfuelto">
+<span id="take-off-fuelmfuelto"></span><h3>Take-off, <code class="docutils literal notranslate"><span class="pre">fuel.mFuelTO</span></code><a class="headerlink" href="#take-off-fuel-mfuelto" title="Link to this heading">¶</a></h3>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>mFuelTO = (120/3600) * thrustTO * sfcCR
+</pre></div>
+</div>
+<p>Two minutes at take-off thrust. <code class="docutils literal notranslate"><span class="pre">engine.thrustTO</span></code> is in N for one engine; <code class="docutils literal notranslate"><span class="pre">engine.sfcCR</span></code> is the specific consumption in cruise, in kg/(N h).</p>
+<p><strong>Known errors</strong></p>
+<ul class="simple">
+<li><p>The thrust is that of <strong>one</strong> engine. The fuel of the others is missing.</p></li>
+<li><p>The specific consumption is that of cruise. At take-off it is much lower: for modern turbofans of 80 kN or more, the ICAO engine emissions databank (Issue 27) gives about 0.024 to 0.040 kg/(N h).</p></li>
+</ul>
+<p>The two errors act in opposite directions.</p>
+</section>
+<section id="fuel-climb">
+<span id="climb-fuel-mfuelclimb"></span><span id="climb-fuelmfuelclimb"></span><h3>Climb, <code class="docutils literal notranslate"><span class="pre">fuel.mFuelCLIMB</span></code><a class="headerlink" href="#fuel-climb" title="Link to this heading">¶</a></h3>
+<p>From 1500 ft to cruise altitude. The program evaluates the thrust at both ends and takes the mean:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>thrust at each end:  F = D + m * g * sin(gamma)     (CL is multiplied by cos(gamma))
+mFuelCLIMB = (t/3600) * (F1 + F2)/2 * sfcCLIMB
+</pre></div>
+</div>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Symbol</p></th>
+<th class="head"><p>Parameter</p></th>
+<th class="head"><p>Value or unit</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>t</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">aircraft.timeCLIMB</span></code></p></td>
+<td><p>s</p></td>
+</tr>
+<tr class="row-odd"><td><p>gamma</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">aircraft.gammaCLIMB</span></code></p></td>
+<td><p>deg</p></td>
+</tr>
+<tr class="row-even"><td><p>sfcCLIMB</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">engine.sfcCLIMB</span></code></p></td>
+<td><p>0.04 kg/(N h), fixed; source not stated</p></td>
+</tr>
+<tr class="row-odd"><td><p>V1, lower end</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">IASCLIMB</span> <span class="pre">*</span> <span class="pre">sigma</span></code></p></td>
+<td><p>m/s; <code class="docutils literal notranslate"><span class="pre">IASCLIMB</span></code> = 160 m/s</p></td>
+</tr>
+<tr class="row-even"><td><p>V2, upper end</p></td>
+<td><p>true airspeed in cruise</p></td>
+<td><p>m/s</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The mass is the take-off mass less take-off fuel at the lower end, and less climb fuel at the upper end. A lift coefficient outside 0 to 3 is replaced by 0.5.</p>
+<p><strong>Known error.</strong> True airspeed at the lower end is calculated as <code class="docutils literal notranslate"><span class="pre">V</span> <span class="pre">*</span> <span class="pre">sigma</span></code>, where sigma is the density ratio. The correct relation is <code class="docutils literal notranslate"><span class="pre">V</span> <span class="pre">/</span> <span class="pre">sqrt(sigma)</span></code>. The time of climb contains the same error.</p>
+</section>
+<section id="fuel-cruise">
+<span id="cruise-fuel-mfuelcr"></span><span id="cruise-fuelmfuelcr"></span><h3>Cruise, <code class="docutils literal notranslate"><span class="pre">fuel.mFuelCR</span></code><a class="headerlink" href="#fuel-cruise" title="Link to this heading">¶</a></h3>
+<p><strong>What it calculates.</strong> Fuel for the cruise distance at constant altitude and speed, in steps of 10 km. The mass is reduced after each step.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>per step:  dm = (10000 / V) / 3600 * D * sfcCR
+</pre></div>
+</div>
+<p>V is the true airspeed in cruise in m/s and D the drag in N at the current mass. The first mass is the take-off mass less the fuel for take-off and climb. The distance is <code class="docutils literal notranslate"><span class="pre">aircraft.distCR</span></code>: design range less climb and descent.</p>
+<p>If the mission fuel is given instead of the range, the cruise fuel is what remains after all other segments.</p>
+<p><strong>Known error.</strong> If only the take-off mass is given, without range and without mission fuel, the program calculates the cruise fuel from the distance and the distance from the cruise fuel. Neither fixes the other, and the resulting range has no meaning. Always give the range or the mission fuel.</p>
+<p><strong>Notes</strong></p>
+<ul class="simple">
+<li><p>Altitude does not change during cruise. Real aircraft climb in steps as they get lighter and use less fuel.</p></li>
+<li><p>The last step is always complete, so the calculated distance is up to 10 km longer than required.</p></li>
+</ul>
+</section>
+<section id="descent-fuel-mfueldescent">
+<span id="descent-fuelmfueldescent"></span><h3>Descent, <code class="docutils literal notranslate"><span class="pre">fuel.mFuelDESCENT</span></code><a class="headerlink" href="#descent-fuel-mfueldescent" title="Link to this heading">¶</a></h3>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>mFuelDESCENT = (t/3600) * (Da + Db)/2 * sfcLOI
+</pre></div>
+</div>
+<p>t is <code class="docutils literal notranslate"><span class="pre">aircraft.timeDESCENT</span></code> in s and <code class="docutils literal notranslate"><span class="pre">engine.sfcLOI</span></code> is fixed at 0.041 kg/(N h). Da and Db are the drag at cruise altitude and at 1500 ft.</p>
+<p><strong>Note.</strong> The thrust is set equal to the drag, as in level flight. In a real descent part of the drag is balanced by the weight and the engines run near idle. The descent fuel is therefore on the high side.</p>
+<p><strong>Known error.</strong> The airspeed error of <a class="reference internal" href="#fuel-climb">the climb</a> also applies here.</p>
+</section>
+<section id="reserve-fuel-mfuelres">
+<span id="reserve-fuelmfuelres"></span><h3>Reserve, <code class="docutils literal notranslate"><span class="pre">fuel.mFuelRES</span></code><a class="headerlink" href="#reserve-fuel-mfuelres" title="Link to this heading">¶</a></h3>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>mFuelRES = mFuelCLIMBAlternate + mFuelALT + mFuelLOI
+</pre></div>
+</div>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Part</p></th>
+<th class="head"><p>Parameter</p></th>
+<th class="head"><p>Method</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Climb to 16 000 ft after a missed approach</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">fuel.mFuelCLIMBAlternate</span></code></p></td>
+<td><p>as <a class="reference internal" href="#fuel-climb">the climb</a>, from 1500 ft</p></td>
+</tr>
+<tr class="row-odd"><td><p>Flight to the alternate airport</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">fuel.mFuelALT</span></code></p></td>
+<td><p>as <a class="reference internal" href="#fuel-cruise">the cruise</a>: 370 km at 16 000 ft and Mach 0.5, consumption of cruise, no wave drag</p></td>
+</tr>
+<tr class="row-even"><td><p>Holding, 30 minutes</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">fuel.mFuelLOI</span></code></p></td>
+<td><p>Breguet equation for endurance, below</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>mFuelLOI = (oEM + mPayload) * ( exp(1800 * (0.04/3600) * g / (CL/CD)) - 1 )
+</pre></div>
+</div>
+<p>CL/CD is calculated at 16 000 ft and Mach 0.5, for the zero-fuel mass plus the holding fuel. The consumption of 0.04 kg/(N h) is fixed in this equation.</p>
+<p><strong>Compared with operating rules.</strong> The European rules ask for 30 minutes of holding at 1500 ft for turbine aircraft, and for contingency fuel, normally 5 % of the trip fuel (EASA, AMC to CAT.OP.MPA; read by automatic text extraction). The program holds at 16 000 ft and has <strong>no contingency fuel</strong>. The reserve is therefore a simplified one.</p>
+<p><strong>Known error.</strong> The airspeed error of <a class="reference internal" href="#fuel-climb">the climb</a> also applies to the climb to the alternate, at both ends.</p>
+</section>
+<section id="tank-capacity-fuel-mfuelmax">
+<span id="tank-capacity-fuelmfuelmax"></span><h3>Tank capacity, <code class="docutils literal notranslate"><span class="pre">fuel.mFuelMAX</span></code><a class="headerlink" href="#tank-capacity-fuel-mfuelmax" title="Link to this heading">¶</a></h3>
+<p><strong>What it calculates.</strong> The fuel that fits into the wing, treated as a truncated pyramid.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>mFuelMAX = 775 * (2/3) * (b/2) * 0.32 * cr^2 * tcr
+           * ( 1 + lambda^2 * tct/tcr + lambda * sqrt(tct/tcr) )
+</pre></div>
+</div>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Symbol</p></th>
+<th class="head"><p>Parameter</p></th>
+<th class="head"><p>Unit</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>b</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">wing.span</span></code></p></td>
+<td><p>m</p></td>
+</tr>
+<tr class="row-odd"><td><p>cr</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">wing.cRoot</span></code></p></td>
+<td><p>m</p></td>
+</tr>
+<tr class="row-even"><td><p>lambda</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">wing.taperRatio</span></code></p></td>
+<td><p>-</p></td>
+</tr>
+<tr class="row-odd"><td><p>tcr, tct</p></td>
+<td><p>thickness ratio at root and tip</p></td>
+<td><p>-</p></td>
+</tr>
+<tr class="row-even"><td><p>775</p></td>
+<td><p>fuel density</p></td>
+<td><p>kg/m3</p></td>
+</tr>
+<tr class="row-odd"><td><p>0.32</p></td>
+<td><p>share of the section used as tank</p></td>
+<td><p>-</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>Source.</strong> W. Heinze, <em>Entwerfen von Verkehrsflugzeugen II</em>, TU Braunschweig (2005), p. 169. Not checked. The form agrees with Torenbeek (1982), p. 449, Eq. B-12, checked. Written in his way for a simple tapered wing, the program has the constant 0.43 and Torenbeek 0.54, so the program gives 21 % less volume. Torenbeek calls his own accuracy &quot;not very high&quot;.</p>
+<p><strong>Note.</strong> The program does not check that the mission fuel fits into the tanks. Compare <code class="docutils literal notranslate"><span class="pre">fuel.mFM</span></code> with <code class="docutils literal notranslate"><span class="pre">fuel.mFuelMAX</span></code> yourself.</p>
+</section>
+</section>
+<section id="known-errors-on-this-page">
+<h2>Known errors on this page<a class="headerlink" href="#known-errors-on-this-page" title="Link to this heading">¶</a></h2>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Quantity</p></th>
+<th class="head"><p>Error</p></th>
+<th class="head"><p>Effect</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">aircraft.mLM</span></code></p></td>
+<td><p><a class="reference internal" href="limitations.html#err-landing-mass"><span class="std std-ref">range in m instead of km</span></a></p></td>
+<td><p>landing mass too low, mainly for short ranges</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">landingGear.mLandingGear</span></code>, <code class="docutils literal notranslate"><span class="pre">mNoseGear</span></code></p></td>
+<td><p><a class="reference internal" href="limitations.html#err-gear-wing"><span class="std std-ref">factors for low and high wing exchanged</span></a></p></td>
+<td><p>8 % too heavy for low wings, 7 % too light for high wings</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">aircraft.oEM</span></code></p></td>
+<td><p><a class="reference internal" href="limitations.html#err-nose-gear"><span class="std std-ref">nose gear not added</span></a></p></td>
+<td><p>empty mass too low</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">htp.mHtp</span></code></p></td>
+<td><p><a class="reference internal" href="limitations.html#err-ttail"><span class="std std-ref">result lost for a T-tail</span></a></p></td>
+<td><p>mass of the horizontal tail missing</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">fuel.mFuelTO</span></code></p></td>
+<td><p><a class="reference internal" href="limitations.html#err-takeoff-fuel"><span class="std std-ref">one engine only; cruise consumption</span></a></p></td>
+<td><p>errors of opposite sign</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">fuel.mFuelCLIMB</span></code>, <code class="docutils literal notranslate"><span class="pre">mFuelDESCENT</span></code>, <code class="docutils literal notranslate"><span class="pre">mFuelCLIMBAlternate</span></code></p></td>
+<td><p><a class="reference internal" href="limitations.html#err-climb-speed"><span class="std std-ref">true airspeed <code class="docutils literal notranslate"><span class="pre">V*sigma</span></code> instead of <code class="docutils literal notranslate"><span class="pre">V/sqrt(sigma)</span></code></span></a></p></td>
+<td><p>wrong time, thrust and fuel</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">fuel.mFuelCR</span></code></p></td>
+<td><p><a class="reference internal" href="limitations.html#care-fixed-mass"><span class="std std-ref">take-off mass given without range or mission fuel: fuel and distance defined by each other</span></a></p></td>
+<td><p>range without meaning</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">factor</span></code> of any parameter</p></td>
+<td><p><a class="reference internal" href="limitations.html#care-factor"><span class="std std-ref">applied twice</span></a></p></td>
+<td><p>a factor f acts as f^2</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">pylon.mPylon</span></code>, rear engines</p></td>
+<td><p><a class="reference internal" href="limitations.html#care-rear-pylon"><span class="std std-ref">number of engines possibly counted twice</span></a></p></td>
+<td><p>not decided</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="references">
+<h2>References<a class="headerlink" href="#references" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p>Airbus (2002). <em>Getting to Grips with Aircraft Performance.</em> Flight Operations Support and Line Assistance, Blagnac.</p></li>
+<li><p>Berdowski, Z., van den Broek-Serlé, F. N., Jetten, J. T., Kawabata, Y., Schoemaker, J. T., Versteegh, R. (2009). <em>Survey on standard weights of passengers and baggage.</em> Final report, EASA 2008.C.06, Zoetermeer.</p></li>
+<li><p>Böhnke, D. (2015). <em>A Multi-Fidelity Workflow to Derive Physics-Based Conceptual Design Methods.</em> Doctoral thesis, Technische Universität Hamburg-Harburg; DLR Forschungsbericht 2015-09.</p></li>
+<li><p>Dorbath, F., Gaida, U. (2013). <em>Large Civil Jet Transport (MTOM &gt; 40 t): Statistical Mass Estimation.</em> Luftfahrttechnisches Handbuch, MA 401 12-01, Issue B. Restricted circulation; cited after Pape (2018).</p></li>
+<li><p>EASA. <em>Acceptable Means of Compliance and Guidance Material to Part-CAT</em>, CAT.OP.MPA, fuel policy.</p></li>
+<li><p>Heinze, W. (2005). <em>Entwerfen von Verkehrsflugzeugen II.</em> Lecture notes, TU Braunschweig. Not available for this check.</p></li>
+<li><p>ICAO. <em>Aircraft Engine Emissions Databank</em>, Issue 27 (2020), hosted by EASA.</p></li>
+<li><p>Pape, A. (2018). <em>Analyse der neuen LTH-Methode zur Massenschätzung von Flugzeugbaugruppen.</em> Project report, Hamburg University of Applied Sciences. DOI 10.15488/4285.</p></li>
+<li><p>Roskam, J. (2018). <em>Airplane Design, Part V: Component Weight Estimation.</em> DARcorporation, Lawrence, Kansas.</p></li>
+<li><p>Torenbeek, E. (1982). <em>Synthesis of Subsonic Airplane Design.</em> Delft University Press.</p></li>
+</ul>
+</section>
+</section>
+
+        </article>
+      </div>
+      <footer>
+        
+<div class="related-pages">
+  <a class="next-page" href="limitations.html">
+    <div class="page-info"><div class="context"><span>Next</span></div><div class="title">Limitations</div></div>
+    <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+  </a>
+  <a class="prev-page" href="how-it-works.html">
+    <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+    <div class="page-info"><div class="context"><span>Previous</span></div><div class="title">How it works</div></div>
+  </a>
+</div>
+<div class="bottom-of-page">
+  <div class="left-details">
+    <div>AeroTESS 0.1.2 &#183; &#169; 2026 Rodrigo Castellanos &#183; Apache License 2.0</div>
+    <div>Made with Sphinx and Furo (<a href="_static/third-party.txt">licences</a>)</div>
+  </div>
+</div>
+
+      </footer>
+    </div>
+    <aside class="toc-drawer">
+      
+      
+      <div class="toc-sticky toc-scroll">
+        <div class="toc-title-container">
+          <span class="toc-title">
+            On this page
+          </span>
+        </div>
+        <div class="toc-tree-container">
+          <div class="toc-tree">
+            <ul>
+<li><a class="reference internal" href="#">Model: masses and fuel</a><ul>
+<li><a class="reference internal" href="#how-to-read-this-page">How to read this page</a></li>
+<li><a class="reference internal" href="#mass-sum">How the masses add up</a><ul>
+<li><a class="reference internal" href="#landing-mass">Maximum landing mass, <code class="docutils literal notranslate"><span class="pre">aircraft.mLM</span></code></a></li>
+<li><a class="reference internal" href="#passengers-and-payload">Passengers and payload</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#structure">Structure</a><ul>
+<li><a class="reference internal" href="#wing-mass">Wing, <code class="docutils literal notranslate"><span class="pre">wing.mWing</span></code></a></li>
+<li><a class="reference internal" href="#strut-braced-wing-wing-mwing-and-strut-mstrut">Strut-braced wing, <code class="docutils literal notranslate"><span class="pre">wing.mWing</span></code> and <code class="docutils literal notranslate"><span class="pre">strut.mStrut</span></code></a></li>
+<li><a class="reference internal" href="#laws-of-the-lth-handbook">Laws of the LTH handbook</a></li>
+<li><a class="reference internal" href="#fuselage-structure-fuselage-mstructure">Fuselage structure, <code class="docutils literal notranslate"><span class="pre">fuselage.mStructure</span></code></a></li>
+<li><a class="reference internal" href="#horizontal-tail-htp-mhtp">Horizontal tail, <code class="docutils literal notranslate"><span class="pre">htp.mHtp</span></code></a></li>
+<li><a class="reference internal" href="#vertical-tail-vtp-mvtp">Vertical tail, <code class="docutils literal notranslate"><span class="pre">vtp.mVtp</span></code></a></li>
+<li><a class="reference internal" href="#landing-gear-landinggear-mlandinggear-and-landinggear-mnosegear">Landing gear, <code class="docutils literal notranslate"><span class="pre">landingGear.mLandingGear</span></code> and <code class="docutils literal notranslate"><span class="pre">landingGear.mNoseGear</span></code></a></li>
+<li><a class="reference internal" href="#pylons-pylon-mpylon">Pylons, <code class="docutils literal notranslate"><span class="pre">pylon.mPylon</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#engines-systems-and-cabin">Engines, systems and cabin</a><ul>
+<li><a class="reference internal" href="#engines-engine-mengine">Engines, <code class="docutils literal notranslate"><span class="pre">engine.mEngine</span></code></a></li>
+<li><a class="reference internal" href="#systems-systems-msystems">Systems, <code class="docutils literal notranslate"><span class="pre">systems.mSystems</span></code></a></li>
+<li><a class="reference internal" href="#furnishings-fuselage-mfurn">Furnishings, <code class="docutils literal notranslate"><span class="pre">fuselage.mFurn</span></code></a></li>
+<li><a class="reference internal" href="#operator-items-aircraft-oim">Operator items, <code class="docutils literal notranslate"><span class="pre">aircraft.oIM</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#fuel">Fuel</a><ul>
+<li><a class="reference internal" href="#mission-fuel-fuel-mfm">Mission fuel, <code class="docutils literal notranslate"><span class="pre">fuel.mFM</span></code></a></li>
+<li><a class="reference internal" href="#take-off-fuel-mfuelto">Take-off, <code class="docutils literal notranslate"><span class="pre">fuel.mFuelTO</span></code></a></li>
+<li><a class="reference internal" href="#fuel-climb">Climb, <code class="docutils literal notranslate"><span class="pre">fuel.mFuelCLIMB</span></code></a></li>
+<li><a class="reference internal" href="#fuel-cruise">Cruise, <code class="docutils literal notranslate"><span class="pre">fuel.mFuelCR</span></code></a></li>
+<li><a class="reference internal" href="#descent-fuel-mfueldescent">Descent, <code class="docutils literal notranslate"><span class="pre">fuel.mFuelDESCENT</span></code></a></li>
+<li><a class="reference internal" href="#reserve-fuel-mfuelres">Reserve, <code class="docutils literal notranslate"><span class="pre">fuel.mFuelRES</span></code></a></li>
+<li><a class="reference internal" href="#tank-capacity-fuel-mfuelmax">Tank capacity, <code class="docutils literal notranslate"><span class="pre">fuel.mFuelMAX</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#known-errors-on-this-page">Known errors on this page</a></li>
+<li><a class="reference internal" href="#references">References</a></li>
+</ul>
+</li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+      
+      
+    </aside>
+  </div>
+</div><script src="_static/documentation_options.js?v=f0067ef4"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/scripts/furo.js?v=46bd48cc"></script>
+    <script src="_static/site.js?v=47bd50ba"></script>
+    <script src="_static/params.js?v=7c54e94b"></script>
+    </body>
+</html>

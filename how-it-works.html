@@ -1,0 +1,444 @@
+<!doctype html>
+<html class="no-js" lang="en" data-content_root="./">
+  <head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="author" title="About these documents" href="about.html"><link rel="search" title="Search" href="search.html"><link rel="next" title="Model: masses and fuel" href="model-masses.html"><link rel="prev" title="Examples" href="examples.html">
+        <link rel="prefetch" href="_static/logo-light.svg" as="image">
+        <link rel="prefetch" href="_static/logo-dark.svg" as="image">
+
+    <link rel="shortcut icon" href="_static/favicon.svg"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
+        <title>How it works - AeroTESS</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=d111a655" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/furo-extensions.css?v=8dab3a3b" />
+    <link rel="stylesheet" type="text/css" href="_static/site.css?v=59406304" />
+    <link rel="stylesheet" type="text/css" href="_static/params.css?v=18115647" />
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #f2f2f2;
+  --color-code-foreground: #1e1e1e;
+  --color-brand-primary: #011577;
+  --color-brand-content: #0b2bb0;
+  --color-brand-visited: #4a2f8f;
+  --color-accent: #EC6A1E;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  --color-brand-primary: #aebcff;
+  --color-brand-content: #9fb0ff;
+  --color-brand-visited: #c5b3ff;
+  --color-accent: #EC6A1E;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  --color-brand-primary: #aebcff;
+  --color-brand-content: #9fb0ff;
+  --color-brand-visited: #c5b3ff;
+  --color-accent: #EC6A1E;
+  
+      }
+    }
+  }
+</style></head>
+  <body>
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"/>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"/>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"/>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"/>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"/>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"/>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"/>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"/>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"/>
+      <circle cx="14.5" cy="9.55" r="3.6"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"/>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"/>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"/>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"/>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"/>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"/>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"/>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+      <path d="M13.5 6.5l4 4" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+      <path
+        d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle site navigation sidebar">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc" aria-label="Toggle table of contents sidebar">
+<label class="overlay sidebar-overlay" for="__navigation"></label>
+<label class="overlay toc-overlay" for="__toc"></label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+
+
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <span class="icon"><svg><use href="#svg-menu"></use></svg></span>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="index.html"><div class="brand">AeroTESS</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon" for="__toc">
+        <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><a class="sidebar-brand" href="index.html">
+  <div class="sidebar-logo-container">
+    <img class="sidebar-logo only-light" src="_static/logo-light.svg" alt="Light Logo"/>
+    <img class="sidebar-logo only-dark" src="_static/logo-dark.svg" alt="Dark Logo"/>
+  </div>
+  
+  
+</a><form class="sidebar-search-container" method="get" action="search.html" role="search">
+  <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
+  <p class="caption" role="heading"><span class="caption-text">Start</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="install.html">Install</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tutorial.html">Tutorial: your first aircraft</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Use</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="input.html">Input</a></li>
+<li class="toctree-l1"><a class="reference internal" href="output.html">Output</a></li>
+<li class="toctree-l1"><a class="reference internal" href="parameters.html">Parameters</a></li>
+<li class="toctree-l1"><a class="reference internal" href="viewer.html">See your aircraft</a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples.html">Examples</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Understand</span></p>
+<ul class="current">
+<li class="toctree-l1 current current-page"><a class="current reference internal" href="#">How it works</a></li>
+<li class="toctree-l1"><a class="reference internal" href="model-masses.html">Model: masses and fuel</a></li>
+<li class="toctree-l1"><a class="reference internal" href="limitations.html">Limitations</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">En español</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="es/instalacion.html">Instalación</a></li>
+<li class="toctree-l1"><a class="reference internal" href="es/tutorial.html">Tutorial: tu primer avión</a></li>
+<li class="toctree-l1"><a class="reference internal" href="es/limitaciones.html">Limitaciones</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">More</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="related.html">Related software</a></li>
+<li class="toctree-l1"><a class="reference internal" href="about.html">About</a></li>
+</ul>
+
+</div>
+</div>
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          <div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon" for="__toc">
+            <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          <section id="how-it-works">
+<h1>How it works<a class="headerlink" href="#how-it-works" title="Link to this heading">¶</a></h1>
+<p>An aircraft is a chain of questions that all wait for each other. The wing mass depends on the take-off mass. The take-off mass contains the wing mass. AeroTESS answers in the simplest way: it starts
+from rough values, computes everything, and repeats with the new values until nothing changes any more.</p>
+<section id="the-sizing-loop">
+<h2>The sizing loop<a class="headerlink" href="#the-sizing-loop" title="Link to this heading">¶</a></h2>
+<div class="diagram"><svg viewBox="0 0 760 560" role="img" aria-labelledby="loop-title loop-desc" xmlns="http://www.w3.org/2000/svg">
+<title id="loop-title">The sizing loop</title>
+<desc id="loop-desc">Your input gives payload, range, wing and field length. The take-off mass sets the wing mass, the thrust and the lift. The thrust sets the engine mass. The lift sets the drag, and the drag sets the fuel. Empty mass, payload and fuel add up to a new take-off mass, and the loop starts again until nothing changes.</desc>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="context-stroke"/></marker></defs>
+<rect class="box" x="230" y="14" width="300" height="62" rx="8"/>
+<text x="380" y="40" text-anchor="middle">your input</text>
+<text class="small" x="380" y="61" text-anchor="middle">payload, range, wing, take-off field, engine type</text>
+<path class="line" d="M380 76 V118" marker-end="url(#arrow)"/>
+<rect class="box key" x="230" y="120" width="300" height="50" rx="8"/>
+<text x="380" y="151" text-anchor="middle">take-off mass</text>
+<path class="line" d="M270 170 V188 H130 V216" marker-end="url(#arrow)"/>
+<path class="line" d="M380 170 V216" marker-end="url(#arrow)"/>
+<path class="line" d="M490 170 V188 H630 V216" marker-end="url(#arrow)"/>
+<rect class="box" x="30" y="218" width="200" height="62" rx="8"/>
+<text x="130" y="244" text-anchor="middle">wing mass</text>
+<text class="small" x="130" y="265" text-anchor="middle">and other components</text>
+<rect class="box" x="280" y="218" width="200" height="62" rx="8"/>
+<text x="380" y="244" text-anchor="middle">thrust</text>
+<text class="small" x="380" y="265" text-anchor="middle">take-off, one engine out</text>
+<rect class="box" x="530" y="218" width="200" height="62" rx="8"/>
+<text x="630" y="244" text-anchor="middle">lift and drag</text>
+<text class="small" x="630" y="265" text-anchor="middle">in cruise</text>
+<path class="line" d="M130 280 V398" marker-end="url(#arrow)"/>
+<path class="line" d="M380 280 V308" marker-end="url(#arrow)"/>
+<path class="line" d="M630 280 V398" marker-end="url(#arrow)"/>
+<rect class="box" x="280" y="310" width="200" height="44" rx="8"/>
+<text x="380" y="338" text-anchor="middle">engine mass</text>
+<path class="line" d="M280 332 H200 V398" marker-end="url(#arrow)"/>
+<rect class="box" x="30" y="400" width="250" height="44" rx="8"/>
+<text x="155" y="428" text-anchor="middle">operating empty mass</text>
+<rect class="box" x="530" y="400" width="200" height="44" rx="8"/>
+<text x="630" y="428" text-anchor="middle">mission fuel</text>
+<path class="line" d="M155 444 V492 H228" marker-end="url(#arrow)"/>
+<path class="line" d="M630 444 V492 H532" marker-end="url(#arrow)"/>
+<rect class="box key" x="230" y="466" width="300" height="62" rx="8"/>
+<text x="380" y="492" text-anchor="middle">new take-off mass</text>
+<text class="small" x="380" y="513" text-anchor="middle">empty mass + payload + fuel</text>
+<path class="back" d="M530 512 H750 V145 H532" marker-end="url(#arrow)"/>
+<text class="small" x="744" y="106" text-anchor="end">repeat until nothing changes</text>
+</svg>
+</div><p>The diagram shows the main path when you give a design range and a take-off field length:</p>
+<ol class="arabic simple">
+<li><p><strong>Take-off mass</strong> is the sum of operating empty mass, payload and mission fuel.</p></li>
+<li><p><strong>Thrust.</strong> The program computes three thrust-to-weight ratios and keeps the largest: one from the take-off field length, and two from the climb after an engine failure, just after take-off with the landing gear
+down and a little later with the gear up. Each ratio is rounded to three decimals. Times the weight, it gives the thrust.</p></li>
+<li><p><strong>Engine mass</strong> follows from the thrust. The masses of the wing and of the other components follow from the take-off mass and the geometry.</p></li>
+<li><p><strong>Operating empty mass</strong> is the sum of wing, tails, fuselage, engines, pylons (the arms that hold the engines), landing gear, systems and, if there is one, the strut. The items
+of the operator are added: seats, galleys, catering, crew and more. The program derives their mass from the number of seats.</p></li>
+<li><p><strong>Lift and drag.</strong> In steady cruise, lift equals weight. The lift tells the drag, and both give the lift-to-drag ratio.</p></li>
+<li><p><strong>Fuel.</strong> The cruise is flown on paper in steps of 10 km. In each step the engine burns fuel, and the aircraft becomes lighter. Fuel for take-off, climb, descent and reserves is added.</p></li>
+<li><p>Then it starts again with the new take-off mass.</p></li>
+</ol>
+<p>If you fix other quantities, the path changes. With a fixed <code class="docutils literal notranslate"><span class="pre">aircraft.mTOM</span></code>, the fuel is what the other masses leave free. With a fixed thrust, the field length no longer sizes the engine.</p>
+</section>
+<section id="one-sweep">
+<h2>One sweep<a class="headerlink" href="#one-sweep" title="Link to this heading">¶</a></h2>
+<p>One pass over all quantities is a <em>sweep</em>. You might expect an order such as geometry, aerodynamics, masses. <strong>There is none.</strong> The program goes through the quantities in alphabetical order: first those of the
+aircraft as a whole, then its parts, from <code class="docutils literal notranslate"><span class="pre">atmosphere</span></code>, <code class="docutils literal notranslate"><span class="pre">engine</span></code>, <code class="docutils literal notranslate"><span class="pre">fuel</span></code> and <code class="docutils literal notranslate"><span class="pre">fuselage</span></code> to <code class="docutils literal notranslate"><span class="pre">systems</span></code>, <code class="docutils literal notranslate"><span class="pre">vtp</span></code> and <code class="docutils literal notranslate"><span class="pre">wing</span></code>. Inside a part the order is alphabetical too.</p>
+<p>So a formula often uses a value of the sweep before. That is not a mistake: at the end, when nothing changes, the order no longer matters. But it takes more sweeps than a well-chosen order would.</p>
+<ul class="simple">
+<li><p>A quantity that you fixed is never computed.</p></li>
+<li><p>A formula that fails, for example because of a division by zero in the first sweeps, is skipped, and the old value stays.</p></li>
+</ul>
+</section>
+<section id="when-it-stops">
+<h2>When it stops<a class="headerlink" href="#when-it-stops" title="Link to this heading">¶</a></h2>
+<p>The first six sweeps are always made. After that, the program compares each computed quantity with its value in the sweep before. When <strong>every</strong> relative change is smaller than 0.000 01, it stops and says <code class="docutils literal notranslate"><span class="pre">converged</span></code>.
+The aircraft of the tutorial needs several hundred sweeps, because each one closes only a small part of the distance.</p>
+<ul class="simple">
+<li><p>The remaining error is larger than the last change. For slow quantities, trust three digits, not six.</p></li>
+<li><p>After 1 000 sweeps the program gives up, with exit status 3. In most cases the masses have been growing all the time: <a class="reference internal" href="tutorial.html#when-a-design-does-not-converge"><span class="std std-ref">the circle does not close</span></a>.</p></li>
+</ul>
+<p>After convergence, the program freezes the aircraft and makes three more calculations for the payload-range diagram. This is why the line <code class="docutils literal notranslate"><span class="pre">checked</span> <span class="pre">sweeps</span> <span class="pre">per</span> <span class="pre">calcAuto</span> <span class="pre">run</span></code> shows four numbers.</p>
+</section>
+<section id="rules-that-make-steps">
+<h2>Rules that make steps<a class="headerlink" href="#rules-that-make-steps" title="Link to this heading">¶</a></h2>
+<p>Some quantities change in steps. Two designs that are almost equal can then give visibly different results:</p>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>rule</p></th>
+<th class="head"><p>effect</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>class of range (<code class="docutils literal notranslate"><span class="pre">aircraft.rangeType</span></code>), with limits at 5 550, 8 325 and 13 875 km</p></td>
+<td><p>mass of a passenger, length of the cabin, cabin layout. The <a class="reference internal" href="tutorial.html#study-the-range"><span class="std std-ref">tutorial</span></a> shows one step</p></td>
+</tr>
+<tr class="row-odd"><td><p>the thrust-to-weight ratio is rounded to three decimals</p></td>
+<td><p>small jumps in thrust and engine mass</p></td>
+</tr>
+<tr class="row-even"><td><p>whole numbers: seats in a row, crew, engines</p></td>
+<td><p>jumps in fuselage width or crew mass</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="where-the-formulas-come-from">
+<h2>Where the formulas come from<a class="headerlink" href="#where-the-formulas-come-from" title="Link to this heading">¶</a></h2>
+<p>They come from textbooks, handbooks and reports on aircraft design. The page <a class="reference internal" href="model-masses.html"><span class="std std-doc">Model: masses and fuel</span></a> gives the
+equations of that part with their sources; the other parts will follow. The <a class="reference internal" href="parameters.html"><span class="std std-doc">parameter browser</span></a> shows, for each quantity, the method and the source that the code states.
+Some sources are missing, and some formulas are <a class="reference internal" href="limitations.html"><span class="std std-doc">wrong</span></a>.</p>
+</section>
+</section>
+
+        </article>
+      </div>
+      <footer>
+        
+<div class="related-pages">
+  <a class="next-page" href="model-masses.html">
+    <div class="page-info"><div class="context"><span>Next</span></div><div class="title">Model: masses and fuel</div></div>
+    <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+  </a>
+  <a class="prev-page" href="examples.html">
+    <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+    <div class="page-info"><div class="context"><span>Previous</span></div><div class="title">Examples</div></div>
+  </a>
+</div>
+<div class="bottom-of-page">
+  <div class="left-details">
+    <div>AeroTESS 0.1.2 &#183; &#169; 2026 Rodrigo Castellanos &#183; Apache License 2.0</div>
+    <div>Made with Sphinx and Furo (<a href="_static/third-party.txt">licences</a>)</div>
+  </div>
+</div>
+
+      </footer>
+    </div>
+    <aside class="toc-drawer">
+      
+      
+      <div class="toc-sticky toc-scroll">
+        <div class="toc-title-container">
+          <span class="toc-title">
+            On this page
+          </span>
+        </div>
+        <div class="toc-tree-container">
+          <div class="toc-tree">
+            <ul>
+<li><a class="reference internal" href="#">How it works</a><ul>
+<li><a class="reference internal" href="#the-sizing-loop">The sizing loop</a></li>
+<li><a class="reference internal" href="#one-sweep">One sweep</a></li>
+<li><a class="reference internal" href="#when-it-stops">When it stops</a></li>
+<li><a class="reference internal" href="#rules-that-make-steps">Rules that make steps</a></li>
+<li><a class="reference internal" href="#where-the-formulas-come-from">Where the formulas come from</a></li>
+</ul>
+</li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+      
+      
+    </aside>
+  </div>
+</div><script src="_static/documentation_options.js?v=f0067ef4"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/scripts/furo.js?v=46bd48cc"></script>
+    <script src="_static/site.js?v=47bd50ba"></script>
+    <script src="_static/params.js?v=7c54e94b"></script>
+    </body>
+</html>

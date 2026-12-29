@@ -1,0 +1,31 @@
+/* AeroTESS documentation: small additions to the theme. System fonts only. */
+:root { --aero-navy: #011577; --aero-orange: #EC6A1E; }
+
+.sidebar-logo { max-width: 11rem; }
+article h1 { border-bottom: 3px solid var(--aero-orange); padding-bottom: .3rem; border-radius: 0; }
+.sidebar-tree .current > .reference { border-left: 3px solid var(--aero-orange); }
+article table.docutils { width: 100%; }
+article table.docutils td, article table.docutils th { vertical-align: top; }
+.table-wrapper { overflow-x: auto; }
+.num td:not(:first-child), .num th:not(:first-child) { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* the viewer in a page */
+figure.aircraft { margin: 1.2rem 0; }
+figure.aircraft iframe { width: 100%; height: 30rem; border: 1px solid var(--color-background-border); border-radius: .4rem; background: var(--color-background-secondary); }
+figure.aircraft figcaption { color: var(--color-foreground-secondary); font-size: var(--font-size--small); padding-top: .3rem; }
+@media (max-width: 46em) { figure.aircraft iframe { height: 24rem; } }
+
+img.picture { border: 1px solid var(--color-background-border); border-radius: .4rem; background: #fff; }
+.diagram svg { width: 100%; height: auto; max-width: 46rem; display: block; margin: 1rem auto; }
+.diagram text { fill: var(--color-foreground-primary); font: 15px var(--font-stack); }
+.diagram .small { font-size: 13px; fill: var(--color-foreground-secondary); }
+.diagram .box { fill: var(--color-background-secondary); stroke: var(--color-foreground-border); stroke-width: 1.2; }
+.diagram .key { stroke: var(--aero-orange); stroke-width: 2.2; }
+.diagram .line { fill: none; stroke: var(--color-foreground-secondary); stroke-width: 1.6; }
+.diagram .back { fill: none; stroke: var(--aero-orange); stroke-width: 2.4; }
+
+footer .bottom-of-page { font-size: var(--font-size--small); }
+@media (max-width: 46em) {
+  article table.docutils { font-size: 0.86rem; }
+  article table.docutils td, article table.docutils th { padding: 0.25rem 0.4rem; }
+}
