@@ -1,7 +1,7 @@
 """Tier-2 output verification (DEC-0039): `.m` and `PRpoints.csv` of a run against reference outputs under the
 `platform_v2` policy, stdlib only.
 
-Vendored minimal subset of the AeroTess comparator `tools/compare` 0.4.0 (AT-0003/AT-0013), so that the product test
+Vendored minimal subset of the AeroTESS comparator `tools/compare` 0.4.0 (AT-0003/AT-0013), so that the product test
 suite stays self-contained:
   parse_m, parse_csv            <- tools/compare/parsers.py (parse_m, parse_csv; no vectors in these two kinds)
   classify_text, compare_values <- tools/compare/core.py (classify_text, p12, compare_values)
@@ -45,7 +45,7 @@ POLICY = {
                       "aircraft.nPilot", "aircraft.nCabinCrew", "fuel.TrimTank", "strut.active", "aircraft.twTO"),
 }
 GOOD = ("identical", "within_tol")
-NOT_CONVERGING_EXIT = 3                          # NotConvergingError: ResultOnError.m instead of VAMPzero.m
+NOT_CONVERGING_EXIT = 3                          # NotConvergingError: ResultOnError.m instead of aerotess.m
 RESULT_ON_ERROR = "ResultOnError.m"
 
 # AT-0017: the reference build of the byte references (tier 1) is macOS on Apple silicon with numpy 2.5.4; any other
@@ -224,7 +224,7 @@ def _read(path):
 
 
 def verify_case(out_dir, ref_dir, exact_keys, exit_code, ref_exit, sweeps=None, ref_sweeps=None,
-                files=("VAMPzero.m", "ResultOnError.m", "statuses.csv", "PRpoints.csv"), outcome=None,
+                files=("aerotess.m", "ResultOnError.m", "statuses.csv", "PRpoints.csv"), outcome=None,
                 ref_outcome=None):
     """Tier-2 verdict of one run directory against one reference directory. Returns a JSON-able dict.
     `outcome`/`ref_outcome`: the termination recorded in run_summary.json ("converged", "NotConvergingError", ...),

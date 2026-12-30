@@ -1,16 +1,16 @@
 """Command line: `aerotess run INPUT.xml --out DIR [--config FILE] [--cpacs3 | --no-cpacs3] [--quiet]`,
-`aerotess selftest [--cases ID,...] [--tier 1|2|auto] [--keep DIR] [--quiet]` and `aerotess --version`.
+`aerotess selftest [--cases ID,...] [--tier 1|2|auto] [--keep DIR] [--quiet]`,
+`aerotess view RESULTS_DIR [--out FILE.html] [--title TEXT] [--note TEXT] [--no-open]` and `aerotess --version`.
 If the `aerotess` command is not found (on Windows the Python Scripts folder is often not on PATH), the same commands
 run as `python -m aerotess ...` or, on Windows, `py -m aerotess ...`.
 
 CPACS output (AT-0015, AT-0017): by default the export layer runs and toolOutput_cpacs3.xml is written; lxml is a
-normal dependency since AT-0017. If lxml cannot be imported, a note is printed and the other outputs are those of
-edition F1DO. --cpacs3 requires it (exit 2 if missing); --no-cpacs3 skips it.
+normal dependency since AT-0017. If lxml cannot be imported, a note is printed and the other outputs are written. --cpacs3 requires it (exit 2 if missing); --no-cpacs3 skips it.
 
 Exit status: 0 converged (run) or every case passed (selftest); 1 the self-test failed; 2 usage error, refused input,
 missing dependency or file-system error; 3 the design did not converge (NotConvergingError, ResultOnError.m written);
 4 OverflowError during the calculation; 5 calculation or export error (AT-0030, K12): an exception of the calculation
-or the CPACS export; nothing is published, one line names the kept run log (VAMPzero.log in the run's staging folder
+or the CPACS export; nothing is published, one line names the kept run log (aerotess.log in the run's staging folder
 next to --out, with the traceback), no traceback on the console; 130 interrupted (Ctrl-C), no traceback: `aerotess run` prints one line on the
 error stream and removes its temporary folders (AT-0022); `aerotess selftest` stops its running cases, starts no further
 case, removes its temporary work directory and prints one line that says so (AT-0023, DEC-0071 (2)).
@@ -200,12 +200,12 @@ def build_parser():
             sys.stderr.write("aerotess: error: %s\n" % message)
             sys.exit(EXIT_USAGE)
 
-    ap = _Parser(prog="aerotess", description="AeroTESS: legacy-faithful Python 3 core of VAMPzero 0.8.1b0 (DLR).",
+    ap = _Parser(prog="aerotess", description="AeroTESS: conceptual sizing of transport aircraft from the command line.",
                  epilog=EPILOG)
-    ap.add_argument("--version", action="store_true", help="show the version, edition and frozen-source digest")
+    ap.add_argument("--version", action="store_true", help="show the version, the edition and the digest of its source")
     sub = ap.add_subparsers(dest="cmd", parser_class=_Parser)
-    r = sub.add_parser("run", help="run one design case from a toolspecific input file", epilog=EPILOG)
-    r.add_argument("input", metavar="INPUT.xml", help="CPACS file with a /cpacs/toolspecific/vampZero block")
+    r = sub.add_parser("run", help="size one aircraft from an input file", epilog=EPILOG)
+    r.add_argument("input", metavar="INPUT.xml", help="CPACS file with a /cpacs/toolspecific/aerotess block")
     r.add_argument("--out", required=True, metavar="DIR", help="output directory: a new or empty folder (the outputs "
                                                                "are published into it when the run has finished)")
     r.add_argument("--config", default=None, metavar="FILE",
@@ -214,9 +214,9 @@ def build_parser():
     g.add_argument("--cpacs3", dest="cpacs3", action="store_true", default=None,
                    help="write toolOutput_cpacs3.xml (CPACS 3.5.1); error if lxml cannot be imported")
     g.add_argument("--no-cpacs3", dest="cpacs3", action="store_false",
-                   help="do not run the CPACS export (outputs as edition F1DO, no toolOutput_cpacs3.xml)")
+                   help="do not run the CPACS export (all other outputs are written, no toolOutput_cpacs3.xml)")
     r.add_argument("--write-cpacs2-intermediate", action="store_true", help=argparse.SUPPRESS)   # verification only
-    r.add_argument("--quiet", action="store_true", help="print nothing on success")
+    r.add_argument("--quiet", action="store_true", help="on success print only warnings")
     t = sub.add_parser("selftest", help="check the installation: run the packaged cases and compare the outputs with "
                                         "the packaged references (about 1-3 minutes; --cases A,DC01 is a quick check)",
                        epilog=EPILOG)
@@ -231,6 +231,9 @@ def build_parser():
     t.add_argument("--jobs", type=int, default=0, metavar="N", help="parallel runs (default: up to 4)")
     t.add_argument("--quiet", action="store_true", help="print only failures and the summary line")
     t.add_argument("--data", default=None, help=argparse.SUPPRESS)           # tests only: another data directory
+    from . import view
+    view.add_arguments(sub.add_parser("view", help="show the results of one run in the browser", description=view.DESCRIPTION,
+                                      epilog=view.EPILOG))
     return ap
 
 
@@ -285,9 +288,18 @@ def other_command(a, interrupted):
         except KeyboardInterrupt as e:             # Ctrl-C: one line, no traceback; selftest.main cleaned up (AT-0023)
             sys.stderr.write("aerotess selftest: %s\n" % getattr(e, "text", "interrupted before any case was run"))
             return EXIT_INTERRUPTED
+    if a.cmd == "view":
+        from . import view
+        try:
+            if interrupted:
+                raise KeyboardInterrupt
+            return view.run(a)
+        except KeyboardInterrupt:
+            sys.stderr.write("aerotess: interrupted\n")
+            return EXIT_INTERRUPTED
     ap = build_parser()
     ap.print_usage(sys.stderr)
-    sys.stderr.write("aerotess: error: a command is required (run or selftest)\n")
+    sys.stderr.write("aerotess: error: a command is required (run, selftest or view)\n")
     return EXIT_USAGE
 
 
@@ -333,9 +345,15 @@ def flush_output():
 def run_command(a, interrupts=None):
     """`aerotess run` after argument checks. Returns the exit status."""
     from . import runner
+    told = []
+
+    def tell(text):                                # a warning about the input: shown before the calculation starts
+        told.append(text)
+        sys.stderr.write("aerotess: warning: %s\n" % text)
+        sys.stderr.flush()
     try:
         code, summary = runner.run(a.input, a.out, a.config, cpacs3=a.cpacs3,
-                                   write_cpacs2=a.write_cpacs2_intermediate, interrupts=interrupts)
+                                   write_cpacs2=a.write_cpacs2_intermediate, interrupts=interrupts, tell=tell)
     except runner.InputError as e:
         if interrupts is not None:
             interrupts.check()                     # Ctrl-C first: one line
@@ -351,15 +369,18 @@ def run_command(a, interrupts=None):
             interrupts.check()
         sys.stderr.write("aerotess: %s%s\n" % (e.line(), left_text(e.left)))
         return EXIT_CALC_ERROR
+    for n in summary.get("notes") or ():
+        sys.stderr.write("aerotess: note: %s\n" % n)
     for w in summary.get("warnings") or ():
-        sys.stderr.write("aerotess: warning: %s\n" % w)
+        if w not in told:
+            sys.stderr.write("aerotess: warning: %s\n" % w)
     if not a.quiet or code != 0:
         stream = sys.stdout if code == 0 else sys.stderr
         it = summary.get("calcAuto_iteration_lines")
         stream.write("aerotess: %s; checked sweeps per calcAuto run %s; outputs in %s (%.1f s)\n" % (
             summary.get("outcome"), it, a.out, summary.get("seconds", 0.0)))
         if summary.get("python_warnings"):
-            stream.write("aerotess: %d Python warning(s) of the calculation written to VAMPzero_console.log\n"
+            stream.write("aerotess: %d Python warning(s) of the calculation written to aerotess_console.log\n"
                          % summary["python_warnings"])
     c3 = summary.get("cpacs3") or {}
     if code == 0 and not c3.get("written") and a.cpacs3 is None:

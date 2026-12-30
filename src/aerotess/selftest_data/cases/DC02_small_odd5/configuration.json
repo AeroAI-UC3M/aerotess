@@ -1,4 +1,4 @@
-{"pathToTixi": "P:\\Portables\\TIXI 2.2.3\\bin",
-"pathToTigl": "P:\\Portables\\TIGL 2.1.6\\bin",
-"maxIterations": 1000,
-"debug": false}
+{
+ "maxIterations": 1000,
+ "debug": false
+}

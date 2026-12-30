@@ -23,7 +23,10 @@ licence and the notices. It comes without any warranty.
 
 ## Changes
 
-**@{version}** (29 December 2026): first public version.
+**0.2.0** (@{date}): new names for the result files, the input block and the package; `aerotess view`; warnings for values that are not used, for fuel that does not fit in the
+tanks and for a tail area without aspect ratio. The results are those of 0.1.2. The [change log](https://github.com/AeroAI-UC3M/aerotess/blob/main/CHANGELOG.md) has a table of the old and the new names.
+
+**0.1.2** (29 December 2026): first public version.
 
 ## Reproducibility
 

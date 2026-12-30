@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <cpacs>
     <toolspecific>
-        <vampZero>
+        <aerotess>
 			<tool>
-				<name>VAMPzero</name>
-				<version>0.8.1b</version>
+				<name>AeroTESS</name>
+				<version>0.2</version>
 			</tool>
 			<toolSettings>
 				<deviationAmplitude>0.0</deviationAmplitude>
@@ -107,6 +107,6 @@
                     </disciplines>
                 </component>
             </components>
-        </vampZero>
+        </aerotess>
     </toolspecific>
 </cpacs>

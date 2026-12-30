@@ -53,7 +53,7 @@ A los pocos segundos aparece:
 
 ## 3. Lee los resultados principales
 
-Abre `first/VAMPzero.m` con un editor de texto. Cada línea es un resultado, `componente.nombre=valor;`. Hay varios centenares. Busca estos:
+Abre `first/aerotess.m` con un editor de texto. Cada línea es un resultado, `componente.nombre=valor;`. Hay varios centenares. Busca estos:
 
 | nombre | valor | qué es |
 |---|---:|---|
@@ -95,23 +95,23 @@ python check_masses.py first
 @{console:check_masses}
 ```
 
-La última línea compara el combustible que pide la misión con el que cabe en el ala. **AeroTESS no se detiene si el combustible no cabe**: un valor mayor que 1 es
-tu aviso. Aquí los depósitos van al @{calc:first.tank_use|0} %.
+La última línea compara el combustible que pide la misión con el que cabe en el ala. **AeroTESS no se detiene si el combustible no cabe**, sino que muestra un aviso: entonces
+este valor es mayor que 1. Aquí los depósitos van al @{calc:first.tank_use|0} %.
 
 ## 5. Mira el avión
 
-Guarda el visor, {download}`aerotess_view.py <../_static/downloads/aerotess_view.py>`, en tu carpeta y escribe:
+Escribe:
 
 ```sh
-python aerotess_view.py first
+aerotess view first
 ```
 
-El visor crea la página `aerotess_view.html` en tu carpeta y la abre en el navegador. Puedes girar el avión, ocultar partes e imprimir un plano de tres
-vistas. La página está en inglés. La próxima vez que uses el visor, la sustituirá. Para conservar las dos, ponle otro nombre:
-`python aerotess_view.py second --out second.html`.
+La orden crea la página `aerotess_view.html` en tu carpeta y la abre en el navegador. Puedes girar el avión, ocultar partes e imprimir un plano de tres
+vistas. La página está en inglés. La próxima vez que uses la orden, la sustituirá. Para conservar las dos, ponle otro nombre:
+`aerotess view second --out second.html`.
 
 :::{aircraft} first
-:title: La página que crea el visor para este avión.
+:title: La página que crea la orden para este avión.
 :link: Ábrela en su propia página
 :::
 
@@ -183,7 +183,7 @@ A partir de ahí:
 Los aviones reales no cambian a saltos. Si comparas dos diseños a distinto lado de un límite, comparas dos reglas. Los límites siguientes están en
 8 325 y 13 875 km. La clase aparece en los resultados como `aircraft.rangeType`.
 
-**¿Cabe el combustible?** En el ala de este avión caben @{first:fuel.mFuelMAX|0} kg (`fuel.mFuelMAX`). Abre `range_study.csv` y busca el primer alcance que necesita más:
+**¿Cabe el combustible?** En el ala de este avión caben @{first:fuel.mFuelMAX|0} kg (`fuel.mFuelMAX`). Con los alcances más largos, el script también mostró el aviso de que el combustible no cabe. Abre `range_study.csv` y busca el primer alcance que necesita más:
 @{calc:study.first_over_tank|0} km. Desde ese alcance, los diseños han convergido, pero no se pueden construir así. Necesitan un ala mayor.
 
 ## 8. Cuando un diseño no converge
@@ -198,7 +198,7 @@ aerotess run too_small.xml --out too_small
 @{console:too_small}
 ```
 
-Las masas crecieron de barrido en barrido hasta perder todo sentido. En la carpeta no hay `VAMPzero.m`, sino un fichero `ResultOnError.m`: **no uses
+Las masas crecieron de barrido en barrido hasta perder todo sentido. En la carpeta no hay `aerotess.m`, sino un fichero `ResultOnError.m`: **no uses
 sus números**.
 
 Ha pasado lo siguiente. El ala es demasiado pequeña para este avión. Tiene que volar con mucha sustentación por metro cuadrado, y eso trae mucha
@@ -207,11 +207,11 @@ combustible. El círculo no se cierra.
 
 Qué hacer, por este orden:
 
-1. **Busca un error en la entrada.** Un nombre mal escrito o una coma decimal se ignoran sin ningún mensaje. En [Input](../input.md) (en inglés) se explica cómo
-   encontrarlos.
+1. **Busca un error en la entrada.** Si un nombre está mal escrito o hay una coma decimal, el programa muestra un aviso y sigue sin tu valor. Lo explica
+   [Input](../input.md#a-value-that-the-program-does-not-use) (en inglés).
 2. **Dale una oportunidad al diseño.** Prueba un ala mayor, menos alcance o una pista de despegue más larga.
 3. **Indica el empuje real del motor**, si lo conoces ([cómo](limitaciones.md#comparacion-con-aviones-reales)).
-4. **Acéptalo.** En una prueba con los datos de 25 aviones comerciales reales, 16 no convergieron. Es un [límite del modelo](limitaciones.md#comparacion-con-aviones-reales), no un error tuyo.
+4. **Acéptalo.** En una prueba con los datos de 23 aviones comerciales reales, 14 no convergieron. Es un [límite del modelo](limitaciones.md#comparacion-con-aviones-reales), no un error tuyo.
 
 Prueba lo segundo. Copia `too_small.xml` como `larger_wing.xml` y pon la superficie del ala (`refArea`) en 220:
 
@@ -220,8 +220,12 @@ aerotess run larger_wing.xml --out larger_wing
 python check_masses.py larger_wing
 ```
 
+```text
+@{console:larger_wing}
+```
+
 Converge, con una masa al despegue de @{larger_wing:aircraft.mTOM|0} kg y una relación empuje/peso de @{calc:larger_wing.thrust_to_weight|3}. El combustible es el
-@{calc:larger_wing.tank_use|0} % de lo que cabe en los depósitos: esta ala todavía es pequeña para el combustible. Que un diseño converja no significa que esté terminado. La relación
+@{calc:larger_wing.tank_use|0} % de lo que cabe en los depósitos: esta ala todavía es pequeña para el combustible, como dice el aviso. Que un diseño converja no significa que esté terminado. La relación
 empuje/peso también es alta para un avión de dos motores: compárala con la de uno real.
 
 ## 9. Compara con un avión real

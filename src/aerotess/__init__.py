@@ -1,19 +1,18 @@
-"""AeroTess: a Python 3 command-line tool around the legacy-faithful VAMPzero 0.8.1b0 core (edition F1DOE).
+"""AeroTESS: conceptual sizing of transport aircraft from the command line.
 
-The calculation code is VAMPzero by DLR (package `VAMPzero`, Apache-2.0; see NOTICE and
-src/VAMPzero/MODIFICATIONS.md). This package only reads the toolspecific input, runs the original driver sequence
-and writes the outputs; it contains no calculation code.
+The calculation code is the package `aerotess.core` (edition "legacy"): an older program of the German Aerospace Center
+(DLR), Apache-2.0, that runs under Python 3 with the same models (see NOTICE and core/MODIFICATIONS.md). The other
+modules read the input, run the original driver sequence and write the outputs; they contain no calculation code.
 """
 
-__version__ = "0.1.2"
-EDITION = "F1DOE"
-# Digests of src/VAMPzero recorded when the source was frozen (AT-0015; analysis/AT-0015/frozen_source_F1DOE.tsv).
+__version__ = "0.2.0"
+EDITION = "legacy"
+# Digests of src/aerotess/core recorded when the source was frozen (AT-0037; analysis/AT-0037/frozen_source_legacy.tsv).
 # Rule: SHA-256 of the lines "<sha256 of the file>  <path relative to src/>\n" sorted by path, 621 .py files.
-# Edition F1DOE = F1DO (solver, AT-0013/0014) + the export-layer rules (DEC-0040).
-SOURCE_DIGEST = "ab29947299a0f24196bb9f0ac3ad2603e83e95a86118b9b83d5ffd843b842e2a"
-SOURCE_DIGEST_WITHOUT_NOTICES = "f561389475100b50f7692d115edfc027d5089dd735b525bcedec90861f939011"
-GENERATOR_MANIFEST_DIGEST = "3ccab7b84bc31e50ebdf11894689589e409c8b03bb21d9f3eb12b7286394540e"
-VAMPZERO_VERSION = "0.8.1b0"
+# Edition legacy = the generated edition F1DOE (the core of the versions 0.1) with the new names and nothing else (DEC-0132).
+SOURCE_DIGEST = "dc571ed411f4a2162d35641bdac99ac68bbdf25bfc87c807756e8d487049d402"
+SOURCE_DIGEST_WITHOUT_NOTICES = "4212d36a18fa4f9657f9859b40f9cfc6245440d8b1f1ec39fa28c8e9c1f93218"
+GENERATOR_MANIFEST_DIGEST = "e1901f136fef90be8c1fe3d583cd938eafc20773d0c0c49290beafda27b8903b"
 
 
 # AT-0029 (B6, AT-0025 startup_window.md option 2): when this process is the `aerotess` command (console script or
@@ -60,5 +59,4 @@ if is_command_process():
 
 
 def version_text():
-    return ("aerotess %s\nedition %s (VAMPzero %s, legacy-faithful Python 3 core)\nfrozen source digest %s"
-            % (__version__, EDITION, VAMPZERO_VERSION, SOURCE_DIGEST))
+    return "AeroTESS %s\nedition %s\nsource digest %s" % (__version__, EDITION, SOURCE_DIGEST)

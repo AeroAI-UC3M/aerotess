@@ -83,7 +83,15 @@ You are ready for the [tutorial](tutorial.md).
 
 ## Remove or update
 
-To remove AeroTESS, delete the folder `aerotess-env`. To update it, activate the environment and type
-`python -m pip install --upgrade aerotess`.
+To remove AeroTESS, delete the folder `aerotess-env`. To update it, activate the environment and type:
+
+```sh
+python -m pip install --upgrade aerotess
+aerotess --version
+aerotess selftest --cases A,DC01
+```
+
+**From version 0.1 to 0.2.** The results are the same. Some files have new names, for example `aerotess.m` for the results: the
+[change log](https://github.com/AeroAI-UC3M/aerotess/blob/main/CHANGELOG.md) has a table. If a script of yours reads a result file, change the name there. Input files of version 0.1, with the block `vampZero`, still work; the program prints one line with the new name.
 
 The package is on PyPI, the public index of Python packages: [pypi.org/project/aerotess](https://pypi.org/project/aerotess).

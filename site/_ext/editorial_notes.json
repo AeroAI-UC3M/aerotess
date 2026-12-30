@@ -1,5 +1,5 @@
 {
- "about": "Corrections of texts of the source code, for the page only. 'code' is literally in the code (check), 'evidence' lines are paths below VAMPzero/AircraftTypes/Conventional (check_evidence). 'field' of an item overrides that of its note: description, unit, wiki or method:<name>.",
+ "about": "Corrections of texts of the source code, for the page only. 'code' is literally in the code (check), 'evidence' lines are paths below aerotess/core/AircraftTypes/Conventional (check_evidence). 'field' of an item overrides that of its note: description, unit, wiki or method:<name>.",
  "notes": [
   {
    "id": "fl1",
@@ -40,11 +40,11 @@
    "why": "A flight level counts hundreds of feet. The code calculates these values at 100 ft and 1500 ft, so FL100 (10 000 ft) and FL1500 are wrong.",
    "evidence": [
     {
-     "at": "Atmosphere/FL1/hFL1.py:39",
+     "at": "Atmosphere/FL1/hFL1.py:40",
      "code": "return 100 * 0.3048"
     },
     {
-     "at": "Atmosphere/FL15/hFL15.py:39",
+     "at": "Atmosphere/FL15/hFL15.py:40",
      "code": "return 1500 * 0.3048"
     }
    ]
@@ -88,7 +88,7 @@
    "why": "The texts were copied from flight level 15. The code calculates the height as 16 000 ft and the other values from that height.",
    "evidence": [
     {
-     "at": "Atmosphere/FL160/hFL160.py:39",
+     "at": "Atmosphere/FL160/hFL160.py:40",
      "code": "return 16000 * 0.3048"
     }
    ]
@@ -146,7 +146,7 @@
      "code": "TCR + S_Sutherland)"
     },
     {
-     "at": "Atmosphere/Cruise/nyCR.py:40",
+     "at": "Atmosphere/Cruise/nyCR.py:41",
      "code": "return myCR / rhoCR"
     },
     {
@@ -289,7 +289,7 @@
      "code": "return py2_div(rhoFL160, rhoA[0])"
     },
     {
-     "at": "Atmosphere/atmosphere.py:166",
+     "at": "Atmosphere/atmosphere.py:167",
      "code": "self.rhoA = [1.225, 0.3637, 0.0879]"
     }
    ]
@@ -329,11 +329,11 @@
    "evidence": [
     {
      "at": "Aircraft/aircraft.py:140",
-     "code": "uID(cpacsPath='/cpacs/toolspecific/vampZero/aircraftModelUID'"
+     "code": "uID(cpacsPath='/cpacs/toolspecific/aerotess/aircraftModelUID'"
     },
     {
      "at": "Wing/wing.py:102",
-     "code": "cpacsPath='/cpacs/toolspecific/vampZero/wingUID'"
+     "code": "cpacsPath='/cpacs/toolspecific/aerotess/wingUID'"
     }
    ]
   },
@@ -471,7 +471,7 @@
      "code": "cost = py2_div(nEngine * (1.5 * thrustTO"
     },
     {
-     "at": "Aircraft/Performance/gammaDESCENT.py:22",
+     "at": "Aircraft/Performance/gammaDESCENT.py:23",
      "code": "class gammaDESCENT(parameter):"
     },
     {
@@ -495,7 +495,7 @@
      "code": "result = refArea - py2_div(cRoot + cInter, 2) * yfus * 2.0"
     },
     {
-     "at": "Strut/Geometry/twist.py:39",
+     "at": "Strut/Geometry/twist.py:40",
      "code": "return 0."
     },
     {
@@ -511,7 +511,7 @@
      "code": "return 0.35"
     },
     {
-     "at": "Wing/Aerodynamic/cM0CR.py:22",
+     "at": "Wing/Aerodynamic/cM0CR.py:23",
      "code": "class cM0CR(parameter):"
     }
    ]
@@ -536,11 +536,11 @@
    "why": "The method adds five costs per hour, and the unit in the code is EU/hr.",
    "evidence": [
     {
-     "at": "Aircraft/DOC/C2.py:45",
+     "at": "Aircraft/DOC/C2.py:46",
      "code": "# Fuel cost [EU/hr]"
     },
     {
-     "at": "Aircraft/DOC/C2.py:53",
+     "at": "Aircraft/DOC/C2.py:54",
      "code": "C2 = costFuel + costLanding + costGround + costNavigation + costMaintenance"
     },
     {
@@ -678,7 +678,7 @@
    "why": "The method only returns -0.05. The sizing of the horizontal tail multiplies it by the mean aerodynamic chord of the wing.",
    "evidence": [
     {
-     "at": "Aircraft/CoG/static_margin.py:41",
+     "at": "Aircraft/CoG/static_margin.py:42",
      "code": "return -0.05"
     },
     {
@@ -1023,23 +1023,23 @@
    "why": "The formula multiplies the friction coefficient and the form factor by the wetted area in m2. Only `aircraft.cD0` divides the sum by the wing area.",
    "evidence": [
     {
-     "at": "Wing/Aerodynamic/cD0c.py:52",
+     "at": "Wing/Aerodynamic/cD0c.py:53",
      "code": "return (nLam * Cflam + (1 - nLam) * Cfturb) * FF * wetArea * q"
     },
     {
-     "at": "Wing/Geometry/wetArea.py:30",
+     "at": "Wing/Geometry/wetArea.py:31",
      "code": "unit='m2'"
     },
     {
-     "at": "Fuselage/Aerodynamic/cD0c.py:52",
+     "at": "Fuselage/Aerodynamic/cD0c.py:53",
      "code": "* formFactor * wetArea + dragArea"
     },
     {
-     "at": "Engine/Aerodynamic/cD0c.py:54",
+     "at": "Engine/Aerodynamic/cD0c.py:55",
      "code": "* formFactor * wetArea * q"
     },
     {
-     "at": "Strut/Aerodynamic/cD0c.py:58",
+     "at": "Strut/Aerodynamic/cD0c.py:59",
      "code": "* FF * wetArea * q + drag_interference"
     },
     {
@@ -1081,7 +1081,7 @@
    "why": "The method returns 24 in, converted with 0.0252 m per inch.",
    "evidence": [
     {
-     "at": "Fuselage/Cabin/zFloor.py:40",
+     "at": "Fuselage/Cabin/zFloor.py:41",
      "code": "return 24. * 0.0252"
     }
    ]
@@ -1244,6 +1244,34 @@
    ]
   },
   {
+   "id": "strut-side",
+   "title": "The span of the strut belongs to one side, its area to both sides.",
+   "field": "description",
+   "items": [
+    {
+     "parameter": "strut.span",
+     "code": "It equals the distance from the root to the tip of the strut.",
+     "shown": "It is the length of the strut on one side of the aircraft, measured along the strut from the side of the fuselage to the wing."
+    },
+    {
+     "parameter": "strut.refArea",
+     "code": "i.e. summed up for right and left strut.",
+     "shown": "right and left strut together: each side has the length of the strut, measured along the strut, times its chord. It is not the projected area."
+    }
+   ],
+   "why": "The code calculates the span from the two ends of one strut, and it multiplies by two only for the area.",
+   "evidence": [
+    {
+     "at": "Strut/Geometry/span.py:42",
+     "code": "return sqrt(py2_pow(xRoot - xTip, 2) + py2_pow(yRoot - yTip, 2) + py2_pow(zRoot - zTip, 2)).real"
+    },
+    {
+     "at": "Strut/Geometry/refArea.py:46",
+     "code": "return span * cRoot * 2"
+    }
+   ]
+  },
+  {
    "id": "strut-sweep",
    "title": "The sweep angles of the strut.",
    "field": "description",
@@ -1262,7 +1290,7 @@
    "why": "The names say leading edge (LE) and trailing edge (TE). The code gives the three angles the same value.",
    "evidence": [
     {
-     "at": "Strut/Geometry/phiLE.py:49",
+     "at": "Strut/Geometry/phiLE.py:50",
      "code": "return phi25"
     },
     {
@@ -1393,11 +1421,11 @@
    "why": "The address in the code explains the aspect ratio. This parameter says whether the wing is high or low.",
    "evidence": [
     {
-     "at": "Wing/Geometry/location.py:45",
+     "at": "Wing/Geometry/location.py:46",
      "code": "return 1."
     },
     {
-     "at": "Wing/Geometry/location.py:47",
+     "at": "Wing/Geometry/location.py:48",
      "code": "return 0."
     }
    ]
@@ -1409,7 +1437,7 @@
    "items": [
     {
      "parameter": "wing.twist",
-     "code": "Twist is currently only integrated in VAMPzero for the export to CPACS.",
+     "code": "Twist is currently only integrated in AeroTESS for the export to CPACS.",
      "shown": "The program uses it for the Oswald factor of the wing (`wing.oswald`) and for the export to CPACS."
     }
    ],

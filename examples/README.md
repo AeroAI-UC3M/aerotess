@@ -6,7 +6,7 @@ Inputs to try. They are examples, not validated aircraft designs.
 |---|---|
 | `first_aircraft.xml` | the first input of the tutorial: 175 seats, 4 100 km, Mach 0.785 |
 | `CASE_UC3MX_2018/ToolInput.xml` | "Case A", a teaching case of Universidad Carlos III de Madrid (2018) with a few more inputs |
-| `CASE_UC3MX_2018/toolOutput_cpacs3.xml` | the CPACS 3.5.1 file that AeroTESS 0.1.2 writes for Case A |
+| `CASE_UC3MX_2018/toolOutput_cpacs3.xml` | the CPACS 3.5.1 file that AeroTESS 0.2.0 writes for Case A |
 
 Run one of them into a new folder:
 

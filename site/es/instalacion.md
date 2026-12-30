@@ -85,7 +85,15 @@ Ya puedes empezar el [tutorial](tutorial.md).
 
 ## Desinstalar o actualizar
 
-Para desinstalar AeroTESS, borra la carpeta `aerotess-env`. Para actualizarlo, activa el entorno y escribe
-`python -m pip install --upgrade aerotess`.
+Para desinstalar AeroTESS, borra la carpeta `aerotess-env`. Para actualizarlo, activa el entorno y escribe:
+
+```sh
+python -m pip install --upgrade aerotess
+aerotess --version
+aerotess selftest --cases A,DC01
+```
+
+**De la versión 0.1 a la 0.2.** Los resultados son los mismos. Algunos ficheros tienen un nombre nuevo, por ejemplo `aerotess.m` para los resultados: el
+[registro de cambios](https://github.com/AeroAI-UC3M/aerotess/blob/main/CHANGELOG.md) (en inglés) tiene una tabla. Si un script tuyo lee un fichero de resultados, cambia allí el nombre. Los ficheros de entrada de la versión 0.1, con el bloque `vampZero`, siguen funcionando; el programa muestra una línea con el nombre nuevo.
 
 El paquete está en PyPI, el índice público de paquetes de Python: [pypi.org/project/aerotess](https://pypi.org/project/aerotess).

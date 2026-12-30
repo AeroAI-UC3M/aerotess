@@ -5,18 +5,18 @@
     <version>0.1</version>
     <versionInfos>
       <versionInfo version="0.1">
-        <creator>VAMPzero</creator>
+        <creator>AeroTESS</creator>
         <timestamp>2010-12-31T12:00:00</timestamp>
         <cpacsVersion>3.5.1</cpacsVersion>
-        <description>CPACS 3.5.1 transformation of the CPACS 2 export of VAMPzero 0.8.1b0; AeroTess 0.1.2, edition F1DOE, frozen source digest ab29947299a0f24196bb9f0ac3ad2603e83e95a86118b9b83d5ffd843b842e2a</description>
+        <description>CPACS 3.5.1 output of AeroTESS 0.2.0, edition legacy, source digest dc571ed411f4a2162d35641bdac99ac68bbdf25bfc87c807756e8d487049d402</description>
       </versionInfo>
     </versionInfos>
   </header>
   <vehicles>
     <aircraft>
       <model uID="cpacs_model1">
-        <name>VAMPzero</name>
-        <description>VAMPzero</description>
+        <name>AeroTESS</name>
+        <description>AeroTESS</description>
         <reference>
           <area>125.0</area>
           <length>4.22455323895</length>
@@ -3737,7 +3737,7 @@
                   <trailingEdgeDevices>
                     <trailingEdgeDevice uID="elevatorUID">
                       <name>elevator</name>
-                      <description>elevator from VAMPzero</description>
+                      <description>elevator from AeroTESS</description>
                       <parentUID isLink="True">htp</parentUID>
                       <outerShape>
                         <innerBorder>
@@ -3825,7 +3825,7 @@
                     </trailingEdgeDevice>
                     <trailingEdgeDevice uID="stabilizerUID">
                       <name>stabilizer</name>
-                      <description>stabilizer exported from VAMPzero</description>
+                      <description>stabilizer exported from AeroTESS</description>
                       <parentUID isLink="True">htp</parentUID>
                       <outerShape>
                         <innerBorder>
@@ -4054,7 +4054,7 @@
                   <trailingEdgeDevices>
                     <trailingEdgeDevice uID="rudderUID">
                       <name>rudder</name>
-                      <description>rudder from VAMPzero</description>
+                      <description>rudder from AeroTESS</description>
                       <parentUID isLink="True">vtp_Cseg</parentUID>
                       <outerShape>
                         <innerBorder>
@@ -4411,7 +4411,7 @@
                   <leadingEdgeDevices>
                     <leadingEdgeDevice uID="InnerSlat1UID">
                       <name>InnerSlat1</name>
-                      <description>slat from VAMPzero</description>
+                      <description>slat from AeroTESS</description>
                       <parentUID isLink="True">wing</parentUID>
                       <outerShape>
                         <innerBorder>
@@ -4482,7 +4482,7 @@
                     </leadingEdgeDevice>
                     <leadingEdgeDevice uID="InnerSlat2UID">
                       <name>InnerSlat2</name>
-                      <description>slat from VAMPzero</description>
+                      <description>slat from AeroTESS</description>
                       <parentUID isLink="True">wing</parentUID>
                       <outerShape>
                         <innerBorder>
@@ -4553,7 +4553,7 @@
                     </leadingEdgeDevice>
                     <leadingEdgeDevice uID="OuterSlat1UID">
                       <name>OuterSlat1</name>
-                      <description>slat from VAMPzero</description>
+                      <description>slat from AeroTESS</description>
                       <parentUID isLink="True">wing</parentUID>
                       <outerShape>
                         <innerBorder>
@@ -4624,7 +4624,7 @@
                     </leadingEdgeDevice>
                     <leadingEdgeDevice uID="OuterSlat2UID">
                       <name>OuterSlat2</name>
-                      <description>slat from VAMPzero</description>
+                      <description>slat from AeroTESS</description>
                       <parentUID isLink="True">wing</parentUID>
                       <outerShape>
                         <innerBorder>
@@ -4695,7 +4695,7 @@
                     </leadingEdgeDevice>
                     <leadingEdgeDevice uID="OuterSlat3UID">
                       <name>OuterSlat3</name>
-                      <description>slat from VAMPzero</description>
+                      <description>slat from AeroTESS</description>
                       <parentUID isLink="True">wing</parentUID>
                       <outerShape>
                         <innerBorder>
@@ -4766,7 +4766,7 @@
                     </leadingEdgeDevice>
                     <leadingEdgeDevice uID="OuterSlat4UID">
                       <name>OuterSlat4</name>
-                      <description>slat from VAMPzero</description>
+                      <description>slat from AeroTESS</description>
                       <parentUID isLink="True">wing</parentUID>
                       <outerShape>
                         <innerBorder>
@@ -4839,7 +4839,7 @@
                   <trailingEdgeDevices>
                     <trailingEdgeDevice uID="aileronUID">
                       <name>aileron</name>
-                      <description>aileron from VAMPzero</description>
+                      <description>aileron from AeroTESS</description>
                       <parentUID isLink="True">wing_Cseg</parentUID>
                       <outerShape>
                         <innerBorder>
@@ -4951,7 +4951,7 @@
                     </trailingEdgeDevice>
                     <trailingEdgeDevice uID="innerFlapUID">
                       <name>innerFlap</name>
-                      <description>innerFlap from VAMPzero</description>
+                      <description>innerFlap from AeroTESS</description>
                       <parentUID isLink="True">wing</parentUID>
                       <outerShape>
                         <innerBorder>
@@ -5064,7 +5064,7 @@
                     </trailingEdgeDevice>
                     <trailingEdgeDevice uID="outerFlap1UID">
                       <name>outerFlap1</name>
-                      <description>innerFlap from VAMPzero</description>
+                      <description>innerFlap from AeroTESS</description>
                       <parentUID isLink="True">wing</parentUID>
                       <outerShape>
                         <innerBorder>
@@ -5238,7 +5238,7 @@
                 <mass>72970.6528896</mass>
               </mMLM>
               <mMRM uID="cpacs_model1_mMRM1">
-                <description>AeroTess convention C1: maximum ramp mass not computed by VAMPzero; set equal to mTOM (zero taxi fuel)</description>
+                <description>AeroTESS convention C1: maximum ramp mass not computed by the program; set equal to mTOM (zero taxi fuel)</description>
                 <mass>87132.629427</mass>
               </mMRM>
             </designMasses>
@@ -14412,7 +14412,7 @@
       <fuselageProfiles>
         <fuselageProfile uID="Circle">
           <name>Circle Profile</name>
-          <description>Profile generated automatically by VAMPzero cpacs-export</description>
+          <description>Profile generated automatically by AeroTESS cpacs-export</description>
           <pointList>
             <x mapType="vector">0.0;0.0;0.0;0.0;0.0;0.0;0.0;0.0;0.0;0.0;0.0;0.0;0.0;0.0;0.0;0.0;0.0;0.0;0.0;0.0;0.0;0.0;0.0;0.0;0.0;0.0;0.0;0.0;0.0;0.0;0.0;0.0;0.0;0.0;0.0;0.0;0.0;0.0;0.0;0.0;0.0;0.0;0.0;0.0;0.0;0.0;0.0;0.0;0.0;0.0;0.0;0.0;0.0;0.0;0.0;0.0;0.0;0.0;0.0;0.0;0.0;0.0;0.0;0.0;0.0;0.0;0.0;0.0;0.0;0.0;0.0;0.0;0.0;0.0;0.0;0.0;0.0;0.0;0.0;0.0;0.0</x>
             <y mapType="vector">1.0;0.9969173337;0.9876883406;0.9723699204;0.9510565163;0.9238795325;0.8910065242;0.8526401644;0.8090169944;0.7604059656;0.7071067812;0.6494480483;0.5877852523;0.5224985647;0.4539904997;0.3826834324;0.3090169944;0.2334453639;0.156434465;0.0784590957;0.0;-0.0784590957;-0.156434465;-0.2334453639;-0.3090169944;-0.3826834324;-0.4539904997;-0.5224985647;-0.5877852523;-0.6494480483;-0.7071067812;-0.7604059656;-0.8090169944;-0.8526401644;-0.8910065242;-0.9238795325;-0.9510565163;-0.9723699204;-0.9876883406;-0.9969173337;-1.0;-0.9969173337;-0.9876883406;-0.9723699204;-0.9510565163;-0.9238795325;-0.8910065242;-0.8526401644;-0.8090169944;-0.7604059656;-0.7071067812;-0.6494480483;-0.5877852523;-0.5224985647;-0.4539904997;-0.3826834324;-0.3090169944;-0.2334453639;-0.156434465;-0.0784590957;-0.0;0.0784590957;0.156434465;0.2334453639;0.3090169944;0.3826834324;0.4539904997;0.5224985647;0.5877852523;0.6494480483;0.7071067812;0.7604059656;0.8090169944;0.8526401644;0.8910065242;0.9238795325;0.9510565163;0.9723699204;0.9876883406;0.9969173337;1.0</y>
@@ -14423,7 +14423,7 @@
       <wingAirfoils>
         <wingAirfoil uID="NACA0009">
           <name>NACA0009 Airfoil</name>
-          <description>Profile generated automatically by VAMPzero cpacs-export</description>
+          <description>Profile generated automatically by AeroTESS cpacs-export</description>
           <pointList>
             <x mapType="vector">1.0;0.95;0.9;0.8;0.7;0.6;0.5;0.4;0.3;0.25;0.2;0.15;0.1;0.075;0.05;0.025;0.0125;0.005;0.0;0.005;0.0125;0.025;0.05;0.075;0.1;0.15;0.2;0.25;0.3;0.4;0.5;0.6;0.7;0.8;0.9;0.95;1.0</x>
             <y mapType="vector">0.0;0.0;0.0;0.0;0.0;0.0;0.0;0.0;0.0;0.0;0.0;0.0;0.0;0.0;0.0;0.0;0.0;0.0;0.0;0.0;0.0;0.0;0.0;0.0;0.0;0.0;0.0;0.0;0.0;0.0;0.0;0.0;0.0;0.0;0.0;0.0;0.0</y>
@@ -14432,7 +14432,7 @@
         </wingAirfoil>
         <wingAirfoil uID="NACA653218">
           <name>NACA653218 Airfoil</name>
-          <description>Profile generated automatically by VAMPzero cpacs-export</description>
+          <description>Profile generated automatically by AeroTESS cpacs-export</description>
           <pointList>
             <x mapType="vector">1.0;0.94977;0.89954;0.84937;0.79926;0.74923;0.69927;0.64937;0.59953;0.54974;0.5;0.45028;0.40058;0.35088;0.30116;0.25142;0.20165;0.15182;0.10191;0.07689;0.05181;0.0266;0.0139;0.00875;0.00612;0.0;0.00388;0.00625;0.0111;0.0234;0.04819;0.07311;0.09809;0.14818;0.19835;0.24858;0.29884;0.34912;0.39942;0.44972;0.5;0.55026;0.60047;0.65065;0.70073;0.75077;0.80074;0.85063;0.90046;0.95023;1.0</x>
             <y mapType="vector">0.0;0.0;0.0;0.0;0.0;0.0;0.0;0.0;0.0;0.0;0.0;0.0;0.0;0.0;0.0;0.0;0.0;0.0;0.0;0.0;0.0;0.0;0.0;0.0;0.0;0.0;0.0;0.0;0.0;0.0;0.0;0.0;0.0;0.0;0.0;0.0;0.0;0.0;0.0;0.0;0.0;0.0;0.0;0.0;0.0;0.0;0.0;0.0;0.0;0.0;0.0</y>

@@ -1,6 +1,6 @@
 """CPACS 2 -> CPACS 3.5.1 output (AT-0015, DEC-0040; AT-0016, DEC-0043). Needs lxml (the `cpacs` extra).
 
-write(cpacs2_path, out_path, repairs_path, summary) transforms the CPACS 2 intermediate written by VAMPzero's own export
+write(cpacs2_path, out_path, repairs_path, summary) transforms the CPACS 2 intermediate written by the core's own export
 layer into CPACS 3.5.1 (transform.py, rules H1...R1, mapping.csv), validates the result and writes
 toolOutput_cpacs3.xml and cpacs3_repairs.json. Validation (validate.py):
   - XML Schema 1.0 validation with lxml against cpacs_schema.xsd (CPACS 3.5.1), when the schema file is available:
@@ -70,9 +70,8 @@ OPTIONAL_UID_TAGS = ("point", "location")
 def write(cpacs2_path, out_path, repairs_path, summary, check=None):
     """check: called just before each of the two files is opened (AT-0025, DEC-0080 (2): the run's interrupt check;
     no result file is written after an interrupt has been recorded)."""
-    from aerotess import __version__, EDITION, SOURCE_DIGEST, VAMPZERO_VERSION
-    meta = {"vampzero": VAMPZERO_VERSION,
-            "producer": "AeroTess %s, edition %s, frozen source digest %s" % (__version__, EDITION, SOURCE_DIGEST)}
+    from aerotess import __version__, EDITION, SOURCE_DIGEST
+    meta = {"producer": "AeroTESS %s, edition %s, source digest %s" % (__version__, EDITION, SOURCE_DIGEST)}
     tree, repairs, origin, splits = convert(cpacs2_path, meta)
     origin_map, added, vector_splits = trace(tree, origin, splits)
     data = validate.serialize(tree)
@@ -85,7 +84,7 @@ def write(cpacs2_path, out_path, repairs_path, summary, check=None):
     for r in repairs:
         k = "%s %s" % (r["rule"], r["action"])
         counts[k] = counts.get(k, 0) + 1
-    doc = {"label": "AeroTess CPACS 3.5.1 transformation record (AT-0015, AT-0016)", "producer": meta["producer"],
+    doc = {"label": "AeroTESS CPACS 3.5.1 transformation record (AT-0015, AT-0016)", "producer": meta["producer"],
            "intermediate_sha256": summary.get("cpacs2_intermediate_sha256"), "output": os.path.basename(out_path),
            "validation": result, "counts": dict(sorted(counts.items())), "repairs": repairs,
            "conventions": transform.conventions(tree),

@@ -63,6 +63,6 @@ Some quantities change in steps. Two designs that are almost equal can then give
 
 ## Where the formulas come from
 
-They come from textbooks, handbooks and reports on aircraft design. The page [Model: masses and fuel](model-masses.md) gives the
-equations of that part with their sources; the other parts will follow. The [parameter browser](parameters.md) shows, for each quantity, the method and the source that the code states.
+They come from textbooks, handbooks and reports on aircraft design. These pages give the equations with their sources: [masses and fuel](model-masses.md), [aerodynamics](model-aerodynamics.md),
+[propulsion](model-propulsion.md), [performance and field lengths](model-performance.md), [tails, centre of gravity and stability](model-stability.md) and [operating costs](model-costs.md). The [parameter browser](parameters.md) shows, for each quantity, the method and the source that the code states.
 Some sources are missing, and some formulas are [wrong](limitations.md).

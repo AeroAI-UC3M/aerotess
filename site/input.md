@@ -8,12 +8,12 @@ aerotess run INPUT.xml --out FOLDER
 
 ## The file
 
-The file follows CPACS, a common format for aircraft data. AeroTESS reads one block of it, `/cpacs/toolspecific/vampZero`:
+The file follows CPACS, a common format for aircraft data. AeroTESS reads one block of it, `/cpacs/toolspecific/aerotess`:
 
 ```xml
 <cpacs>
   <toolspecific>
-    <vampZero>
+    <aerotess>
       <components>
         <component>
           <name>wing</name>
@@ -27,12 +27,14 @@ The file follows CPACS, a common format for aircraft data. AeroTESS reads one bl
           </disciplines>
         </component>
       </components>
-    </vampZero>
+    </aerotess>
   </toolspecific>
 </cpacs>
 ```
 
 A complete example is {download}`first_aircraft.xml <_static/downloads/first_aircraft.xml>`, used in the [tutorial](tutorial.md).
+
+Input files of version 0.1, with the block `vampZero`, still work; the program prints one line with the new name.
 
 - **component**: a part of the aircraft, such as `aircraft`, `wing`, `engine`, `fuselage`, `payload`, `htp` (horizontal tail) or `vtp` (vertical tail).
 - **discipline**: a heading for the reader. The program does not use its name to find the parameter.
@@ -55,7 +57,7 @@ You find all the names in the [parameter browser](parameters.md).
 |---|---|---|
 | `aircraft.desRange` | m | the design range |
 | `aircraft.machCR` | – | without it, the program computes with Mach 0 and gives no warning |
-| `aircraft.altCR` | m | the cruise altitude. The program ignores `atmosphere.hCR` |
+| `aircraft.altCR` | m | the cruise altitude. The program replaces `atmosphere.hCR` and warns |
 | `payload.paxSeats` | – | the number of seats |
 | `payload.mCargo` | kg | cargo besides the passengers and their baggage, if there is any |
 | `wing.refArea`, `wing.aspectRatio`, `wing.phi25` | m², –, ° | the size and the shape of the wing |
@@ -64,25 +66,28 @@ You find all the names in the [parameter browser](parameters.md).
 
 Do not fix quantities that depend on each other, such as area, span and aspect ratio together. The program does not check that they agree.
 
+If you give the area of a tail, `htp.refArea` or `vtp.refArea`, give the aspect ratio of that tail too. With the area alone the design does not converge. The program says so before the run starts.
+
 (ignored-inputs)=
-## A mistake in a name is not reported
+## A value that the program does not use
 
 :::{warning}
-A misspelled name, a wrong capital letter or a decimal comma is **ignored without a message**. The run can converge and look right, with a value that is not yours.
+A misspelled name, a wrong capital letter or a decimal comma does **not** stop the run. The program prints a warning and goes on without your value. The run can converge
+and look right, with a value that is not yours. **Read the warnings of every run.**
 :::
 
 An example: in the input of the tutorial, write `aspectratio` instead of `aspectRatio`. The run converges, but the wing has an aspect ratio of
-@{misspelled:wing.aspectRatio|2}, computed by the program, instead of 9.5.
-
-**Check it after every new input.** Open `run_summary.json` in the folder of the results and look for the word `failed`. It stands under every value that the program
-could not use, whether the design converged or not. In the example you find:
+@{misspelled:wing.aspectRatio|2}, computed by the program, instead of 9.5. The first line of the output tells you:
 
 ```text
-@{console:misspelled_entry}
+@{console:misspelled}
 ```
 
-If the word is not there, the program has read all your values. If you want to see which quantities kept their value, open `statuses.csv`: those of your input have the
-status `fix`.
+You get such a line for each name that the program does not know, for each value that is not a number, and for each status that it does not know. The program also warns if it does not find
+the input block or a part of it, and if it replaces a value that you fixed. The same texts are in
+`run_summary.json`, in the folder of the results, under `warnings`. They also appear with `--quiet`.
+
+If you want to see which quantities kept their value, open `statuses.csv`: those of your input have the status `fix`.
 
 ## Settings
 
@@ -103,8 +108,8 @@ rarely converges after more.
 | option | meaning |
 |---|---|
 | `--out FOLDER` | where the results go. The folder must be new or empty |
-| `--quiet` | print nothing when the run succeeds |
-| `--no-cpacs3` | do not write the CPACS file. The viewer needs it |
+| `--quiet` | print only the warnings when the run succeeds |
+| `--no-cpacs3` | do not write the CPACS file. `aerotess view` needs it |
 | `--cpacs3` | stop with an error if the CPACS file cannot be written because the package lxml is missing |
 
 ## Input that is refused

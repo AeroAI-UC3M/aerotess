@@ -1,4 +1,4 @@
-"""Run configuration, in the order of the original driver (VAMPzero/__init__.py Vampzero.__init__ and
+"""Run configuration, in the order of the original driver (aerotess/core/__init__.py AeroTESS.__init__ and
 readCpacsConfig): configuration.json, then the fillDefaultConfig defaults for missing keys, then the toolSettings of
 the input file. Ported from experimental/py3exp/aerotess_legacy.py and harness/common.py (AT-0008).
 """
@@ -11,17 +11,20 @@ from . import xmlinput
 
 TRUE_SET = ("True", "true", "1.0", "1.", "1")
 FALSE_SET = ("False", "false", "0.0", "0.", "0")
-TOOL_SETTINGS = "/cpacs/toolspecific/vampZero/toolSettings/"
+# The keys that the runner or the core reads. Every other key of a configuration.json (paths of old installations, names of
+# files that the original program wrote) has no effect; run_summary.json lists only these (AT-0037).
+READ_KEYS = ("aircraftType", "createPlots", "debug", "deviationAmplitude", "extendedOutput", "includeStrut", "maxIterations",
+             "resultOnErrorFile", "updateOnTheFly")
 
 
 def default_config():
-    """The default configuration dict, read as a literal from Vampzero.fillDefaultConfig (VAMPzero/__init__.py).
+    """The default configuration dict, read as a literal from AeroTESS.fillDefaultConfig (aerotess/core/__init__.py).
 
     fillDefaultConfig itself is not called: it uses dict.iteritems (Python 2 only; recorded, not transformed).
-    The file is located without importing the package (its import would set up VAMPzero's logging)."""
-    spec = importlib.util.find_spec("VAMPzero")
+    The file is located without importing the package (its import would set up the core's logging)."""
+    spec = importlib.util.find_spec("aerotess.core")
     if spec is None or not spec.origin:
-        raise RuntimeError("package VAMPzero not found")
+        raise RuntimeError("package aerotess.core not found")
     with open(spec.origin, "rb") as f:
         tree = ast.parse(f.read())
     for node in ast.walk(tree):
@@ -33,7 +36,7 @@ def default_config():
 
 
 def default_config_path(input_path):
-    """<input dir>/../configuration.json, as Vampzero.__init__ reads <workingDir>/configuration.json with the input
+    """<input dir>/../configuration.json, as AeroTESS.__init__ reads <workingDir>/configuration.json with the input
     in <workingDir>/ToolInput/. None if absent."""
     cand = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(input_path))), "configuration.json")
     return cand if os.path.exists(cand) else None
@@ -52,7 +55,8 @@ def read_config(root, config_path):
     for k, v in default_config().items():
         if k not in config:
             config[k] = v
-    g = lambda name: xmlinput.get_text(root, TOOL_SETTINGS + name)
+    settings = xmlinput.input_block(root) + "/toolSettings/"
+    g = lambda name: xmlinput.get_text(root, settings + name)
     dev = g("deviationAmplitude")
     if dev is not None:
         config["deviationAmplitude"] = float(dev)

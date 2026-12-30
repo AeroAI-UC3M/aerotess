@@ -6,13 +6,13 @@ A run writes its results into the folder that you give after `--out`. The files 
 
 | file | content |
 |---|---|
-| `VAMPzero.m` | **all the results**, one per line: `wing.span=…;`. It is plain text and follows the MATLAB syntax |
+| `aerotess.m` | **all the results**, one per line: `wing.span=…;`. It is plain text and follows the MATLAB syntax |
 | `statuses.csv` | for each quantity, where its value comes from: `fix` (kept: your inputs, and a few values that the program sets itself), `calc` (computed) or `init` (a start value that was not computed). `occurrence` counts the quantities that have the same name |
 | `PRpoints.csv` | the four corners of the payload-range diagram, ranges in km and payloads in kg |
 | `toolOutput_cpacs3.xml` | the aircraft in the format CPACS 3.5.1: geometry, engines and masses |
 | `cpacs3_repairs.json` | what the conversion to CPACS added, changed or left out |
-| `run_summary.json` | how the run went: versions, input, how each input was read, number of sweeps |
-| `VAMPzero.log`, `VAMPzero_console.log` | the messages of the calculation. You seldom need them |
+| `run_summary.json` | how the run went: versions, input, how each input was read, the warnings, number of sweeps |
+| `aerotess.log`, `aerotess_console.log` | the messages of the calculation. You seldom need them |
 | `ResultOnError.m` | only when the design does not converge. **Its numbers have no meaning** |
 
 What each quantity means, and its unit, is in the [parameter browser](parameters.md).
@@ -25,7 +25,7 @@ In Python:
 from pathlib import Path
 
 results = {}
-for line in Path("first/VAMPzero.m").read_text(encoding="latin-1").splitlines():
+for line in Path("first/aerotess.m").read_text(encoding="latin-1").splitlines():
     name, equals, value = line.strip().rstrip(";").partition("=")
     if equals:
         results[name] = value
@@ -50,6 +50,8 @@ It shows how much payload the finished aircraft can carry over which distance. F
 
 "Full payload" is the payload of your input, not a structural limit. Point A is not exactly your design range, because the program computes these points in a second step, with the masses
 frozen.
+
+If only this second step fails, you still get the design: the run ends with status 0 and a warning, and without `PRpoints.csv`. `run_summary.json` says what failed.
 
 ## How a run ends
 

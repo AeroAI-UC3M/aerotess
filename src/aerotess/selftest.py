@@ -6,10 +6,10 @@ are compared with packaged references (selftest_data/references.json and referen
 tests/fixtures by tools/release/make_selftest_data.py; no new references):
 
   tier 1, the reference build (macOS arm64 with numpy 2.5.4; aerotess.verify.reference_build): exit code, checked
-      sweeps per calcAuto run, the set of output files and the SHA-256 of VAMPzero.m or ResultOnError.m, statuses.csv,
+      sweeps per calcAuto run, the set of output files and the SHA-256 of aerotess.m or ResultOnError.m, statuses.csv,
       PRpoints.csv and toolOutput_cpacs3.xml;
   tier 2, any other build: exit code, checked sweeps per calcAuto run, the set of output files and the statuses.csv
-      text, exact; VAMPzero.m/ResultOnError.m and PRpoints.csv under platform_v2 with aerotess.verify (input-fixed and
+      text, exact; aerotess.m/ResultOnError.m and PRpoints.csv under platform_v2 with aerotess.verify (input-fixed and
       discrete keys exact); toolOutput_cpacs3.xml element by element against the packaged reference: same element
       paths, attributes and non-numeric texts, numeric texts within platform_v2.
 Which tier decides (DEC-0049, AT-0018): `--tier auto` (the default) starts with tier 1 on the reference build and tier 2
@@ -26,7 +26,7 @@ the console line gives no deviation figure.
 In both tiers the CPACS 3.5.1 output must pass the IDREF/uID integrity check and the value oracle against the run's own
 CPACS 2 intermediate (re-checked here, independently of the run). XSD validation is not part of the self-test: the
 CPACS 3.5.1 schema is not distributed. Before the cases run, the installation is checked: numpy and lxml importable,
-the frozen-source digest of the installed VAMPzero package, and the SHA-256 of every packaged reference text.
+the frozen-source digest of the installed package aerotess.core, and the SHA-256 of every packaged reference text.
 
 Exit status: 0 every case passed and the installation check passed; 1 otherwise (a case failed or was skipped);
 2 usage error. Ctrl-C (AT-0023, DEC-0071 (2)): the running cases are stopped, no further case starts, the temporary work
@@ -47,12 +47,12 @@ import threading
 import time
 import zipfile
 
-from . import EDITION, SOURCE_DIGEST, VAMPZERO_VERSION, __version__, verify
+from . import EDITION, SOURCE_DIGEST, __version__, verify
 
 DATA_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "selftest_data")
 REFERENCES = "references.json"
 TEXTS = "references.zip"
-OUTPUTS = ("VAMPzero.m", "ResultOnError.m", "statuses.csv", "PRpoints.csv", "toolOutput_cpacs3.xml")
+OUTPUTS = ("aerotess.m", "ResultOnError.m", "statuses.csv", "PRpoints.csv", "toolOutput_cpacs3.xml")
 CPACS3, CPACS2 = "toolOutput_cpacs3.xml", "toolOutput_cpacs2_intermediate.xml"
 ALIASES = {"A": "CASE_UC3MX_2018"}
 CASE_TIMEOUT = 1200                                  # seconds per case (a case takes about 10 s on the reference Mac)
@@ -127,7 +127,7 @@ def short_name(case):
 
 # -- environment and installation checks ------------------------------------------------------------------------------
 def environment():
-    info = {"aerotess": __version__, "edition": EDITION, "vampzero": VAMPZERO_VERSION, "source_digest": SOURCE_DIGEST,
+    info = {"aerotess": __version__, "edition": EDITION, "source_digest": SOURCE_DIGEST,
             "python": platform.python_version(), "implementation": platform.python_implementation(),
             "executable": sys.executable, "platform": platform.platform(), "system": platform.system(),
             "machine": platform.machine(), "package": os.path.dirname(os.path.abspath(__file__))}
@@ -149,15 +149,15 @@ def environment():
 
 
 def source_digest():
-    """Digest of the installed VAMPzero package by the freezing rule (aerotess/__init__.py): SHA-256 of the lines
-    "<sha256 of the file>  VAMPzero/<path>\\n" of its .py files, sorted by path. The package is located, not
-    imported (its import sets up VAMPzero's logging). Returns (digest, number of files) or (None, reason)."""
+    """Digest of the installed package aerotess.core by the freezing rule (aerotess/__init__.py): SHA-256 of the lines
+    "<sha256 of the file>  aerotess/core/<path>\\n" of its .py files, sorted by path. The package is located, not
+    imported (its import sets up the core's logging). Returns (digest, number of files) or (None, reason)."""
     import importlib.util
-    spec = importlib.util.find_spec("VAMPzero")
+    spec = importlib.util.find_spec("aerotess.core")
     if spec is None or not spec.submodule_search_locations:
-        return None, "package VAMPzero not found"
+        return None, "package aerotess.core not found"
     pkg = list(spec.submodule_search_locations)[0]
-    base = os.path.dirname(pkg)
+    base = os.path.dirname(os.path.dirname(pkg))
     rows = []
     for d, dns, fns in os.walk(pkg):
         dns[:] = [x for x in dns if x != "__pycache__"]
@@ -598,8 +598,7 @@ def _main(cases, tier, keep, quiet, jobs, data_dir, made, progress):
         progress["work"] = work
     env = environment()
     t, why = choose_tier(tier, env.get("numpy"))
-    say("aerotess selftest: AeroTESS %s, edition %s (VAMPzero %s)" % (__version__, EDITION, VAMPZERO_VERSION),
-        always=True)
+    say("aerotess selftest: AeroTESS %s, edition %s" % (__version__, EDITION), always=True)
     say("  Python %s (%s) on %s; numpy %s; lxml %s%s" % (
         env["python"], env["implementation"], env["platform"], env.get("numpy") or "NOT IMPORTABLE",
         env.get("lxml") or "NOT IMPORTABLE", " (libxml2 %s)" % env["libxml2"] if env.get("libxml2") else ""),
@@ -617,7 +616,7 @@ def _main(cases, tier, keep, quiet, jobs, data_dir, made, progress):
     install_ok = all(v["ok"] for v in install.values())
     msgs = []
     if not install["frozen_source"]["ok"]:
-        msgs.append("frozen source digest %s != %s (the installed VAMPzero files are not the frozen source)" % (
+        msgs.append("frozen source digest %s != %s (the installed files of aerotess.core are not the frozen source)" % (
             digest, SOURCE_DIGEST))
     msgs += problems
     for mod in ("numpy", "lxml"):

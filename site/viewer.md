@@ -3,19 +3,19 @@
 A picture shows a mistake that a list of numbers hides: a wing in the wrong place, tails that are too large, a fuselage that is too short. There are two free ways to look at a
 result.
 
-| | light viewer | TiGLCreator |
+| | `aerotess view` | TiGLCreator |
 |---|---|---|
-| what it is | one small Python file | a full program for CPACS files |
-| you install | nothing: it runs with your Python | a large package |
+| what it is | a command of AeroTESS | a full program for CPACS files |
+| you install | nothing more | a large package |
 | good for | a quick look, dimensions, a drawing to print | measuring, cutting and exporting the shape |
 | engines | drawn as simple bodies | not drawn |
 
-## The light viewer
+## `aerotess view`
 
-Save {download}`aerotess_view.py <_static/downloads/aerotess_view.py>` in the folder where your results are. Then give it the folder of a run:
+Give the command the folder of a run:
 
 ```sh
-python aerotess_view.py first
+aerotess view first
 ```
 
 It writes **one HTML file**, `aerotess_view.html`, in the current folder and opens it in your browser. The file needs no internet connection, so you can keep it with your
@@ -28,7 +28,7 @@ report or send it to somebody. **The next call replaces it**, unless you choose 
 | `--no-open` | do not open the browser |
 
 :::{aircraft} first
-:title: The viewer with the aircraft of the tutorial.
+:title: The page for the aircraft of the tutorial.
 :::
 
 - **Turn** the aircraft with the mouse or one finger. **Zoom** with two fingers or the buttons + and −; the mouse wheel works after a click on the picture. Move it with the right button.
@@ -37,12 +37,12 @@ report or send it to somebody. **The next call replaces it**, unless you choose 
 
 What you see is a check, not a construction drawing:
 
-- The outer shape comes from the CPACS file. The viewer joins the sections with straight lines.
+- The outer shape comes from the CPACS file. The page joins the sections with straight lines.
 - **The engine shape is schematic.** The program computes where the front of the engine is, its length and its diameter, and nothing else about its shape.
 - **The landing gear is not shown**, because the file does not contain it.
-- A design that did not converge has no aircraft to show. The viewer says so and stops.
+- A design that did not converge has no aircraft to show. The command says so and stops.
 
-The viewer needs the file `toolOutput_cpacs3.xml`, which every run writes unless you use `--no-cpacs3`.
+The command needs the file `toolOutput_cpacs3.xml`, which every run writes unless you use `--no-cpacs3`. It also reads the results of version 0.1.
 
 ## TiGLCreator
 

@@ -15,6 +15,8 @@ sys.dont_write_bytecode = True
 
 import argparse
 import concurrent.futures
+import datetime
+import importlib
 import importlib.metadata
 import importlib.util
 import json
@@ -25,25 +27,22 @@ import subprocess
 import tempfile
 from pathlib import Path
 
-VERSION = "0.1.2"
-EPOCH = "1798502400"                                     # 2026-12-29, the date stamped where a tool wants one
+VERSION = "0.2.0"
 HERE = Path(__file__).resolve().parent
 SECONDS = re.compile(r"\(\d+(?:\.\d+)? s\)")             # the duration of a run differs every time
 
 
 def layout():
-    """(site sources, viewer script, folder of the examples, folder of the logos): in the public repository this script lies in site/."""
+    """(site sources, folder of the examples, folder of the logos): in the public repository this script lies in site/."""
     if (HERE / "conf.py").is_file():
-        return HERE, HERE.parent / "viewer/aerotess_view.py", HERE.parent / "examples", HERE.parent / "assets/logo"
+        return HERE, HERE.parent / "examples", HERE.parent / "assets/logo"
     root = HERE.parent.parent
-    return root / "public/site", root / "public/viewer/aerotess_view.py", root / "public/examples", root / "docs/assets/logo"
+    return root / "public/site", root / "public/examples", root / "docs/assets/logo"
 
 
-def load(path, name):
-    spec = importlib.util.spec_from_file_location(name, path)
-    module = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(module)
-    return module
+def release_date():
+    """The day of the publication, from release.json beside the pages: the only place that holds it."""
+    return datetime.date.fromisoformat(json.loads((layout()[0] / "release.json").read_text(encoding="utf-8"))["date"])
 
 
 def package_folder():
@@ -89,7 +88,8 @@ def inputs(examples, package):
 
 
 def command(args, cwd, expect=(0,)):
-    env = dict(os.environ, PYTHONHASHSEED="0", PYTHONDONTWRITEBYTECODE="1", SOURCE_DATE_EPOCH=EPOCH, MPLCONFIGDIR=str(cwd / ".mpl"))
+    epoch = datetime.datetime.combine(release_date(), datetime.time(), datetime.timezone.utc)        # the date stamped where a tool wants one
+    env = dict(os.environ, PYTHONHASHSEED="0", PYTHONDONTWRITEBYTECODE="1", SOURCE_DATE_EPOCH="%d" % epoch.timestamp(), MPLCONFIGDIR=str(cwd / ".mpl"))
     env.pop("PYTHONPATH", None)
     p = subprocess.run([sys.executable] + args, cwd=cwd, env=env, capture_output=True, text=True, encoding="utf-8")
     if p.returncode not in expect:
@@ -99,7 +99,7 @@ def command(args, cwd, expect=(0,)):
 
 def results(folder):
     out = {}
-    for line in (folder / "VAMPzero.m").read_text(encoding="latin-1").splitlines():
+    for line in (folder / "aerotess.m").read_text(encoding="latin-1").splitlines():
         name, equals, value = line.strip().rstrip(";").partition("=")
         if equals:
             out[name] = value
@@ -114,7 +114,8 @@ def do_runs(work, texts):
             (work / source).write_text(texts[run], encoding="utf-8")
         p = command(["-m", "aerotess", "run", source, "--out", run], work, expect=(0, 3))
         converged = p.returncode == 0
-        return run, {"exit": p.returncode, "console": SECONDS.sub("(… s)", p.stdout + p.stderr).strip(),
+        # the warnings (error stream) come before the last two lines
+        return run, {"exit": p.returncode, "console": SECONDS.sub("(… s)", p.stderr + p.stdout).strip(),
                      "results": results(work / run) if converged else {}}
     with concurrent.futures.ThreadPoolExecutor(max(2, min(8, (os.cpu_count() or 2) - 2))) as pool:
         return dict(pool.map(one, texts))
@@ -154,7 +155,7 @@ def main(argv=None):
     a = ap.parse_args(argv)
     if a.out.exists():
         raise SystemExit("%s exists" % a.out)
-    site, viewer, examples, logos = layout()
+    site, examples, logos = layout()
     package = package_folder()
     with tempfile.TemporaryDirectory(prefix="aerotess_site_") as tmp:
         tmp = Path(os.path.realpath(tmp))
@@ -183,16 +184,13 @@ def main(argv=None):
         console["range_study"] = printed.stdout.rstrip()
         console["check_masses"] = command(["check_masses.py", "first"], work).stdout.rstrip()
         summary = json.loads((work / "misspelled/run_summary.json").read_text(encoding="utf-8"))
-        entry = [x for x in summary["toolspecific_inputs"] if any("failed" in action for action in x["actions"])]
-        if len(entry) != 1:
-            raise SystemExit("the misspelled input has %d failed values" % len(entry))
-        console["misspelled_entry"] = json.dumps(entry[0], indent=1)
+        if len(summary["warnings"]) != 1 or "wing.aspectratio" not in console["misspelled"].splitlines()[0]:
+            raise SystemExit("the misspelled input has the warnings %s" % summary["warnings"])
         console["payload_range"] = (work / "first/PRpoints.csv").read_text(encoding="utf-8").rstrip()
         study = (work / "range_study.csv").read_text(encoding="utf-8")
         after_step = results(work / "range_study/5600")
         shutil.copy(work / "range_study.png", src / "_static/range_study.png")
         shutil.copy(examples / "first_aircraft.xml", downloads)
-        shutil.copy(viewer, downloads)
         for logo, name in (("AeroTESS_principal.svg", "logo-light.svg"), ("AeroTESS_principal_fondo_oscuro.svg", "logo-dark.svg"),
                            ("AeroTESS_icono.svg", "favicon.svg")):
             shutil.copy(logos / logo, src / "_static" / name)
@@ -200,7 +198,7 @@ def main(argv=None):
             shutil.copy(work / (run + ".xml"), downloads / name)
 
         # 2. the viewer pages and the parameter browser
-        view = load(viewer, "aerotess_view")
+        view = importlib.import_module("aerotess.view")
         names = json.loads((src / "_ext/viewer_pages.json").read_text(encoding="utf-8"))
         for run, page in names.items():
             html = view.build_page(work / run, title=page["title"], note=page["note"])
@@ -209,7 +207,8 @@ def main(argv=None):
             shutil.copy(src / "_ext" / name, src / "_static" / name)
 
         # 3. the values for the pages
-        data = {"version": VERSION, "runs": {k: r["results"] for k, r in runs.items()}, "calc": derived(runs, study, after_step),
+        day = release_date()
+        data = {"version": VERSION, "date": "%d %s" % (day.day, day.strftime("%B %Y")), "runs": {k: r["results"] for k, r in runs.items()}, "calc": derived(runs, study, after_step),
                 "console": console, "study": study}
         (generated / "values.json").write_text(json.dumps(data, indent=1, sort_keys=True), encoding="utf-8")
 

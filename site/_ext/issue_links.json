@@ -1,4 +1,11 @@
 {
+ "aircraft.DOC": [
+  {
+   "anchor": "err-cost-reserves",
+   "relation": "affected",
+   "label": "The fuel cost counts the reserves too"
+  }
+ ],
  "aircraft.altCR": [
   {
    "anchor": "care-mach-altitude",
@@ -30,6 +37,20 @@
    "label": "The drag of the extended landing gear uses the gear mass"
   }
  ],
+ "aircraft.cLROLL": [
+  {
+   "anchor": "err-roll-lift",
+   "relation": "error",
+   "label": "The Oswald factor is that of the wing alone"
+  }
+ ],
+ "aircraft.cLTO": [
+  {
+   "anchor": "err-takeoff-lift",
+   "relation": "affected",
+   "label": "The flaps give too little lift at take-off"
+  }
+ ],
  "aircraft.costCap": [
   {
    "anchor": "err-engine-capital",
@@ -37,11 +58,23 @@
    "label": "The engine mass is counted twice in the capital cost"
   }
  ],
+ "aircraft.costEmissionTrade": [
+  {
+   "anchor": "err-cost-reserves",
+   "relation": "error",
+   "label": "The reserves are counted too"
+  }
+ ],
  "aircraft.costFuel": [
   {
    "anchor": "err-fuel-price",
    "relation": "affected",
    "label": "The fuel price per kilogram is converted wrongly"
+  },
+  {
+   "anchor": "err-cost-reserves",
+   "relation": "error",
+   "label": "The reserves are counted too"
   }
  ],
  "aircraft.desRange": [
@@ -55,14 +88,14 @@
   {
    "anchor": "err-climb-speed",
    "relation": "error",
-   "label": "The true airspeed in climb and descent is too low"
+   "label": "The true airspeed is too low here too, but it cancels: the distance is right"
   }
  ],
  "aircraft.distDESCENT": [
   {
    "anchor": "err-climb-speed",
    "relation": "error",
-   "label": "The true airspeed in climb and descent is too low"
+   "label": "The true airspeed is too low here too, but it cancels: the distance is right"
   }
  ],
  "aircraft.loDCR": [
@@ -89,6 +122,11 @@
    "anchor": "care-too-many-inputs",
    "relation": "care",
    "label": "The program does not check that too many inputs agree"
+  },
+  {
+   "anchor": "err-engine-flow",
+   "relation": "affected",
+   "label": "The fuel consumption in cruise is about 20 % too high"
   }
  ],
  "aircraft.machCR": [
@@ -136,6 +174,11 @@
    "anchor": "err-landing-mass",
    "relation": "affected",
    "label": "The landing mass is too low"
+  },
+  {
+   "anchor": "err-stall-margins",
+   "relation": "error",
+   "label": "Old margins over the stall speed"
   }
  ],
  "aircraft.sTOFL": [
@@ -148,6 +191,11 @@
    "anchor": "care-field-length",
    "relation": "care",
    "label": "A short take-off field length can give a very high thrust"
+  },
+  {
+   "anchor": "err-v1-search",
+   "relation": "error",
+   "label": "The computed length is not balanced and far too long"
   }
  ],
  "aircraft.sTOFLISA": [
@@ -155,6 +203,11 @@
    "anchor": "err-takeoff-run",
    "relation": "error",
    "label": "The aerodynamic forces in the take-off run are ten times too small"
+  },
+  {
+   "anchor": "err-v1-search",
+   "relation": "error",
+   "label": "The computed length is not balanced and far too long"
   }
  ],
  "aircraft.timeCLIMB": [
@@ -178,11 +231,30 @@
    "label": "The true airspeed in climb and descent is too low"
   }
  ],
+ "aircraft.twFAR25121b": [
+  {
+   "anchor": "err-stall-margins",
+   "relation": "error",
+   "label": "Old margins over the stall speed"
+  }
+ ],
  "aircraft.twTO": [
   {
    "anchor": "check-rounding",
    "relation": "care",
    "label": "The thrust-to-weight ratio is rounded to three decimals"
+  },
+  {
+   "anchor": "err-takeoff-lift",
+   "relation": "affected",
+   "label": "The flaps give too little lift at take-off"
+  }
+ ],
+ "aircraft.twTOP25": [
+  {
+   "anchor": "err-takeoff-density",
+   "relation": "error",
+   "label": "The pressure of the air is used instead of its density"
   }
  ],
  "aircraft.wsL": [
@@ -190,6 +262,11 @@
    "anchor": "err-landing-mass",
    "relation": "affected",
    "label": "The landing mass is too low"
+  },
+  {
+   "anchor": "err-stall-margins",
+   "relation": "error",
+   "label": "Old margins over the stall speed"
   }
  ],
  "atmosphere.deltaT": [
@@ -213,6 +290,20 @@
    "label": "Always give the bypass ratio"
   }
  ],
+ "engine.etaProp": [
+  {
+   "anchor": "err-engine-flow",
+   "relation": "affected",
+   "label": "The fuel consumption in cruise is about 20 % too high"
+  }
+ ],
+ "engine.mDotEngine": [
+  {
+   "anchor": "err-engine-flow",
+   "relation": "error",
+   "label": "The air flow comes from a formula for take-off, used with the thrust in cruise"
+  }
+ ],
  "engine.mEngine": [
   {
    "anchor": "err-hot-day",
@@ -220,11 +311,23 @@
    "label": "The engine is sized for a hot day, with a thrust loss that modern engines do not have"
   }
  ],
+ "engine.sfcCR": [
+  {
+   "anchor": "err-engine-flow",
+   "relation": "affected",
+   "label": "The fuel consumption in cruise is about 20 % too high"
+  }
+ ],
  "engine.thrustTO": [
   {
    "anchor": "care-field-length",
    "relation": "affected",
    "label": "A short take-off field length can give a very high thrust"
+  },
+  {
+   "anchor": "err-takeoff-lift",
+   "relation": "affected",
+   "label": "The flaps give too little lift at take-off"
   }
  ],
  "engine.thrustTOISA": [
@@ -248,6 +351,13 @@
    "label": "The flap drag is divided by the flap area"
   }
  ],
+ "flap.dCLmaxTO": [
+  {
+   "anchor": "err-takeoff-lift",
+   "relation": "error",
+   "label": "0.6 for every aircraft, where published data give about 0.77"
+  }
+ ],
  "fuel.mFM": [
   {
    "anchor": "err-oswald",
@@ -258,6 +368,11 @@
    "anchor": "care-too-many-inputs",
    "relation": "care",
    "label": "The program does not check that too many inputs agree"
+  },
+  {
+   "anchor": "err-engine-flow",
+   "relation": "affected",
+   "label": "The fuel consumption in cruise is about 20 % too high"
   }
  ],
  "fuel.mFuelCLIMB": [
@@ -272,6 +387,13 @@
    "anchor": "err-climb-speed",
    "relation": "error",
    "label": "The true airspeed in climb and descent is too low"
+  }
+ ],
+ "fuel.mFuelCR": [
+  {
+   "anchor": "err-engine-flow",
+   "relation": "affected",
+   "label": "The fuel consumption in cruise is about 20 % too high"
   }
  ],
  "fuel.mFuelDESCENT": [
@@ -342,11 +464,30 @@
    "label": "With a T-tail, give the mass as a fixed value"
   }
  ],
+ "htp.posCoG": [
+  {
+   "anchor": "err-tail-position",
+   "relation": "error",
+   "label": "Small errors in the position of the tails"
+  }
+ ],
  "htp.refArea": [
   {
    "anchor": "err-mac-position",
    "relation": "affected",
    "label": "The mean aerodynamic chord is placed at half its lateral position"
+  },
+  {
+   "anchor": "care-tail-area",
+   "relation": "care",
+   "label": "Give the aspect ratio of the tail together with its area"
+  }
+ ],
+ "htp.xMAC": [
+  {
+   "anchor": "err-tail-position",
+   "relation": "error",
+   "label": "Small errors in the position of the tails"
   }
  ],
  "htp.yMAC": [
@@ -424,11 +565,23 @@
    "label": "The sweep of the front edge is too large"
   }
  ],
+ "vtp.posCoG": [
+  {
+   "anchor": "err-tail-position",
+   "relation": "error",
+   "label": "Small errors in the position of the tails"
+  }
+ ],
  "vtp.refArea": [
   {
    "anchor": "err-mac-position",
    "relation": "affected",
    "label": "The mean aerodynamic chord is placed at half its lateral position"
+  },
+  {
+   "anchor": "care-tail-area",
+   "relation": "care",
+   "label": "Give the aspect ratio of the tail together with its area"
   }
  ],
  "vtp.yMAC": [
@@ -457,6 +610,18 @@
    "anchor": "care-too-many-inputs",
    "relation": "care",
    "label": "The program does not check that too many inputs agree"
+  }
+ ],
+ "wing.twist": [
+  {
+   "anchor": "care-twist",
+   "relation": "care",
+   "label": "The angle of the tip to the fuselage; with a strut the meaning changes"
+  },
+  {
+   "anchor": "err-strut-twist",
+   "relation": "affected",
+   "label": "With a strut, the CPACS file has a wrong angle at the strut"
   }
  ],
  "wing.xRoot": [

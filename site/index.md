@@ -32,8 +32,8 @@ The second command checks the installation with two stored designs, called `A` a
 :class: warning
 
 - **The models contain known errors.** They are those of an older program, kept as they were. [Limitations](limitations.md) lists them.
-- **AeroTESS is not validated against real aircraft.** Of 25 airliners that were computed as a test, only 9 converged. Their empty mass
-  came out 5 % too high on average, between 1 % and 10 %.
+- **AeroTESS is not validated against real aircraft.** Of 23 airliners that were computed as a test, only 9 converged. Their empty mass
+  came out 7 % too high on average, between 3 % too low and 14 % too high.
 - **The engine thrust is the weakest result.** Give the real thrust if you know it.
 - Use the program to learn the method and to compare alternatives. Do not use it for real design decisions.
 :::
@@ -76,6 +76,11 @@ examples
 
 how-it-works
 model-masses
+model-aerodynamics
+model-propulsion
+model-performance
+model-stability
+model-costs
 limitations
 ```
 

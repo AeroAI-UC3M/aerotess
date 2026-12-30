@@ -2,7 +2,10 @@
 
 This page describes how AeroTESS @{version} calculates the masses of an aircraft. **The equations are written as the program evaluates them, errors included.** All known errors on this page are listed [at the end](#known-errors-on-this-page), and those of the whole program in [Limitations](limitations.md).
 
-The equations were compared with the results of the program: written as below, they give its numbers. Pages for aerodynamics, propulsion and the other parts will follow.
+The equations were compared with the results of the program: written as below, they give its numbers. To repeat this with your own result, save {download}`check_model_masses.py <_static/downloads/check_model_masses.py>` in your folder and type `python check_model_masses.py results/aerotess.m`. It names every
+quantity that differs, also one that you fixed in the input.
+
+The pages on [aerodynamics](model-aerodynamics.md), [propulsion](model-propulsion.md), [performance](model-performance.md), [tails and balance](model-stability.md) and [costs](model-costs.md) have the same form.
 
 ## How to read this page
 
@@ -210,7 +213,7 @@ mTOM is `aircraft.mTOM` in kg. In the program, kw is 1.08 for a low wing and 1.0
 
 **Valid for** civil transport aircraft with retractable gear, main gear on the wing and nose gear on the fuselage.
 
-**Source.** The program cites Torenbeek (1982), p. 282, Eq. 8-17 and Table 8-6. This page was not available. Checked in a second source: Roskam, Part V, pp. 81-82, Eq. 5.42 and Table 5.1, which reprints the method in pounds. Converted to kilograms, all constants agree.
+**Source.** Torenbeek (1982), p. 282, Eq. 8-17 (with the wing factor), and p. 283, Table 8-6. Checked. All constants agree with the values for kilograms. The program names p. 282 for both.
 
 **Known errors**
 
@@ -292,7 +295,7 @@ three classes:       oIM = 35.782 * paxSeats^1.1141
 
 - The source separates the two equations by **range**: the first for short and medium range, the second for long range. The program separates them by the number of classes. A long-range aircraft with two classes therefore gets the lighter equation.
 - Use the number of seats of the typical layout, not the certified maximum.
-- With four or more classes the program calculates nothing and writes a warning.
+- With four or more classes the program calculates nothing: the value is 0 kg, and the total mass is too low. Only `aerotess.log` has a line on this.
 
 (fuel)=
 ## Fuel
@@ -304,7 +307,7 @@ range given:          mFM = mFuelTO + mFuelCLIMB + mFuelCR + mFuelDESCENT + mFue
 take-off mass given:  mFM = mTOM - oEM - mPayload
 ```
 
-If both are given, the second equation applies and the range is not enforced. If neither is given, the program warns that the calculation will probably not converge.
+If both are given, the second equation applies and the range is not enforced. If neither is given, the result has no meaning, even if the program converges. Only `aerotess.log` has a line on this.
 
 **Method.** The program does not use the Breguet equation for the mission. In each segment it finds the thrust from the balance of forces and multiplies it by time and specific fuel consumption. The method was adapted from a performance tool of DLR (2011), which is not public; not checked. The program also cites the Airbus brochure *Getting to Grips with Aircraft Performance* (2002), pp. 129, 149, 159 and 174. Its table of contents confirms the chapters on cruise, climb, descent and fuel planning; the equations on the pages were not checked.
 
@@ -436,7 +439,7 @@ mFuelMAX = 775 * (2/3) * (b/2) * 0.32 * cr^2 * tcr
 
 **Source.** W. Heinze, *Entwerfen von Verkehrsflugzeugen II*, TU Braunschweig (2005), p. 169. Not checked. The form agrees with Torenbeek (1982), p. 449, Eq. B-12, checked. Written in his way for a simple tapered wing, the program has the constant 0.43 and Torenbeek 0.54, so the program gives 21 % less volume. Torenbeek calls his own accuracy "not very high".
 
-**Note.** The program does not check that the mission fuel fits into the tanks. Compare `fuel.mFM` with `fuel.mFuelMAX` yourself.
+**Note.** The tank volume does not limit the design. If the mission fuel `fuel.mFM` is larger than `fuel.mFuelMAX`, the program converges all the same and prints a warning.
 
 ## Known errors on this page
 

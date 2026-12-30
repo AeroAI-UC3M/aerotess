@@ -37,17 +37,16 @@ The input file is in this repository: [examples/first_aircraft.xml](examples/fir
 browser:
 
 ```sh
-python viewer/aerotess_view.py first
+aerotess view first
 ```
 
 ## What is in this repository
 
 | folder | content |
 |---|---|
-| `src/` | the source of version 0.1.2, the same files as in the package on PyPI |
+| `src/` | the source of version 0.2.0, the same files as in the package on PyPI |
 | `examples/` | a first input, and the example case with its CPACS file |
 | `assets/logo/` | the logos and the icon |
-| `viewer/` | the light viewer: one Python file that needs nothing else |
 | `site/` | the sources of the documentation and the script that builds it |
 
 The test suite is not in the repository yet. `aerotess selftest` checks an installation.
@@ -63,5 +62,5 @@ Rodrigo Castellanos, Universidad Carlos III de Madrid.
 ## Acknowledgements
 
 The calculation core of AeroTESS is built on VAMPzero 0.8.1b0, developed at the German Aerospace Center (DLR) and licensed under the
-Apache License 2.0. Its copyright notices are kept in the source files, and `src/VAMPzero/MODIFICATIONS.md` lists the changes. DLR
+Apache License 2.0. Its copyright notices are kept in the source files, and `src/aerotess/core/MODIFICATIONS.md` lists the changes. DLR
 took no part in the development of AeroTESS and does not support it.

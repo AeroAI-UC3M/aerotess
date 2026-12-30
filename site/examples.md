@@ -62,7 +62,7 @@ Save an input: {download}`case_a.xml <_static/downloads/case_a.xml>`, {download}
 
 ```sh
 aerotess run high_wing_strut.xml --out strut
-python aerotess_view.py strut --out strut.html
+aerotess view strut --out strut.html
 ```
 
 They are ordinary inputs: change them and see what happens. The installed package contains the same three designs. The command `aerotess selftest` calls them `A`, `DC07` and

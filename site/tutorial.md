@@ -53,7 +53,7 @@ After a few seconds you see:
 
 ## 3. Read the main results
 
-Open `first/VAMPzero.m` with a text editor. Each line holds one result, `component.name=value;`. There are several hundred. Look for these:
+Open `first/aerotess.m` with a text editor. Each line holds one result, `component.name=value;`. There are several hundred. Look for these:
 
 | name | value | meaning |
 |---|---:|---|
@@ -95,22 +95,22 @@ python check_masses.py first
 @{console:check_masses}
 ```
 
-The last line compares the fuel that the mission needs with the fuel that fits in the wing. **AeroTESS does not stop when the fuel does not fit**: a value above 1 is
-your warning. Here the tanks are @{calc:first.tank_use|0} % full.
+The last line compares the fuel that the mission needs with the fuel that fits in the wing. **AeroTESS does not stop when the fuel does not fit**, it prints a warning: then
+this value is above 1. Here the tanks are @{calc:first.tank_use|0} % full.
 
 ## 5. Look at the aircraft
 
-Save the viewer, {download}`aerotess_view.py <_static/downloads/aerotess_view.py>`, in your folder and type:
+Type:
 
 ```sh
-python aerotess_view.py first
+aerotess view first
 ```
 
 It writes the page `aerotess_view.html` in your folder and opens it in your browser. You can turn the aircraft, hide parts and print a three-view
-drawing. The next call replaces this page. To keep both, give a name: `python aerotess_view.py second --out second.html`.
+drawing. The next call replaces this page. To keep both, give a name: `aerotess view second --out second.html`.
 
 :::{aircraft} first
-:title: The page that the viewer writes for this aircraft.
+:title: The page that the command writes for this aircraft.
 :::
 
 The engines are drawn as simple bodies, because the program computes only their position, length and diameter. More in
@@ -179,7 +179,7 @@ The masses grow with the range, and faster and faster: the aircraft must also ca
 Real aircraft do not change in steps. If you compare two designs on different sides of a limit, you compare two rules. The next limits are at
 8 325 and 13 875 km. The class is in the results as `aircraft.rangeType`.
 
-**Does the fuel fit?** The wing of this aircraft holds @{first:fuel.mFuelMAX|0} kg of fuel (`fuel.mFuelMAX`). Open `range_study.csv` and look for the first range that needs
+**Does the fuel fit?** The wing of this aircraft holds @{first:fuel.mFuelMAX|0} kg of fuel (`fuel.mFuelMAX`). For the longest ranges, the script also showed the warning that the fuel does not fit. Open `range_study.csv` and look for the first range that needs
 more: it is @{calc:study.first_over_tank|0} km. From this range on, the designs converged, but they cannot be built like this. They need a larger wing.
 
 ## 8. When a design does not converge
@@ -194,17 +194,17 @@ aerotess run too_small.xml --out too_small
 @{console:too_small}
 ```
 
-The masses grew from sweep to sweep until they had no meaning. The folder has no `VAMPzero.m`, but a file `ResultOnError.m`: **do not use its numbers**.
+The masses grew from sweep to sweep until they had no meaning. The folder has no `aerotess.m`, but a file `ResultOnError.m`: **do not use its numbers**.
 
 Here is what happened. The wing is too small for this aircraft. Each square metre must carry a lot of lift, which means much drag, much thrust and much fuel. More fuel and
 heavier engines make the aircraft heavier, and a heavier aircraft needs even more thrust and fuel. The circle never closes.
 
 What to do, in this order:
 
-1. **Look for a mistake in the input.** A misspelled name or a decimal comma is ignored without a message. [Input](input.md) shows how to find it.
+1. **Look for a mistake in the input.** The program prints a warning for a misspelled name or a decimal comma, and goes on without your value. See [Input](input.md#a-value-that-the-program-does-not-use).
 2. **Give the design a chance.** Use a larger wing, a shorter range or a longer take-off field.
 3. **Give the real engine thrust** if you know it ([how](limitations.md#comparison-with-real-aircraft)).
-4. **Accept it.** In a test with the data of 25 real airliners, 16 did not converge. That is a [limit of the model](limitations.md#comparison-with-real-aircraft), not your error.
+4. **Accept it.** In a test with the data of 23 real airliners, 14 did not converge. That is a [limit of the model](limitations.md#comparison-with-real-aircraft), not your error.
 
 Try the second one. Copy `too_small.xml` to `larger_wing.xml` and set the wing area (`refArea`) to 220:
 
@@ -213,8 +213,12 @@ aerotess run larger_wing.xml --out larger_wing
 python check_masses.py larger_wing
 ```
 
+```text
+@{console:larger_wing}
+```
+
 It converges, with a take-off mass of @{larger_wing:aircraft.mTOM|0} kg and a thrust-to-weight ratio of @{calc:larger_wing.thrust_to_weight|3}. The fuel is
-@{calc:larger_wing.tank_use|0} % of what the tanks hold: so this wing is still too small for the fuel. A design that converges is not finished. The ratio is also high for a twin-engine
+@{calc:larger_wing.tank_use|0} % of what the tanks hold: so this wing is still too small for the fuel, as the warning says. A design that converges is not finished. The ratio is also high for a twin-engine
 airliner: compare it with a real one.
 
 ## 9. Compare with a real aircraft

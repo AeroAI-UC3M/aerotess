@@ -1,9 +1,9 @@
-"""CPACS 2 (VAMPzero export, edition F1DOE) -> CPACS 3.5.1 transformation (AT-0015, DEC-0040; AT-0016, DEC-0043).
+"""CPACS 2 (export of the core) -> CPACS 3.5.1 transformation (AT-0015, DEC-0040; AT-0016, DEC-0043).
 
-Input: the CPACS 2 intermediate written by VAMPzero's own export layer (export.cpacsExport, Vampzero.setUIDs,
-Vampzero.exportToolspecific). Output: a CPACS 3.5.1 tree. Every element of the output is either copied unchanged
+Input: the CPACS 2 intermediate written by the core's own export layer (export.cpacsExport, AeroTESS.setUIDs,
+AeroTESS.exportToolspecific). Output: a CPACS 3.5.1 tree. Every element of the output is either copied unchanged
 from the intermediate, moved or converted from it by a numbered rule below, or added by a rule from a value present in
-the intermediate or in the run (AeroTess version, edition, source digest). Nothing is invented: content that 3.5.1
+the intermediate or in the run (AeroTESS version, edition, source digest). Nothing is invented: content that 3.5.1
 requires but that has no source is not filled with made-up values; the enclosing optional element is dropped instead,
 and every drop, move, conversion, addition and uID repair is recorded (repairs list -> cpacs3_repairs.json). The one
 exception is an owner-decided, flagged convention (AT-0016 header, DEC-0043): C1 below (rule A2), stated in the file
@@ -12,19 +12,19 @@ itself, in cpacs3_repairs.json ("conventions") and in run_summary.json.
 Rules (ids are used in mapping.csv and cpacs3_repairs.json; evidence classes [VS] XSD/code, [INF] inference):
   H1  header: creator, timestamp move into versionInfos/versionInfo; header/cpacsVersion "2.0" (deprecated in 3.5.1)
       is dropped; the versionInfo gets cpacsVersion 3.5.1, @version = header/version, and a description naming
-      VAMPzero 0.8.1b0, AeroTess version, edition and frozen-source digest.
+      the AeroTESS version, edition and frozen-source digest.
   T1  toolspecific: dropped. 3.5.1 toolType requires name, version and at least one element of a strict xsd:any
       (namespace ##any); the schema declares no global element except <cpacs>, so no tool block can be valid, and
-      toolspecific is optional. liftingLine, tWDat and any vampZero block are listed with their values.
+      toolspecific is optional. liftingLine, tWDat and any aerotess block are listed with their values.
   S1  structure of componentSegments and control-surface devices: dropped. Skins, ribs and spar webs require a
-      material reference (materialUID, IDREF) and VAMPzero writes no material or stringer-structure definitions; no
+      material reference (materialUID, IDREF) and AeroTESS writes no material or stringer-structure definitions; no
       material data is invented.
   S2  wingFuelTanks, wingFuselageAttachments, wingWingAttachments: dropped (required references to the spars and
       ribs dropped by S1).
-  C1  spoilers: dropped. 3.5.1 requires a deflection path; VAMPzero writes none.
+  C1  spoilers: dropped. 3.5.1 requires a deflection path; AeroTESS writes none.
   C2  control-surface borders: etaLE/etaTE/xsiLE/xsiTE (number text in CPACS 2) become etaIsoLineType/xsiIsoLineType
       (<eta>|<xsi> with the same text, <referenceUID> = uID of the enclosing componentSegment). Evidence [VS]: the
-      VAMPzero export computes these coordinates on the componentSegment's spar positions and chord
+      AeroTESS export computes these coordinates on the componentSegment's spar positions and chord
       (Lib/CPACS/Export/Wing/ControlSurface/*); 3.5.1 docs: a componentSegment reference means componentSegment eta/xsi.
   C3  deflection path steps: relDeflection -> controlParameter (same text), steps sorted by ascending control
       parameter. Evidence [VS]: 3.5.1 controlParameter documentation (arbitrary floats, 0 = undeflected and within the
@@ -36,8 +36,8 @@ Rules (ids are used in mapping.csv and cpacs3_repairs.json; evidence classes [VS
       (refers to undefined actuators and materials) are dropped.
   C5  cruiseRollers and actuators of devices: dropped (required material definitions; undefined actuators).
   G1  landingGear (CPACS 2 noseGears/mainGears): dropped; 3.5.1 landingGears/landingGear requires a componentAssembly
-      or totalLength (with a transformation), which VAMPzero does not provide. AT-0016 (owner choice C2: write it only
-      if a VAMPzero parameter provides totalLength, static proof): no such parameter exists [VS]: the landingGear
+      or totalLength (with a transformation), which AeroTESS does not provide. AT-0016 (owner choice C2: write it only
+      if a parameter of the core provides totalLength, static proof): no such parameter exists [VS]: the landingGear
       component (AircraftTypes/Conventional/LandingGear/landingGear.py:45-55) holds mLandingGear, mNoseGear,
       dCDextendedLG, eta, xsi and the x/y/z positions of the main and nose gear; zLandingGear (Position/
       zLandingGear.py:23-55) is "the z-position of the landing gear", a position, not a gear length; totalLength
@@ -46,10 +46,10 @@ Rules (ids are used in mapping.csv and cpacs3_repairs.json; evidence classes [VS
   A1  analyses/aeroPerformanceMap: dropped; 3.5.1 aeroMap requires boundary conditions and coefficients (the CPACS 2
       map holds only condition vectors).
   A2  analyses/massBreakdown (AT-0016, owner choice C1 = (a); AT-0015: dropped). 3.5.1 designMasses requires mMRM
-      (maximum ramp mass), which VAMPzero does not compute. Convention C1: mMRM is added with <mass> = the text of
+      (maximum ramp mass), which AeroTESS does not compute. Convention C1: mMRM is added with <mass> = the text of
       designMasses/mTOM/mass (copied, checked by the value oracle) and <description> = MMRM_CONVENTION (zero taxi
       fuel); its uID is generated by U1. Every other mass element is copied unchanged. mOEM/mEM is dropped: 3.5.1
-      mManufacturerEmptyType requires massDescription (the manufacturer empty mass), which the VAMPzero export does
+      mManufacturerEmptyType requires massDescription (the manufacturer empty mass), which the AeroTESS export does
       not write (it writes only the mEM breakdown: structure, power units, systems, furnishing); no total is
       computed. An optional element lacking its required massDescription or mass is dropped; if designMasses/mTOM/mass
       or a required part (designMasses, payload, fuel, mOEM, each with massDescription/mass) is missing, the whole
@@ -59,7 +59,7 @@ Rules (ids are used in mapping.csv and cpacs3_repairs.json; evidence classes [VS
   W1  weightAndBalance coG: the CPACS 2 point with vector x/y/z becomes a 3.5.1 point list, one point per vector
       item (no value changed).
   E1  engines: the engine definition /cpacs/vehicles/engines/engine has uID "" and the model's engine position refers
-      to it as engineUID "engine" (written by Vampzero.setUIDs): with exactly one definition, its uID becomes "engine"
+      to it as engineUID "engine" (written by AeroTESS.setUIDs): with exactly one definition, its uID becomes "engine"
       (retarget with evidence). A required <name> without a source takes the element's own uID.
   E2  enginePylon: required <transformation> added in its minimal schema-valid form (empty element: no values).
   U1  uIDs: an empty uID on an element whose uID is optional in 3.5.1 is removed (OPTIONAL_UID_TAGS); an empty,
@@ -80,7 +80,7 @@ IDREF_NAMES_SIMPLE = ("mCargo", "mPax", "operatingAirline", "positionXUidEnd", "
 DEVICES = ("trailingEdgeDevice", "leadingEdgeDevice", "spoiler")
 BORDER_ISO = {"etaLE": "eta", "etaTE": "eta", "xsiLE": "xsi", "xsiTE": "xsi"}
 # AT-0016 convention C1 (owner choice, DEC-0043); the text is written into designMasses/mMRM/description
-MMRM_CONVENTION = ("AeroTess convention C1: maximum ramp mass not computed by VAMPzero; set equal to mTOM "
+MMRM_CONVENTION = ("AeroTESS convention C1: maximum ramp mass not computed by the program; set equal to mTOM "
                    "(zero taxi fuel)")
 MASS_REQUIRED = ("designMasses", "payload", "fuel", "mOEM")        # massBreakdownType (xsd:all, all required)
 MASS_OPTIONAL = ("payload/mPax", "payload/mCargo", "mOEM/mEM", "mOEM/mOperatorItems")   # each needs massDescription
@@ -155,8 +155,7 @@ def rule_header(c):
             c.record("H1", "move", c.origin[old], cpacs3_path=c.path(old), evidence="3.5.1 header/versionInfos "
                      "(header/cpacsVersion documentation names versionInfos) [VS]")
     _sub(vi, "cpacsVersion", CPACS_VERSION)
-    desc = ("CPACS %s transformation of the CPACS 2 export of VAMPzero %s; %s" % (
-        CPACS_VERSION, c.meta.get("vampzero", "0.8.1b0"), c.meta.get("producer", "AeroTess")))
+    desc = "CPACS %s output of %s" % (CPACS_VERSION, c.meta.get("producer", "AeroTESS"))
     _sub(vi, "description", desc)
     c.record("H1", "add", c.path(vi), values=[("cpacsVersion", CPACS_VERSION), ("description", desc),
                                               ("@version", vi.get("version"))],
@@ -177,7 +176,7 @@ def rule_toolspecific(c):
 def rule_structure(c):
     for st in c.root.xpath("//componentSegment/structure | //trailingEdgeDevice/structure | "
                            "//leadingEdgeDevice/structure | //spoiler/structure"):
-        c.drop("S1", st, "requires material definitions (materialUID IDREF) that VAMPzero does not write")
+        c.drop("S1", st, "requires material definitions (materialUID IDREF) that AeroTESS does not write")
     for el in c.root.xpath("//componentSegment/wingFuelTanks | //componentSegment/wingFuselageAttachments | "
                            "//componentSegment/wingWingAttachments"):
         c.drop("S2", el, "refers to spar and rib definitions of the structure dropped by S1 (required references)")
@@ -186,7 +185,7 @@ def rule_structure(c):
 def rule_spoilers(c):
     for sp in c.root.xpath("//controlSurfaces/spoilers/spoiler"):
         if sp.find("path") is None:
-            c.drop("C1", sp, "3.5.1 spoilerType requires path; VAMPzero writes no spoiler deflection path")
+            c.drop("C1", sp, "3.5.1 spoilerType requires path; AeroTESS writes no spoiler deflection path")
     for sps in c.root.xpath("//controlSurfaces/spoilers"):
         if len(sps) == 0:
             c.drop("C1", sps, "empty after dropping its spoilers")
@@ -205,7 +204,7 @@ def rule_borders(c):
         _sub(el, "referenceUID", cs.get("uID"))
         c.record("C2", "convert", c.origin[el], cpacs3_path=c.path(child), values=[(kind, (text or "").strip()),
                  ("referenceUID", cs.get("uID"))], evidence="etaIsoLineType/xsiIsoLineType; coordinates computed on "
-                 "the componentSegment by the VAMPzero export [VS]")
+                 "the componentSegment by the AeroTESS export [VS]")
 
 
 def rule_paths(c):
@@ -260,13 +259,13 @@ def rule_tracks(c):
             c.drop("C4", ts, "trackStructure requires struts and jointPositions (no source) and refers to materials")
         act = tr.find("actuator")
         if act is not None:
-            c.drop("C4", act, "track actuator refers to actuator and material definitions that VAMPzero does not write")
+            c.drop("C4", act, "track actuator refers to actuator and material definitions that AeroTESS does not write")
         # 3.5.1 order: etaPosition, trackType, trackSubType, actuator, trackStructure (xsd:all -> any order is valid)
 
 
 def rule_device_parts(c):
     for el in c.root.xpath("//controlSurfaces/*/*/cruiseRollers | //controlSurfaces/*/*/actuators"):
-        c.drop("C5", el, "requires material definitions or refers to actuators that VAMPzero does not define")
+        c.drop("C5", el, "requires material definitions or refers to actuators that AeroTESS does not define")
 
 
 def rule_analyses(c):
@@ -297,7 +296,7 @@ def rule_mass_breakdown(c, mb):
     missing += ["%s/massDescription/mass" % p for p in MASS_REQUIRED[1:] if mb.find(p) is not None and
                 not _has_mass(mb.find(p + "/massDescription"))]
     if dm is not None and dm.find("mMRM") is not None:
-        missing.append("designMasses/mMRM already present (unexpected in a VAMPzero export)")
+        missing.append("designMasses/mMRM already present (unexpected in this export)")
     if missing or tom is None:
         c.drop("A2", mb, "3.5.1 massBreakdown requires %s, missing in the intermediate; no value is invented "
                          "(convention C1 not applicable)" % ", ".join(missing or ["designMasses/mTOM/mass"]))
@@ -305,7 +304,7 @@ def rule_mass_breakdown(c, mb):
     for p in MASS_OPTIONAL:
         for el in mb.findall(p):
             if not _has_mass(el.find("massDescription")):
-                c.drop("A2", el, "3.5.1 requires %s/massDescription with a mass (the %s total), which the VAMPzero "
+                c.drop("A2", el, "3.5.1 requires %s/massDescription with a mass (the %s total), which the AeroTESS "
                                  "export does not write; no total is computed or invented; %s is optional" % (
                                      el.tag, el.tag, el.tag))
     mrm = _sub(dm, "mMRM")
@@ -320,7 +319,7 @@ def rule_mass_breakdown(c, mb):
 
 
 def conventions(tree):
-    """The AeroTess conventions present in a CPACS 3.5.1 tree (JSON-able): C1 mMRM elements with the C1 text."""
+    """The AeroTESS conventions present in a CPACS 3.5.1 tree (JSON-able): C1 mMRM elements with the C1 text."""
     out = []
     for d in tree.xpath("/cpacs/vehicles/aircraft/model/analyses/massBreakdown/designMasses/mMRM/description"):
         if (d.text or "") == MMRM_CONVENTION:
@@ -349,7 +348,7 @@ def rule_global(c):
         el.tag = "required"
         req.append(el)
         c.record("P1", "convert", c.origin[el], cpacs3_path=c.path(el), values=[("required", (el.text or "").strip())],
-                 evidence="3.5.1 global/%s/%s documented as '%s' (requirementType: required value) [VS]; VAMPzero "
+                 evidence="3.5.1 global/%s/%s documented as '%s' (requirementType: required value) [VS]; AeroTESS "
                           "writes the design requirement" % (cont, new, {"paxSeats": "Number of passenger seats",
                                                                         "cruiseMach": "Cruise Mach number"}[new]))
 
@@ -392,7 +391,7 @@ def rule_weight_balance(c):
 def rule_landing_gear(c):
     for lg in c.root.xpath("/cpacs/vehicles/aircraft/model/landingGear"):
         c.drop("G1", lg, "3.5.1 landingGears/landingGear requires componentAssembly or totalLength (no source; "
-                         "AT-0016 static search: no VAMPzero parameter defines a landing-gear length)")
+                         "AT-0016 static search: no AeroTESS parameter defines a landing-gear length)")
 
 
 def rule_engines(c):
@@ -403,7 +402,7 @@ def rule_engines(c):
         new = targets.pop()
         defs[0].set("uID", new)
         c.record("E1", "uid-retarget", defs[0], values=[("uID", new)], evidence="single engine definition; the engine "
-                 "position's engineUID '%s' was written by Vampzero.setUIDs (VAMPzero/__init__.py:267) [VS]" % new)
+                 "position's engineUID '%s' was written by AeroTESS.setUIDs (aerotess/core/__init__.py:267) [VS]" % new)
     for el in c.root.xpath("/cpacs/vehicles/aircraft/model/engines/engine | /cpacs/vehicles/engines/engine"):
         if el.find("name") is None and el.get("uID"):
             n = _sub(el, "name", el.get("uID"), 0)

@@ -22,7 +22,7 @@ def py2_str(v):
 
 
 def write_m(aircraft, path):
-    """VAMPzero.m / ResultOnError.m in resultExport order (component.getParameters(True),
+    """aerotess.m / ResultOnError.m in resultExport order (component.getParameters(True),
     Lib/CPACS/Export/export.py:89) and Parameter.resultExport line layout, with Python 2 str(float).
     Returns (number of lines, value-type anomalies)."""
     anomalies = []
@@ -75,15 +75,15 @@ def write_prpoints(data, path):
 
 
 def iteration_runs(log_path):
-    """Checked-sweep 'Iteration' lines per calcAuto run, from a VAMPzero debug log."""
+    """Checked-sweep 'Iteration' lines per calcAuto run, from the debug log of the core."""
     runs, cur = [], None
     with open(log_path, encoding="utf-8", errors="replace") as f:
         for line in f:
-            if line.rstrip().endswith("VAMPzero CALCAuto"):
+            if line.rstrip().endswith("AeroTESS CALCAuto"):
                 cur = 0
-            elif "VAMPzero CALC: Iteration" in line and cur is not None:
+            elif "AeroTESS CALC: Iteration" in line and cur is not None:
                 cur += 1
-            elif "VAMPzero CALCAuto: done." in line and cur is not None:
+            elif "AeroTESS CALCAuto: done." in line and cur is not None:
                 runs.append(cur)
                 cur = None
     if cur is not None:

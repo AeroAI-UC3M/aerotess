@@ -1,4 +1,4 @@
-"""Run orchestration: the original driver sequence (VAMPzero/__init__.py Vampzero.__init__/run/calc/finish) minus every
+"""Run orchestration: the original driver sequence (aerotess/core/__init__.py AeroTESS.__init__/run/calc/finish) minus every
 CPACS/TiXI/TiGL/plot/mind-map step. Ported from experimental/py3exp/aerotess_legacy.py run() (AT-0008/AT-0013).
 
   1. input: parsed with the stdlib reader (DOCTYPE/ENTITY refused); a CPACS engine element or a non-empty
@@ -8,16 +8,16 @@ CPACS/TiXI/TiGL/plot/mind-map step. Ported from experimental/py3exp/aerotess_leg
   3. createAircraft, setFixed(config), toolspecific inputs (xmlinput.import_gui), postImportInit;
   4. design point: inputs, calcAuto(config), inits;
   5. finish(): realify; statuses.csv (state of the converged design point); then
-     - with the export layer (edition F1DOE, AT-0015; needs the `cpacs` extra, i.e. lxml, and is on unless
+     - with the export layer (AT-0015; needs the `cpacs` extra, i.e. lxml, and is on unless
        --no-cpacs3): the original export.cpacsExport (CPACS 2 intermediate in the working directory) and
-       export.resultExport (VAMPzero.m, now with the export-created entries), check, report, payload range,
-       then the original Vampzero.setUIDs and Vampzero.exportToolspecific (TiXI emulated) on the intermediate,
-       exactly in the order of VAMPzero/__init__.py (finish, setUIDs, exportToolspecific); finally the CPACS
+       export.resultExport (aerotess.m, now with the export-created entries), check, report, payload range,
+       then the original AeroTESS.setUIDs and AeroTESS.exportToolspecific (TiXI emulated) on the intermediate,
+       exactly in the order of aerotess/core/__init__.py (finish, setUIDs, exportToolspecific); finally the CPACS
        3.5.1 transformation (aerotess.cpacs3) writes toolOutput_cpacs3.xml;
-     - without it (F1DO behaviour): VAMPzero.m by writers.write_m, check, report, payload range;
+     - without it: aerotess.m by writers.write_m, check, report, payload range;
      payload range = Aircraft.calcPayloadRange (three original calcAuto runs) and PRpoints.csv, if extendedOutput
      or createPlots.
-The working directory during the run is a fresh tempfile.mkdtemp() (VAMPzero's logger works on ./ReturnDirectory
+The working directory during the run is a fresh tempfile.mkdtemp() (the core's logger works on ./ReturnDirectory
 relative to the working directory); the previous working directory is restored afterwards and the temporary directory
 is removed (AT-0017). Before the removal the run's log handler and files are closed, the frames of an interrupted
 calculation are released and the garbage collector runs; the removal is retried for about 3.6 s (AT-0029 B5), and a folder still
@@ -32,16 +32,16 @@ Exit codes: 0 converged; 3 NotConvergingError (ResultOnError.m written); 4 Overf
 missing dependency or file-system error (InputError); 5 calculation or export error (AT-0030, K12, DEC-0103): any other
 exception raised once the run log is open (from the creation of the model to the CPACS 3.5.1 transformation) and with
 no interrupt counted. Nothing is published then; the private working directory is removed; the staging folder is kept
-with only VAMPzero.log in it, whose last record is the exception with its traceback (the console shows one line and
+with only aerotess.log in it, whose last record is the exception with its traceback (the console shows one line and
 no traceback). That staging folder is removed by the next run into the same --out, like the folder of a killed run.
 
 Robustness (AT-0017, analysis/AT-0017/robustness_audit.md): paths are made absolute before the working directory
 changes, so relative paths, spaces and non-ASCII characters work; nothing is written outside --out and the temporary
 directory; numpy and lxml are imported before the run (a missing or broken numpy is a clear error, a missing or broken
-lxml gives the F1DO outputs with a note); the output directory is checked for writability first; on Windows a warning
+lxml gives the outputs without CPACS and a note); the output directory is checked for writability first; on Windows a warning
 is recorded when an output or working path approaches the 260-character limit and long paths are not enabled; Python
 warnings raised by the legacy calculation (e.g. numpy RuntimeWarnings in non-converging cases) are written to
-VAMPzero_console.log instead of the console.
+aerotess_console.log instead of the console.
 
 Ctrl-C (AT-0024, F-1, DEC-0077; AT-0025, DEC-0081): a SIGINT handler (cli.Interrupts; the command line installs it
 when it starts, a direct caller's run installs its own) counts the interrupts. During the calculation it also raises
@@ -66,22 +66,22 @@ import time
 import traceback
 import warnings
 
-from . import EDITION, SOURCE_DIGEST, __version__, config as cfg, writers, xmlinput
+from . import EDITION, SOURCE_DIGEST, __version__, config as cfg, messages, writers, xmlinput
 from .cli import Interrupts as _Interrupts      # AT-0024 (F-1, DEC-0077); in cli.py since AT-0025
 
-OUTPUT_FILES = ("VAMPzero.m", "ResultOnError.m", "statuses.csv", "PRpoints.csv", "VAMPzero.log",
-                "VAMPzero_console.log", "run_summary.json", "toolOutput_cpacs3.xml", "cpacs3_repairs.json",
+OUTPUT_FILES = ("aerotess.m", "ResultOnError.m", "statuses.csv", "PRpoints.csv", "aerotess.log",
+                "aerotess_console.log", "run_summary.json", "toolOutput_cpacs3.xml", "cpacs3_repairs.json",
                 "toolOutput_cpacs2_intermediate.xml")
-CPACS2_INTERMEDIATE = "toolOutput.xml"                                # VAMPzero default cpacsOutput, in the cwd
+CPACS2_INTERMEDIATE = "toolOutput.xml"                                # default cpacsOutput of the core, in the cwd
 CPACS2_OUT = "toolOutput_cpacs2_intermediate.xml"                     # only with write_cpacs2 (verification)
-ENTRY_TEMPLATE = "VAMPzero.AircraftTypes.%s.Aircraft.aircraft"       # VAMPzero/__init__.py:73
+ENTRY_TEMPLATE = "aerotess.core.AircraftTypes.%s.Aircraft.aircraft"       # aerotess/core/__init__.py:73
 AIRCRAFT_TYPE = re.compile(r"^[A-Za-z][A-Za-z0-9_]*$")
-OFFPATH_PREFIXES = ("VAMPzero.Lib", "matplotlib", "pylab", "mpl_toolkits", "scipy", "networkx", "lxml")
+OFFPATH_PREFIXES = ("aerotess.core.Lib", "matplotlib", "pylab", "mpl_toolkits", "scipy", "networkx", "lxml")
 EXIT_CONVERGED, EXIT_USAGE, EXIT_NOT_CONVERGING, EXIT_OVERFLOW = 0, 2, 3, 4
 EXIT_CALC_ERROR = 5                 # AT-0030 (K12, DEC-0103): calculation or export error; nothing published
 WINDOWS_MAX_PATH = 260              # MAX_PATH, including the terminating NUL
 LONG_PATH_MARGIN = 20               # warn when a path is within this many characters of the limit
-LONGEST_WORKDIR_FILE = os.path.join("ReturnDirectory", "VAMPzero.log")   # deepest name used in the working directory
+LONGEST_WORKDIR_FILE = os.path.join("ReturnDirectory", "aerotess.log")   # deepest name used in the working directory
 STAGING_TAG = ".aerotess-staging-"  # staging folder next to --out: .<name>.aerotess-staging-<process id>-<random>
 RETRY_DELAYS = (0.05, 0.1, 0.2, 0.4, 0.8, 1.0, 1.0)   # seconds between removal attempts (AT-0025; AT-0029 B5:
                                                       # 3.55 s in all instead of 9.15 s, DEC-0086)
@@ -99,7 +99,7 @@ def sha256_file(p):
 def export_available():
     """(True, '') if the CPACS export layer can run (lxml importable), else (False, reason). lxml is a normal
     dependency since AT-0017; it is imported here, so that a missing package and a broken binary (e.g. a wheel for
-    another architecture: ImportError/OSError) both give the graceful fallback. scipy is not needed: edition F1DOE
+    another architecture: ImportError/OSError) both give the graceful fallback. scipy is not needed: the core
     evaluates the export's interp1d as SciPy 1.1.0 did, with numpy (rule EXPN-03)."""
     try:
         import lxml.etree  # noqa: F401
@@ -147,7 +147,7 @@ def long_paths_enabled():
 
 def path_length_warnings(out, workdir, is_windows=None, long_paths=None):
     """Warnings for output and working paths near the Windows MAX_PATH limit (empty elsewhere or when long paths are
-    enabled). The deepest paths are <out>/<longest output name> and <workdir>/ReturnDirectory/VAMPzero.log."""
+    enabled). The deepest paths are <out>/<longest output name> and <workdir>/ReturnDirectory/aerotess.log."""
     is_windows = (os.name == "nt") if is_windows is None else is_windows
     if not is_windows:
         return []
@@ -427,9 +427,9 @@ def _calc_error(failure):
 
 
 def _keep_run_log(staging):
-    """Remove every staged entry except VAMPzero.log (retried as the other removals). True if only the log is left."""
+    """Remove every staged entry except aerotess.log (retried as the other removals). True if only the log is left."""
     for n in os.listdir(staging):
-        if n == "VAMPzero.log":
+        if n == "aerotess.log":
             continue
         p = os.path.join(staging, n)
         if os.path.isdir(p) and not os.path.islink(p):
@@ -437,7 +437,7 @@ def _keep_run_log(staging):
                 return False
         else:
             _retry(lambda: os.remove(p))
-    return os.listdir(staging) == ["VAMPzero.log"]
+    return os.listdir(staging) == ["aerotess.log"]
 
 
 class RunInterrupted(KeyboardInterrupt):
@@ -451,8 +451,8 @@ class RunInterrupted(KeyboardInterrupt):
 
 
 class _RunLog(logging.FileHandler):
-    """VAMPzero.log of one run. Records after close() are dropped: a closed FileHandler reopens its file on the next
-    record, and VAMPzero's loggers keep their handlers (AT-0025, DEC-0080 (3))."""
+    """aerotess.log of one run. Records after close() are dropped: a closed FileHandler reopens its file on the next
+    record, and the core's loggers keep their handlers (AT-0025, DEC-0080 (3))."""
     done = False
 
     def close(self):
@@ -477,22 +477,31 @@ def release_frames(exc):
 
 
 class _Driver(object):
-    """The two attributes of VAMPzero.Vampzero that setUIDs and exportToolspecific read."""
+    """The two attributes of aerotess.core.AeroTESS that setUIDs and exportToolspecific read."""
 
     def __init__(self, aircraft, cpacs_out):
         self.aircraft = aircraft
         self.cpacsOut = cpacs_out
 
 
-def run(input_path, out_dir, config_path=None, cpacs3=None, write_cpacs2=False, interrupts=None):
+def payload_range_failure(e):
+    """The record of a payload-range diagram that failed after the design had converged (0.2): type name and first line."""
+    r = _calc_error(e)
+    r["line"] = ("the payload-range diagram failed (%s); the design is complete and was written, without PRpoints.csv; "
+                 "details in aerotess.log" % (r["kind"] + (": " + r["text"] if r["text"] else "")))
+    return r
+
+
+def run(input_path, out_dir, config_path=None, cpacs3=None, write_cpacs2=False, interrupts=None, tell=None):
     """Run one design case. Returns (exit code, summary dict). Raises InputError for refused input and RunInterrupted
     (a KeyboardInterrupt) for Ctrl-C.
 
     cpacs3: None = run the export layer and write toolOutput_cpacs3.xml when the `cpacs` extra is installed;
-    True = require it (InputError if missing); False = F1DO behaviour (no export layer, no CPACS output).
+    True = require it (InputError if missing); False = no export layer, no CPACS output.
     write_cpacs2: also copy the CPACS 2 intermediate to --out (internal verification, DEC-0030).
     interrupts: the command line's cli.Interrupts (installed from its start); None = the run installs its own from just
-    before the staging folder is created and restores the previous handler at the end (direct callers, tests)."""
+    before the staging folder is created and restores the previous handler at the end (direct callers, tests).
+    tell: called with each warning about the input before the calculation starts; summary["warnings"] holds every warning."""
     t0 = time.time()
     inp = os.path.abspath(input_path)
     out = os.path.abspath(out_dir)
@@ -509,8 +518,11 @@ def run(input_path, out_dir, config_path=None, cpacs3=None, write_cpacs2=False, 
         raise InputError("cannot read the input file %s (%s)" % (input_path, e.strerror or e))
     except Exception as e:                            # expat.ExpatError and friends
         raise InputError("input is not well-formed XML: %s" % e)
-    summary = {"label": "AeroTess %s, edition %s (legacy-faithful Python 3 core of VAMPzero 0.8.1b0)" % (
-        __version__, EDITION), "aerotess": __version__, "edition": EDITION, "source_digest": SOURCE_DIGEST,
+    try:
+        note = xmlinput.old_block_note(root)          # AT-0037: a file of 0.1 is read, with one line that gives the new name
+    except xmlinput.TwoBlocks as e:
+        raise InputError(str(e))
+    summary = {"label": "AeroTESS %s, edition %s" % (__version__, EDITION), "aerotess": __version__, "edition": EDITION, "source_digest": SOURCE_DIGEST,
         "python": sys.version.split()[0], "input": inp, "input_sha256": sha256_file(inp)}
     if xmlinput.find(root, "/cpacs/vehicles/engines/engine") is not None:
         raise InputError("input has /cpacs/vehicles/engines/engine: engine.cpacsImport needs TiXI (not supported)")
@@ -530,7 +542,8 @@ def run(input_path, out_dir, config_path=None, cpacs3=None, write_cpacs2=False, 
     if not isinstance(roe, str) or roe in ("", ".", "..") or os.path.basename(roe) != roe or "\\" in roe:
         raise InputError("configuration: resultOnErrorFile must be a plain file name (got %r)" % (roe,))
     summary["config_file"] = used
-    summary["config"] = {k: config[k] for k in sorted(config) if not k.startswith("pathTo")}
+    summary["config"] = {k: config[k] for k in cfg.READ_KEYS if k in config}
+    summary["notes"] = [note] if note else []
     available, reason = export_available()
     if cpacs3 and not available:
         raise InputError(reason)
@@ -575,29 +588,28 @@ def run(input_path, out_dir, config_path=None, cpacs3=None, write_cpacs2=False, 
         interrupts.arm()
         # The two known compile-time SyntaxWarnings of the legacy source are not shown to users: `is` with a str
         # literal in Handler/Parameter.py (recorded hazards REC-14/REC-15 of the patch ledger); both are listed in
-        # experimental/py3exp/variants/F1DOE/level_a.json (F1DO had a third one in Lib/CPACS/Export/export.py, gone
-        # since F1DOE regenerates that file). Only SyntaxWarnings from files of the VAMPzero package.
-        warnings.filterwarnings("ignore", category=SyntaxWarning, module=r".*[\\/]VAMPzero[\\/].*")
+        # experimental/py3exp/variants/F1DOE/level_a.json. Only SyntaxWarnings from files of the package aerotess.core.
+        warnings.filterwarnings("ignore", category=SyntaxWarning, module=r".*[\\/]aerotess[\\/]core[\\/].*")
         summary["numpy"] = numpy_version
         try:
             mod = importlib.import_module(ENTRY_TEMPLATE % config["aircraftType"])
         except ImportError as e:
             raise InputError("configuration: aircraftType %r not available (%s)" % (config["aircraftType"], e))
-        from VAMPzero.Handler.Exceptions import NotConvergingError
-        from VAMPzero.Lib.Log.log import zeroLogger
+        from aerotess.core.Handler.Exceptions import NotConvergingError
+        from aerotess.core.Lib.Log.log import zeroLogger
         os.mkdir("ReturnDirectory")
-        fh = _RunLog(os.path.join(staging, "VAMPzero.log"), encoding="utf-8")
+        fh = _RunLog(os.path.join(staging, "aerotess.log"), encoding="utf-8")
         fh.setFormatter(logging.Formatter('%(asctime)s %(levelname)-8s %(message)s'))
         fh.setLevel(logging.DEBUG)
         saved["file_handle"] = zeroLogger._FileHandle
         zeroLogger._FileHandle = fh
-        console = open(os.path.join(staging, "VAMPzero_console.log"), "w", encoding="utf-8")
+        console = open(os.path.join(staging, "aerotess_console.log"), "w", encoding="utf-8")
         if zeroLogger._StreamHandle is not None:
             stream = zeroLogger._StreamHandle
             saved["stream"] = stream.setStream(console)
 
         def to_console_log(message, category, filename, lineno, file=None, line=None):
-            # Python warnings of the calculation go to VAMPzero_console.log (the warning filters are unchanged)
+            # Python warnings of the calculation go to aerotess_console.log (the warning filters are unchanged)
             shown.append(1)
             console.write(warnings.formatwarning(message, category, filename, lineno, line))
         warnings.showwarning = to_console_log
@@ -610,6 +622,10 @@ def run(input_path, out_dir, config_path=None, cpacs3=None, write_cpacs2=False, 
         # importer: it stays on the last object found, and the failed action is only recorded here)
         summary["toolspecific_inputs"] = [{k: r[k] for k in ("component", "name", "value", "status", "target",
                                                               "actions")} for r in records]
+        for text in messages.about_file(root) + messages.about_inputs(records):
+            summary["warnings"].append(text)
+            if tell is not None:
+                tell(text)
         if model is not None:                                             # empty model element
             aircraft.engine.thrustTOISA.cpacsImport(inp)
             summary["empty_model_element"] = "importCPACS bypassed; engine.thrustTOISA.cpacsImport(path) called"
@@ -639,31 +655,51 @@ def run(input_path, out_dir, config_path=None, cpacs3=None, write_cpacs2=False, 
             writers.write_statuses(aircraft, os.path.join(staging, "statuses.csv"))
             cpacs2 = os.path.join(cwd, CPACS2_INTERMEDIATE)
             if export:
-                import VAMPzero
-                import VAMPzero.Lib.CPACS.Export.export as exportLib
+                import aerotess.core
+                import aerotess.core.Lib.CPACS.Export.export as exportLib
                 exportLib.cpacsExport(aircraft, cpacs2)                   # finish(): CPACS 2 export
                 interrupts.check()
-                exportLib.resultExport(aircraft, os.path.join(staging, "VAMPzero.m"), componentWise=True)
-                summary["m_lines"] = writers.count_lines(os.path.join(staging, "VAMPzero.m"))
+                exportLib.resultExport(aircraft, os.path.join(staging, "aerotess.m"), componentWise=True)
+                summary["m_lines"] = writers.count_lines(os.path.join(staging, "aerotess.m"))
             else:
-                n, anomalies = writers.write_m(aircraft, os.path.join(staging, "VAMPzero.m"))
+                n, anomalies = writers.write_m(aircraft, os.path.join(staging, "aerotess.m"))
                 summary["m_lines"] = n
                 summary["m_value_type_anomalies"] = anomalies
             interrupts.check()
             aircraft.check()
             aircraft.report()
+            summary["warnings"] += messages.about_kept_values(aircraft, records) + messages.about_results(aircraft)
             if config["extendedOutput"] or config["createPlots"]:
-                data = aircraft.calcPayloadRange()                        # createPlots -> calcPayloadRange
-                interrupts.check()
-                writers.write_prpoints(data, os.path.join(staging, "PRpoints.csv"))
-                summary["payload_range"] = {k: data[k] for k in ("range", "payload", "fuel", "takeoffMass",
-                                                                   "landingMass", "designRange", "maxRange")}
+                design = [(p, dict.__getitem__(p, "value"), dict.__getitem__(p, "status"))
+                          for p in aircraft.getParameters(True) if hasattr(p, "resultExport")]
+                points = os.path.join(staging, "PRpoints.csv")
+                try:
+                    data = aircraft.calcPayloadRange()                    # createPlots -> calcPayloadRange
+                    interrupts.check()
+                    writers.write_prpoints(data, points)
+                    summary["payload_range"] = {k: data[k] for k in ("range", "payload", "fuel", "takeoffMass",
+                                                                       "landingMass", "designRange", "maxRange")}
+                except OSError:                                           # the file system, not the calculation
+                    raise
+                except Exception as e:                                    # the design is complete: only the diagram fails
+                    interrupts.check()                                    # an interrupt stays an interrupt
+                    if os.path.exists(points):
+                        os.remove(points)
+                    for p, value, status in design:                       # the state before the diagram: the rest of the
+                        dict.__setitem__(p, "value", value)               # export is that of a run without it
+                        dict.__setitem__(p, "status", status)
+                    problem = payload_range_failure(e)
+                    summary["payload_range"] = {"failed": problem["kind"], "message": problem["text"]}
+                    summary["warnings"].append(problem["line"])
+                    fh.handle(logging.makeLogRecord({"name": "aerotess", "levelno": logging.ERROR, "levelname": "ERROR",
+                                                     "msg": "aerotess: the payload-range diagram failed\n"
+                                                            + problem["traceback"].rstrip()}))
             else:
                 summary["payload_range"] = "not computed (extendedOutput and createPlots are false)"
             if export:
                 driver = _Driver(aircraft, cpacs2)
-                VAMPzero.Vampzero.setUIDs(driver)                         # VAMPzero/__init__.py:195-196
-                VAMPzero.Vampzero.exportToolspecific(driver)
+                aerotess.core.AeroTESS.setUIDs(driver)                         # aerotess/core/__init__.py:195-196
+                aerotess.core.AeroTESS.exportToolspecific(driver)
                 interrupts.check()
                 summary["cpacs2_intermediate_sha256"] = sha256_file(cpacs2)
                 if write_cpacs2:
@@ -676,7 +712,7 @@ def run(input_path, out_dir, config_path=None, cpacs3=None, write_cpacs2=False, 
         interrupts.hold()             # AT-0025: from here Ctrl-C is counted only; cleanup and publication complete
         warnings.showwarning = saved_showwarning
         _release_logs(fh, console, stream, saved)
-        summary["calcAuto_iteration_lines"] = writers.iteration_runs(os.path.join(staging, "VAMPzero.log"))
+        summary["calcAuto_iteration_lines"] = writers.iteration_runs(os.path.join(staging, "aerotess.log"))
         summary["offpath_modules_loaded"] = sorted(m for m in sys.modules if any(
             m == p or m.startswith(p + ".") for p in OFFPATH_PREFIXES))
         summary["python_warnings"] = len(shown)
@@ -729,7 +765,7 @@ def run(input_path, out_dir, config_path=None, cpacs3=None, write_cpacs2=False, 
     if staging is not None and not published and calc_error is not None and not interrupts.count:
         try:
             if _keep_run_log(staging):
-                kept_log = os.path.join(staging, "VAMPzero.log")
+                kept_log = os.path.join(staging, "aerotess.log")
         except OSError:
             kept_log = None
     if staging is not None and not published and kept_log is None:
@@ -756,12 +792,12 @@ def run(input_path, out_dir, config_path=None, cpacs3=None, write_cpacs2=False, 
 
 
 def _release_logs(fh, console, stream, saved):
-    """Close the run's VAMPzero.log handler and VAMPzero_console.log and give VAMPzero's console handler and
+    """Close the run's aerotess.log handler and aerotess_console.log and give the core's console handler and
     zeroLogger._FileHandle their previous values (idempotent)."""
     if stream is not None and "stream" in saved:
         stream.setStream(saved.pop("stream"))
     if "file_handle" in saved:
-        from VAMPzero.Lib.Log.log import zeroLogger
+        from aerotess.core.Lib.Log.log import zeroLogger
         zeroLogger._FileHandle = saved.pop("file_handle")
     if console is not None:
         console.close()

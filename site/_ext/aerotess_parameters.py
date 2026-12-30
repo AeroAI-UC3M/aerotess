@@ -3,7 +3,7 @@
 collect(input_xml, workdir)            runs the installed package once in a child process and returns plain data
 check(catalogue, notes)                the editorial notes still fit the code (raises CatalogueError)
 check_links(catalogue, issue_links)    every link names a parameter that exists and an anchor that is allowed
-render(catalogue, notes, issue_links)  the HTML fragment (no html, head or body element)
+render(catalogue, notes, issue_links, model_links)  the HTML fragment (no html, head or body element); model_links: the pages with the equations
 
 The catalogue holds the texts of the code literally (only line breaks inside a paragraph are joined). Everything
 editorial happens in render(): the notes, which source texts count as sources, the names of persons left out. The
@@ -21,8 +21,8 @@ import re
 import subprocess
 import sys
 
-PACKAGE = "VAMPzero.AircraftTypes.Conventional."
-BASE = "VAMPzero.Handler.Parameter"
+PACKAGE = "aerotess.core.AircraftTypes.Conventional."
+BASE = "aerotess.core.Handler.Parameter"
 STATUS = {"fix": "input", "calc": "calculated", "init": "start value"}
 MISSING = "not stated in the code"
 
@@ -70,10 +70,12 @@ LIMITATIONS = "limitations.html#"
 ANCHORS = (
     "err-oswald", "err-climb-speed", "err-fuel-price", "err-engine-capital", "err-takeoff-run",
     "err-neutral-point", "err-mac-position", "err-nose-gear", "err-takeoff-fuel", "err-tank-chord",
+    "err-tail-position",
     "err-flap-drag", "err-gear-drag", "err-hot-day", "err-ttail", "err-gear-wing", "err-landing-mass",
-    "err-fin-sweep", "care-rear-pylon", "care-factor", "care-bypass", "care-mach-altitude", "care-fixed-mass",
-    "care-field-length", "care-too-many-inputs", "care-slats", "care-ttail", "care-tank-volume", "care-names",
-    "check-rounding")
+    "err-fin-sweep", "err-engine-flow", "err-takeoff-lift", "err-stall-margins", "err-takeoff-density",
+    "err-v1-search", "err-cost-reserves", "err-strut-twist", "err-roll-lift", "care-rear-pylon", "care-factor",
+    "care-bypass", "care-mach-altitude", "care-fixed-mass", "care-field-length", "care-too-many-inputs",
+    "care-slats", "care-twist", "care-tail-area", "care-ttail", "care-tank-volume", "care-names", "check-rounding")
 RELATIONS = {"error": "Known error here", "affected": "Affected by", "care": "Needs care"}
 NOTE_FIELDS = ("description", "unit", "wiki")            # and "method:<name of the method>"
 
@@ -161,8 +163,8 @@ def _child(input_xml, out_dir, result):
     The names of the calculation methods that ran are observed with sys.monitoring, which changes nothing in the run."""
     import ast
     from aerotess import runner
-    from VAMPzero.Handler.Component import component
-    from VAMPzero.Handler.Parameter import parameter
+    from aerotess.core.Handler.Component import component
+    from aerotess.core.Handler.Parameter import parameter
 
     last = {}                                                    # id(parameter) -> methods run in its last calculation
     mon, tool = sys.monitoring, sys.monitoring.PROFILER_ID
@@ -287,7 +289,7 @@ def _run(input_xml, workdir):
         data = json.load(f)
     if data["exit"] != 0:
         raise CatalogueError("the run did not converge (status %s)" % data["exit"])
-    with open(os.path.join(out, "VAMPzero.m"), encoding="utf-8") as f:
+    with open(os.path.join(out, "aerotess.m"), encoding="utf-8") as f:
         data["m"] = [line.rstrip("\n").rstrip(";").split("=", 1) for line in f if "=" in line]
     with open(os.path.join(out, "statuses.csv"), encoding="utf-8", newline="") as f:
         data["statuses"] = list(csv.DictReader(f))
@@ -298,7 +300,7 @@ def _run(input_xml, workdir):
 
 
 def _values(records, lines):
-    """The value of every record as written in VAMPzero.m. The export adds entries of its own, some with a name that
+    """The value of every record as written in aerotess.m. The export adds entries of its own, some with a name that
     exists already, so the lines are matched in order; a line that fits no record is an entry of the export."""
     values, k, extra = [], 0, []
     for r in records:
@@ -308,7 +310,7 @@ def _values(records, lines):
             extra.append(lines[k][0])
             k += 1
         if k == len(lines):
-            raise CatalogueError("no line of VAMPzero.m for %s" % r["name"])
+            raise CatalogueError("no line of aerotess.m for %s" % r["name"])
         values.append(lines[k][1])
         k += 1
     return values, extra + [n for n, _ in lines[k:]]
@@ -443,6 +445,14 @@ def check_links(catalogue, issue_links):
         raise CatalogueError("\n".join(bad))
 
 
+def check_model_links(catalogue, model_links):
+    names = {p["name"] for p in catalogue["parameters"]}
+    bad = ["%s: no such parameter: %s" % (page, n) for page, x in model_links.items() for n in x["parameters"] if n not in names]
+    bad += ["no title: " + page for page, x in model_links.items() if not x["title"].strip()]
+    if bad:
+        raise CatalogueError("\n".join(bad))
+
+
 # --------------------------------------------------------------------------------------------- what the page says
 def classify_source(text):
     """('none' | 'rewritten' | 'stated', text for the page)"""
@@ -550,8 +560,8 @@ def _short(text, limit=130):
 
 
 class _Page:
-    def __init__(self, catalogue, notes, issue_links):
-        self.cat, self.notes, self.links = catalogue, notes["notes"], issue_links
+    def __init__(self, catalogue, notes, issue_links, model_links):
+        self.cat, self.notes, self.links, self.models = catalogue, notes["notes"], issue_links, model_links
         self.names = {p["name"] for p in catalogue["parameters"]}
         self.components = {c["id"]: c for c in catalogue["components"]}
         self.by = {}
@@ -690,6 +700,9 @@ class _Page:
         row("Description", about)
         if attrs:
             row("Name in the source code", ", ".join("<code>%s</code>" % _esc(a) for a in attrs))
+        models = ['<a href="model-%s.html">%s</a>' % (_esc(page), _esc(x["title"])) for page, x in self.models.items() if name in x["parameters"]]
+        if models:
+            row("Equation and source", "On the page " + " and ".join(models))
         if links:
             row("Known limitations", "<ul>%s</ul>" % "".join(
                 '<li>%s: <a href="%s%s">%s</a></li>' % (RELATIONS[x["relation"]], LIMITATIONS, _esc(x["anchor"]), _esc(x["label"]))
@@ -794,11 +807,12 @@ class _Page:
             self.tree(), len(self.notes), "".join(self.section(c) for c in self.cat["components"]), self.note_list())
 
 
-def render(catalogue, notes, issue_links):
+def render(catalogue, notes, issue_links, model_links):
     """The HTML fragment. All the data is in it, so it can be read without JavaScript; params.js only adds the filter."""
     check(catalogue, notes)
     check_links(catalogue, issue_links)
-    return _Page(catalogue, notes, issue_links).html()
+    check_model_links(catalogue, model_links)
+    return _Page(catalogue, notes, issue_links, model_links).html()
 
 
 def load(name):
@@ -816,7 +830,7 @@ def main(argv):
     if len(argv) not in (3, 4):
         raise SystemExit(__doc__)
     cat = collect(argv[0], argv[1])
-    page = render(cat, load("editorial_notes.json"), load("issue_links.json"))
+    page = render(cat, load("editorial_notes.json"), load("issue_links.json"), load("model_links.json"))
     for path, text in zip(argv[2:], (page, dump(cat))):
         with open(path, "w", encoding="utf-8", newline="\n") as f:
             f.write(text)

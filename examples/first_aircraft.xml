@@ -1,4 +1,4 @@
-<cpacs><toolspecific><vampZero><components>
+<cpacs><toolspecific><aerotess><components>
   <component><name>aircraft</name><disciplines><discipline><name>Performance</name><parameters>
     <parameter><name>desRange</name><value>4100000</value></parameter>
     <parameter><name>sTOFL</name><value>2400</value></parameter>
@@ -17,4 +17,4 @@
     <parameter><name>nEngine</name><value>2</value></parameter>
     <parameter><name>bypassRatio</name><value>5.5</value></parameter>
   </parameters></discipline></disciplines></component>
-</components></vampZero></toolspecific></cpacs>
+</components></aerotess></toolspecific></cpacs>
