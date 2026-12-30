@@ -3,7 +3,7 @@
   <head><meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
-<link rel="author" title="About these documents" href="about.html"><link rel="search" title="Search" href="search.html"><link rel="next" title="Limitations" href="limitations.html"><link rel="prev" title="How it works" href="how-it-works.html">
+<link rel="author" title="About these documents" href="about.html"><link rel="search" title="Search" href="search.html"><link rel="next" title="Model: aerodynamics" href="model-aerodynamics.html"><link rel="prev" title="How it works" href="how-it-works.html">
         <link rel="prefetch" href="_static/logo-light.svg" as="image">
         <link rel="prefetch" href="_static/logo-dark.svg" as="image">
 
@@ -226,6 +226,11 @@
 <ul class="current">
 <li class="toctree-l1"><a class="reference internal" href="how-it-works.html">How it works</a></li>
 <li class="toctree-l1 current current-page"><a class="current reference internal" href="#">Model: masses and fuel</a></li>
+<li class="toctree-l1"><a class="reference internal" href="model-aerodynamics.html">Model: aerodynamics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="model-propulsion.html">Model: propulsion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="model-performance.html">Model: performance and field lengths</a></li>
+<li class="toctree-l1"><a class="reference internal" href="model-stability.html">Model: tails, centre of gravity and stability</a></li>
+<li class="toctree-l1"><a class="reference internal" href="model-costs.html">Model: operating costs</a></li>
 <li class="toctree-l1"><a class="reference internal" href="limitations.html">Limitations</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">En español</span></p>
@@ -272,8 +277,10 @@
         <article role="main" id="furo-main-content">
           <section id="model-masses-and-fuel">
 <h1>Model: masses and fuel<a class="headerlink" href="#model-masses-and-fuel" title="Link to this heading">¶</a></h1>
-<p>This page describes how AeroTESS 0.1.2 calculates the masses of an aircraft. <strong>The equations are written as the program evaluates them, errors included.</strong> All known errors on this page are listed <a class="reference internal" href="#known-errors-on-this-page">at the end</a>, and those of the whole program in <a class="reference internal" href="limitations.html"><span class="std std-doc">Limitations</span></a>.</p>
-<p>The equations were compared with the results of the program: written as below, they give its numbers. Pages for aerodynamics, propulsion and the other parts will follow.</p>
+<p>This page describes how AeroTESS 0.2.0 calculates the masses of an aircraft. <strong>The equations are written as the program evaluates them, errors included.</strong> All known errors on this page are listed <a class="reference internal" href="#known-errors-on-this-page">at the end</a>, and those of the whole program in <a class="reference internal" href="limitations.html"><span class="std std-doc">Limitations</span></a>.</p>
+<p>The equations were compared with the results of the program: written as below, they give its numbers. To repeat this with your own result, save <a class="reference download internal" download="" href="_downloads/c9e4508da045ec63abb1edd22cc409f9/check_model_masses.py"><code class="xref download docutils literal notranslate"><span class="pre">check_model_masses.py</span></code></a> in your folder and type <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">check_model_masses.py</span> <span class="pre">results/aerotess.m</span></code>. It names every
+quantity that differs, also one that you fixed in the input.</p>
+<p>The pages on <a class="reference internal" href="model-aerodynamics.html"><span class="std std-doc">aerodynamics</span></a>, <a class="reference internal" href="model-propulsion.html"><span class="std std-doc">propulsion</span></a>, <a class="reference internal" href="model-performance.html"><span class="std std-doc">performance</span></a>, <a class="reference internal" href="model-stability.html"><span class="std std-doc">tails and balance</span></a> and <a class="reference internal" href="model-costs.html"><span class="std std-doc">costs</span></a> have the same form.</p>
 <section id="how-to-read-this-page">
 <h2>How to read this page<a class="headerlink" href="#how-to-read-this-page" title="Link to this heading">¶</a></h2>
 <p><strong>Names.</strong> Each quantity has the name used in the input and output files, for example <code class="docutils literal notranslate"><span class="pre">wing.mWing</span></code>. The equations use the short symbols of the tables. Angles are entered in degrees; an equation that needs radians says so. <code class="docutils literal notranslate"><span class="pre">ln</span></code> is the natural logarithm.</p>
@@ -604,7 +611,7 @@ mNoseGear    = kw * ( 9.1 + 0.082*mTOM^0.75              + 2.97e-6*mTOM^1.5)
 </div>
 <p>mTOM is <code class="docutils literal notranslate"><span class="pre">aircraft.mTOM</span></code> in kg. In the program, kw is 1.08 for a low wing and 1.0 for a high wing. A wing is low unless a strut is active or <code class="docutils literal notranslate"><span class="pre">wing.location</span></code> is set to 1.</p>
 <p><strong>Valid for</strong> civil transport aircraft with retractable gear, main gear on the wing and nose gear on the fuselage.</p>
-<p><strong>Source.</strong> The program cites Torenbeek (1982), p. 282, Eq. 8-17 and Table 8-6. This page was not available. Checked in a second source: Roskam, Part V, pp. 81-82, Eq. 5.42 and Table 5.1, which reprints the method in pounds. Converted to kilograms, all constants agree.</p>
+<p><strong>Source.</strong> Torenbeek (1982), p. 282, Eq. 8-17 (with the wing factor), and p. 283, Table 8-6. Checked. All constants agree with the values for kilograms. The program names p. 282 for both.</p>
 <p><strong>Known errors</strong></p>
 <ul class="simple">
 <li><p><strong>The wing factor is reversed.</strong> The source gives 1.0 for low wings and 1.08 for high wings. In the program, every low-wing aircraft gets a gear that is 8 % too heavy.</p></li>
@@ -692,7 +699,7 @@ three classes:       oIM = 35.782 * paxSeats^1.1141
 <ul class="simple">
 <li><p>The source separates the two equations by <strong>range</strong>: the first for short and medium range, the second for long range. The program separates them by the number of classes. A long-range aircraft with two classes therefore gets the lighter equation.</p></li>
 <li><p>Use the number of seats of the typical layout, not the certified maximum.</p></li>
-<li><p>With four or more classes the program calculates nothing and writes a warning.</p></li>
+<li><p>With four or more classes the program calculates nothing: the value is 0 kg, and the total mass is too low. Only <code class="docutils literal notranslate"><span class="pre">aerotess.log</span></code> has a line on this.</p></li>
 </ul>
 </section>
 </section>
@@ -704,7 +711,7 @@ three classes:       oIM = 35.782 * paxSeats^1.1141
 take-off mass given:  mFM = mTOM - oEM - mPayload
 </pre></div>
 </div>
-<p>If both are given, the second equation applies and the range is not enforced. If neither is given, the program warns that the calculation will probably not converge.</p>
+<p>If both are given, the second equation applies and the range is not enforced. If neither is given, the result has no meaning, even if the program converges. Only <code class="docutils literal notranslate"><span class="pre">aerotess.log</span></code> has a line on this.</p>
 <p><strong>Method.</strong> The program does not use the Breguet equation for the mission. In each segment it finds the thrust from the balance of forces and multiplies it by time and specific fuel consumption. The method was adapted from a performance tool of DLR (2011), which is not public; not checked. The program also cites the Airbus brochure <em>Getting to Grips with Aircraft Performance</em> (2002), pp. 129, 149, 159 and 174. Its table of contents confirms the chapters on cruise, climb, descent and fuel planning; the equations on the pages were not checked.</p>
 <p><strong>Drag in all segments</strong></p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>CL = m * g / (q * S)
@@ -901,7 +908,7 @@ mFuelCLIMB = (t/3600) * (F1 + F2)/2 * sfcCLIMB
 </table>
 </div>
 <p><strong>Source.</strong> W. Heinze, <em>Entwerfen von Verkehrsflugzeugen II</em>, TU Braunschweig (2005), p. 169. Not checked. The form agrees with Torenbeek (1982), p. 449, Eq. B-12, checked. Written in his way for a simple tapered wing, the program has the constant 0.43 and Torenbeek 0.54, so the program gives 21 % less volume. Torenbeek calls his own accuracy &quot;not very high&quot;.</p>
-<p><strong>Note.</strong> The program does not check that the mission fuel fits into the tanks. Compare <code class="docutils literal notranslate"><span class="pre">fuel.mFM</span></code> with <code class="docutils literal notranslate"><span class="pre">fuel.mFuelMAX</span></code> yourself.</p>
+<p><strong>Note.</strong> The tank volume does not limit the design. If the mission fuel <code class="docutils literal notranslate"><span class="pre">fuel.mFM</span></code> is larger than <code class="docutils literal notranslate"><span class="pre">fuel.mFuelMAX</span></code>, the program converges all the same and prints a warning.</p>
 </section>
 </section>
 <section id="known-errors-on-this-page">
@@ -977,8 +984,8 @@ mFuelCLIMB = (t/3600) * (F1 + F2)/2 * sfcCLIMB
       <footer>
         
 <div class="related-pages">
-  <a class="next-page" href="limitations.html">
-    <div class="page-info"><div class="context"><span>Next</span></div><div class="title">Limitations</div></div>
+  <a class="next-page" href="model-aerodynamics.html">
+    <div class="page-info"><div class="context"><span>Next</span></div><div class="title">Model: aerodynamics</div></div>
     <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
   </a>
   <a class="prev-page" href="how-it-works.html">
@@ -988,7 +995,7 @@ mFuelCLIMB = (t/3600) * (F1 + F2)/2 * sfcCLIMB
 </div>
 <div class="bottom-of-page">
   <div class="left-details">
-    <div>AeroTESS 0.1.2 &#183; &#169; 2026 Rodrigo Castellanos &#183; Apache License 2.0</div>
+    <div>AeroTESS 0.2.0 &#183; &#169; 2026 Rodrigo Castellanos &#183; Apache License 2.0</div>
     <div>Made with Sphinx and Furo (<a href="_static/third-party.txt">licences</a>)</div>
   </div>
 </div>
@@ -1055,7 +1062,7 @@ mFuelCLIMB = (t/3600) * (F1 + F2)/2 * sfcCLIMB
       
     </aside>
   </div>
-</div><script src="_static/documentation_options.js?v=f0067ef4"></script>
+</div><script src="_static/documentation_options.js?v=f1f9ae6c"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/scripts/furo.js?v=46bd48cc"></script>

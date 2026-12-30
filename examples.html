@@ -226,6 +226,11 @@
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="how-it-works.html">How it works</a></li>
 <li class="toctree-l1"><a class="reference internal" href="model-masses.html">Model: masses and fuel</a></li>
+<li class="toctree-l1"><a class="reference internal" href="model-aerodynamics.html">Model: aerodynamics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="model-propulsion.html">Model: propulsion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="model-performance.html">Model: performance and field lengths</a></li>
+<li class="toctree-l1"><a class="reference internal" href="model-stability.html">Model: tails, centre of gravity and stability</a></li>
+<li class="toctree-l1"><a class="reference internal" href="model-costs.html">Model: operating costs</a></li>
 <li class="toctree-l1"><a class="reference internal" href="limitations.html">Limitations</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">En español</span></p>
@@ -363,7 +368,7 @@ range</strong>: do not conclude from the numbers that a strut saves this much.</
 <p>Save an input: <a class="reference download internal" download="" href="_downloads/909c2b352c2aa7a9e1024f6f0784b6b4/case_a.xml"><code class="xref download docutils literal notranslate"><span class="pre">case_a.xml</span></code></a>, <a class="reference download internal" download="" href="_downloads/428626f4ab66eb6a00e9fad8dd1e634b/high_wing_strut.xml"><code class="xref download docutils literal notranslate"><span class="pre">high_wing_strut.xml</span></code></a> or
 <a class="reference download internal" download="" href="_downloads/3088f9ad7a8315cd663c29332c406f4a/t_tail.xml"><code class="xref download docutils literal notranslate"><span class="pre">t_tail.xml</span></code></a>. Run it and look at it as in the <a class="reference internal" href="tutorial.html"><span class="std std-doc">tutorial</span></a>, for example:</p>
 <div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>aerotess<span class="w"> </span>run<span class="w"> </span>high_wing_strut.xml<span class="w"> </span>--out<span class="w"> </span>strut
-python<span class="w"> </span>aerotess_view.py<span class="w"> </span>strut<span class="w"> </span>--out<span class="w"> </span>strut.html
+aerotess<span class="w"> </span>view<span class="w"> </span>strut<span class="w"> </span>--out<span class="w"> </span>strut.html
 </pre></div>
 </div>
 <p>They are ordinary inputs: change them and see what happens. The installed package contains the same three designs. The command <code class="docutils literal notranslate"><span class="pre">aerotess</span> <span class="pre">selftest</span></code> calls them <code class="docutils literal notranslate"><span class="pre">A</span></code>, <code class="docutils literal notranslate"><span class="pre">DC07</span></code> and
@@ -387,7 +392,7 @@ python<span class="w"> </span>aerotess_view.py<span class="w"> </span>strut<span
 </div>
 <div class="bottom-of-page">
   <div class="left-details">
-    <div>AeroTESS 0.1.2 &#183; &#169; 2026 Rodrigo Castellanos &#183; Apache License 2.0</div>
+    <div>AeroTESS 0.2.0 &#183; &#169; 2026 Rodrigo Castellanos &#183; Apache License 2.0</div>
     <div>Made with Sphinx and Furo (<a href="_static/third-party.txt">licences</a>)</div>
   </div>
 </div>
@@ -422,7 +427,7 @@ python<span class="w"> </span>aerotess_view.py<span class="w"> </span>strut<span
       
     </aside>
   </div>
-</div><script src="_static/documentation_options.js?v=f0067ef4"></script>
+</div><script src="_static/documentation_options.js?v=f1f9ae6c"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/scripts/furo.js?v=46bd48cc"></script>

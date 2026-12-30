@@ -226,6 +226,11 @@
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="how-it-works.html">How it works</a></li>
 <li class="toctree-l1"><a class="reference internal" href="model-masses.html">Model: masses and fuel</a></li>
+<li class="toctree-l1"><a class="reference internal" href="model-aerodynamics.html">Model: aerodynamics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="model-propulsion.html">Model: propulsion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="model-performance.html">Model: performance and field lengths</a></li>
+<li class="toctree-l1"><a class="reference internal" href="model-stability.html">Model: tails, centre of gravity and stability</a></li>
+<li class="toctree-l1"><a class="reference internal" href="model-costs.html">Model: operating costs</a></li>
 <li class="toctree-l1"><a class="reference internal" href="limitations.html">Limitations</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">En español</span></p>
@@ -373,8 +378,14 @@ within a relative difference of 0.000 000 000 1.</p></li>
 </section>
 <section id="remove-or-update">
 <h2>Remove or update<a class="headerlink" href="#remove-or-update" title="Link to this heading">¶</a></h2>
-<p>To remove AeroTESS, delete the folder <code class="docutils literal notranslate"><span class="pre">aerotess-env</span></code>. To update it, activate the environment and type
-<code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">-m</span> <span class="pre">pip</span> <span class="pre">install</span> <span class="pre">--upgrade</span> <span class="pre">aerotess</span></code>.</p>
+<p>To remove AeroTESS, delete the folder <code class="docutils literal notranslate"><span class="pre">aerotess-env</span></code>. To update it, activate the environment and type:</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>--upgrade<span class="w"> </span>aerotess
+aerotess<span class="w"> </span>--version
+aerotess<span class="w"> </span>selftest<span class="w"> </span>--cases<span class="w"> </span>A,DC01
+</pre></div>
+</div>
+<p><strong>From version 0.1 to 0.2.</strong> The results are the same. Some files have new names, for example <code class="docutils literal notranslate"><span class="pre">aerotess.m</span></code> for the results: the
+<a class="reference external" href="https://github.com/AeroAI-UC3M/aerotess/blob/main/CHANGELOG.md">change log</a> has a table. If a script of yours reads a result file, change the name there. Input files of version 0.1, with the block <code class="docutils literal notranslate"><span class="pre">vampZero</span></code>, still work; the program prints one line with the new name.</p>
 <p>The package is on PyPI, the public index of Python packages: <a class="reference external" href="https://pypi.org/project/aerotess">pypi.org/project/aerotess</a>.</p>
 </section>
 </section>
@@ -395,7 +406,7 @@ within a relative difference of 0.000 000 000 1.</p></li>
 </div>
 <div class="bottom-of-page">
   <div class="left-details">
-    <div>AeroTESS 0.1.2 &#183; &#169; 2026 Rodrigo Castellanos &#183; Apache License 2.0</div>
+    <div>AeroTESS 0.2.0 &#183; &#169; 2026 Rodrigo Castellanos &#183; Apache License 2.0</div>
     <div>Made with Sphinx and Furo (<a href="_static/third-party.txt">licences</a>)</div>
   </div>
 </div>
@@ -431,7 +442,7 @@ within a relative difference of 0.000 000 000 1.</p></li>
       
     </aside>
   </div>
-</div><script src="_static/documentation_options.js?v=f0067ef4"></script>
+</div><script src="_static/documentation_options.js?v=f1f9ae6c"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/scripts/furo.js?v=46bd48cc"></script>

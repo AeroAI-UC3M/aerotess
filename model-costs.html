@@ -1,0 +1,645 @@
+<!doctype html>
+<html class="no-js" lang="en" data-content_root="./">
+  <head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="author" title="About these documents" href="about.html"><link rel="search" title="Search" href="search.html"><link rel="next" title="Limitations" href="limitations.html"><link rel="prev" title="Model: tails, centre of gravity and stability" href="model-stability.html">
+        <link rel="prefetch" href="_static/logo-light.svg" as="image">
+        <link rel="prefetch" href="_static/logo-dark.svg" as="image">
+
+    <link rel="shortcut icon" href="_static/favicon.svg"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
+        <title>Model: operating costs - AeroTESS</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=d111a655" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/furo-extensions.css?v=8dab3a3b" />
+    <link rel="stylesheet" type="text/css" href="_static/site.css?v=59406304" />
+    <link rel="stylesheet" type="text/css" href="_static/params.css?v=18115647" />
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #f2f2f2;
+  --color-code-foreground: #1e1e1e;
+  --color-brand-primary: #011577;
+  --color-brand-content: #0b2bb0;
+  --color-brand-visited: #4a2f8f;
+  --color-accent: #EC6A1E;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  --color-brand-primary: #aebcff;
+  --color-brand-content: #9fb0ff;
+  --color-brand-visited: #c5b3ff;
+  --color-accent: #EC6A1E;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  --color-brand-primary: #aebcff;
+  --color-brand-content: #9fb0ff;
+  --color-brand-visited: #c5b3ff;
+  --color-accent: #EC6A1E;
+  
+      }
+    }
+  }
+</style></head>
+  <body>
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"/>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"/>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"/>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"/>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"/>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"/>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"/>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"/>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"/>
+      <circle cx="14.5" cy="9.55" r="3.6"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"/>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"/>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"/>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"/>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"/>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"/>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"/>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+      <path d="M13.5 6.5l4 4" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+      <path
+        d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle site navigation sidebar">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc" aria-label="Toggle table of contents sidebar">
+<label class="overlay sidebar-overlay" for="__navigation"></label>
+<label class="overlay toc-overlay" for="__toc"></label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+
+
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <span class="icon"><svg><use href="#svg-menu"></use></svg></span>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="index.html"><div class="brand">AeroTESS</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon" for="__toc">
+        <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><a class="sidebar-brand" href="index.html">
+  <div class="sidebar-logo-container">
+    <img class="sidebar-logo only-light" src="_static/logo-light.svg" alt="Light Logo"/>
+    <img class="sidebar-logo only-dark" src="_static/logo-dark.svg" alt="Dark Logo"/>
+  </div>
+  
+  
+</a><form class="sidebar-search-container" method="get" action="search.html" role="search">
+  <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
+  <p class="caption" role="heading"><span class="caption-text">Start</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="install.html">Install</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tutorial.html">Tutorial: your first aircraft</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Use</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="input.html">Input</a></li>
+<li class="toctree-l1"><a class="reference internal" href="output.html">Output</a></li>
+<li class="toctree-l1"><a class="reference internal" href="parameters.html">Parameters</a></li>
+<li class="toctree-l1"><a class="reference internal" href="viewer.html">See your aircraft</a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples.html">Examples</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Understand</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="how-it-works.html">How it works</a></li>
+<li class="toctree-l1"><a class="reference internal" href="model-masses.html">Model: masses and fuel</a></li>
+<li class="toctree-l1"><a class="reference internal" href="model-aerodynamics.html">Model: aerodynamics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="model-propulsion.html">Model: propulsion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="model-performance.html">Model: performance and field lengths</a></li>
+<li class="toctree-l1"><a class="reference internal" href="model-stability.html">Model: tails, centre of gravity and stability</a></li>
+<li class="toctree-l1 current current-page"><a class="current reference internal" href="#">Model: operating costs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="limitations.html">Limitations</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">En español</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="es/instalacion.html">Instalación</a></li>
+<li class="toctree-l1"><a class="reference internal" href="es/tutorial.html">Tutorial: tu primer avión</a></li>
+<li class="toctree-l1"><a class="reference internal" href="es/limitaciones.html">Limitaciones</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">More</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="related.html">Related software</a></li>
+<li class="toctree-l1"><a class="reference internal" href="about.html">About</a></li>
+</ul>
+
+</div>
+</div>
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          <div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon" for="__toc">
+            <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          <section id="model-operating-costs">
+<h1>Model: operating costs<a class="headerlink" href="#model-operating-costs" title="Link to this heading">¶</a></h1>
+<p>This page describes how AeroTESS 0.2.0 calculates the direct operating costs. <strong>The equations are written as the program evaluates them, errors included.</strong> All known errors on this page are listed <a class="reference internal" href="#known-errors-in-the-costs">at the end</a>, and those of the whole program in
+<a class="reference internal" href="limitations.html"><span class="std std-doc">Limitations</span></a>.</p>
+<p>The equations were compared with the results of the program: written as below, they give its numbers. To repeat this with your own result, save <a class="reference download internal" download="" href="_downloads/1339eed0dd1d170a6d2e8269dd548646/check_model_costs.py"><code class="xref download docutils literal notranslate"><span class="pre">check_model_costs.py</span></code></a> in your folder and type <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">check_model_costs.py</span> <span class="pre">results/aerotess.m</span></code>. It names every
+quantity that differs, also one that you fixed in the input.</p>
+<section id="how-to-read-this-page">
+<h2>How to read this page<a class="headerlink" href="#how-to-read-this-page" title="Link to this heading">¶</a></h2>
+<p><strong>Names.</strong> Each quantity has the name used in the output files, for example <code class="docutils literal notranslate"><span class="pre">aircraft.DOC</span></code>. The equations use the short symbols of the tables.</p>
+<p><strong>Unit.</strong> All costs are in euros <strong>per flight hour</strong>. For the cost of one flight, multiply by <code class="docutils literal notranslate"><span class="pre">aircraft.tFlight</span></code>.</p>
+<p><strong>Prices.</strong> The prices are those of about 2009 and 2010. The program does not correct them for inflation. Use the costs to compare designs, not as a forecast.</p>
+<p><strong>The costs do not change the design.</strong> They are calculated from the finished aircraft. The flight is always the design mission: full design range with the design payload.</p>
+<p><strong>Source status.</strong> Each source has one of these marks:</p>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Mark</p></th>
+<th class="head"><p>Meaning</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>Checked</strong></p></td>
+<td><p>The equation and its constants were compared with the page given.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Checked in a second source</strong></p></td>
+<td><p>The source named by the program was not available. The comparison was made with another publication, which is named.</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Not checked</strong></p></td>
+<td><p>The program names a source that could not be obtained.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="method">
+<h2>Method<a class="headerlink" href="#method" title="Link to this heading">¶</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">aircraft.DOC</span></code> follows the simplified method of TU Berlin:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>DOC = C1 + C2
+
+C1 = costCap + costCrew                       (fixed costs of the year)
+C2 = costFuel + costLanding + costGround
+     + costNavigation + costMaintenance       (costs of the flight)
+</pre></div>
+</div>
+<p><strong>Source.</strong> J. Thorbeck, <em>Simplified DOC model</em>, TU Berlin, with remarks by D. Scholz (2013). The document was not available. Checked in a second source: the summary of the method on the CeRAS website of RWTH Aachen, and Fonseca (2021), pp. 62 to 64. Both were read by automatic text extraction. All constants on this page agree with them, except where a note says otherwise.</p>
+</section>
+<section id="flight-time-and-flights-per-year">
+<h2>Flight time and flights per year<a class="headerlink" href="#flight-time-and-flights-per-year" title="Link to this heading">¶</a></h2>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>tFlight      = (timeCLIMB + timeCR + timeDESCENT) / 3600
+flightCycles = (8760 - 2748.8) / (tFlight + 1.83)
+</pre></div>
+</div>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Quantity</p></th>
+<th class="head"><p>Meaning</p></th>
+<th class="head"><p>Unit</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">aircraft.tFlight</span></code></p></td>
+<td><p>flight time</p></td>
+<td><p>h</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">aircraft.flightCycles</span></code></p></td>
+<td><p>flights per year</p></td>
+<td><p>-</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>8760 h is one year, 2748.8 h the time on the ground for maintenance and night closing, and 1.83 h the time on the ground for each flight.</p>
+<p><strong><a class="reference internal" href="limitations.html#err-climb-speed"><span class="std std-ref">Known error</span></a>.</strong> The climb and descent times are too long; see <a class="reference internal" href="model-performance.html#climb-and-descent"><span class="std std-ref">Model: performance and field lengths</span></a>. The flight time is therefore too long as well.</p>
+</section>
+<section id="fixed-costs">
+<h2>Fixed costs<a class="headerlink" href="#fixed-costs" title="Link to this heading">¶</a></h2>
+<section id="capital-aircraft-costcap">
+<span id="capital-aircraftcostcap"></span><h3>Capital, <code class="docutils literal notranslate"><span class="pre">aircraft.costCap</span></code><a class="headerlink" href="#capital-aircraft-costcap" title="Link to this heading">¶</a></h3>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>costCap = ( 1150*(mOE - n*mEng) + 2500*n*mEng ) * (a + 0.005) / (tFlight * flightCycles)
+
+a = 0.05 * (1 - 0.1*w) / (1 - w)         w = (1/1.05)^14
+</pre></div>
+</div>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Symbol</p></th>
+<th class="head"><p>Parameter or meaning</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>mOE</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">aircraft.oEM</span></code>, operating empty mass, kg</p></td>
+</tr>
+<tr class="row-odd"><td><p>mEng</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">engine.mEngine</span></code>, mass of <strong>all</strong> engines, kg</p></td>
+</tr>
+<tr class="row-even"><td><p>n</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">engine.nEngine</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>a</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">aircraft.aFactor</span></code>, yearly share for interest and depreciation, 0.0959</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The prices are 1150 € per kg for the aircraft without engines and 2500 € per kg for the engines. The interest is 5 %, the depreciation period 14 years, the residual value 10 % and the insurance 0.5 % of the price per year.</p>
+<p><strong><a class="reference internal" href="limitations.html#err-engine-capital"><span class="std std-ref">Known error</span></a>.</strong> The source multiplies the mass of <strong>one</strong> engine by the number of engines. The program does the same with the mass of all engines, so the engines are counted n times.</p>
+</section>
+<section id="crew-aircraft-costcrew">
+<span id="crew-aircraftcostcrew"></span><h3>Crew, <code class="docutils literal notranslate"><span class="pre">aircraft.costCrew</span></code><a class="headerlink" href="#crew-aircraft-costcrew" title="Link to this heading">¶</a></h3>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>costCrew = 5 * (60000*nFA + 300000) / (tFlight * flightCycles)
+</pre></div>
+</div>
+<p>nFA is the number of flight attendants, one for every 50 seats, rounded up. The numbers are yearly salaries in euros: 60 000 for a flight attendant and 300 000 for both pilots. Each aircraft has 5 crews.</p>
+</section>
+</section>
+<section id="costs-of-the-flight">
+<h2>Costs of the flight<a class="headerlink" href="#costs-of-the-flight" title="Link to this heading">¶</a></h2>
+<section id="fuel-aircraft-costfuel">
+<span id="fuel-aircraftcostfuel"></span><h3>Fuel, <code class="docutils literal notranslate"><span class="pre">aircraft.costFuel</span></code><a class="headerlink" href="#fuel-aircraft-costfuel" title="Link to this heading">¶</a></h3>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>costFuel  = 0.716 * priceFuel * mF / tFlight
+priceFuel = 1.94 / 3.78541 * 0.804
+</pre></div>
+</div>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Symbol</p></th>
+<th class="head"><p>Parameter or meaning</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>mF</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">fuel.mFM</span></code>, mission fuel <strong>with reserves</strong>, kg</p></td>
+</tr>
+<tr class="row-odd"><td><p>0.716</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">aircraft.USDexchangeEURO</span></code>, euros per dollar, average of 2009</p></td>
+</tr>
+<tr class="row-even"><td><p>1.94</p></td>
+<td><p>price in dollars per US gallon, average of 2009</p></td>
+</tr>
+<tr class="row-odd"><td><p>3.78541, 0.804</p></td>
+<td><p>litres per gallon; density of the fuel in kg per litre</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>Source of the price.</strong> U.S. Energy Information Administration and Bureau of Transportation Statistics. Not checked.</p>
+<p><strong><a class="reference internal" href="limitations.html#err-fuel-price"><span class="std std-ref">Known error</span></a>.</strong> A price per litre must be <strong>divided</strong> by the density to give a price per kg. The program multiplies. It uses 0.412 $/kg; the correct value is 0.637 $/kg.</p>
+<p><strong><a class="reference internal" href="limitations.html#err-cost-reserves"><span class="std std-ref">Known error</span></a>.</strong> The method counts the fuel that the flight burns. The program counts the mission fuel, and that includes the reserves, which are normally not burnt. In the designs that were checked, the fuel cost is 14 to 31 % too high for this reason. <code class="docutils literal notranslate"><span class="pre">aircraft.costEmissionTrade</span></code> has the same error.</p>
+<p><strong>You can give your own price</strong> with <code class="docutils literal notranslate"><span class="pre">aircraft.priceFuel</span></code> in dollars per kg.</p>
+</section>
+<section id="fees">
+<h3>Fees<a class="headerlink" href="#fees" title="Link to this heading">¶</a></h3>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>costLanding    = 0.01 * mTOM / tFlight
+costGround     = 0.1 * mPL / tFlight
+costNavigation = R * sqrt(mTOM/50000) / tFlight
+</pre></div>
+</div>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Symbol</p></th>
+<th class="head"><p>Parameter</p></th>
+<th class="head"><p>Unit</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>mTOM</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">aircraft.mTOM</span></code></p></td>
+<td><p>kg</p></td>
+</tr>
+<tr class="row-odd"><td><p>mPL</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">payload.mPayload</span></code></p></td>
+<td><p>kg</p></td>
+</tr>
+<tr class="row-even"><td><p>R</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">aircraft.desRange</span></code></p></td>
+<td><p>here in km</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>Limit.</strong> The navigation fee is that for flights inside Europe. The method reduces it to 70 % for flights over the Atlantic and to 60 % for flights to the Far East. The program does not. For long-range aircraft the fee is too high.</p>
+</section>
+<section id="maintenance-aircraft-costmaintenance">
+<span id="maintenance-aircraftcostmaintenance"></span><h3>Maintenance, <code class="docutils literal notranslate"><span class="pre">aircraft.costMaintenance</span></code><a class="headerlink" href="#maintenance-aircraft-costmaintenance" title="Link to this heading">¶</a></h3>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>costMaintenance = ( MA + MP + ME ) / tFlight
+
+MA = m*(0.21*tFlight + 13.7) + 57.7
+MP = 50*(1 + 2) * ( (0.655 + 0.01*m)*tFlight + 0.254 + 0.01*m )
+ME = n * ( 1.5*Ts + 30.5*tFlight + 10.6 )
+</pre></div>
+</div>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Symbol</p></th>
+<th class="head"><p>Meaning</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>MA, MP</p></td>
+<td><p>airframe: material and labour, € per flight</p></td>
+</tr>
+<tr class="row-odd"><td><p>ME</p></td>
+<td><p>engines, € per flight</p></td>
+</tr>
+<tr class="row-even"><td><p>m</p></td>
+<td><p>operating empty mass in t</p></td>
+</tr>
+<tr class="row-odd"><td><p>Ts</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">engine.thrustTOISA</span></code>, rated thrust of one engine in t (0.0001019 t per N)</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>50 € per hour is the labour rate, and 2 is the overhead as a multiple of the labour cost.</p>
+<p><strong><a class="reference internal" href="limitations.html#err-cost-reserves"><span class="std std-ref">Known error</span></a>.</strong> The second sources have 57.5 instead of 57.7. The difference is 0.2 € per flight.</p>
+</section>
+</section>
+<section id="the-second-account-aircraft-coo-and-aircraft-coc">
+<span id="the-second-account-aircraftcoo-and-aircraftcoc"></span><h2>The second account: <code class="docutils literal notranslate"><span class="pre">aircraft.COO</span></code> and <code class="docutils literal notranslate"><span class="pre">aircraft.COC</span></code><a class="headerlink" href="#the-second-account-aircraft-coo-and-aircraft-coc" title="Link to this heading">¶</a></h2>
+<p>The program also writes the cost of ownership and the cash operating cost, from an older method. <strong>Do not add them to <code class="docutils literal notranslate"><span class="pre">aircraft.DOC</span></code>:</strong> they describe the same costs a second time.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>COO = costDepreciation + costInsurance          (costInterest is always 0)
+COC = costCrew + costFuel + costNavigation + costLanding + costGround
+      + costMaintenance + costEmissionTrade
+
+priceAircraft    = 1370 * mOE
+utilization      = (8760 - 2750) / (1 + 1.83/tFlight)
+tBlock           = tFlight + 0.35
+flights          = utilization / tBlock
+costDepreciation = priceAircraft * 0.06*(1 - 0.1*w)/(1 - w) / (tFlight*flights)
+                   with w = (1/1.1)^14
+costInsurance    = 0.01 * priceAircraft / (tFlight*flights)
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">costEmissionTrade</span></code> is the price of the CO2 certificates of the year 2012: 20 € per t of CO2, 3.15 kg of CO2 per kg of fuel, and a share of 26.9 % of all flights for Europe.</p>
+<p><strong>Not decided.</strong> In <code class="docutils literal notranslate"><span class="pre">costDepreciation</span></code>, w is made with the residual value, 1/1.1. The method of TU Berlin has the interest rate at this place, which would be 1/1.06. If that is right here too, the depreciation is 23 % too low. The source of the program could not be read. Only <code class="docutils literal notranslate"><span class="pre">aircraft.COO</span></code> is concerned.</p>
+<p><strong>Source.</strong> M. Weiss (2008), a comparison of cost methods for Airbus and universities. Not checked. Block time: Jenkinson et al. (1999), p. 322, with 0.25 h on the ground and 0.1 h of manoeuvres in the air; checked. Emissions: Johanning and Scholz (2012), Eqs 15 to 23; not checked.</p>
+<p><code class="docutils literal notranslate"><span class="pre">aircraft.costAircraftMaintenance</span></code>, <code class="docutils literal notranslate"><span class="pre">aircraft.costEngineMaintenance</span></code>, <code class="docutils literal notranslate"><span class="pre">aircraft.nPilot</span></code>, <code class="docutils literal notranslate"><span class="pre">aircraft.nCabinCrew</span></code> and <code class="docutils literal notranslate"><span class="pre">aircraft.inflation</span></code> are written but enter no other result.</p>
+</section>
+<section id="known-errors-in-the-costs">
+<h2>Known errors in the costs<a class="headerlink" href="#known-errors-in-the-costs" title="Link to this heading">¶</a></h2>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Quantity</p></th>
+<th class="head"><p>Error</p></th>
+<th class="head"><p>Effect</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">aircraft.priceFuel</span></code></p></td>
+<td><p><a class="reference internal" href="limitations.html#err-fuel-price"><span class="std std-ref">multiplied by the density instead of divided</span></a></p></td>
+<td><p>fuel cost 35 % too low</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">aircraft.costFuel</span></code>, <code class="docutils literal notranslate"><span class="pre">aircraft.costEmissionTrade</span></code></p></td>
+<td><p><a class="reference internal" href="limitations.html#err-cost-reserves"><span class="std std-ref">reserves counted as burnt</span></a></p></td>
+<td><p>14 to 31 % too high</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">aircraft.costCap</span></code></p></td>
+<td><p><a class="reference internal" href="limitations.html#err-engine-capital"><span class="std std-ref">mass of all engines multiplied by the number of engines</span></a></p></td>
+<td><p>capital cost too high</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">aircraft.costMaintenance</span></code></p></td>
+<td><p><a class="reference internal" href="limitations.html#err-cost-reserves"><span class="std std-ref">57.7 instead of 57.5</span></a></p></td>
+<td><p>0.2 € per flight</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">aircraft.costDepreciation</span></code></p></td>
+<td><p>residual value used as interest rate: not decided</p></td>
+<td><p>possibly 23 % too low; only <code class="docutils literal notranslate"><span class="pre">aircraft.COO</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">aircraft.tFlight</span></code></p></td>
+<td><p><a class="reference internal" href="limitations.html#err-climb-speed"><span class="std std-ref">climb and descent times too long</span></a></p></td>
+<td><p>all costs per hour slightly wrong</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="references">
+<h2>References<a class="headerlink" href="#references" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p>CeRAS, <em>Direct Operating Costs</em>. RWTH Aachen University, website of the reference aircraft CSR-01.</p></li>
+<li><p>Fonseca, D. (2021). <em>Direct Operating Costs, Fuel Consumption, and Layout of the Airbus A321LR.</em> Bachelor thesis, HAW Hamburg. doi:10.15488/19167.</p></li>
+<li><p>Jenkinson, L. R., Simpkin, P., Rhodes, D. (1999). <em>Civil Jet Aircraft Design.</em> Arnold.</p></li>
+<li><p>Johanning, A., Scholz, D. (2012). <em>Evaluation of Worldwide Noise and Pollutant Emission Costs for Integration into Direct Operating Cost Methods.</em> Deutscher Luft- und Raumfahrtkongress.</p></li>
+<li><p>Thorbeck, J., Scholz, D. (2013). <em>DOC-Assessment Method.</em> TU Berlin and HAW Hamburg. Not available for this check.</p></li>
+<li><p>Weiss, M. (2008). <em>Analyse und Vergleich von DOC-Modellen.</em> Not available for this check.</p></li>
+</ul>
+</section>
+</section>
+
+        </article>
+      </div>
+      <footer>
+        
+<div class="related-pages">
+  <a class="next-page" href="limitations.html">
+    <div class="page-info"><div class="context"><span>Next</span></div><div class="title">Limitations</div></div>
+    <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+  </a>
+  <a class="prev-page" href="model-stability.html">
+    <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+    <div class="page-info"><div class="context"><span>Previous</span></div><div class="title">Model: tails, centre of gravity and stability</div></div>
+  </a>
+</div>
+<div class="bottom-of-page">
+  <div class="left-details">
+    <div>AeroTESS 0.2.0 &#183; &#169; 2026 Rodrigo Castellanos &#183; Apache License 2.0</div>
+    <div>Made with Sphinx and Furo (<a href="_static/third-party.txt">licences</a>)</div>
+  </div>
+</div>
+
+      </footer>
+    </div>
+    <aside class="toc-drawer">
+      
+      
+      <div class="toc-sticky toc-scroll">
+        <div class="toc-title-container">
+          <span class="toc-title">
+            On this page
+          </span>
+        </div>
+        <div class="toc-tree-container">
+          <div class="toc-tree">
+            <ul>
+<li><a class="reference internal" href="#">Model: operating costs</a><ul>
+<li><a class="reference internal" href="#how-to-read-this-page">How to read this page</a></li>
+<li><a class="reference internal" href="#method">Method</a></li>
+<li><a class="reference internal" href="#flight-time-and-flights-per-year">Flight time and flights per year</a></li>
+<li><a class="reference internal" href="#fixed-costs">Fixed costs</a><ul>
+<li><a class="reference internal" href="#capital-aircraft-costcap">Capital, <code class="docutils literal notranslate"><span class="pre">aircraft.costCap</span></code></a></li>
+<li><a class="reference internal" href="#crew-aircraft-costcrew">Crew, <code class="docutils literal notranslate"><span class="pre">aircraft.costCrew</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#costs-of-the-flight">Costs of the flight</a><ul>
+<li><a class="reference internal" href="#fuel-aircraft-costfuel">Fuel, <code class="docutils literal notranslate"><span class="pre">aircraft.costFuel</span></code></a></li>
+<li><a class="reference internal" href="#fees">Fees</a></li>
+<li><a class="reference internal" href="#maintenance-aircraft-costmaintenance">Maintenance, <code class="docutils literal notranslate"><span class="pre">aircraft.costMaintenance</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#the-second-account-aircraft-coo-and-aircraft-coc">The second account: <code class="docutils literal notranslate"><span class="pre">aircraft.COO</span></code> and <code class="docutils literal notranslate"><span class="pre">aircraft.COC</span></code></a></li>
+<li><a class="reference internal" href="#known-errors-in-the-costs">Known errors in the costs</a></li>
+<li><a class="reference internal" href="#references">References</a></li>
+</ul>
+</li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+      
+      
+    </aside>
+  </div>
+</div><script src="_static/documentation_options.js?v=f1f9ae6c"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/scripts/furo.js?v=46bd48cc"></script>
+    <script src="_static/site.js?v=47bd50ba"></script>
+    <script src="_static/params.js?v=7c54e94b"></script>
+    </body>
+</html>

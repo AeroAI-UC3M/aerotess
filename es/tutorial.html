@@ -226,6 +226,11 @@
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../how-it-works.html">How it works</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../model-masses.html">Model: masses and fuel</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../model-aerodynamics.html">Model: aerodynamics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../model-propulsion.html">Model: propulsion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../model-performance.html">Model: performance and field lengths</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../model-stability.html">Model: tails, centre of gravity and stability</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../model-costs.html">Model: operating costs</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../limitations.html">Limitations</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">En español</span></p>
@@ -276,11 +281,11 @@
 <p>En este tutorial dimensionas un avión de transporte para 175 pasajeros y 4 100 km. Compruebas el resultado, miras el avión, lo cambias y
 estudias cómo influye el alcance. Necesitas unos 45 minutos.</p>
 <p>Tienes que tener AeroTESS <a class="reference internal" href="instalacion.html"><span class="std std-doc">instalado</span></a>. Abre un terminal en la carpeta donde lo instalaste, la que contiene <code class="docutils literal notranslate"><span class="pre">aerotess-env</span></code>, y
-<strong>activa el entorno</strong>. Guarda en esa carpeta todos los ficheros del tutorial. Todos los números de esta página salen de una ejecución de AeroTESS 0.1.2. En tu ordenador pueden cambiar las últimas cifras.</p>
+<strong>activa el entorno</strong>. Guarda en esa carpeta todos los ficheros del tutorial. Todos los números de esta página salen de una ejecución de AeroTESS 0.2.0. En tu ordenador pueden cambiar las últimas cifras.</p>
 <section id="escribe-la-entrada">
 <span id="1-escribe-la-entrada"></span><h2>1. Escribe la entrada<a class="headerlink" href="#escribe-la-entrada" title="Link to this heading">¶</a></h2>
 <p>Guarda este fichero en tu carpeta con el nombre <code class="docutils literal notranslate"><span class="pre">first_aircraft.xml</span></code> (<a class="reference download internal" download="" href="../_downloads/72d507877c309fde742df7bb137b0592/first_aircraft.xml"><code class="xref download docutils literal notranslate"><span class="pre">descárgalo</span></code></a>):</p>
-<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;cpacs&gt;&lt;toolspecific&gt;&lt;vampZero&gt;&lt;components&gt;</span>
+<div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;cpacs&gt;&lt;toolspecific&gt;&lt;aerotess&gt;&lt;components&gt;</span>
 <span class="w">  </span><span class="nt">&lt;component&gt;&lt;name&gt;</span>aircraft<span class="nt">&lt;/name&gt;&lt;disciplines&gt;&lt;discipline&gt;&lt;name&gt;</span>Performance<span class="nt">&lt;/name&gt;&lt;parameters&gt;</span>
 <span class="w">    </span><span class="nt">&lt;parameter&gt;&lt;name&gt;</span>desRange<span class="nt">&lt;/name&gt;&lt;value&gt;</span>4100000<span class="nt">&lt;/value&gt;&lt;/parameter&gt;</span>
 <span class="w">    </span><span class="nt">&lt;parameter&gt;&lt;name&gt;</span>sTOFL<span class="nt">&lt;/name&gt;&lt;value&gt;</span>2400<span class="nt">&lt;/value&gt;&lt;/parameter&gt;</span>
@@ -299,7 +304,7 @@ estudias cómo influye el alcance. Necesitas unos 45 minutos.</p>
 <span class="w">    </span><span class="nt">&lt;parameter&gt;&lt;name&gt;</span>nEngine<span class="nt">&lt;/name&gt;&lt;value&gt;</span>2<span class="nt">&lt;/value&gt;&lt;/parameter&gt;</span>
 <span class="w">    </span><span class="nt">&lt;parameter&gt;&lt;name&gt;</span>bypassRatio<span class="nt">&lt;/name&gt;&lt;value&gt;</span>5.5<span class="nt">&lt;/value&gt;&lt;/parameter&gt;</span>
 <span class="w">  </span><span class="nt">&lt;/parameters&gt;&lt;/discipline&gt;&lt;/disciplines&gt;&lt;/component&gt;</span>
-<span class="nt">&lt;/components&gt;&lt;/vampZero&gt;&lt;/toolspecific&gt;&lt;/cpacs&gt;</span>
+<span class="nt">&lt;/components&gt;&lt;/aerotess&gt;&lt;/toolspecific&gt;&lt;/cpacs&gt;</span>
 </pre></div>
 </div>
 <p>En la entrada solo aparece lo que decides tú. El programa calcula lo demás o usa un valor por defecto.</p>
@@ -376,7 +381,7 @@ aerotess: CPACS 3.5.1 output toolOutput_cpacs3.xml (IDREF integrity ok; XSD not 
 </section>
 <section id="lee-los-resultados-principales">
 <span id="3-lee-los-resultados-principales"></span><h2>3. Lee los resultados principales<a class="headerlink" href="#lee-los-resultados-principales" title="Link to this heading">¶</a></h2>
-<p>Abre <code class="docutils literal notranslate"><span class="pre">first/VAMPzero.m</span></code> con un editor de texto. Cada línea es un resultado, <code class="docutils literal notranslate"><span class="pre">componente.nombre=valor;</span></code>. Hay varios centenares. Busca estos:</p>
+<p>Abre <code class="docutils literal notranslate"><span class="pre">first/aerotess.m</span></code> con un editor de texto. Cada línea es un resultado, <code class="docutils literal notranslate"><span class="pre">componente.nombre=valor;</span></code>. Hay varios centenares. Busca estos:</p>
 <div class="table-wrapper colwidths-auto docutils container">
 <table class="docutils align-default">
 <thead>
@@ -438,9 +443,9 @@ aerotess: CPACS 3.5.1 output toolOutput_cpacs3.xml (IDREF integrity ok; XSD not 
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">read_results</span><span class="p">(</span><span class="n">folder</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">"""{name: value} from VAMPzero.m; its lines read  name=value;"""</span>
+<span class="w">    </span><span class="sd">"""{name: value} from aerotess.m; its lines read  name=value;"""</span>
     <span class="n">results</span> <span class="o">=</span> <span class="p">{}</span>
-    <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">Path</span><span class="p">(</span><span class="n">folder</span><span class="p">,</span> <span class="s2">"VAMPzero.m"</span><span class="p">)</span><span class="o">.</span><span class="n">read_text</span><span class="p">(</span><span class="n">encoding</span><span class="o">=</span><span class="s2">"latin-1"</span><span class="p">)</span><span class="o">.</span><span class="n">splitlines</span><span class="p">():</span>
+    <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">Path</span><span class="p">(</span><span class="n">folder</span><span class="p">,</span> <span class="s2">"aerotess.m"</span><span class="p">)</span><span class="o">.</span><span class="n">read_text</span><span class="p">(</span><span class="n">encoding</span><span class="o">=</span><span class="s2">"latin-1"</span><span class="p">)</span><span class="o">.</span><span class="n">splitlines</span><span class="p">():</span>
         <span class="n">name</span><span class="p">,</span> <span class="n">equals</span><span class="p">,</span> <span class="n">value</span> <span class="o">=</span> <span class="n">line</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="o">.</span><span class="n">rstrip</span><span class="p">(</span><span class="s2">";"</span><span class="p">)</span><span class="o">.</span><span class="n">partition</span><span class="p">(</span><span class="s2">"="</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">equals</span><span class="p">:</span>
             <span class="k">try</span><span class="p">:</span>
@@ -472,19 +477,19 @@ wing loading                  650.7 kg/m2
 fuel needed / tank size        0.92
 </pre></div>
 </div>
-<p>La última línea compara el combustible que pide la misión con el que cabe en el ala. <strong>AeroTESS no se detiene si el combustible no cabe</strong>: un valor mayor que 1 es
-tu aviso. Aquí los depósitos van al 92 %.</p>
+<p>La última línea compara el combustible que pide la misión con el que cabe en el ala. <strong>AeroTESS no se detiene si el combustible no cabe</strong>, sino que muestra un aviso: entonces
+este valor es mayor que 1. Aquí los depósitos van al 92 %.</p>
 </section>
 <section id="mira-el-avion">
 <span id="5-mira-el-avión"></span><h2>5. Mira el avión<a class="headerlink" href="#mira-el-avion" title="Link to this heading">¶</a></h2>
-<p>Guarda el visor, <a class="reference download internal" download="" href="../_downloads/11b7f142f19c1b333939b148cbee3ac4/aerotess_view.py"><code class="xref download docutils literal notranslate"><span class="pre">aerotess_view.py</span></code></a>, en tu carpeta y escribe:</p>
-<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>aerotess_view.py<span class="w"> </span>first
+<p>Escribe:</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>aerotess<span class="w"> </span>view<span class="w"> </span>first
 </pre></div>
 </div>
-<p>El visor crea la página <code class="docutils literal notranslate"><span class="pre">aerotess_view.html</span></code> en tu carpeta y la abre en el navegador. Puedes girar el avión, ocultar partes e imprimir un plano de tres
-vistas. La página está en inglés. La próxima vez que uses el visor, la sustituirá. Para conservar las dos, ponle otro nombre:
-<code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">aerotess_view.py</span> <span class="pre">second</span> <span class="pre">--out</span> <span class="pre">second.html</span></code>.</p>
-<figure class="aircraft"><iframe src="../_static/viewer/first.html#embed" data-viewer="../_static/viewer/first.html" title="La página que crea el visor para este avión." loading="lazy"></iframe><figcaption>La página que crea el visor para este avión. <a href="../_static/viewer/first.html">Ábrela en su propia página</a></figcaption></figure><p>Los motores aparecen como cuerpos sencillos, porque el programa solo calcula su posición, su longitud y su diámetro. Hay más en
+<p>La orden crea la página <code class="docutils literal notranslate"><span class="pre">aerotess_view.html</span></code> en tu carpeta y la abre en el navegador. Puedes girar el avión, ocultar partes e imprimir un plano de tres
+vistas. La página está en inglés. La próxima vez que uses la orden, la sustituirá. Para conservar las dos, ponle otro nombre:
+<code class="docutils literal notranslate"><span class="pre">aerotess</span> <span class="pre">view</span> <span class="pre">second</span> <span class="pre">--out</span> <span class="pre">second.html</span></code>.</p>
+<figure class="aircraft"><iframe src="../_static/viewer/first.html#embed" data-viewer="../_static/viewer/first.html" title="La página que crea la orden para este avión." loading="lazy"></iframe><figcaption>La página que crea la orden para este avión. <a href="../_static/viewer/first.html">Ábrela en su propia página</a></figcaption></figure><p>Los motores aparecen como cuerpos sencillos, porque el programa solo calcula su posición, su longitud y su diámetro. Hay más en
 <a class="reference internal" href="../viewer.html"><span class="std std-doc">See your aircraft</span></a> (en inglés).</p>
 </section>
 <section id="cambia-un-dato">
@@ -637,7 +642,7 @@ A partir de ahí:</p>
 </ul>
 <p>Los aviones reales no cambian a saltos. Si comparas dos diseños a distinto lado de un límite, comparas dos reglas. Los límites siguientes están en
 8 325 y 13 875 km. La clase aparece en los resultados como <code class="docutils literal notranslate"><span class="pre">aircraft.rangeType</span></code>.</p>
-<p><strong>¿Cabe el combustible?</strong> En el ala de este avión caben 17 931 kg (<code class="docutils literal notranslate"><span class="pre">fuel.mFuelMAX</span></code>). Abre <code class="docutils literal notranslate"><span class="pre">range_study.csv</span></code> y busca el primer alcance que necesita más:
+<p><strong>¿Cabe el combustible?</strong> En el ala de este avión caben 17 931 kg (<code class="docutils literal notranslate"><span class="pre">fuel.mFuelMAX</span></code>). Con los alcances más largos, el script también mostró el aviso de que el combustible no cabe. Abre <code class="docutils literal notranslate"><span class="pre">range_study.csv</span></code> y busca el primer alcance que necesita más:
 4 500 km. Desde ese alcance, los diseños han convergido, pero no se pueden construir así. Necesitan un ala mayor.</p>
 </section>
 <section id="cuando-un-diseno-no-converge">
@@ -647,29 +652,34 @@ A partir de ahí:</p>
 </pre></div>
 </div>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>aerotess: NotConvergingError; checked sweeps per calcAuto run [1001]; outputs in too_small (… s)
-aerotess: 5 Python warning(s) of the calculation written to VAMPzero_console.log
+aerotess: 5 Python warning(s) of the calculation written to aerotess_console.log
 </pre></div>
 </div>
-<p>Las masas crecieron de barrido en barrido hasta perder todo sentido. En la carpeta no hay <code class="docutils literal notranslate"><span class="pre">VAMPzero.m</span></code>, sino un fichero <code class="docutils literal notranslate"><span class="pre">ResultOnError.m</span></code>: <strong>no uses
+<p>Las masas crecieron de barrido en barrido hasta perder todo sentido. En la carpeta no hay <code class="docutils literal notranslate"><span class="pre">aerotess.m</span></code>, sino un fichero <code class="docutils literal notranslate"><span class="pre">ResultOnError.m</span></code>: <strong>no uses
 sus números</strong>.</p>
 <p>Ha pasado lo siguiente. El ala es demasiado pequeña para este avión. Tiene que volar con mucha sustentación por metro cuadrado, y eso trae mucha
 resistencia, mucho empuje y mucho combustible. Con más combustible y motores más pesados, el avión pesa más, y entonces necesita todavía más empuje y más
 combustible. El círculo no se cierra.</p>
 <p>Qué hacer, por este orden:</p>
 <ol class="arabic simple">
-<li><p><strong>Busca un error en la entrada.</strong> Un nombre mal escrito o una coma decimal se ignoran sin ningún mensaje. En <a class="reference internal" href="../input.html"><span class="std std-doc">Input</span></a> (en inglés) se explica cómo
-encontrarlos.</p></li>
+<li><p><strong>Busca un error en la entrada.</strong> Si un nombre está mal escrito o hay una coma decimal, el programa muestra un aviso y sigue sin tu valor. Lo explica
+<a class="reference internal" href="../input.html#a-value-that-the-program-does-not-use"><span class="std std-ref">Input</span></a> (en inglés).</p></li>
 <li><p><strong>Dale una oportunidad al diseño.</strong> Prueba un ala mayor, menos alcance o una pista de despegue más larga.</p></li>
 <li><p><strong>Indica el empuje real del motor</strong>, si lo conoces (<a class="reference internal" href="limitaciones.html#comparacion-con-aviones-reales"><span class="std std-ref">cómo</span></a>).</p></li>
-<li><p><strong>Acéptalo.</strong> En una prueba con los datos de 25 aviones comerciales reales, 16 no convergieron. Es un <a class="reference internal" href="limitaciones.html#comparacion-con-aviones-reales"><span class="std std-ref">límite del modelo</span></a>, no un error tuyo.</p></li>
+<li><p><strong>Acéptalo.</strong> En una prueba con los datos de 23 aviones comerciales reales, 14 no convergieron. Es un <a class="reference internal" href="limitaciones.html#comparacion-con-aviones-reales"><span class="std std-ref">límite del modelo</span></a>, no un error tuyo.</p></li>
 </ol>
 <p>Prueba lo segundo. Copia <code class="docutils literal notranslate"><span class="pre">too_small.xml</span></code> como <code class="docutils literal notranslate"><span class="pre">larger_wing.xml</span></code> y pon la superficie del ala (<code class="docutils literal notranslate"><span class="pre">refArea</span></code>) en 220:</p>
 <div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>aerotess<span class="w"> </span>run<span class="w"> </span>larger_wing.xml<span class="w"> </span>--out<span class="w"> </span>larger_wing
 python<span class="w"> </span>check_masses.py<span class="w"> </span>larger_wing
 </pre></div>
 </div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>aerotess: warning: the mission fuel does not fit in the tanks: fuel.mFM = 51800 kg, fuel.mFuelMAX = 41867 kg
+aerotess: converged; checked sweeps per calcAuto run [503, 7, 7, 8]; outputs in larger_wing (… s)
+aerotess: CPACS 3.5.1 output toolOutput_cpacs3.xml (IDREF integrity ok; XSD not checked (schema not available))
+</pre></div>
+</div>
 <p>Converge, con una masa al despegue de 189 672 kg y una relación empuje/peso de 0,438. El combustible es el
-124 % de lo que cabe en los depósitos: esta ala todavía es pequeña para el combustible. Que un diseño converja no significa que esté terminado. La relación
+124 % de lo que cabe en los depósitos: esta ala todavía es pequeña para el combustible, como dice el aviso. Que un diseño converja no significa que esté terminado. La relación
 empuje/peso también es alta para un avión de dos motores: compárala con la de uno real.</p>
 </section>
 <section id="compara-con-un-avion-real">
@@ -764,7 +774,7 @@ tabla:</p>
 </div>
 <div class="bottom-of-page">
   <div class="left-details">
-    <div>AeroTESS 0.1.2 &#183; &#169; 2026 Rodrigo Castellanos &#183; Apache License 2.0</div>
+    <div>AeroTESS 0.2.0 &#183; &#169; 2026 Rodrigo Castellanos &#183; Apache License 2.0</div>
     <div>Hecho con Sphinx y Furo (<a href="../_static/third-party.txt">licencias</a>)</div>
   </div>
 </div>
@@ -805,7 +815,7 @@ tabla:</p>
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=f0067ef4"></script>
+</div><script src="../_static/documentation_options.js?v=f1f9ae6c"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>

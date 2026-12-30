@@ -226,6 +226,11 @@
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="how-it-works.html">How it works</a></li>
 <li class="toctree-l1"><a class="reference internal" href="model-masses.html">Model: masses and fuel</a></li>
+<li class="toctree-l1"><a class="reference internal" href="model-aerodynamics.html">Model: aerodynamics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="model-propulsion.html">Model: propulsion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="model-performance.html">Model: performance and field lengths</a></li>
+<li class="toctree-l1"><a class="reference internal" href="model-stability.html">Model: tails, centre of gravity and stability</a></li>
+<li class="toctree-l1"><a class="reference internal" href="model-costs.html">Model: operating costs</a></li>
 <li class="toctree-l1"><a class="reference internal" href="limitations.html">Limitations</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">En español</span></p>
@@ -283,7 +288,7 @@
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">VAMPzero.m</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">aerotess.m</span></code></p></td>
 <td><p><strong>all the results</strong>, one per line: <code class="docutils literal notranslate"><span class="pre">wing.span=…;</span></code>. It is plain text and follows the MATLAB syntax</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">statuses.csv</span></code></p></td>
@@ -299,9 +304,9 @@
 <td><p>what the conversion to CPACS added, changed or left out</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">run_summary.json</span></code></p></td>
-<td><p>how the run went: versions, input, how each input was read, number of sweeps</p></td>
+<td><p>how the run went: versions, input, how each input was read, the warnings, number of sweeps</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">VAMPzero.log</span></code>, <code class="docutils literal notranslate"><span class="pre">VAMPzero_console.log</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">aerotess.log</span></code>, <code class="docutils literal notranslate"><span class="pre">aerotess_console.log</span></code></p></td>
 <td><p>the messages of the calculation. You seldom need them</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ResultOnError.m</span></code></p></td>
@@ -318,7 +323,7 @@
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
 
 <span class="n">results</span> <span class="o">=</span> <span class="p">{}</span>
-<span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">Path</span><span class="p">(</span><span class="s2">"first/VAMPzero.m"</span><span class="p">)</span><span class="o">.</span><span class="n">read_text</span><span class="p">(</span><span class="n">encoding</span><span class="o">=</span><span class="s2">"latin-1"</span><span class="p">)</span><span class="o">.</span><span class="n">splitlines</span><span class="p">():</span>
+<span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">Path</span><span class="p">(</span><span class="s2">"first/aerotess.m"</span><span class="p">)</span><span class="o">.</span><span class="n">read_text</span><span class="p">(</span><span class="n">encoding</span><span class="o">=</span><span class="s2">"latin-1"</span><span class="p">)</span><span class="o">.</span><span class="n">splitlines</span><span class="p">():</span>
     <span class="n">name</span><span class="p">,</span> <span class="n">equals</span><span class="p">,</span> <span class="n">value</span> <span class="o">=</span> <span class="n">line</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span><span class="o">.</span><span class="n">rstrip</span><span class="p">(</span><span class="s2">";"</span><span class="p">)</span><span class="o">.</span><span class="n">partition</span><span class="p">(</span><span class="s2">"="</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">equals</span><span class="p">:</span>
         <span class="n">results</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="n">value</span>
@@ -343,6 +348,7 @@
 </ol>
 <p>&quot;Full payload&quot; is the payload of your input, not a structural limit. Point A is not exactly your design range, because the program computes these points in a second step, with the masses
 frozen.</p>
+<p>If only this second step fails, you still get the design: the run ends with status 0 and a warning, and without <code class="docutils literal notranslate"><span class="pre">PRpoints.csv</span></code>. <code class="docutils literal notranslate"><span class="pre">run_summary.json</span></code> says what failed.</p>
 </section>
 <section id="how-a-run-ends">
 <h2>How a run ends<a class="headerlink" href="#how-a-run-ends" title="Link to this heading">¶</a></h2>
@@ -418,7 +424,7 @@ aerodynamic tables. <code class="docutils literal notranslate"><span class="pre"
 </div>
 <div class="bottom-of-page">
   <div class="left-details">
-    <div>AeroTESS 0.1.2 &#183; &#169; 2026 Rodrigo Castellanos &#183; Apache License 2.0</div>
+    <div>AeroTESS 0.2.0 &#183; &#169; 2026 Rodrigo Castellanos &#183; Apache License 2.0</div>
     <div>Made with Sphinx and Furo (<a href="_static/third-party.txt">licences</a>)</div>
   </div>
 </div>
@@ -454,7 +460,7 @@ aerodynamic tables. <code class="docutils literal notranslate"><span class="pre"
       
     </aside>
   </div>
-</div><script src="_static/documentation_options.js?v=f0067ef4"></script>
+</div><script src="_static/documentation_options.js?v=f1f9ae6c"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/scripts/furo.js?v=46bd48cc"></script>

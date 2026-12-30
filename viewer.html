@@ -226,6 +226,11 @@
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="how-it-works.html">How it works</a></li>
 <li class="toctree-l1"><a class="reference internal" href="model-masses.html">Model: masses and fuel</a></li>
+<li class="toctree-l1"><a class="reference internal" href="model-aerodynamics.html">Model: aerodynamics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="model-propulsion.html">Model: propulsion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="model-performance.html">Model: performance and field lengths</a></li>
+<li class="toctree-l1"><a class="reference internal" href="model-stability.html">Model: tails, centre of gravity and stability</a></li>
+<li class="toctree-l1"><a class="reference internal" href="model-costs.html">Model: operating costs</a></li>
 <li class="toctree-l1"><a class="reference internal" href="limitations.html">Limitations</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">En español</span></p>
@@ -278,17 +283,17 @@ result.</p>
 <table class="docutils align-default">
 <thead>
 <tr class="row-odd"><th class="head"><p></p></th>
-<th class="head"><p>light viewer</p></th>
+<th class="head"><p><code class="docutils literal notranslate"><span class="pre">aerotess</span> <span class="pre">view</span></code></p></th>
 <th class="head"><p>TiGLCreator</p></th>
 </tr>
 </thead>
 <tbody>
 <tr class="row-even"><td><p>what it is</p></td>
-<td><p>one small Python file</p></td>
+<td><p>a command of AeroTESS</p></td>
 <td><p>a full program for CPACS files</p></td>
 </tr>
 <tr class="row-odd"><td><p>you install</p></td>
-<td><p>nothing: it runs with your Python</p></td>
+<td><p>nothing more</p></td>
 <td><p>a large package</p></td>
 </tr>
 <tr class="row-even"><td><p>good for</p></td>
@@ -302,10 +307,10 @@ result.</p>
 </tbody>
 </table>
 </div>
-<section id="the-light-viewer">
-<h2>The light viewer<a class="headerlink" href="#the-light-viewer" title="Link to this heading">¶</a></h2>
-<p>Save <a class="reference download internal" download="" href="_downloads/11b7f142f19c1b333939b148cbee3ac4/aerotess_view.py"><code class="xref download docutils literal notranslate"><span class="pre">aerotess_view.py</span></code></a> in the folder where your results are. Then give it the folder of a run:</p>
-<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>aerotess_view.py<span class="w"> </span>first
+<section id="aerotess-view">
+<h2><code class="docutils literal notranslate"><span class="pre">aerotess</span> <span class="pre">view</span></code><a class="headerlink" href="#aerotess-view" title="Link to this heading">¶</a></h2>
+<p>Give the command the folder of a run:</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>aerotess<span class="w"> </span>view<span class="w"> </span>first
 </pre></div>
 </div>
 <p>It writes <strong>one HTML file</strong>, <code class="docutils literal notranslate"><span class="pre">aerotess_view.html</span></code>, in the current folder and opens it in your browser. The file needs no internet connection, so you can keep it with your
@@ -330,19 +335,19 @@ report or send it to somebody. <strong>The next call replaces it</strong>, unles
 </tbody>
 </table>
 </div>
-<figure class="aircraft"><iframe src="_static/viewer/first.html#embed" data-viewer="_static/viewer/first.html" title="The viewer with the aircraft of the tutorial." loading="lazy"></iframe><figcaption>The viewer with the aircraft of the tutorial. <a href="_static/viewer/first.html">Open it on its own page</a></figcaption></figure><ul class="simple">
+<figure class="aircraft"><iframe src="_static/viewer/first.html#embed" data-viewer="_static/viewer/first.html" title="The page for the aircraft of the tutorial." loading="lazy"></iframe><figcaption>The page for the aircraft of the tutorial. <a href="_static/viewer/first.html">Open it on its own page</a></figcaption></figure><ul class="simple">
 <li><p><strong>Turn</strong> the aircraft with the mouse or one finger. <strong>Zoom</strong> with two fingers or the buttons + and −; the mouse wheel works after a click on the picture. Move it with the right button.</p></li>
 <li><p>The buttons show it from the top, the side and the front. With the boxes below you switch parts on and off.</p></li>
 <li><p>Under the picture there are a three-view drawing with dimensions, the main results and the payload-range diagram. Print the page to get the drawing on paper.</p></li>
 </ul>
 <p>What you see is a check, not a construction drawing:</p>
 <ul class="simple">
-<li><p>The outer shape comes from the CPACS file. The viewer joins the sections with straight lines.</p></li>
+<li><p>The outer shape comes from the CPACS file. The page joins the sections with straight lines.</p></li>
 <li><p><strong>The engine shape is schematic.</strong> The program computes where the front of the engine is, its length and its diameter, and nothing else about its shape.</p></li>
 <li><p><strong>The landing gear is not shown</strong>, because the file does not contain it.</p></li>
-<li><p>A design that did not converge has no aircraft to show. The viewer says so and stops.</p></li>
+<li><p>A design that did not converge has no aircraft to show. The command says so and stops.</p></li>
 </ul>
-<p>The viewer needs the file <code class="docutils literal notranslate"><span class="pre">toolOutput_cpacs3.xml</span></code>, which every run writes unless you use <code class="docutils literal notranslate"><span class="pre">--no-cpacs3</span></code>.</p>
+<p>The command needs the file <code class="docutils literal notranslate"><span class="pre">toolOutput_cpacs3.xml</span></code>, which every run writes unless you use <code class="docutils literal notranslate"><span class="pre">--no-cpacs3</span></code>. It also reads the results of version 0.1.</p>
 </section>
 <section id="tiglcreator">
 <h2>TiGLCreator<a class="headerlink" href="#tiglcreator" title="Link to this heading">¶</a></h2>
@@ -376,7 +381,7 @@ for them.</p>
 </div>
 <div class="bottom-of-page">
   <div class="left-details">
-    <div>AeroTESS 0.1.2 &#183; &#169; 2026 Rodrigo Castellanos &#183; Apache License 2.0</div>
+    <div>AeroTESS 0.2.0 &#183; &#169; 2026 Rodrigo Castellanos &#183; Apache License 2.0</div>
     <div>Made with Sphinx and Furo (<a href="_static/third-party.txt">licences</a>)</div>
   </div>
 </div>
@@ -396,7 +401,7 @@ for them.</p>
           <div class="toc-tree">
             <ul>
 <li><a class="reference internal" href="#">See your aircraft</a><ul>
-<li><a class="reference internal" href="#the-light-viewer">The light viewer</a></li>
+<li><a class="reference internal" href="#aerotess-view"><code class="docutils literal notranslate"><span class="pre">aerotess</span> <span class="pre">view</span></code></a></li>
 <li><a class="reference internal" href="#tiglcreator">TiGLCreator</a></li>
 </ul>
 </li>
@@ -409,7 +414,7 @@ for them.</p>
       
     </aside>
   </div>
-</div><script src="_static/documentation_options.js?v=f0067ef4"></script>
+</div><script src="_static/documentation_options.js?v=f1f9ae6c"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/scripts/furo.js?v=46bd48cc"></script>

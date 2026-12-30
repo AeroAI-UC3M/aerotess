@@ -226,6 +226,11 @@
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="how-it-works.html">How it works</a></li>
 <li class="toctree-l1"><a class="reference internal" href="model-masses.html">Model: masses and fuel</a></li>
+<li class="toctree-l1"><a class="reference internal" href="model-aerodynamics.html">Model: aerodynamics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="model-propulsion.html">Model: propulsion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="model-performance.html">Model: performance and field lengths</a></li>
+<li class="toctree-l1"><a class="reference internal" href="model-stability.html">Model: tails, centre of gravity and stability</a></li>
+<li class="toctree-l1"><a class="reference internal" href="model-costs.html">Model: operating costs</a></li>
 <li class="toctree-l1"><a class="reference internal" href="limitations.html">Limitations</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">En español</span></p>
@@ -278,10 +283,10 @@
 </div>
 <section id="the-file">
 <h2>The file<a class="headerlink" href="#the-file" title="Link to this heading">¶</a></h2>
-<p>The file follows CPACS, a common format for aircraft data. AeroTESS reads one block of it, <code class="docutils literal notranslate"><span class="pre">/cpacs/toolspecific/vampZero</span></code>:</p>
+<p>The file follows CPACS, a common format for aircraft data. AeroTESS reads one block of it, <code class="docutils literal notranslate"><span class="pre">/cpacs/toolspecific/aerotess</span></code>:</p>
 <div class="highlight-xml notranslate"><div class="highlight"><pre><span></span><span class="nt">&lt;cpacs&gt;</span>
 <span class="w">  </span><span class="nt">&lt;toolspecific&gt;</span>
-<span class="w">    </span><span class="nt">&lt;vampZero&gt;</span>
+<span class="w">    </span><span class="nt">&lt;aerotess&gt;</span>
 <span class="w">      </span><span class="nt">&lt;components&gt;</span>
 <span class="w">        </span><span class="nt">&lt;component&gt;</span>
 <span class="w">          </span><span class="nt">&lt;name&gt;</span>wing<span class="nt">&lt;/name&gt;</span>
@@ -295,12 +300,13 @@
 <span class="w">          </span><span class="nt">&lt;/disciplines&gt;</span>
 <span class="w">        </span><span class="nt">&lt;/component&gt;</span>
 <span class="w">      </span><span class="nt">&lt;/components&gt;</span>
-<span class="w">    </span><span class="nt">&lt;/vampZero&gt;</span>
+<span class="w">    </span><span class="nt">&lt;/aerotess&gt;</span>
 <span class="w">  </span><span class="nt">&lt;/toolspecific&gt;</span>
 <span class="nt">&lt;/cpacs&gt;</span>
 </pre></div>
 </div>
 <p>A complete example is <a class="reference download internal" download="" href="_downloads/72d507877c309fde742df7bb137b0592/first_aircraft.xml"><code class="xref download docutils literal notranslate"><span class="pre">first_aircraft.xml</span></code></a>, used in the <a class="reference internal" href="tutorial.html"><span class="std std-doc">tutorial</span></a>.</p>
+<p>Input files of version 0.1, with the block <code class="docutils literal notranslate"><span class="pre">vampZero</span></code>, still work; the program prints one line with the new name.</p>
 <ul class="simple">
 <li><p><strong>component</strong>: a part of the aircraft, such as <code class="docutils literal notranslate"><span class="pre">aircraft</span></code>, <code class="docutils literal notranslate"><span class="pre">wing</span></code>, <code class="docutils literal notranslate"><span class="pre">engine</span></code>, <code class="docutils literal notranslate"><span class="pre">fuselage</span></code>, <code class="docutils literal notranslate"><span class="pre">payload</span></code>, <code class="docutils literal notranslate"><span class="pre">htp</span></code> (horizontal tail) or <code class="docutils literal notranslate"><span class="pre">vtp</span></code> (vertical tail).</p></li>
 <li><p><strong>discipline</strong>: a heading for the reader. The program does not use its name to find the parameter.</p></li>
@@ -355,7 +361,7 @@
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">aircraft.altCR</span></code></p></td>
 <td><p>m</p></td>
-<td><p>the cruise altitude. The program ignores <code class="docutils literal notranslate"><span class="pre">atmosphere.hCR</span></code></p></td>
+<td><p>the cruise altitude. The program replaces <code class="docutils literal notranslate"><span class="pre">atmosphere.hCR</span></code> and warns</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">payload.paxSeats</span></code></p></td>
 <td><p>–</p></td>
@@ -381,31 +387,26 @@
 </table>
 </div>
 <p>Do not fix quantities that depend on each other, such as area, span and aspect ratio together. The program does not check that they agree.</p>
+<p>If you give the area of a tail, <code class="docutils literal notranslate"><span class="pre">htp.refArea</span></code> or <code class="docutils literal notranslate"><span class="pre">vtp.refArea</span></code>, give the aspect ratio of that tail too. With the area alone the design does not converge. The program says so before the run starts.</p>
 </section>
 <section id="ignored-inputs">
-<span id="a-mistake-in-a-name-is-not-reported"></span><h2>A mistake in a name is not reported<a class="headerlink" href="#ignored-inputs" title="Link to this heading">¶</a></h2>
+<span id="a-value-that-the-program-does-not-use"></span><h2>A value that the program does not use<a class="headerlink" href="#ignored-inputs" title="Link to this heading">¶</a></h2>
 <div class="admonition warning">
 <p class="admonition-title">Warning</p>
-<p>A misspelled name, a wrong capital letter or a decimal comma is <strong>ignored without a message</strong>. The run can converge and look right, with a value that is not yours.</p>
+<p>A misspelled name, a wrong capital letter or a decimal comma does <strong>not</strong> stop the run. The program prints a warning and goes on without your value. The run can converge
+and look right, with a value that is not yours. <strong>Read the warnings of every run.</strong></p>
 </div>
 <p>An example: in the input of the tutorial, write <code class="docutils literal notranslate"><span class="pre">aspectratio</span></code> instead of <code class="docutils literal notranslate"><span class="pre">aspectRatio</span></code>. The run converges, but the wing has an aspect ratio of
-10.32, computed by the program, instead of 9.5.</p>
-<p><strong>Check it after every new input.</strong> Open <code class="docutils literal notranslate"><span class="pre">run_summary.json</span></code> in the folder of the results and look for the word <code class="docutils literal notranslate"><span class="pre">failed</span></code>. It stands under every value that the program
-could not use, whether the design converged or not. In the example you find:</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>{
- "component": "wing",
- "name": "aspectratio",
- "value": "9.5",
- "status": null,
- "target": "wing",
- "actions": [
-  "value failed: AttributeError"
- ]
-}
+10.32, computed by the program, instead of 9.5. The first line of the output tells you:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>aerotess: warning: input wing.aspectratio was not used: there is no parameter with this name
+aerotess: converged; checked sweeps per calcAuto run [472, 6, 7, 8]; outputs in misspelled (… s)
+aerotess: CPACS 3.5.1 output toolOutput_cpacs3.xml (IDREF integrity ok; XSD not checked (schema not available))
 </pre></div>
 </div>
-<p>If the word is not there, the program has read all your values. If you want to see which quantities kept their value, open <code class="docutils literal notranslate"><span class="pre">statuses.csv</span></code>: those of your input have the
-status <code class="docutils literal notranslate"><span class="pre">fix</span></code>.</p>
+<p>You get such a line for each name that the program does not know, for each value that is not a number, and for each status that it does not know. The program also warns if it does not find
+the input block or a part of it, and if it replaces a value that you fixed. The same texts are in
+<code class="docutils literal notranslate"><span class="pre">run_summary.json</span></code>, in the folder of the results, under <code class="docutils literal notranslate"><span class="pre">warnings</span></code>. They also appear with <code class="docutils literal notranslate"><span class="pre">--quiet</span></code>.</p>
+<p>If you want to see which quantities kept their value, open <code class="docutils literal notranslate"><span class="pre">statuses.csv</span></code>: those of your input have the status <code class="docutils literal notranslate"><span class="pre">fix</span></code>.</p>
 </section>
 <section id="settings">
 <h2>Settings<a class="headerlink" href="#settings" title="Link to this heading">¶</a></h2>
@@ -432,10 +433,10 @@ rarely converges after more.</p>
 <td><p>where the results go. The folder must be new or empty</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--quiet</span></code></p></td>
-<td><p>print nothing when the run succeeds</p></td>
+<td><p>print only the warnings when the run succeeds</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--no-cpacs3</span></code></p></td>
-<td><p>do not write the CPACS file. The viewer needs it</p></td>
+<td><p>do not write the CPACS file. <code class="docutils literal notranslate"><span class="pre">aerotess</span> <span class="pre">view</span></code> needs it</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--cpacs3</span></code></p></td>
 <td><p>stop with an error if the CPACS file cannot be written because the package lxml is missing</p></td>
@@ -473,7 +474,7 @@ rarely converges after more.</p>
 </div>
 <div class="bottom-of-page">
   <div class="left-details">
-    <div>AeroTESS 0.1.2 &#183; &#169; 2026 Rodrigo Castellanos &#183; Apache License 2.0</div>
+    <div>AeroTESS 0.2.0 &#183; &#169; 2026 Rodrigo Castellanos &#183; Apache License 2.0</div>
     <div>Made with Sphinx and Furo (<a href="_static/third-party.txt">licences</a>)</div>
   </div>
 </div>
@@ -496,7 +497,7 @@ rarely converges after more.</p>
 <li><a class="reference internal" href="#the-file">The file</a></li>
 <li><a class="reference internal" href="#what-you-can-write-for-a-parameter">What you can write for a parameter</a></li>
 <li><a class="reference internal" href="#the-values-to-give-in-every-input">The values to give in every input</a></li>
-<li><a class="reference internal" href="#ignored-inputs">A mistake in a name is not reported</a></li>
+<li><a class="reference internal" href="#ignored-inputs">A value that the program does not use</a></li>
 <li><a class="reference internal" href="#settings">Settings</a></li>
 <li><a class="reference internal" href="#other-options">Other options</a></li>
 <li><a class="reference internal" href="#input-that-is-refused">Input that is refused</a></li>
@@ -511,7 +512,7 @@ rarely converges after more.</p>
       
     </aside>
   </div>
-</div><script src="_static/documentation_options.js?v=f0067ef4"></script>
+</div><script src="_static/documentation_options.js?v=f1f9ae6c"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/scripts/furo.js?v=46bd48cc"></script>

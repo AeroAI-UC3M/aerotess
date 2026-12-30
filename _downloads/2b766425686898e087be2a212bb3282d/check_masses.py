@@ -4,9 +4,9 @@ from pathlib import Path
 
 
 def read_results(folder):
-    """{name: value} from VAMPzero.m; its lines read  name=value;"""
+    """{name: value} from aerotess.m; its lines read  name=value;"""
     results = {}
-    for line in Path(folder, "VAMPzero.m").read_text(encoding="latin-1").splitlines():
+    for line in Path(folder, "aerotess.m").read_text(encoding="latin-1").splitlines():
         name, equals, value = line.strip().rstrip(";").partition("=")
         if equals:
             try:

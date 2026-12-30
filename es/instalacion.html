@@ -226,6 +226,11 @@
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../how-it-works.html">How it works</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../model-masses.html">Model: masses and fuel</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../model-aerodynamics.html">Model: aerodynamics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../model-propulsion.html">Model: propulsion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../model-performance.html">Model: performance and field lengths</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../model-stability.html">Model: tails, centre of gravity and stability</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../model-costs.html">Model: operating costs</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../limitations.html">Limitations</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">En español</span></p>
@@ -374,8 +379,14 @@ deben coincidir con una diferencia relativa menor que 0,000 000 000 1.</p></li>
 </section>
 <section id="desinstalar-o-actualizar">
 <h2>Desinstalar o actualizar<a class="headerlink" href="#desinstalar-o-actualizar" title="Link to this heading">¶</a></h2>
-<p>Para desinstalar AeroTESS, borra la carpeta <code class="docutils literal notranslate"><span class="pre">aerotess-env</span></code>. Para actualizarlo, activa el entorno y escribe
-<code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">-m</span> <span class="pre">pip</span> <span class="pre">install</span> <span class="pre">--upgrade</span> <span class="pre">aerotess</span></code>.</p>
+<p>Para desinstalar AeroTESS, borra la carpeta <code class="docutils literal notranslate"><span class="pre">aerotess-env</span></code>. Para actualizarlo, activa el entorno y escribe:</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>--upgrade<span class="w"> </span>aerotess
+aerotess<span class="w"> </span>--version
+aerotess<span class="w"> </span>selftest<span class="w"> </span>--cases<span class="w"> </span>A,DC01
+</pre></div>
+</div>
+<p><strong>De la versión 0.1 a la 0.2.</strong> Los resultados son los mismos. Algunos ficheros tienen un nombre nuevo, por ejemplo <code class="docutils literal notranslate"><span class="pre">aerotess.m</span></code> para los resultados: el
+<a class="reference external" href="https://github.com/AeroAI-UC3M/aerotess/blob/main/CHANGELOG.md">registro de cambios</a> (en inglés) tiene una tabla. Si un script tuyo lee un fichero de resultados, cambia allí el nombre. Los ficheros de entrada de la versión 0.1, con el bloque <code class="docutils literal notranslate"><span class="pre">vampZero</span></code>, siguen funcionando; el programa muestra una línea con el nombre nuevo.</p>
 <p>El paquete está en PyPI, el índice público de paquetes de Python: <a class="reference external" href="https://pypi.org/project/aerotess">pypi.org/project/aerotess</a>.</p>
 </section>
 </section>
@@ -396,7 +407,7 @@ deben coincidir con una diferencia relativa menor que 0,000 000 000 1.</p></li>
 </div>
 <div class="bottom-of-page">
   <div class="left-details">
-    <div>AeroTESS 0.1.2 &#183; &#169; 2026 Rodrigo Castellanos &#183; Apache License 2.0</div>
+    <div>AeroTESS 0.2.0 &#183; &#169; 2026 Rodrigo Castellanos &#183; Apache License 2.0</div>
     <div>Hecho con Sphinx y Furo (<a href="../_static/third-party.txt">licencias</a>)</div>
   </div>
 </div>
@@ -432,7 +443,7 @@ deben coincidir con una diferencia relativa menor que 0,000 000 000 1.</p></li>
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=f0067ef4"></script>
+</div><script src="../_static/documentation_options.js?v=f1f9ae6c"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
