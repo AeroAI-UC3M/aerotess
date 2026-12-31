@@ -225,13 +225,15 @@
 <p class="caption" role="heading"><span class="caption-text">Understand</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="how-it-works.html">How it works</a></li>
+<li class="toctree-l1"><a class="reference internal" href="corrected-edition.html">The corrected edition</a></li>
+<li class="toctree-l1"><a class="reference internal" href="comparison.html">Comparison with real aircraft</a></li>
+<li class="toctree-l1"><a class="reference internal" href="limitations.html">Limitations</a></li>
 <li class="toctree-l1"><a class="reference internal" href="model-masses.html">Model: masses and fuel</a></li>
 <li class="toctree-l1"><a class="reference internal" href="model-aerodynamics.html">Model: aerodynamics</a></li>
 <li class="toctree-l1"><a class="reference internal" href="model-propulsion.html">Model: propulsion</a></li>
 <li class="toctree-l1"><a class="reference internal" href="model-performance.html">Model: performance and field lengths</a></li>
 <li class="toctree-l1"><a class="reference internal" href="model-stability.html">Model: tails, centre of gravity and stability</a></li>
 <li class="toctree-l1"><a class="reference internal" href="model-costs.html">Model: operating costs</a></li>
-<li class="toctree-l1"><a class="reference internal" href="limitations.html">Limitations</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">En español</span></p>
 <ul>
@@ -345,9 +347,11 @@ report or send it to somebody. <strong>The next call replaces it</strong>, unles
 <li><p>The outer shape comes from the CPACS file. The page joins the sections with straight lines.</p></li>
 <li><p><strong>The engine shape is schematic.</strong> The program computes where the front of the engine is, its length and its diameter, and nothing else about its shape.</p></li>
 <li><p><strong>The landing gear is not shown</strong>, because the file does not contain it.</p></li>
+<li><p><strong>The wing does not stand where the calculation has it.</strong> With <code class="docutils literal notranslate"><span class="pre">corrected</span></code> it stands a quarter to a third of its mean chord too far forward, with <code class="docutils literal notranslate"><span class="pre">legacy</span></code> about a sixth too far aft: a <a class="reference internal" href="limitations.html#lim-drawn-wing"><span class="std std-ref">weak point</span></a> of the export. Its area and its sweep are right, and the calculation uses the right position.</p></li>
+<li><p>If the mission fuel does not fit in the tanks, a note under the payload-range diagram says that three of its points do not belong to your design.</p></li>
 <li><p>A design that did not converge has no aircraft to show. The command says so and stops.</p></li>
 </ul>
-<p>The command needs the file <code class="docutils literal notranslate"><span class="pre">toolOutput_cpacs3.xml</span></code>, which every run writes unless you use <code class="docutils literal notranslate"><span class="pre">--no-cpacs3</span></code>. It also reads the results of version 0.1.</p>
+<p>The command needs the file <code class="docutils literal notranslate"><span class="pre">toolOutput_cpacs3.xml</span></code>, which every run writes unless you use <code class="docutils literal notranslate"><span class="pre">--no-cpacs3</span></code>. It also reads the results of older versions.</p>
 </section>
 <section id="tiglcreator">
 <h2>TiGLCreator<a class="headerlink" href="#tiglcreator" title="Link to this heading">¶</a></h2>
@@ -381,7 +385,7 @@ for them.</p>
 </div>
 <div class="bottom-of-page">
   <div class="left-details">
-    <div>AeroTESS 0.2.0 &#183; &#169; 2026 Rodrigo Castellanos &#183; Apache License 2.0</div>
+    <div>AeroTESS 0.3.0 &#183; &#169; 2026 Rodrigo Castellanos &#183; Apache License 2.0</div>
     <div>Made with Sphinx and Furo (<a href="_static/third-party.txt">licences</a>)</div>
   </div>
 </div>
@@ -414,11 +418,11 @@ for them.</p>
       
     </aside>
   </div>
-</div><script src="_static/documentation_options.js?v=f1f9ae6c"></script>
+</div><script src="_static/documentation_options.js?v=802ce435"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/scripts/furo.js?v=46bd48cc"></script>
     <script src="_static/site.js?v=47bd50ba"></script>
-    <script src="_static/params.js?v=7c54e94b"></script>
+    <script src="_static/params.js?v=3b01e5f8"></script>
     </body>
 </html>

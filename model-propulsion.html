@@ -225,13 +225,15 @@
 <p class="caption" role="heading"><span class="caption-text">Understand</span></p>
 <ul class="current">
 <li class="toctree-l1"><a class="reference internal" href="how-it-works.html">How it works</a></li>
+<li class="toctree-l1"><a class="reference internal" href="corrected-edition.html">The corrected edition</a></li>
+<li class="toctree-l1"><a class="reference internal" href="comparison.html">Comparison with real aircraft</a></li>
+<li class="toctree-l1"><a class="reference internal" href="limitations.html">Limitations</a></li>
 <li class="toctree-l1"><a class="reference internal" href="model-masses.html">Model: masses and fuel</a></li>
 <li class="toctree-l1"><a class="reference internal" href="model-aerodynamics.html">Model: aerodynamics</a></li>
 <li class="toctree-l1 current current-page"><a class="current reference internal" href="#">Model: propulsion</a></li>
 <li class="toctree-l1"><a class="reference internal" href="model-performance.html">Model: performance and field lengths</a></li>
 <li class="toctree-l1"><a class="reference internal" href="model-stability.html">Model: tails, centre of gravity and stability</a></li>
 <li class="toctree-l1"><a class="reference internal" href="model-costs.html">Model: operating costs</a></li>
-<li class="toctree-l1"><a class="reference internal" href="limitations.html">Limitations</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">En español</span></p>
 <ul>
@@ -277,10 +279,26 @@
         <article role="main" id="furo-main-content">
           <section id="model-propulsion">
 <h1>Model: propulsion<a class="headerlink" href="#model-propulsion" title="Link to this heading">¶</a></h1>
-<p>This page describes how AeroTESS 0.2.0 calculates the thrust, the fuel consumption and the size of the engines. <strong>The equations are written as the program evaluates them, errors included.</strong> All known errors on this page are listed <a class="reference internal" href="#known-errors-in-propulsion">at the end</a>, and those of the whole program in
+<div class="important admonition">
+<p class="admonition-title">This page describes the edition <code class="docutils literal notranslate"><span class="pre">legacy</span></code></p>
+<p>Without <code class="docutils literal notranslate"><span class="pre">--edition</span></code>, the program uses the edition <a class="reference internal" href="corrected-edition.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">corrected</span></code></span></a>. These changes of <code class="docutils literal notranslate"><span class="pre">corrected</span></code> touch this page:</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="corrected-edition.html#fix-hot-day"><span class="std std-ref">Thrust on a hot day</span></a>: <code class="docutils literal notranslate"><span class="pre">engine.thrustTOISA</span></code></p></li>
+<li><p><a class="reference internal" href="corrected-edition.html#fix-air-flow"><span class="std std-ref">Air flow of the engine in cruise</span></a>: <code class="docutils literal notranslate"><span class="pre">engine.mDotEngine</span></code></p></li>
+<li><p><a class="reference internal" href="corrected-edition.html#fix-climb-consumption"><span class="std std-ref">Fuel consumption in climb</span></a>: <code class="docutils literal notranslate"><span class="pre">engine.sfcCLIMB</span></code></p></li>
+<li><p><a class="reference internal" href="corrected-edition.html#fix-installed-engine"><span class="std std-ref">Installed engine</span></a>: <code class="docutils literal notranslate"><span class="pre">engine.sfcCR</span></code></p></li>
+<li><p><a class="reference internal" href="corrected-edition.html#checks-of-the-input"><span class="std std-ref">Checks of the input</span></a>: <code class="docutils literal notranslate"><span class="pre">engine.bypassRatio</span></code> is required</p></li>
+</ul>
+<p>The other equations of this page are the same in both editions. In the text below, &quot;the program&quot; is the edition <code class="docutils literal notranslate"><span class="pre">legacy</span></code>.</p>
+</div>
+<p>This page describes how the edition <code class="docutils literal notranslate"><span class="pre">legacy</span></code> of AeroTESS 0.3.0 calculates the thrust, the fuel consumption and the size of the engines. <strong>The equations are written as the program evaluates them, errors included.</strong> All known errors on this page are listed <a class="reference internal" href="#known-errors-in-propulsion">at the end</a>, and those of the whole program in
 <a class="reference internal" href="limitations.html"><span class="std std-doc">Limitations</span></a>.</p>
-<p>The equations were compared with the results of the program: written as below, they give its numbers. To repeat this with your own result, save <a class="reference download internal" download="" href="_downloads/4203d6f37162cf9c2a6d7f87c6d22076/check_model_propulsion.py"><code class="xref download docutils literal notranslate"><span class="pre">check_model_propulsion.py</span></code></a> in your folder and type <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">check_model_propulsion.py</span> <span class="pre">results/aerotess.m</span></code>. It names every
-quantity that differs, also one that you fixed in the input.</p>
+<p>The equations were compared with the results of the program: written as below, they give its numbers. To repeat this with your own design, save <a class="reference download internal" download="" href="_downloads/4203d6f37162cf9c2a6d7f87c6d22076/check_model_propulsion.py"><code class="xref download docutils literal notranslate"><span class="pre">check_model_propulsion.py</span></code></a> in your folder and type:</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>aerotess<span class="w"> </span>run<span class="w"> </span>design.xml<span class="w"> </span>--out<span class="w"> </span>legacy_results<span class="w"> </span>--edition<span class="w"> </span>legacy
+python<span class="w"> </span>check_model_propulsion.py<span class="w"> </span>legacy_results/aerotess.m
+</pre></div>
+</div>
+<p>The script names every quantity that differs, also one that you fixed in the input.</p>
 <section id="how-to-read-this-page">
 <h2>How to read this page<a class="headerlink" href="#how-to-read-this-page" title="Link to this heading">¶</a></h2>
 <p><strong>Names.</strong> Each quantity has the name used in the input and output files, for example <code class="docutils literal notranslate"><span class="pre">engine.sfcCR</span></code>. The equations use the short symbols of the tables. <code class="docutils literal notranslate"><span class="pre">exp</span></code> is the exponential function.</p>
@@ -358,7 +376,7 @@ quantity that differs, also one that you fixed in the input.</p>
 </tbody>
 </table>
 </div>
-<p><strong>Always give the bypass ratio.</strong> Without it, the program inverts the equation for the engine diameter. The inversion is wrong: for every airliner the result is negative, and the program replaces it by 4.0. Only a line in the log file says so (<a class="reference internal" href="limitations.html#care-bypass"><span class="std std-ref">more</span></a>).</p>
+<p><strong>Always give the bypass ratio.</strong> Without it, the program inverts the equation for the engine diameter. The inversion is wrong: for every airliner the result is negative, and the program replaces it by 4.0. It prints a warning (<a class="reference internal" href="limitations.html#care-bypass"><span class="std std-ref">more</span></a>). The edition <code class="docutils literal notranslate"><span class="pre">corrected</span></code> <a class="reference internal" href="corrected-edition.html#checks-of-the-input"><span class="std std-ref">does not run without it</span></a>.</p>
 <p><strong>Source.</strong> The default values are not stated. They are typical of large turbofans of the 1990s.</p>
 </section>
 <section id="take-off-thrust">
@@ -419,7 +437,7 @@ quantity that differs, also one that you fixed in the input.</p>
 <p><strong>What it calculates.</strong> The rated thrust of the engine, which sets its mass. The equation assumes that thrust falls with pressure and by 0.69 % for every kelvin above 15 °C.</p>
 <p><strong>Default conditions.</strong> The program uses an airport at sea level and a hot day of 30 °C (<code class="docutils literal notranslate"><span class="pre">atmosphere.deltaT</span></code> = 15), unless you give other values. The thrust ratio is then 0.896, so the rated thrust is 11.6 % higher than the required thrust.</p>
 <p><strong>Source.</strong> K. Kuhlmann, <em>Übungen im Fach Flugzeugbau</em>, RWTH Aachen (2006/2007), p. 10, Eq. 30. Not checked.</p>
-<p><strong>Known error.</strong> Current turbofans are flat-rated: they keep their take-off thrust up to a limit temperature. In the engine data file of Jenkinson et al. this limit is 30 °C or a little more for most large turbofans, and 30 °C is the temperature that the program uses for its design. For such an engine the thrust loss does not exist, and the calculated engine is 11.6 % too large. You can avoid the loss with <code class="docutils literal notranslate"><span class="pre">atmosphere.deltaT</span></code> = 0, but then the field lengths are also those of a standard day.</p>
+<p><strong><a class="reference internal" href="limitations.html#err-hot-day"><span class="std std-ref">Known error</span></a>, <a class="reference internal" href="corrected-edition.html#fix-hot-day"><span class="std std-ref">corrected</span></a>.</strong> Current turbofans are flat-rated: they keep their take-off thrust up to a limit temperature. In the engine data file of Jenkinson et al. this limit is 30 °C or a little more for most large turbofans, and 30 °C is the temperature that the program uses for its design. For such an engine the thrust loss does not exist, and the calculated engine is 11.6 % too large. You can avoid the loss with <code class="docutils literal notranslate"><span class="pre">atmosphere.deltaT</span></code> = 0, but then the field lengths are also those of a standard day.</p>
 </section>
 </section>
 <section id="cruise">
@@ -523,7 +541,7 @@ thermal:       eth = ( et*tau*(1 - 1/R) - w ) / ( tau - w - 1 )
 </div>
 <p>t is <code class="docutils literal notranslate"><span class="pre">engine.thrustCR</span></code> in kN. A negative result is replaced by 10 kg/s.</p>
 <p><strong>Source.</strong> Not stated. The program says that the equation is a regression made at TU Delft with the program Eureqa. The data behind it are not named.</p>
-<p><strong>Known error.</strong> The equation gives the air flow at <strong>take-off</strong>: with the take-off thrust of 22 large turbofans, away from its poles, it gives their published take-off flow within a standard deviation of 5.6 %, 2 % too high on average. The program inserts the thrust in <strong>cruise</strong>. The air flow is then too low, the jet too fast, and the propulsive efficiency too low. For 17 turbofans with published data the consumption in cruise comes out 21 % too high on average (standard deviation 5 %).</p>
+<p><strong><a class="reference internal" href="limitations.html#err-engine-flow"><span class="std std-ref">Known error</span></a>, <a class="reference internal" href="corrected-edition.html#fix-air-flow"><span class="std std-ref">corrected</span></a>.</strong> The equation gives the air flow at <strong>take-off</strong>: with the take-off thrust of 22 large turbofans, away from its poles, it gives their published take-off flow within a standard deviation of 5.6 %, 2 % too high on average. The program inserts the thrust in <strong>cruise</strong>. The air flow is then too low, the jet too fast, and the propulsive efficiency too low. For 17 turbofans with published data the consumption in cruise comes out 21 % too high on average (standard deviation 5 %).</p>
 <p><strong>Notes</strong></p>
 <ul class="simple">
 <li><p>The equation has poles at 224, 266 and 448 kN. Cruise thrust stays far below them.</p></li>
@@ -570,7 +588,7 @@ thermal:       eth = ( et*tau*(1 - 1/R) - w ) / ( tau - w - 1 )
 </tbody>
 </table>
 </div>
-<p><strong>Note.</strong> The value for the climb is lower than the consumption in cruise and near the value for loiter. No source supports it. It is probably too low, so the fuel for the climb is too low.</p>
+<p><strong><a class="reference internal" href="limitations.html#err-climb-fuel"><span class="std std-ref">Known error</span></a>, <a class="reference internal" href="corrected-edition.html#fix-climb-consumption"><span class="std std-ref">corrected</span></a>.</strong> The value for the climb is lower than the consumption in cruise and near the value for loiter. No source supports it. It is 22 to 35 % too low, and so is the fuel for the climb.</p>
 </section>
 <section id="size-of-the-engine">
 <h2>Size of the engine<a class="headerlink" href="#size-of-the-engine" title="Link to this heading">¶</a></h2>
@@ -619,20 +637,29 @@ lEngine = 0.49 * Tk^0.4 * M^0.2
 <tr class="row-odd"><th class="head"><p>Quantity</p></th>
 <th class="head"><p>Error</p></th>
 <th class="head"><p>Effect</p></th>
+<th class="head"><p>In <code class="docutils literal notranslate"><span class="pre">corrected</span></code></p></th>
 </tr>
 </thead>
 <tbody>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">engine.thrustTOISA</span></code></p></td>
 <td><p><a class="reference internal" href="limitations.html#err-hot-day"><span class="std std-ref">thrust loss on a hot day also for flat-rated engines</span></a></p></td>
 <td><p>engine 11.6 % too large at 30 °C, too heavy</p></td>
+<td><p><a class="reference internal" href="corrected-edition.html#fix-hot-day"><span class="std std-ref">corrected</span></a></p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">engine.mDotEngine</span></code>, <code class="docutils literal notranslate"><span class="pre">engine.sfcCR</span></code></p></td>
 <td><p><a class="reference internal" href="limitations.html#err-engine-flow"><span class="std std-ref">equation for the take-off flow, with the thrust in cruise</span></a></p></td>
 <td><p>consumption in cruise about 20 % too high</p></td>
+<td><p><a class="reference internal" href="corrected-edition.html#fix-air-flow"><span class="std std-ref">corrected</span></a></p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">engine.bypassRatio</span></code>, not given</p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">engine.sfcCLIMB</span></code></p></td>
+<td><p><a class="reference internal" href="limitations.html#err-climb-fuel"><span class="std std-ref">the same value for every engine</span></a></p></td>
+<td><p>consumption in climb 22 to 35 % too low</p></td>
+<td><p><a class="reference internal" href="corrected-edition.html#fix-climb-consumption"><span class="std std-ref">corrected</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">engine.bypassRatio</span></code>, not given</p></td>
 <td><p><a class="reference internal" href="limitations.html#care-bypass"><span class="std std-ref">wrong inversion of the diameter equation</span></a></p></td>
 <td><p>always 4.0</p></td>
+<td><p><a class="reference internal" href="corrected-edition.html#checks-of-the-input"><span class="std std-ref">required</span></a></p></td>
 </tr>
 </tbody>
 </table>
@@ -668,7 +695,7 @@ lEngine = 0.49 * Tk^0.4 * M^0.2
 </div>
 <div class="bottom-of-page">
   <div class="left-details">
-    <div>AeroTESS 0.2.0 &#183; &#169; 2026 Rodrigo Castellanos &#183; Apache License 2.0</div>
+    <div>AeroTESS 0.3.0 &#183; &#169; 2026 Rodrigo Castellanos &#183; Apache License 2.0</div>
     <div>Made with Sphinx and Furo (<a href="_static/third-party.txt">licences</a>)</div>
   </div>
 </div>
@@ -717,11 +744,11 @@ lEngine = 0.49 * Tk^0.4 * M^0.2
       
     </aside>
   </div>
-</div><script src="_static/documentation_options.js?v=f1f9ae6c"></script>
+</div><script src="_static/documentation_options.js?v=802ce435"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/scripts/furo.js?v=46bd48cc"></script>
     <script src="_static/site.js?v=47bd50ba"></script>
-    <script src="_static/params.js?v=7c54e94b"></script>
+    <script src="_static/params.js?v=3b01e5f8"></script>
     </body>
 </html>

@@ -3,7 +3,7 @@
   <head><meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
-<link rel="author" title="About these documents" href="../about.html"><link rel="search" title="Search" href="../search.html"><link rel="next" title="Tu primer avión" href="tutorial.html"><link rel="prev" title="Limitations" href="../limitations.html">
+<link rel="author" title="About these documents" href="../about.html"><link rel="search" title="Search" href="../search.html"><link rel="next" title="Tu primer avión" href="tutorial.html"><link rel="prev" title="Model: operating costs" href="../model-costs.html">
         <link rel="prefetch" href="../_static/logo-light.svg" as="image">
         <link rel="prefetch" href="../_static/logo-dark.svg" as="image">
 
@@ -225,13 +225,15 @@
 <p class="caption" role="heading"><span class="caption-text">Understand</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../how-it-works.html">How it works</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../corrected-edition.html">The corrected edition</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../comparison.html">Comparison with real aircraft</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../limitations.html">Limitations</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../model-masses.html">Model: masses and fuel</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../model-aerodynamics.html">Model: aerodynamics</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../model-propulsion.html">Model: propulsion</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../model-performance.html">Model: performance and field lengths</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../model-stability.html">Model: tails, centre of gravity and stability</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../model-costs.html">Model: operating costs</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../limitations.html">Limitations</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">En español</span></p>
 <ul class="current">
@@ -326,10 +328,9 @@ aerotess<span class="w"> </span>selftest
 <p><code class="docutils literal notranslate"><span class="pre">aerotess</span> <span class="pre">selftest</span></code> calcula 13 diseños y compara los resultados con unas referencias guardadas. Tarda entre medio minuto y tres minutos. Para una
 comprobación rápida con dos de los diseños, llamados <code class="docutils literal notranslate"><span class="pre">A</span></code> y <code class="docutils literal notranslate"><span class="pre">DC01</span></code>, usa <code class="docutils literal notranslate"><span class="pre">aerotess</span> <span class="pre">selftest</span> <span class="pre">--cases</span> <span class="pre">A,DC01</span></code>. La última línea debe terminar en <code class="docutils literal notranslate"><span class="pre">-&gt;</span> <span class="pre">PASS</span></code>.</p>
 <ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">decided</span> <span class="pre">by</span> <span class="pre">tier</span> <span class="pre">2</span></code> es normal. Los resultados solo coinciden hasta la última cifra con el ordenador y los paquetes con los que se
-hicieron las referencias: un Mac con Apple silicon <em>y</em> numpy 2.5.4. Con otro ordenador u otra versión de numpy, que es lo habitual, los números
-deben coincidir con una diferencia relativa menor que 0,000 000 000 1.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">PASS</span> <span class="pre">(not</span> <span class="pre">converging:</span> <span class="pre">…)</span></code> también es normal. Dos de los 13 diseños están pensados para no converger.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">decided</span> <span class="pre">by</span> <span class="pre">tier</span> <span class="pre">2</span></code> es normal. Las referencias guardadas se hicieron en un Mac con Apple silicon y numpy 2.5.4. Solo ahí coinciden los resultados hasta la última cifra.
+Con otro ordenador u otra versión de numpy, que es lo habitual, los números deben coincidir con una diferencia relativa menor que 0,000 000 000 1.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">not</span> <span class="pre">converging:</span> <span class="pre">…</span></code> después de <code class="docutils literal notranslate"><span class="pre">PASS</span></code> también es normal. Dos de los 13 diseños están pensados para no converger.</p></li>
 </ul>
 <p>Ya puedes empezar el <a class="reference internal" href="tutorial.html"><span class="std std-doc">tutorial</span></a>.</p>
 </section>
@@ -385,7 +386,9 @@ aerotess<span class="w"> </span>--version
 aerotess<span class="w"> </span>selftest<span class="w"> </span>--cases<span class="w"> </span>A,DC01
 </pre></div>
 </div>
-<p><strong>De la versión 0.1 a la 0.2.</strong> Los resultados son los mismos. Algunos ficheros tienen un nombre nuevo, por ejemplo <code class="docutils literal notranslate"><span class="pre">aerotess.m</span></code> para los resultados: el
+<p><strong>De la versión 0.2 a la 0.3. La misma orden da otros números.</strong> Los errores que se encontraron en las fórmulas están corregidos: mira <a class="reference internal" href="../corrected-edition.html"><span class="std std-doc">The corrected edition</span></a> (en inglés). Con <code class="docutils literal notranslate"><span class="pre">--edition</span> <span class="pre">legacy</span></code>
+vuelves a obtener los números de la versión 0.2. Una entrada sin la relación de derivación del motor, <code class="docutils literal notranslate"><span class="pre">engine.bypassRatio</span></code>, ya no se calcula: añádela.</p>
+<p><strong>De la versión 0.1 a la 0.2.</strong> Algunos ficheros tienen un nombre nuevo, por ejemplo <code class="docutils literal notranslate"><span class="pre">aerotess.m</span></code> para los resultados: el
 <a class="reference external" href="https://github.com/AeroAI-UC3M/aerotess/blob/main/CHANGELOG.md">registro de cambios</a> (en inglés) tiene una tabla. Si un script tuyo lee un fichero de resultados, cambia allí el nombre. Los ficheros de entrada de la versión 0.1, con el bloque <code class="docutils literal notranslate"><span class="pre">vampZero</span></code>, siguen funcionando; el programa muestra una línea con el nombre nuevo.</p>
 <p>El paquete está en PyPI, el índice público de paquetes de Python: <a class="reference external" href="https://pypi.org/project/aerotess">pypi.org/project/aerotess</a>.</p>
 </section>
@@ -400,14 +403,14 @@ aerotess<span class="w"> </span>selftest<span class="w"> </span>--cases<span cla
     <div class="page-info"><div class="context"><span>Siguiente</span></div><div class="title">Tu primer avión</div></div>
     <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
   </a>
-  <a class="prev-page" href="../limitations.html">
+  <a class="prev-page" href="../model-costs.html">
     <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
-    <div class="page-info"><div class="context"><span>Anterior</span></div><div class="title">Limitations</div></div>
+    <div class="page-info"><div class="context"><span>Anterior</span></div><div class="title">Model: operating costs</div></div>
   </a>
 </div>
 <div class="bottom-of-page">
   <div class="left-details">
-    <div>AeroTESS 0.2.0 &#183; &#169; 2026 Rodrigo Castellanos &#183; Apache License 2.0</div>
+    <div>AeroTESS 0.3.0 &#183; &#169; 2026 Rodrigo Castellanos &#183; Apache License 2.0</div>
     <div>Hecho con Sphinx y Furo (<a href="../_static/third-party.txt">licencias</a>)</div>
   </div>
 </div>
@@ -443,11 +446,11 @@ aerotess<span class="w"> </span>selftest<span class="w"> </span>--cases<span cla
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=f1f9ae6c"></script>
+</div><script src="../_static/documentation_options.js?v=802ce435"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
     <script src="../_static/site.js?v=47bd50ba"></script>
-    <script src="../_static/params.js?v=7c54e94b"></script>
+    <script src="../_static/params.js?v=3b01e5f8"></script>
     </body>
 </html>

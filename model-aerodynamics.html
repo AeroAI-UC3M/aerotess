@@ -225,13 +225,15 @@
 <p class="caption" role="heading"><span class="caption-text">Understand</span></p>
 <ul class="current">
 <li class="toctree-l1"><a class="reference internal" href="how-it-works.html">How it works</a></li>
+<li class="toctree-l1"><a class="reference internal" href="corrected-edition.html">The corrected edition</a></li>
+<li class="toctree-l1"><a class="reference internal" href="comparison.html">Comparison with real aircraft</a></li>
+<li class="toctree-l1"><a class="reference internal" href="limitations.html">Limitations</a></li>
 <li class="toctree-l1"><a class="reference internal" href="model-masses.html">Model: masses and fuel</a></li>
 <li class="toctree-l1 current current-page"><a class="current reference internal" href="#">Model: aerodynamics</a></li>
 <li class="toctree-l1"><a class="reference internal" href="model-propulsion.html">Model: propulsion</a></li>
 <li class="toctree-l1"><a class="reference internal" href="model-performance.html">Model: performance and field lengths</a></li>
 <li class="toctree-l1"><a class="reference internal" href="model-stability.html">Model: tails, centre of gravity and stability</a></li>
 <li class="toctree-l1"><a class="reference internal" href="model-costs.html">Model: operating costs</a></li>
-<li class="toctree-l1"><a class="reference internal" href="limitations.html">Limitations</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">En español</span></p>
 <ul>
@@ -277,10 +279,26 @@
         <article role="main" id="furo-main-content">
           <section id="model-aerodynamics">
 <h1>Model: aerodynamics<a class="headerlink" href="#model-aerodynamics" title="Link to this heading">¶</a></h1>
-<p>This page describes how AeroTESS 0.2.0 calculates lift and drag. <strong>The equations are written as the program evaluates them, errors included.</strong> All known errors on this page are listed <a class="reference internal" href="#known-errors-in-lift-and-drag">at the end</a>, and those of the whole program in
+<div class="important admonition">
+<p class="admonition-title">This page describes the edition <code class="docutils literal notranslate"><span class="pre">legacy</span></code></p>
+<p>Without <code class="docutils literal notranslate"><span class="pre">--edition</span></code>, the program uses the edition <a class="reference internal" href="corrected-edition.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">corrected</span></code></span></a>. These changes of <code class="docutils literal notranslate"><span class="pre">corrected</span></code> touch this page:</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="corrected-edition.html#fix-oswald-factor"><span class="std std-ref">Oswald factor</span></a>: <code class="docutils literal notranslate"><span class="pre">aircraft.oswald</span></code></p></li>
+<li><p><a class="reference internal" href="corrected-edition.html#fix-best-lift"><span class="std std-ref">Best lift in the take-off run</span></a>: <code class="docutils literal notranslate"><span class="pre">aircraft.cLROLL</span></code></p></li>
+<li><p><a class="reference internal" href="corrected-edition.html#fix-flap-drag"><span class="std std-ref">Drag of the flaps</span></a>: <code class="docutils literal notranslate"><span class="pre">flap.dCDTO</span></code>, <code class="docutils literal notranslate"><span class="pre">flap.dCDL</span></code></p></li>
+<li><p><a class="reference internal" href="corrected-edition.html#fix-gear-drag"><span class="std std-ref">Drag of the landing gear</span></a>: <code class="docutils literal notranslate"><span class="pre">landingGear.dCDextendedLG</span></code></p></li>
+<li><p><a class="reference internal" href="corrected-edition.html#fix-flap-lift"><span class="std std-ref">Flap lift at take-off</span></a>: <code class="docutils literal notranslate"><span class="pre">flap.dCLmaxTO</span></code></p></li>
+</ul>
+<p>The other equations of this page are the same in both editions. In the text below, &quot;the program&quot; is the edition <code class="docutils literal notranslate"><span class="pre">legacy</span></code>.</p>
+</div>
+<p>This page describes how the edition <code class="docutils literal notranslate"><span class="pre">legacy</span></code> of AeroTESS 0.3.0 calculates lift and drag. <strong>The equations are written as the program evaluates them, errors included.</strong> All known errors on this page are listed <a class="reference internal" href="#known-errors-in-lift-and-drag">at the end</a>, and those of the whole program in
 <a class="reference internal" href="limitations.html"><span class="std std-doc">Limitations</span></a>.</p>
-<p>The equations were compared with the results of the program: written as below, they give its numbers. To repeat this with your own result, save <a class="reference download internal" download="" href="_downloads/8e0e06744704ccb4f23403c90ee3bba2/check_model_aerodynamics.py"><code class="xref download docutils literal notranslate"><span class="pre">check_model_aerodynamics.py</span></code></a> in your folder and type <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">check_model_aerodynamics.py</span> <span class="pre">results/aerotess.m</span></code>. It names every
-quantity that differs, also one that you fixed in the input.</p>
+<p>The equations were compared with the results of the program: written as below, they give its numbers. To repeat this with your own design, save <a class="reference download internal" download="" href="_downloads/8e0e06744704ccb4f23403c90ee3bba2/check_model_aerodynamics.py"><code class="xref download docutils literal notranslate"><span class="pre">check_model_aerodynamics.py</span></code></a> in your folder and type:</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>aerotess<span class="w"> </span>run<span class="w"> </span>design.xml<span class="w"> </span>--out<span class="w"> </span>legacy_results<span class="w"> </span>--edition<span class="w"> </span>legacy
+python<span class="w"> </span>check_model_aerodynamics.py<span class="w"> </span>legacy_results/aerotess.m
+</pre></div>
+</div>
+<p>The script names every quantity that differs, also one that you fixed in the input.</p>
 <section id="how-to-read-this-page">
 <h2>How to read this page<a class="headerlink" href="#how-to-read-this-page" title="Link to this heading">¶</a></h2>
 <p><strong>Names.</strong> Each quantity has the name used in the input and output files, for example <code class="docutils literal notranslate"><span class="pre">aircraft.cD0</span></code>. The equations use the short symbols of the tables. Angles are entered in degrees; an equation that needs radians says so. <code class="docutils literal notranslate"><span class="pre">log10</span></code> is the decimal logarithm.</p>
@@ -459,7 +477,7 @@ cLL  = aircraft.cLMAX + dL           landing
 </div>
 <p><strong>What they mean.</strong> Maximum lift coefficients of the trimmed aircraft at a load factor of 1 g. The field lengths and the climb requirements are based on them. If you enter your own values, use values at 1 g, not values from an older stall-speed definition.</p>
 <p><strong>Source.</strong> Not stated.</p>
-<p><strong>Known error.</strong> The value for take-off is too small. Raymer (p. 415) and Jenkinson et al. (p. 167) give 60 to 80 % of the landing value; the program uses 50 %. In the flight-test data of Torenbeek (1982), p. 220, Table 7-1, landing and take-off differ by 0.42 on average for 19 jet transports, against 0.60 in the program. The computed take-off thrust becomes too high.</p>
+<p><strong><a class="reference internal" href="limitations.html#err-takeoff-lift"><span class="std std-ref">Known error</span></a>, <a class="reference internal" href="corrected-edition.html#fix-flap-lift"><span class="std std-ref">corrected</span></a>.</strong> The value for take-off is too small. Raymer (p. 415) and Jenkinson et al. (p. 167) give 60 to 80 % of the landing value; the program uses 50 %. In the flight-test data of Torenbeek (1982), p. 220, Table 7-1, landing and take-off differ by 0.42 on average for 19 jet transports, against 0.60 in the program. The computed take-off thrust becomes too high.</p>
 <p><strong>Note.</strong> Both values are the same for every aircraft. Flap type, flap span and flap angle have no influence. Give your own values if you know the high-lift system.</p>
 </section>
 <section id="lift-coefficient-in-the-take-off-run-aircraft-clroll">
@@ -493,7 +511,7 @@ cLL  = aircraft.cLMAX + dL           landing
 </div>
 <p><strong>What it calculates.</strong> The lift coefficient with the lowest sum of drag and rolling friction. It is used in one of the take-off requirements for the horizontal tail.</p>
 <p><strong>Source.</strong> Brüning, Hafer and Sachs, <em>Flugleistungen</em>, vol. 2, p. 291. Not checked. The equation follows from the parabolic drag polar: the derivative of <code class="docutils literal notranslate"><span class="pre">cD</span> <span class="pre">-</span> <span class="pre">mu*cL</span></code> with respect to cL is zero.</p>
-<p><strong>Known error.</strong> The equation belongs to the drag of the whole aircraft, so it needs <code class="docutils literal notranslate"><span class="pre">aircraft.oswald</span></code>, not the factor of the wing alone.</p>
+<p><strong><a class="reference internal" href="limitations.html#err-roll-lift"><span class="std std-ref">Known error</span></a>, <a class="reference internal" href="corrected-edition.html#fix-best-lift"><span class="std std-ref">corrected</span></a>.</strong> The equation belongs to the drag of the whole aircraft, so it needs <code class="docutils literal notranslate"><span class="pre">aircraft.oswald</span></code>, not the factor of the wing alone.</p>
 </section>
 </section>
 <section id="friction-drag">
@@ -766,7 +784,7 @@ e  = 1 / ( 1/(ew * kf) + 0.38 * cD0 )
 </div>
 <p>A result outside 0 to 1 is replaced by 0.9.</p>
 <p><strong>Source.</strong> Niţă and Scholz (2012), p. 9, Eqs 39b and 40. Checked; the program departs from it.</p>
-<p><strong>Known error.</strong> In the source the second term contains the factor pi * AR: <code class="docutils literal notranslate"><span class="pre">0.38</span> <span class="pre">*</span> <span class="pre">cD0</span> <span class="pre">*</span> <span class="pre">pi</span> <span class="pre">*</span> <span class="pre">AR</span></code>. The program leaves it out. The Oswald factor comes out too high, the drag due to lift too low, and the cruise fuel too low.</p>
+<p><strong><a class="reference internal" href="limitations.html#err-oswald"><span class="std std-ref">Known error</span></a>, <a class="reference internal" href="corrected-edition.html#fix-oswald-factor"><span class="std std-ref">corrected</span></a>.</strong> In the source the second term contains the factor pi * AR: <code class="docutils literal notranslate"><span class="pre">0.38</span> <span class="pre">*</span> <span class="pre">cD0</span> <span class="pre">*</span> <span class="pre">pi</span> <span class="pre">*</span> <span class="pre">AR</span></code>. The program leaves it out. The Oswald factor comes out too high, the drag due to lift too low, and the cruise fuel too low.</p>
 <p><strong>Note.</strong> The source also has a factor for the influence of the Mach number (p. 10, Eq. 41). The program sets it to 1 and calculates the wave drag separately.</p>
 </section>
 </section>
@@ -821,7 +839,7 @@ Sf    = (0.4469510166 * b + 0.08452485413 * S - 4.486871837) / 2
 </div>
 <p>30 and 65 are the flap angles in degrees at take-off and landing. They are fixed.</p>
 <p><strong>Source.</strong> Flap drag: the program names Raymer, 1st ed. (1989), p. 286. Not checked. The 6th edition (p. 452, Eq. 12.61) has another equation: <code class="docutils literal notranslate"><span class="pre">0.0074</span> <span class="pre">*</span> <span class="pre">(cf/c)</span> <span class="pre">*</span> <span class="pre">(Sfl/S)</span> <span class="pre">*</span> <span class="pre">(angle</span> <span class="pre">-</span> <span class="pre">10)</span></code> for slotted flaps, where Sfl is the wing area in front of the flaps. Flap area: not stated; the program notes a range of 122 to 845 m2 of wing area and 34 to 80 m of span.</p>
-<p><strong>Known errors</strong></p>
+<p><strong><a class="reference internal" href="limitations.html#err-flap-drag"><span class="std std-ref">Known errors</span></a>, <a class="reference internal" href="corrected-edition.html#fix-flap-drag"><span class="std std-ref">corrected</span></a></strong></p>
 <ul class="simple">
 <li><p>The result is divided by the flap area in m2. It is a coefficient already, so the flap drag comes out far too low. It also depends on the unit of area.</p></li>
 <li><p>The landing angle of 65 deg is too high. Jet transports use 30 to 55 deg in landing and 10 to 30 deg at take-off (Torenbeek 1982, p. 220, Table 7-1).</p></li>
@@ -834,7 +852,7 @@ Sf    = (0.4469510166 * b + 0.08452485413 * S - 4.486871837) / 2
 </div>
 <p>mG is <code class="docutils literal notranslate"><span class="pre">landingGear.mLandingGear</span></code>, the mass of the main gear, in kg.</p>
 <p><strong>Source.</strong> Gollnick, <em>Flugzeugentwurf I</em>, lecture notes. Checked in a second source: Jenkinson et al. (1999), p. 173. That book gives 0.00093 for twin-wheel gears and 0.00157 for bogie gears with several wheels, not a limit of 100 t.</p>
-<p><strong>Known error.</strong> The equation needs the landing mass of the aircraft, not the mass of the gear. The text of the second source is ambiguous: it names both. With the mass of the gear, the drag comes out about ten times too small. Compare Torenbeek (1982), p. 550, Eq. G-66: <code class="docutils literal notranslate"><span class="pre">7.0e-4</span> <span class="pre">*</span> <span class="pre">mTOM^0.785</span> <span class="pre">/</span> <span class="pre">S</span></code>, before a reduction for the lift of the flaps.</p>
+<p><strong><a class="reference internal" href="limitations.html#err-gear-drag"><span class="std std-ref">Known error</span></a>, <a class="reference internal" href="corrected-edition.html#fix-gear-drag"><span class="std std-ref">corrected</span></a>.</strong> The equation needs the landing mass of the aircraft, not the mass of the gear. The text of the second source is ambiguous: it names both. With the mass of the gear, the drag comes out about ten times too small. Compare Torenbeek (1982), p. 550, Eq. G-66: <code class="docutils literal notranslate"><span class="pre">7.0e-4</span> <span class="pre">*</span> <span class="pre">mTOM^0.785</span> <span class="pre">/</span> <span class="pre">S</span></code>, before a reduction for the lift of the flaps.</p>
 </section>
 <section id="drag-of-a-failed-engine-engine-dcdoei">
 <span id="drag-of-a-failed-engine-enginedcdoei"></span><h3>Drag of a failed engine, <code class="docutils literal notranslate"><span class="pre">engine.dCDOEI</span></code><a class="headerlink" href="#drag-of-a-failed-engine-engine-dcdoei" title="Link to this heading">¶</a></h3>
@@ -863,32 +881,39 @@ cDL  = cD0 + dCDL  + dCDG + cLL  * offset + cLL^2  / (pi * AR * e)
 <tr class="row-odd"><th class="head"><p>Quantity</p></th>
 <th class="head"><p>Error</p></th>
 <th class="head"><p>Effect</p></th>
+<th class="head"><p>In <code class="docutils literal notranslate"><span class="pre">corrected</span></code></p></th>
 </tr>
 </thead>
 <tbody>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">aircraft.oswald</span></code></p></td>
 <td><p><a class="reference internal" href="limitations.html#err-oswald"><span class="std std-ref">factor pi * AR missing in the second term</span></a></p></td>
 <td><p>Oswald factor and lift-to-drag ratio too high, fuel too low</p></td>
+<td><p><a class="reference internal" href="corrected-edition.html#fix-oswald-factor"><span class="std std-ref">corrected</span></a></p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">flap.dCLmaxTO</span></code></p></td>
 <td><p><a class="reference internal" href="limitations.html#err-takeoff-lift"><span class="std std-ref">50 % of the landing value instead of 60 to 80 %</span></a></p></td>
 <td><p>computed take-off thrust too high</p></td>
+<td><p><a class="reference internal" href="corrected-edition.html#fix-flap-lift"><span class="std std-ref">corrected</span></a></p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">aircraft.cLROLL</span></code></p></td>
 <td><p><a class="reference internal" href="limitations.html#err-roll-lift"><span class="std std-ref">Oswald factor of the wing instead of the aircraft</span></a></p></td>
 <td><p>a few per cent too high; in most designs a result for information</p></td>
+<td><p><a class="reference internal" href="corrected-edition.html#fix-best-lift"><span class="std std-ref">corrected</span></a></p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">flap.dCDTO</span></code>, <code class="docutils literal notranslate"><span class="pre">flap.dCDL</span></code></p></td>
 <td><p><a class="reference internal" href="limitations.html#err-flap-drag"><span class="std std-ref">divided by the flap area</span></a></p></td>
 <td><p>flap drag far too low</p></td>
+<td><p><a class="reference internal" href="corrected-edition.html#fix-flap-drag"><span class="std std-ref">corrected</span></a></p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">flap.dCDL</span></code></p></td>
 <td><p><a class="reference internal" href="limitations.html#err-flap-drag"><span class="std std-ref">flap angle of 65 deg</span></a></p></td>
 <td><p>only in <code class="docutils literal notranslate"><span class="pre">aircraft.cDL</span></code></p></td>
+<td><p><a class="reference internal" href="corrected-edition.html#fix-flap-drag"><span class="std std-ref">corrected</span></a></p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">landingGear.dCDextendedLG</span></code></p></td>
 <td><p><a class="reference internal" href="limitations.html#err-gear-drag"><span class="std std-ref">mass of the landing gear instead of the landing mass</span></a></p></td>
 <td><p>gear drag about ten times too small</p></td>
+<td><p><a class="reference internal" href="corrected-edition.html#fix-gear-drag"><span class="std std-ref">corrected</span></a></p></td>
 </tr>
 </tbody>
 </table>
@@ -927,7 +952,7 @@ cDL  = cD0 + dCDL  + dCDG + cLL  * offset + cLL^2  / (pi * AR * e)
 </div>
 <div class="bottom-of-page">
   <div class="left-details">
-    <div>AeroTESS 0.2.0 &#183; &#169; 2026 Rodrigo Castellanos &#183; Apache License 2.0</div>
+    <div>AeroTESS 0.3.0 &#183; &#169; 2026 Rodrigo Castellanos &#183; Apache License 2.0</div>
     <div>Made with Sphinx and Furo (<a href="_static/third-party.txt">licences</a>)</div>
   </div>
 </div>
@@ -998,11 +1023,11 @@ cDL  = cD0 + dCDL  + dCDG + cLL  * offset + cLL^2  / (pi * AR * e)
       
     </aside>
   </div>
-</div><script src="_static/documentation_options.js?v=f1f9ae6c"></script>
+</div><script src="_static/documentation_options.js?v=802ce435"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/scripts/furo.js?v=46bd48cc"></script>
     <script src="_static/site.js?v=47bd50ba"></script>
-    <script src="_static/params.js?v=7c54e94b"></script>
+    <script src="_static/params.js?v=3b01e5f8"></script>
     </body>
 </html>

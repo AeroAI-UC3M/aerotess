@@ -225,13 +225,15 @@
 <p class="caption" role="heading"><span class="caption-text">Understand</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="how-it-works.html">How it works</a></li>
+<li class="toctree-l1"><a class="reference internal" href="corrected-edition.html">The corrected edition</a></li>
+<li class="toctree-l1"><a class="reference internal" href="comparison.html">Comparison with real aircraft</a></li>
+<li class="toctree-l1"><a class="reference internal" href="limitations.html">Limitations</a></li>
 <li class="toctree-l1"><a class="reference internal" href="model-masses.html">Model: masses and fuel</a></li>
 <li class="toctree-l1"><a class="reference internal" href="model-aerodynamics.html">Model: aerodynamics</a></li>
 <li class="toctree-l1"><a class="reference internal" href="model-propulsion.html">Model: propulsion</a></li>
 <li class="toctree-l1"><a class="reference internal" href="model-performance.html">Model: performance and field lengths</a></li>
 <li class="toctree-l1"><a class="reference internal" href="model-stability.html">Model: tails, centre of gravity and stability</a></li>
 <li class="toctree-l1"><a class="reference internal" href="model-costs.html">Model: operating costs</a></li>
-<li class="toctree-l1"><a class="reference internal" href="limitations.html">Limitations</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">En español</span></p>
 <ul>
@@ -281,7 +283,7 @@
 <p>In this tutorial you size a transport aircraft for 175 passengers and 4 100 km. You check the result, look at the aircraft, change it, and
 study what the range does to it. It takes about 45 minutes.</p>
 <p>You need AeroTESS <a class="reference internal" href="install.html"><span class="std std-doc">installed</span></a>. Open a terminal in the folder where you installed it, the one that contains <code class="docutils literal notranslate"><span class="pre">aerotess-env</span></code>, and
-<strong>activate the environment</strong>. All the files of this tutorial go into this folder. Every number on this page comes from a run of AeroTESS 0.2.0. On your computer the last digits can differ.</p>
+<strong>activate the environment</strong>. All the files of this tutorial go into this folder. Every number on this page comes from a run of AeroTESS 0.3.0. On your computer the last digits can differ.</p>
 <section id="write-the-input">
 <span id="1-write-the-input"></span><h2>1. Write the input<a class="headerlink" href="#write-the-input" title="Link to this heading">¶</a></h2>
 <p>Save this file in your folder as <code class="docutils literal notranslate"><span class="pre">first_aircraft.xml</span></code> (<a class="reference download internal" download="" href="_downloads/72d507877c309fde742df7bb137b0592/first_aircraft.xml"><code class="xref download docutils literal notranslate"><span class="pre">download</span> <span class="pre">it</span></code></a>):</p>
@@ -368,15 +370,16 @@ study what the range does to it. It takes about 45 minutes.</p>
 </pre></div>
 </div>
 <p>After a few seconds you see:</p>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>aerotess: converged; checked sweeps per calcAuto run [474, 6, 7, 7]; outputs in first (… s)
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>aerotess: converged after 415 iterations; outputs in first (edition corrected, … s)
 aerotess: CPACS 3.5.1 output toolOutput_cpacs3.xml (IDREF integrity ok; XSD not checked (schema not available))
 </pre></div>
 </div>
 <ul class="simple">
-<li><p><strong><code class="docutils literal notranslate"><span class="pre">converged</span></code></strong> means that the numbers stopped changing from one pass to the next. A pass over all the quantities is called a <em>sweep</em>; the list shows how
-many sweeps were needed. The first number belongs to the design, the other three to the payload-range diagram. <code class="docutils literal notranslate"><span class="pre">converged</span></code> does not mean that the design is good.</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">converged</span></code></strong> means that the numbers stopped changing from one pass to the next. A pass over all the quantities is called an <em>iteration</em>. <code class="docutils literal notranslate"><span class="pre">converged</span></code> does not mean that the design is good.</p></li>
+<li><p><strong><code class="docutils literal notranslate"><span class="pre">edition</span> <span class="pre">corrected</span></code></strong> says which set of formulas was used. It is the default. The other one, <code class="docutils literal notranslate"><span class="pre">legacy</span></code>, has the formulas of an older program, with their errors:
+<a class="reference internal" href="corrected-edition.html"><span class="std std-doc">The corrected edition</span></a> compares the two.</p></li>
 <li><p>The results are in the new folder <code class="docutils literal notranslate"><span class="pre">first</span></code>. To run again, choose another name: AeroTESS never overwrites results.</p></li>
-<li><p>The second line is about the CPACS file, a common format for aircraft data. You need it to draw the aircraft. The note <code class="docutils literal notranslate"><span class="pre">XSD</span> <span class="pre">not</span> <span class="pre">checked</span></code> is
+<li><p>The line with <code class="docutils literal notranslate"><span class="pre">CPACS</span> <span class="pre">3.5.1</span> <span class="pre">output</span></code> is about the CPACS file, a common format for aircraft data. You need it to draw the aircraft. The note <code class="docutils literal notranslate"><span class="pre">XSD</span> <span class="pre">not</span> <span class="pre">checked</span></code> is
 normal.</p></li>
 </ul>
 </section>
@@ -393,11 +396,11 @@ normal.</p></li>
 </thead>
 <tbody>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">aircraft.mTOM</span></code></p></td>
-<td class="text-right"><p>81 339 kg</p></td>
+<td class="text-right"><p>78 671 kg</p></td>
 <td><p>maximum take-off mass</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">aircraft.oEM</span></code></p></td>
-<td class="text-right"><p>48 149 kg</p></td>
+<td class="text-right"><p>45 574 kg</p></td>
 <td><p>operating empty mass: the aircraft ready to fly, without payload and fuel</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">payload.mPayload</span></code></p></td>
@@ -405,15 +408,15 @@ normal.</p></li>
 <td><p>payload: passengers with baggage, and cargo</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">fuel.mFM</span></code></p></td>
-<td class="text-right"><p>16 565 kg</p></td>
+<td class="text-right"><p>16 473 kg</p></td>
 <td><p>mission fuel, with reserves</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">engine.thrustTO</span></code></p></td>
-<td class="text-right"><p>132 058 N</p></td>
+<td class="text-right"><p>109 082 N</p></td>
 <td><p>take-off thrust of <strong>one</strong> engine, on a day 15 °C warmer than standard</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">aircraft.loDCR</span></code></p></td>
-<td class="text-right"><p>18.8</p></td>
+<td class="text-right"><p>17.7</p></td>
 <td><p>lift-to-drag ratio in cruise, L/D: how many newtons of weight one newton of thrust carries</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">wing.span</span></code></p></td>
@@ -433,10 +436,10 @@ normal.</p></li>
 <span id="4-check-the-result"></span><h2>4. Check the result<a class="headerlink" href="#check-the-result" title="Link to this heading">¶</a></h2>
 <p>Never use a result that you have not checked. Two checks take a minute.</p>
 <p><strong>The masses must add up.</strong> Empty mass, payload and fuel together are the take-off mass:</p>
-<p>48 149 + 16 625 + 16 565 = 81 339 kg</p>
+<p>45 574 + 16 625 + 16 473 = 78 671 kg (the last digit can differ, because the masses are rounded)</p>
 <p><strong>The thrust-to-weight ratio must be reasonable.</strong> It is the thrust of all engines divided by the weight of the aircraft, which is its mass times
 9.81 m/s². For a twin-engine airliner, expect a value near 0.3. Here:</p>
-<p>2 × 132 058 N / (81 339 kg × 9.81 m/s²) = 0.331</p>
+<p>2 × 109 082 N / (78 671 kg × 9.81 m/s²) = 0.283</p>
 <p>A short script does this, and two more checks. Save <a class="reference download internal" download="" href="_downloads/2b766425686898e087be2a212bb3282d/check_masses.py"><code class="xref download docutils literal notranslate"><span class="pre">check_masses.py</span></code></a> in your folder:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="sd">"""Read the results of one AeroTESS run and check them.   python check_masses.py first"""</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">sys</span>
@@ -471,14 +474,14 @@ normal.</p></li>
 <div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>check_masses.py<span class="w"> </span>first
 </pre></div>
 </div>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>empty + payload + fuel      81338.9 kg
-take-off mass               81338.8 kg
-thrust-to-weight ratio        0.331
-wing loading                  650.7 kg/m2
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>empty + payload + fuel      78671.5 kg
+take-off mass               78671.5 kg
+thrust-to-weight ratio        0.283
+wing loading                  629.4 kg/m2
 fuel needed / tank size        0.92
 </pre></div>
 </div>
-<p>The last line compares the fuel that the mission needs with the fuel that fits in the wing. <strong>AeroTESS does not stop when the fuel does not fit</strong>, it prints a warning: then
+<p>The last line compares the fuel that the mission needs with the fuel that fits in the wing. <strong>AeroTESS does not stop when the fuel does not fit</strong>, it prints warnings: then
 this value is above 1. Here the tanks are 92 % full.</p>
 </section>
 <section id="look-at-the-aircraft">
@@ -515,29 +518,29 @@ python<span class="w"> </span>check_masses.py<span class="w"> </span>second
 <td class="text-right"><p>+2.6 m</p></td>
 </tr>
 <tr class="row-odd"><td><p>wing mass, <code class="docutils literal notranslate"><span class="pre">wing.mWing</span></code></p></td>
-<td class="text-right"><p>9 328 kg</p></td>
-<td class="text-right"><p>9 904 kg</p></td>
-<td class="text-right"><p>+576 kg</p></td>
+<td class="text-right"><p>9 275 kg</p></td>
+<td class="text-right"><p>9 848 kg</p></td>
+<td class="text-right"><p>+573 kg</p></td>
 </tr>
 <tr class="row-even"><td><p>lift-to-drag ratio</p></td>
-<td class="text-right"><p>18.8</p></td>
-<td class="text-right"><p>19.7</p></td>
-<td class="text-right"><p>+4.5 %</p></td>
+<td class="text-right"><p>17.7</p></td>
+<td class="text-right"><p>18.5</p></td>
+<td class="text-right"><p>+4.0 %</p></td>
 </tr>
 <tr class="row-odd"><td><p>mission fuel</p></td>
-<td class="text-right"><p>16 565 kg</p></td>
-<td class="text-right"><p>15 915 kg</p></td>
-<td class="text-right"><p>−649 kg</p></td>
+<td class="text-right"><p>16 473 kg</p></td>
+<td class="text-right"><p>15 799 kg</p></td>
+<td class="text-right"><p>−674 kg</p></td>
 </tr>
 <tr class="row-even"><td><p>operating empty mass</p></td>
-<td class="text-right"><p>48 149 kg</p></td>
-<td class="text-right"><p>48 667 kg</p></td>
-<td class="text-right"><p>+518 kg</p></td>
+<td class="text-right"><p>45 574 kg</p></td>
+<td class="text-right"><p>46 121 kg</p></td>
+<td class="text-right"><p>+547 kg</p></td>
 </tr>
 <tr class="row-odd"><td><p>take-off mass</p></td>
-<td class="text-right"><p>81 339 kg</p></td>
-<td class="text-right"><p>81 207 kg</p></td>
-<td class="text-right"><p>−131 kg</p></td>
+<td class="text-right"><p>78 671 kg</p></td>
+<td class="text-right"><p>78 544 kg</p></td>
+<td class="text-right"><p>−127 kg</p></td>
 </tr>
 </tbody>
 </table>
@@ -626,22 +629,22 @@ why?&quot;.</p>
 <div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>python<span class="w"> </span>range_study.py
 </pre></div>
 </div>
-<p>The 14 runs take about half a minute on a fast computer and leave about 100 MB in the folder <code class="docutils literal notranslate"><span class="pre">range_study</span></code>. You can delete it afterwards.</p>
+<p>The 14 runs take about half a minute on a fast computer and leave about 85 MB in the folder <code class="docutils literal notranslate"><span class="pre">range_study</span></code>. You can delete it afterwards.</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>14 of 14 designs converged; see range_study.csv and range_study.png
 </pre></div>
 </div>
 <p><img alt="Take-off mass, operating empty mass and mission fuel against the design range, with a step at 5 550 km" class="picture" src="_images/range_study.png" /></p>
 <p>The masses grow with the range, and faster and faster: the aircraft must also carry the fuel that carries the fuel.</p>
-<p><strong>Why is there a step?</strong> Between 5 500 and 5 600 km, the take-off mass jumps by 9 078 kg. Just before, 100 km cost about
-543 kg. Nothing went wrong: it is a rule of the model. AeroTESS sorts aircraft by design range, and the first limit is at 5 550 km. From there on:</p>
+<p><strong>Why is there a step?</strong> Between 5 500 and 5 600 km, the take-off mass jumps by 8 170 kg. Just before, 100 km cost about
+450 kg. Nothing went wrong: it is a rule of the model. AeroTESS sorts aircraft by design range, and the first limit is at 5 550 km. From there on:</p>
 <ul class="simple">
 <li><p>a passenger with baggage counts 105 kg instead of 95 kg (<code class="docutils literal notranslate"><span class="pre">payload.mSinglePax</span></code>);</p></li>
 <li><p>each row of seats gets more room, so the cabin grows from 32.4 to 36.5 m (<code class="docutils literal notranslate"><span class="pre">fuselage.lcabin</span></code>), and the fuselage and the furnishings become heavier.</p></li>
 </ul>
 <p>Real aircraft do not change in steps. If you compare two designs on different sides of a limit, you compare two rules. The next limits are at
 8 325 and 13 875 km. The class is in the results as <code class="docutils literal notranslate"><span class="pre">aircraft.rangeType</span></code>.</p>
-<p><strong>Does the fuel fit?</strong> The wing of this aircraft holds 17 931 kg of fuel (<code class="docutils literal notranslate"><span class="pre">fuel.mFuelMAX</span></code>). For the longest ranges, the script also showed the warning that the fuel does not fit. Open <code class="docutils literal notranslate"><span class="pre">range_study.csv</span></code> and look for the first range that needs
-more: it is 4 500 km. From this range on, the designs converged, but they cannot be built like this. They need a larger wing.</p>
+<p><strong>Does the fuel fit?</strong> The wing of this aircraft holds 17 931 kg of fuel (<code class="docutils literal notranslate"><span class="pre">fuel.mFuelMAX</span></code>). For the longest ranges, the script also showed the warnings that the fuel does not fit and, for the last ones, that the wing is outside the range of the law for its mass. Open <code class="docutils literal notranslate"><span class="pre">range_study.csv</span></code> and look for the first range that needs
+more: it is 5 000 km. From this range on, the designs converged, but they cannot be built like this. They need a larger wing.</p>
 </section>
 <section id="when-a-design-does-not-converge">
 <span id="8-when-a-design-does-not-converge"></span><h2>8. When a design does not converge<a class="headerlink" href="#when-a-design-does-not-converge" title="Link to this heading">¶</a></h2>
@@ -649,33 +652,37 @@ more: it is 4 500 km. From this range on, the designs converged, but they can
 <div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>aerotess<span class="w"> </span>run<span class="w"> </span>too_small.xml<span class="w"> </span>--out<span class="w"> </span>too_small
 </pre></div>
 </div>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>aerotess: NotConvergingError; checked sweeps per calcAuto run [1001]; outputs in too_small (… s)
-aerotess: 5 Python warning(s) of the calculation written to aerotess_console.log
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>aerotess: warning: the design does not converge: thrust-to-weight bound: the sizing asks for a take-off thrust-to-weight ratio of 0.8436651194251613, larger than 0.7. A longer take-off field (aircraft.sTOFL), a larger wing (wing.refArea) or a given thrust (engine.thrustTOISA) helps
+aerotess: the design does not converge (stopped after 385 iterations; the last values are in ResultOnError.m); outputs in too_small (edition corrected, … s)
 </pre></div>
 </div>
-<p>The masses grew from sweep to sweep until they had no meaning. The folder has no <code class="docutils literal notranslate"><span class="pre">aerotess.m</span></code>, but a file <code class="docutils literal notranslate"><span class="pre">ResultOnError.m</span></code>: <strong>do not use its numbers</strong>.</p>
-<p>Here is what happened. The wing is too small for this aircraft. Each square metre must carry a lot of lift, which means much drag, much thrust and much fuel. More fuel and
-heavier engines make the aircraft heavier, and a heavier aircraft needs even more thrust and fuel. The circle never closes.</p>
+<p>The line that starts with <code class="docutils literal notranslate"><span class="pre">aerotess:</span> <span class="pre">warning</span></code> says why the program stopped: the design asks for engines with a thrust of more than 0.7 times its weight. A real twin-engine airliner has about 0.3. The folder has no
+<code class="docutils literal notranslate"><span class="pre">aerotess.m</span></code>, but a file <code class="docutils literal notranslate"><span class="pre">ResultOnError.m</span></code>: <strong>do not use its numbers</strong>.</p>
+<p>Here is what happened. The wing is too small for this aircraft. Each square metre must carry a lot of lift, so the aircraft needs a lot of thrust to take off from the same runway. Larger
+engines and more fuel make it heavier, and a heavier aircraft needs even more thrust. The circle does not close.</p>
 <p>What to do, in this order:</p>
 <ol class="arabic simple">
-<li><p><strong>Look for a mistake in the input.</strong> The program prints a warning for a misspelled name or a decimal comma, and goes on without your value. See <a class="reference internal" href="input.html#a-value-that-the-program-does-not-use"><span class="std std-ref">Input</span></a>.</p></li>
+<li><p><strong>Read the warnings and look for a mistake in the input.</strong> The program prints a warning for a misspelled name or a decimal comma, and goes on without your value. See <a class="reference internal" href="input.html#a-value-that-the-program-does-not-use"><span class="std std-ref">Input</span></a>.</p></li>
 <li><p><strong>Give the design a chance.</strong> Use a larger wing, a shorter range or a longer take-off field.</p></li>
-<li><p><strong>Give the real engine thrust</strong> if you know it (<a class="reference internal" href="limitations.html#comparison-with-real-aircraft"><span class="std std-ref">how</span></a>).</p></li>
-<li><p><strong>Accept it.</strong> In a test with the data of 23 real airliners, 14 did not converge. That is a <a class="reference internal" href="limitations.html#comparison-with-real-aircraft"><span class="std std-ref">limit of the model</span></a>, not your error.</p></li>
+<li><p><strong>Give the real engine thrust</strong> if you know it (<a class="reference internal" href="limitations.html#inputs-that-need-care"><span class="std std-ref">how</span></a>).</p></li>
+<li><p><strong>Ask whether the requirements fit together.</strong> The data of 33 real airliners all <a class="reference internal" href="comparison.html"><span class="std std-doc">converged</span></a>. A design that does not converge often asks for an aircraft that nobody could build like this.</p></li>
 </ol>
 <p>Try the second one. Copy <code class="docutils literal notranslate"><span class="pre">too_small.xml</span></code> to <code class="docutils literal notranslate"><span class="pre">larger_wing.xml</span></code> and set the wing area (<code class="docutils literal notranslate"><span class="pre">refArea</span></code>) to 220:</p>
 <div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>aerotess<span class="w"> </span>run<span class="w"> </span>larger_wing.xml<span class="w"> </span>--out<span class="w"> </span>larger_wing
 python<span class="w"> </span>check_masses.py<span class="w"> </span>larger_wing
 </pre></div>
 </div>
-<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>aerotess: warning: the mission fuel does not fit in the tanks: fuel.mFM = 51800 kg, fuel.mFuelMAX = 41867 kg
-aerotess: converged; checked sweeps per calcAuto run [503, 7, 7, 8]; outputs in larger_wing (… s)
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>aerotess: warning: mass of the wing: outside the range of the law: wing loading 818.4 (450 to 750 kg/m2)
+aerotess: warning: the mission fuel does not fit in the tanks: fuel.mFM = 48488 kg, fuel.mFuelMAX = 41867 kg
+aerotess: warning: the payload-range diagram is cut to the tanks: its points A, B and C hold the 41867 kg of fuel that fit in the tanks, not the mission fuel. They do not belong to this design (point B has 38122 kg of payload, the design 31500 kg)
+aerotess: converged after 387 iterations; outputs in larger_wing (edition corrected, … s)
 aerotess: CPACS 3.5.1 output toolOutput_cpacs3.xml (IDREF integrity ok; XSD not checked (schema not available))
 </pre></div>
 </div>
-<p>It converges, with a take-off mass of 189 672 kg and a thrust-to-weight ratio of 0.438. The fuel is
-124 % of what the tanks hold: so this wing is still too small for the fuel, as the warning says. A design that converges is not finished. The ratio is also high for a twin-engine
+<p>It converges, with a take-off mass of 180 050 kg and a thrust-to-weight ratio of 0.368. The fuel is
+116 % of what the tanks hold: so this wing is still too small for the fuel, as the warnings say. A design that converges is not finished. The ratio is also high for a twin-engine
 airliner: compare it with a real one.</p>
+<p>Read the first warning too. Each square metre of this wing carries more than in the aircraft from which the formula for the wing mass was made, so the wing mass is less certain here.</p>
 </section>
 <section id="compare-with-a-real-aircraft">
 <span id="9-compare-with-a-real-aircraft"></span><h2>9. Compare with a real aircraft<a class="headerlink" href="#compare-with-a-real-aircraft" title="Link to this heading">¶</a></h2>
@@ -698,17 +705,17 @@ table:</p>
 <td><p></p></td>
 </tr>
 <tr class="row-odd"><td><p>take-off mass</p></td>
-<td class="text-right"><p>81 339 kg</p></td>
+<td class="text-right"><p>78 671 kg</p></td>
 <td class="text-right"><p></p></td>
 <td><p></p></td>
 </tr>
 <tr class="row-even"><td><p>operating empty mass</p></td>
-<td class="text-right"><p>48 149 kg</p></td>
+<td class="text-right"><p>45 574 kg</p></td>
 <td class="text-right"><p></p></td>
 <td><p></p></td>
 </tr>
 <tr class="row-odd"><td><p>empty mass / take-off mass</p></td>
-<td class="text-right"><p>0.59</p></td>
+<td class="text-right"><p>0.58</p></td>
 <td class="text-right"><p></p></td>
 <td><p></p></td>
 </tr>
@@ -723,12 +730,12 @@ table:</p>
 <td><p></p></td>
 </tr>
 <tr class="row-even"><td><p>take-off mass / wing area</p></td>
-<td class="text-right"><p>651 kg/m²</p></td>
+<td class="text-right"><p>629 kg/m²</p></td>
 <td class="text-right"><p></p></td>
 <td><p></p></td>
 </tr>
 <tr class="row-odd"><td><p>thrust-to-weight ratio, sea level, standard day</p></td>
-<td class="text-right"><p>0.369</p></td>
+<td class="text-right"><p>0.283</p></td>
 <td class="text-right"><p></p></td>
 <td><p></p></td>
 </tr>
@@ -736,19 +743,19 @@ table:</p>
 </table>
 </div>
 <p>The thrust that is published for an engine is normally the thrust at sea level on a standard day. In the results this is <code class="docutils literal notranslate"><span class="pre">engine.thrustTOISA</span></code>, here
-147 406 N, and the last row uses it. The ratio of section 4 is lower, because <code class="docutils literal notranslate"><span class="pre">engine.thrustTO</span></code> is the thrust on a day 15 °C warmer.</p>
+109 083 N, and the last row uses it. <code class="docutils literal notranslate"><span class="pre">engine.thrustTO</span></code>, the thrust on a day 15 °C warmer, is almost the same: modern engines keep their take-off thrust up to about that temperature.</p>
 <p>Then explain each difference. Ask yourself:</p>
 <ul class="simple">
 <li><p>Is it the same aircraft? Compare the same number of seats, the same payload and the same range.</p></li>
 <li><p>Is it the same definition? &quot;Empty mass&quot; has several.</p></li>
-<li><p>Is it a <a class="reference internal" href="limitations.html"><span class="std std-doc">known error</span></a> of the model? The drag, the engine thrust and the tails are affected.</p></li>
+<li><p>Is it a <a class="reference internal" href="limitations.html"><span class="std std-doc">weak point</span></a> of the model? The engine thrust is the first one to suspect. <a class="reference internal" href="comparison.html"><span class="std std-doc">Comparison with real aircraft</span></a> shows how large the differences were for 33 airliners.</p></li>
 </ul>
 </section>
 <section id="where-to-go-next">
 <h2>Where to go next<a class="headerlink" href="#where-to-go-next" title="Link to this heading">¶</a></h2>
 <ul class="simple">
 <li><p><a class="reference internal" href="input.html"><span class="std std-doc">Input</span></a>: everything you can write in an input file.</p></li>
-<li><p><a class="reference internal" href="how-it-works.html"><span class="std std-doc">How it works</span></a>: what happens in a sweep.</p></li>
+<li><p><a class="reference internal" href="how-it-works.html"><span class="std std-doc">How it works</span></a>: what happens in an iteration.</p></li>
 <li><p><a class="reference internal" href="limitations.html"><span class="std std-doc">Limitations</span></a>: read it before you use a result in a report.</p></li>
 </ul>
 </section>
@@ -770,7 +777,7 @@ table:</p>
 </div>
 <div class="bottom-of-page">
   <div class="left-details">
-    <div>AeroTESS 0.2.0 &#183; &#169; 2026 Rodrigo Castellanos &#183; Apache License 2.0</div>
+    <div>AeroTESS 0.3.0 &#183; &#169; 2026 Rodrigo Castellanos &#183; Apache License 2.0</div>
     <div>Made with Sphinx and Furo (<a href="_static/third-party.txt">licences</a>)</div>
   </div>
 </div>
@@ -811,11 +818,11 @@ table:</p>
       
     </aside>
   </div>
-</div><script src="_static/documentation_options.js?v=f1f9ae6c"></script>
+</div><script src="_static/documentation_options.js?v=802ce435"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/scripts/furo.js?v=46bd48cc"></script>
     <script src="_static/site.js?v=47bd50ba"></script>
-    <script src="_static/params.js?v=7c54e94b"></script>
+    <script src="_static/params.js?v=3b01e5f8"></script>
     </body>
 </html>

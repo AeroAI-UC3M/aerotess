@@ -3,7 +3,7 @@
   <head><meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
-<link rel="author" title="About these documents" href="about.html"><link rel="search" title="Search" href="search.html"><link rel="next" title="Instalación" href="es/instalacion.html"><link rel="prev" title="Model: operating costs" href="model-costs.html">
+<link rel="author" title="About these documents" href="about.html"><link rel="search" title="Search" href="search.html"><link rel="next" title="Model: masses and fuel" href="model-masses.html"><link rel="prev" title="Comparison with real aircraft" href="comparison.html">
         <link rel="prefetch" href="_static/logo-light.svg" as="image">
         <link rel="prefetch" href="_static/logo-dark.svg" as="image">
 
@@ -225,13 +225,15 @@
 <p class="caption" role="heading"><span class="caption-text">Understand</span></p>
 <ul class="current">
 <li class="toctree-l1"><a class="reference internal" href="how-it-works.html">How it works</a></li>
+<li class="toctree-l1"><a class="reference internal" href="corrected-edition.html">The corrected edition</a></li>
+<li class="toctree-l1"><a class="reference internal" href="comparison.html">Comparison with real aircraft</a></li>
+<li class="toctree-l1 current current-page"><a class="current reference internal" href="#">Limitations</a></li>
 <li class="toctree-l1"><a class="reference internal" href="model-masses.html">Model: masses and fuel</a></li>
 <li class="toctree-l1"><a class="reference internal" href="model-aerodynamics.html">Model: aerodynamics</a></li>
 <li class="toctree-l1"><a class="reference internal" href="model-propulsion.html">Model: propulsion</a></li>
 <li class="toctree-l1"><a class="reference internal" href="model-performance.html">Model: performance and field lengths</a></li>
 <li class="toctree-l1"><a class="reference internal" href="model-stability.html">Model: tails, centre of gravity and stability</a></li>
 <li class="toctree-l1"><a class="reference internal" href="model-costs.html">Model: operating costs</a></li>
-<li class="toctree-l1 current current-page"><a class="current reference internal" href="#">Limitations</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">En español</span></p>
 <ul>
@@ -278,176 +280,246 @@
           <section id="limitations">
 <h1>Limitations<a class="headerlink" href="#limitations" title="Link to this heading">¶</a></h1>
 <p><em>En español: <a class="reference internal" href="es/limitaciones.html"><span class="std std-doc">Limitaciones</span></a>.</em></p>
-<p><strong>Read this before you use a result.</strong> AeroTESS reproduces <a class="reference internal" href="about.html#acknowledgements"><span class="std std-ref">an older program</span></a> for conceptual design, including its errors. So you can compare the two. It does <strong>not</strong> mean that a result
-looks like a real aircraft.</p>
-<p>Use AeroTESS to learn the method, to compare alternatives and to see trends. Do not use it for real design decisions.</p>
+<p><strong>Read this before you use a result.</strong> AeroTESS is made for learning a method, for comparing alternatives and for seeing trends. <strong>It is not validated. Do not use it for real design decisions.</strong></p>
+<p>This page has three lists and a short check for every run. The lists are: what is weak in the edition <code class="docutils literal notranslate"><span class="pre">corrected</span></code>, which <code class="docutils literal notranslate"><span class="pre">aerotess</span> <span class="pre">run</span></code> uses if you say nothing; the inputs that need care, in both editions; and the known errors of the edition <code class="docutils literal notranslate"><span class="pre">legacy</span></code>, which gives the results of <a class="reference internal" href="about.html#acknowledgements"><span class="std std-ref">the original program</span></a>.</p>
+<section id="limits-of-the-corrected-edition">
+<span id="what-the-corrected-edition-still-does-not-do-well"></span><h2>What the corrected edition still does not do well<a class="headerlink" href="#limits-of-the-corrected-edition" title="Link to this heading">¶</a></h2>
+<p>The edition <code class="docutils literal notranslate"><span class="pre">corrected</span></code> repairs <a class="reference internal" href="corrected-edition.html"><span class="std std-doc">the errors that were found</span></a> in the formulas of the original program. These weak points are left. Most of them hold for <code class="docutils literal notranslate"><span class="pre">legacy</span></code> too, often with other numbers; where <code class="docutils literal notranslate"><span class="pre">legacy</span></code> behaves in another way, the line says so.</p>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Weak point</p></th>
+<th class="head"><p>Where you notice it</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><span id="lim-thrust"><strong>The engine thrust follows from the take-off field length</strong></span> and from little else</p></td>
+<td><p>In 33 real aircraft it lies between 0.65 and 1.31 times the real thrust. <a class="reference internal" href="#care-thrust">If you know the thrust, give it</a></p></td>
+</tr>
+<tr class="row-odd"><td><p><span id="lim-bypass"><strong>The fuel consumption hardly depends on the bypass ratio</strong></span>: it falls by only 5 % from a bypass ratio of 4.5 to 12. In <code class="docutils literal notranslate"><span class="pre">legacy</span></code> it falls by 25 % in Case A: do not compare engines of two results from different editions</p></td>
+<td><p>New engines use too much fuel in the program: about 23 % for two aircraft of the <a class="reference internal" href="comparison.html#comparison-weak"><span class="std std-ref">comparison</span></a>. If you know the consumption in cruise, give <code class="docutils literal notranslate"><span class="pre">engine.sfcCR</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><span id="lim-tanks"><strong>The tanks are too small</strong></span> for most aircraft: the fuel did not fit in 19 of 23 airliners</p></td>
+<td><p>The program prints a warning with the mission fuel and the volume of the tanks, <code class="docutils literal notranslate"><span class="pre">fuel.mFuelMAX</span></code>. The design keeps its fuel, but the payload-range diagram is cut to the tanks, and its points A, B and C do not belong to this design</p></td>
+</tr>
+<tr class="row-odd"><td><p><span id="lim-drawn-wing"><strong>The wing in the CPACS file stands too far forward</strong></span>, by 25 to 34 % of its mean chord in four aircraft. In <code class="docutils literal notranslate"><span class="pre">legacy</span></code> it stands too far aft, by 17 % in Case A</p></td>
+<td><p>The CPACS file and <code class="docutils literal notranslate"><span class="pre">aerotess</span> <span class="pre">view</span></code>. Its area and its sweep are right. Masses, drag and fuel use the position in <code class="docutils literal notranslate"><span class="pre">aerotess.m</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><span id="lim-engine-position"><strong>The engines on the wing stand too far forward</strong></span>, about 1 m in Case A. In <code class="docutils literal notranslate"><span class="pre">legacy</span></code> they stand about 0.7 m too far aft</p></td>
+<td><p>The CPACS file, and a little the balance of the aircraft</p></td>
+</tr>
+<tr class="row-odd"><td><p><span id="lim-static-margin"><strong>There is no static margin</strong></span>. The tails are sized with statistical coefficients. <code class="docutils literal notranslate"><span class="pre">aircraft.static_margin</span></code> is a constant of the program, and <code class="docutils literal notranslate"><span class="pre">aircraft.posNP</span></code> leaves out the fuselage and the engines</p></td>
+<td><p>Do not judge the stability of your aircraft with these two values</p></td>
+</tr>
+<tr class="row-even"><td><p><span id="lim-field-length">The computed take-off field length</span> leaves out the distance between lift-off and the safe climb speed</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">aircraft.sTOFLISA</span></code>, and <code class="docutils literal notranslate"><span class="pre">aircraft.sTOFL</span></code> when you do not give it: 10 % too short on average for 22 airliners, from 0.61 to 1.30 times the real length, and far too long when the aircraft hardly climbs with a failed engine. In <code class="docutils literal notranslate"><span class="pre">legacy</span></code> they are far too long <a class="reference internal" href="#err-v1-search">for another reason</a>. They size nothing</p></td>
+</tr>
+<tr class="row-odd"><td><p><span id="lim-heavy">Very heavy long-range aircraft</span> lie outside the data of the formula for the wing mass</p></td>
+<td><p>The empty mass is uncertain; that of the 747-400 comes out 22 % too high. <code class="docutils literal notranslate"><span class="pre">corrected</span></code> prints a line</p></td>
+</tr>
+<tr class="row-even"><td><p><span id="lim-small">Small aircraft</span>: the mass formulas were made for jets above 40 t</p></td>
+<td><p>The masses are uncertain. <code class="docutils literal notranslate"><span class="pre">corrected</span></code> prints a line</p></td>
+</tr>
+<tr class="row-odd"><td><p><span id="lim-rear-pylon">Rear engines</span>: the formula for the mass of the pylons may count the number of engines twice</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">pylon.mPylon</span></code>. The data behind the formula are not published, so this is not decided</p></td>
+</tr>
+<tr class="row-even"><td><p><span id="lim-gear-wing">The mass of the landing gear does not depend on the height of the wing</span> (in <code class="docutils literal notranslate"><span class="pre">legacy</span></code> it does), and the mass of a strut is missing in the balance</p></td>
+<td><p>Small</p></td>
+</tr>
+<tr class="row-odd"><td><p><span id="lim-depreciation">The depreciation in the cost of ownership</span> looks wrong. Its source could not be read</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">aircraft.COO</span></code>. The operating cost <code class="docutils literal notranslate"><span class="pre">aircraft.DOC</span></code> does not use it</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>When the program leaves the range of a formula, it says so in most cases.</strong> Read the warnings of every run.</p>
+<p>How far the results are from real aircraft is on the page <a class="reference internal" href="comparison.html"><span class="std std-doc">Comparison with real aircraft</span></a>.</p>
+</section>
+<section id="inputs-that-need-care">
+<h2>Inputs that need care<a class="headerlink" href="#inputs-that-need-care" title="Link to this heading">¶</a></h2>
+<p>Each line says for which edition it holds.</p>
+<ul class="simple">
+<li><p><span id="care-names"><strong>Misspelled names</strong></span> and decimal commas <em>(both editions)</em> do not stop the run. The program prints <a class="reference internal" href="input.html#a-value-that-the-program-does-not-use"><span class="std std-ref">a warning</span></a> and goes on without your value.</p></li>
+<li><p><span id="care-factor"><strong><code class="docutils literal notranslate"><span class="pre">factor</span></code>, the technology factor</strong></span> <em>(differs)</em>. In <code class="docutils literal notranslate"><span class="pre">corrected</span></code> it multiplies a computed value once; next to a value that you give it is not used, and the program says so. In <code class="docutils literal notranslate"><span class="pre">legacy</span></code> it is applied twice to computed values: 0.8 acts as 0.64. For a reduction of 20 %, write the square root there, 0.894.</p></li>
+<li><p><span id="care-bypass"><strong>Bypass ratio</strong></span>, <code class="docutils literal notranslate"><span class="pre">engine.bypassRatio</span></code> <em>(differs)</em>: always give it. Without it, <code class="docutils literal notranslate"><span class="pre">corrected</span></code> does not run, and <code class="docutils literal notranslate"><span class="pre">legacy</span></code> takes 4.0 and prints a warning. In both editions, the formula for the engine diameter was made for values from about 0 to 6. Newer engines have more, and there is no warning for this:
+check <code class="docutils literal notranslate"><span class="pre">engine.dEngine</span></code>, or give the diameter yourself.</p></li>
+<li><p><span id="care-mach-altitude"><strong>Cruise Mach number and altitude</strong></span> <em>(both editions)</em>: always give <code class="docutils literal notranslate"><span class="pre">aircraft.machCR</span></code> and <code class="docutils literal notranslate"><span class="pre">aircraft.altCR</span></code>. Without a Mach number, the fuel consumption in cruise is zero; the program warns that the result is not possible. If you give the altitude as <code class="docutils literal notranslate"><span class="pre">atmosphere.hCR</span></code>, the program replaces it by 11 155 m and warns.</p></li>
+<li><p><span id="care-temperature"><strong>Temperature</strong></span>, <code class="docutils literal notranslate"><span class="pre">atmosphere.deltaT</span></code> <em>(differs)</em>: without it the program takes a day 15 °C above the standard one. For the take-off this day is worse than a standard day, most of all in <code class="docutils literal notranslate"><span class="pre">legacy</span></code>, where the engine also <a class="reference internal" href="#err-hot-day">loses thrust</a>. Give 0 when you compare with data for a standard day.</p></li>
+<li><p><span id="care-thrust"><strong>Thrust</strong></span> <em>(differs)</em>: if you know the engine, give <code class="docutils literal notranslate"><span class="pre">engine.thrustTOISA</span></code>, the thrust of one engine in newtons at sea level on a standard day. In <code class="docutils literal notranslate"><span class="pre">corrected</span></code> this is enough. In <code class="docutils literal notranslate"><span class="pre">legacy</span></code> give <code class="docutils literal notranslate"><span class="pre">engine.thrustTO</span></code> as well: 0.896 times that value for the default temperature, or the same value if <code class="docutils literal notranslate"><span class="pre">atmosphere.deltaT</span></code> is 0.
+The take-off field length then no longer sizes the engine: check it separately.</p></li>
+<li><p><span id="care-classes"><strong>Cabin classes</strong></span>, <code class="docutils literal notranslate"><span class="pre">fuselage.nClasses</span></code> <em>(both editions)</em>: without it the program takes two. With three classes the seats and the galleys are heavier: for three wide-body aircraft the empty mass is 8 to 10 % lower with two classes than with three. Above a design range of 8 000 km the program prints a line. <code class="docutils literal notranslate"><span class="pre">legacy</span></code> has no value for one class
+(it takes the law for two) and gives 0 kg for more than three.</p></li>
+<li><p><span id="care-contingency"><strong>Contingency fuel</strong></span>, <code class="docutils literal notranslate"><span class="pre">fuel.fContingency</span></code> <em>(<code class="docutils literal notranslate"><span class="pre">corrected</span></code> only)</em>: a fraction, 0.05 for 5 %.</p></li>
+<li><p><span id="care-fixed-mass"><strong>Fixed take-off mass</strong></span> <em>(differs)</em>: give the design range or the mission fuel too. Without them, <code class="docutils literal notranslate"><span class="pre">corrected</span></code> does not converge. <code class="docutils literal notranslate"><span class="pre">legacy</span></code> says <code class="docutils literal notranslate"><span class="pre">converged</span></code>, with a range that has no meaning.</p></li>
+<li><p><span id="care-field-length"><strong>Short take-off field</strong></span> <em>(both editions)</em>: the computed thrust can become very high, and with it the engine mass and the empty mass. Compare the thrust-to-weight ratio with that of a similar aircraft. Below 1 006 m, <code class="docutils literal notranslate"><span class="pre">corrected</span></code> takes the thrust of 1 006 m and says so.</p></li>
+<li><p><span id="care-too-many-inputs"><strong>Too many inputs</strong></span> <em>(both editions)</em>: if you fix area, span and aspect ratio together, wing area and landing field length, or mass, range and fuel, the program does not check that they agree. With a take-off mass that is too small, the mission fuel is negative; the run says <code class="docutils literal notranslate"><span class="pre">converged</span></code>, and a warning says that the result is not possible.</p></li>
+<li><p><span id="care-slats"><strong>Very small wings or low aspect ratios</strong></span> <em>(both editions)</em>: the area of the slats, the moving parts at the front edge of the wing, can become negative.</p></li>
+<li><p><span id="care-twist"><strong>Twist of the wing</strong></span>, <code class="docutils literal notranslate"><span class="pre">wing.twist</span></code> <em>(both editions)</em>: the angle of the wing tip to the fuselage, −2° if you give nothing. At the root the CPACS file has 4°, as a rotation of the whole wing. With a strut the meaning changes: the tip gets 4° plus <code class="docutils literal notranslate"><span class="pre">wing.twist</span></code>.</p></li>
+<li><p><span id="care-tail-area"><strong>Area of a tail</strong></span> <em>(<code class="docutils literal notranslate"><span class="pre">legacy</span></code> only)</em>: if you give <code class="docutils literal notranslate"><span class="pre">htp.refArea</span></code> or <code class="docutils literal notranslate"><span class="pre">vtp.refArea</span></code>, give the aspect ratio of that tail too. With the area alone, <code class="docutils literal notranslate"><span class="pre">legacy</span></code> never converges. It prints a warning before it starts. In <code class="docutils literal notranslate"><span class="pre">corrected</span></code> the area is enough.</p></li>
+<li><p><span id="care-ttail"><strong>T-tail</strong></span> <em>(<code class="docutils literal notranslate"><span class="pre">legacy</span></code> only)</em>: give the mass of the horizontal tail, <code class="docutils literal notranslate"><span class="pre">htp.mHtp</span></code>, as a fixed value, because <code class="docutils literal notranslate"><span class="pre">legacy</span></code> <a class="reference internal" href="#err-ttail">loses it</a>.</p></li>
+<li><p><span id="care-wing-shape"><strong>Wing shapes 2 and 4</strong></span>, <code class="docutils literal notranslate"><span class="pre">wing.LoD</span></code> <em>(both editions)</em>: the program writes no CPACS file for these wings, because the file would not be valid, and prints a warning. <code class="docutils literal notranslate"><span class="pre">aerotess</span> <span class="pre">view</span></code> cannot show them. Use the values in <code class="docutils literal notranslate"><span class="pre">aerotess.m</span></code>.</p></li>
+</ul>
+</section>
 <section id="known-errors-in-the-formulas">
-<h2>Known errors in the formulas<a class="headerlink" href="#known-errors-in-the-formulas" title="Link to this heading">¶</a></h2>
-<p>They were found by reading the code and were checked. A later version will correct them. In version 0.2.0 they are all still there. <em>Case A</em> is the first aircraft in <a class="reference internal" href="examples.html"><span class="std std-doc">Examples</span></a>.
+<span id="known-errors-of-the-edition-legacy"></span><h2>Known errors of the edition <code class="docutils literal notranslate"><span class="pre">legacy</span></code><a class="headerlink" href="#known-errors-in-the-formulas" title="Link to this heading">¶</a></h2>
+<p>This edition gives the results of the original program, errors included, so that old results can be repeated. The errors were found by reading the code and were checked. <strong>The edition <code class="docutils literal notranslate"><span class="pre">corrected</span></code> does not have them:</strong> the last column links to the correction. <em>Case A</em> is the first aircraft in <a class="reference internal" href="examples.html"><span class="std std-doc">Examples</span></a>.
+Each effect is that of one correction alone, made in <code class="docutils literal notranslate"><span class="pre">legacy</span></code>. The page <a class="reference internal" href="corrected-edition.html"><span class="std std-doc">The corrected edition</span></a> adds the corrections one after the other, so its numbers can be a little different.
 The equations themselves, with their sources and errors, are on the pages on <a class="reference internal" href="model-masses.html"><span class="std std-doc">masses and fuel</span></a>, <a class="reference internal" href="model-aerodynamics.html"><span class="std std-doc">aerodynamics</span></a>, <a class="reference internal" href="model-propulsion.html"><span class="std std-doc">propulsion</span></a>, <a class="reference internal" href="model-performance.html"><span class="std std-doc">performance</span></a>, <a class="reference internal" href="model-stability.html"><span class="std std-doc">tails and balance</span></a> and
 <a class="reference internal" href="model-costs.html"><span class="std std-doc">costs</span></a>.</p>
 <div class="table-wrapper colwidths-auto docutils container">
 <table class="docutils align-default">
 <thead>
-<tr class="row-odd"><th class="head"><p>What is computed wrongly</p></th>
+<tr class="row-odd"><th class="head"><p>What <code class="docutils literal notranslate"><span class="pre">legacy</span></code> computes wrongly</p></th>
 <th class="head"><p>Where you notice it</p></th>
+<th class="head"><p>In <code class="docutils literal notranslate"><span class="pre">corrected</span></code></p></th>
 </tr>
 </thead>
 <tbody>
 <tr class="row-even"><td><p><span id="err-oswald"><strong>The Oswald factor lacks a term</strong></span>. This factor says how much drag the lift causes</p></td>
-<td><p><strong>The lift-to-drag ratio in cruise is too high and the fuel too low.</strong> With the correct formula, the ratio falls by 7 % and the fuel rises by 10 % in Case A. In other designs the ratio falls by 1 % to 11 %</p></td>
+<td><p><strong>The lift-to-drag ratio in cruise is too high and the fuel too low.</strong> With the correct formula, the ratio falls by 7 % and the fuel rises by 10 % in Case A. In nearly all other test designs the ratio falls by 1 % to 11 %, in one by 18 %</p></td>
+<td><p><a class="reference internal" href="corrected-edition.html#fix-oswald-factor"><span class="std std-ref">Oswald factor</span></a></p></td>
 </tr>
 <tr class="row-odd"><td><p><span id="err-climb-speed">The true airspeed in climb and descent is too low</span></p></td>
 <td><p>The climb takes too long: 40.6 minutes in Case A, and 25.5 with the correct formula. The fuel for climb and descent is too high</p></td>
+<td><p><a class="reference internal" href="corrected-edition.html#fix-climb-speed"><span class="std std-ref">Climb speed</span></a></p></td>
 </tr>
 <tr class="row-even"><td><p><span id="err-fuel-price">The fuel price per kilogram is converted wrongly</span></p></td>
 <td><p>0.41 $/kg instead of 0.64. The fuel cost is too low</p></td>
+<td><p><a class="reference internal" href="corrected-edition.html#fix-fuel-price"><span class="std std-ref">Price of fuel</span></a></p></td>
 </tr>
 <tr class="row-odd"><td><p><span id="err-engine-capital">The engine mass counts twice in the capital cost</span></p></td>
 <td><p>The capital cost is too high</p></td>
+<td><p><a class="reference internal" href="corrected-edition.html#fix-engine-price"><span class="std std-ref">Price of the engines</span></a></p></td>
 </tr>
 <tr class="row-even"><td><p><span id="err-takeoff-run">The aerodynamic forces in the take-off run are ten times too small</span></p></td>
 <td><p>The take-off field length, but only when the program computes it</p></td>
+<td><p><a class="reference internal" href="corrected-edition.html#fix-calculated-field-length"><span class="std std-ref">Calculated field length</span></a></p></td>
 </tr>
 <tr class="row-odd"><td><p><span id="err-neutral-point">The neutral point is too far aft</span>. At this point the lift of the whole aircraft acts when its angle changes</p></td>
 <td><p>1.06 m in Case A. The aircraft looks more stable than it is</p></td>
+<td><p><a class="reference internal" href="corrected-edition.html#fix-neutral-point"><span class="std std-ref">Neutral point</span></a></p></td>
 </tr>
 <tr class="row-even"><td><p><span id="err-mac-position">The mean aerodynamic chord is placed at half its lateral position</span>. This chord stands for the whole wing in the balance of the aircraft</p></td>
-<td><p>The wing is too far aft, by about 3.4 m in Case A, and the tails are too large</p></td>
+<td><p>The wing is too far aft, by about 3.3 m in Case A, and the tails are too large</p></td>
+<td><p><a class="reference internal" href="corrected-edition.html#fix-mean-chord"><span class="std std-ref">Mean chord</span></a></p></td>
 </tr>
 <tr class="row-odd"><td><p><span id="err-nose-gear">The mass of the nose gear is missing in the empty mass</span></p></td>
 <td><p>About 540 kg are missing in Case A</p></td>
+<td><p><a class="reference internal" href="corrected-edition.html#fix-nose-gear"><span class="std std-ref">Nose gear</span></a></p></td>
 </tr>
 <tr class="row-even"><td><p><span id="err-takeoff-fuel">The take-off fuel counts one engine only, with the fuel consumption of cruise</span></p></td>
 <td><p>The two errors partly cancel</p></td>
+<td><p><a class="reference internal" href="corrected-edition.html#fix-take-off-fuel"><span class="std std-ref">Take-off fuel</span></a></p></td>
 </tr>
 <tr class="row-odd"><td><p><span id="err-tank-chord">The chord in the fuel tanks uses half of the half span</span></p></td>
 <td><p>The centre of gravity of the fuel is shifted</p></td>
+<td><p><a class="reference internal" href="corrected-edition.html#fix-centres-of-gravity"><span class="std std-ref">Centres of gravity</span></a></p></td>
 </tr>
 <tr class="row-even"><td><p><span id="err-tail-position">Small errors in the position of the tails</span>: the rear edge is used instead of the front edge, the fin counts with half its height, and the dihedral moves the horizontal tail to the rear</p></td>
 <td><p>With the correct positions, the take-off mass of Case A changes by less than 0.1 %</p></td>
+<td><p><a class="reference internal" href="corrected-edition.html#fix-centres-of-gravity"><span class="std std-ref">Centres of gravity</span></a></p></td>
 </tr>
 <tr class="row-odd"><td><p><span id="err-flap-drag">The drag of the flaps is divided by the flap area</span></p></td>
 <td><p>Almost no flap drag at take-off and landing</p></td>
+<td><p><a class="reference internal" href="corrected-edition.html#fix-flap-drag"><span class="std std-ref">Flap drag</span></a></p></td>
 </tr>
 <tr class="row-even"><td><p><span id="err-gear-drag">The drag of the extended landing gear uses the mass of the gear, not the landing mass of the aircraft</span></p></td>
-<td><p>The drag at take-off and landing is about ten times too small</p></td>
+<td><p>The drag of the extended gear is about ten times too small</p></td>
+<td><p><a class="reference internal" href="corrected-edition.html#fix-gear-drag"><span class="std std-ref">Gear drag</span></a></p></td>
 </tr>
 <tr class="row-odd"><td><p><span id="err-hot-day">The engine is sized for a day 15 °C warmer than standard, with a loss of thrust that modern engines do not have up to that temperature</span></p></td>
 <td><p>The engine thrust is 11.6 % larger than the take-off needs. Engines and pylons are heavier</p></td>
+<td><p><a class="reference internal" href="corrected-edition.html#fix-hot-day"><span class="std std-ref">Hot day</span></a></p></td>
 </tr>
 <tr class="row-even"><td><p><span id="err-ttail"><strong>With a T-tail, the mass of the horizontal tail is lost</strong></span>: it stays at zero</p></td>
 <td><p>The aircraft is too light. In the T-tail of <a class="reference internal" href="examples.html#t-tail"><span class="std std-ref">Examples</span></a> about 620 kg are missing. With them, the take-off mass rises by about 1 200 kg</p></td>
+<td><p><a class="reference internal" href="corrected-edition.html#fix-t-tail"><span class="std std-ref">T-tail</span></a></p></td>
 </tr>
-<tr class="row-odd"><td><p><span id="err-gear-wing">The factors for low and high wings are exchanged in the mass of the landing gear</span></p></td>
+<tr class="row-odd"><td><p><span id="err-fuselage-shape">The mass of the fuselage does not know the shape of the cross section</span></p></td>
+<td><p>Only when the fuselage is higher than wide, or wider than high</p></td>
+<td><p><a class="reference internal" href="corrected-edition.html#fix-fuselage-shape"><span class="std std-ref">Shape of the fuselage</span></a></p></td>
+</tr>
+<tr class="row-even"><td><p><span id="err-gear-wing">The factors for low and high wings are exchanged in the mass of the landing gear</span></p></td>
 <td><p>The gear of an aircraft with a low wing is 8 % too heavy, about 230 kg in Case A. With a high wing it is 7 % too light</p></td>
+<td><p><a class="reference internal" href="corrected-edition.html#fix-gear-mass"><span class="std std-ref">Gear mass</span></a></p></td>
 </tr>
-<tr class="row-even"><td><p><span id="err-landing-mass">The landing mass is computed with the range in metres, in a formula made for kilometres</span></p></td>
+<tr class="row-odd"><td><p><span id="err-landing-mass">The landing mass is computed with the range in metres, in a formula made for kilometres</span></p></td>
 <td><p>The landing mass is too low, most of all for short ranges. In Case A it is 2 % too low, and the landing field length comes out 55 m too short. If the landing field sizes the wing, the wing is too small</p></td>
+<td><p><a class="reference internal" href="corrected-edition.html#fix-landing-mass"><span class="std std-ref">Landing mass</span></a></p></td>
 </tr>
-<tr class="row-odd"><td><p><span id="err-fin-sweep">The sweep of the front edge of the fin is too large</span></p></td>
+<tr class="row-even"><td><p><span id="err-fin-sweep">The sweep of the front edge of the fin is too large</span></p></td>
 <td><p>41.4° instead of 36.1° in Case A, also in the CPACS file and in every picture. The areas of the tails change by less than 4 % in the three examples</p></td>
+<td><p><a class="reference internal" href="corrected-edition.html#fix-tail-geometry"><span class="std std-ref">Tail geometry</span></a></p></td>
 </tr>
-<tr class="row-even"><td><p><span id="err-engine-flow"><strong>The fuel consumption in cruise is about 20 % too high</strong></span>. The air flow of the engine is computed with a formula for take-off, but with the thrust in cruise</p></td>
-<td><p>The mission fuel is too high. With the correct air flow, Case A needs 18 % less fuel and is 5 % lighter. Other gaps hide a part of this error: the consumption in climb is probably too low, and there is no contingency fuel. If you know the engine, give <code class="docutils literal notranslate"><span class="pre">engine.sfcCR</span></code></p></td>
+<tr class="row-odd"><td><p><span id="err-tail-area">With the area of a tail alone, the aspect ratio of the tail comes out twice too large</span></p></td>
+<td><p>The calculation does not converge; see <a class="reference internal" href="#care-tail-area">above</a></p></td>
+<td><p><a class="reference internal" href="corrected-edition.html#fix-tail-geometry"><span class="std std-ref">Tail geometry</span></a></p></td>
 </tr>
-<tr class="row-odd"><td><p><span id="err-takeoff-lift">The flaps give too little lift at take-off</span>: 0.6 for every aircraft, where published data give about 0.77</p></td>
-<td><p>The take-off asks for too much thrust, so the engines are too large. With 0.77, the take-off mass of Case A falls by 1.5 %. You can give your own value, <code class="docutils literal notranslate"><span class="pre">flap.dCLmaxTO</span></code></p></td>
+<tr class="row-even"><td><p><span id="err-engine-flow"><strong>The fuel consumption in cruise is about 20 % too high</strong></span> for a bypass ratio near 5. At a ratio of 12 it is 5 to 7 % lower than in <code class="docutils literal notranslate"><span class="pre">corrected</span></code>. The air flow of the engine is computed with a formula for take-off, but with the thrust in cruise</p></td>
+<td><p>The mission fuel is too high. With the correct air flow alone, Case A needs 18 % less fuel and is 5 % lighter. The next two errors hide a part of this one</p></td>
+<td><p><a class="reference internal" href="corrected-edition.html#fix-air-flow"><span class="std std-ref">Air flow</span></a></p></td>
 </tr>
-<tr class="row-even"><td><p><span id="err-stall-margins">The margins over the stall speed are old ones, 1.3 in the approach and 1.2 at take-off</span>. The maximum lift of the program is a value at 1 g, and 1.23 and 1.13 belong to it</p></td>
+<tr class="row-odd"><td><p><span id="err-climb-fuel">The fuel consumption in climb is the same for every engine</span>, 0.04 kg per newton and hour</p></td>
+<td><p>It is 22 to 35 % too low, and so is the fuel for the climb</p></td>
+<td><p><a class="reference internal" href="corrected-edition.html#fix-climb-consumption"><span class="std std-ref">Consumption in climb</span></a></p></td>
+</tr>
+<tr class="row-even"><td><p><span id="err-contingency">There is no contingency fuel</span>, although the rules demand it</p></td>
+<td><p>The reserves are too small</p></td>
+<td><p><a class="reference internal" href="corrected-edition.html#fix-contingency"><span class="std std-ref">Contingency fuel</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p><span id="err-cruise-time">When the fuel is given and the range is computed, the drag uses the Oswald factor of the wing alone</span></p></td>
+<td><p>The payload-range diagram: its first point lies 57 km beyond the design range in Case A</p></td>
+<td><p><a class="reference internal" href="corrected-edition.html#fix-cruise-time"><span class="std std-ref">Cruise with a given fuel</span></a></p></td>
+</tr>
+<tr class="row-even"><td><p><span id="err-takeoff-lift">The flaps give too little lift at take-off</span>: 0.6 for every aircraft, where published data give about 0.77</p></td>
+<td><p>The take-off asks for too much thrust, so the engines are too large. With 0.77, the take-off mass of Case A falls by 1.5 %. You can give your own value, <code class="docutils literal notranslate"><span class="pre">wing.flap.dCLmaxTO</span></code></p></td>
+<td><p><a class="reference internal" href="corrected-edition.html#fix-flap-lift"><span class="std std-ref">Flap lift</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p><span id="err-stall-margins">The margins over the stall speed are old ones, 1.3 in the approach and 1.2 at take-off</span>. The maximum lift of the program is a value at 1 g, and 1.23 and 1.13 belong to it</p></td>
 <td><p>With the correct margins, the landing field of Case A is 10 % shorter. If the landing field sizes the wing, the wing is too large</p></td>
+<td><p><a class="reference internal" href="corrected-edition.html#fix-stall-margins"><span class="std std-ref">Stall margins</span></a></p></td>
 </tr>
-<tr class="row-odd"><td><p><span id="err-takeoff-density">On a hot day, the formula for the take-off field uses the pressure of the air instead of its density</span></p></td>
+<tr class="row-even"><td><p><span id="err-takeoff-density">On a hot day, the formula for the take-off field uses the pressure of the air instead of its density</span></p></td>
 <td><p>At 30 °C the take-off asks for 5 % less thrust than the source of the formula. The loss of thrust on a hot day, above, acts in the opposite direction and is larger</p></td>
+<td><p><a class="reference internal" href="corrected-edition.html#fix-air-density"><span class="std std-ref">Air density</span></a></p></td>
 </tr>
-<tr class="row-even"><td><p><span id="err-v1-search">The computed take-off field length is not balanced</span>. The program does not find the speed at which stopping and continuing after an engine failure need the same length</p></td>
+<tr class="row-odd"><td><p><span id="err-v1-search">The computed take-off field length is not balanced</span>. The program does not find the speed at which stopping and continuing after an engine failure need the same length</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">aircraft.sTOFLISA</span></code>, and <code class="docutils literal notranslate"><span class="pre">aircraft.sTOFL</span></code> if you do not give it, are far too long: 3 047 m in Case A, where a balanced search gives 2 039 m. Do not use these two values. They size nothing</p></td>
+<td><p><a class="reference internal" href="corrected-edition.html#fix-calculated-field-length"><span class="std std-ref">Calculated field length</span></a></p></td>
 </tr>
-<tr class="row-odd"><td><p><span id="err-cost-reserves">The fuel cost counts the reserves too</span>, although a normal flight does not burn them</p></td>
+<tr class="row-even"><td><p><span id="err-cost-reserves">The fuel cost counts the reserves too</span>, although a normal flight does not burn them</p></td>
 <td><p>In Case A the fuel cost is 19 % too high for this reason. It nearly cancels the errors of the fuel price and of the capital cost: the total cost is about right, but the shares are wrong. In the maintenance cost a constant is 57.7 instead of 57.5: 0.2 € per flight</p></td>
+<td><p><a class="reference internal" href="corrected-edition.html#fix-reserve-fuel"><span class="std std-ref">Reserve fuel</span></a></p></td>
 </tr>
-<tr class="row-even"><td><p><span id="err-strut-twist">In the CPACS file of a wing with a strut, the section at the strut has a wrong angle</span></p></td>
-<td><p>1.2° instead of about 2.7° in the example with a strut. No other result uses it</p></td>
+<tr class="row-odd"><td><p><span id="err-strut-twist">In the CPACS file of a wing with a strut, the section at the strut has a wrong angle</span></p></td>
+<td><p>1.2° instead of about 2.8° in the example with a strut. No other result uses it</p></td>
+<td><p><a class="reference internal" href="corrected-edition.html#fix-strut-section"><span class="std std-ref">Strut section</span></a></p></td>
 </tr>
-<tr class="row-odd"><td><p><span id="err-roll-lift">The lift coefficient of the take-off run uses the Oswald factor of the wing alone</span></p></td>
+<tr class="row-even"><td><p><span id="err-roll-lift">The lift coefficient of the take-off run uses the Oswald factor of the wing alone</span></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">aircraft.cLROLL</span></code> is 4 % too high in Case A. The other results of the examples do not change</p></td>
+<td><p><a class="reference internal" href="corrected-edition.html#fix-best-lift"><span class="std std-ref">Best lift</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p><span id="err-control-surfaces">In the CPACS file, the chords at flaps, slats and ailerons differ from those of the wing</span>, and a second slat is twice as long as it should be</p></td>
+<td><p>Up to 10 % in the chord. With two slats on the outer wing, the program can stop while it writes the file</p></td>
+<td><p><a class="reference internal" href="corrected-edition.html#fix-control-surfaces"><span class="std std-ref">Control surfaces</span></a></p></td>
+</tr>
+<tr class="row-even"><td><p><span id="err-file-parts">Some shapes stop the program while it writes the CPACS file</span>, for example <code class="docutils literal notranslate"><span class="pre">htp.LoD</span></code> 0 and 6 or <code class="docutils literal notranslate"><span class="pre">wing.LoD</span></code> 6</p></td>
+<td><p>You get no result at all</p></td>
+<td><p><a class="reference internal" href="corrected-edition.html#fix-file-parts"><span class="std std-ref">Shapes in the file</span></a></p></td>
 </tr>
 </tbody>
 </table>
 </div>
-<p><strong>These errors compensate each other.</strong> With the corrections that were measured together so far, Case A changes like this: take-off mass +1.6 %, fuel +4 %, lift-to-drag ratio −6 %, horizontal tail area −12 %, vertical tail area −16 %, direct
-operating cost +12 %. A reasonable total mass does not show that each part is reasonable. These figures can still change: two corrections are not finished, and the last twelve errors of the table are not included.</p>
-</section>
-<section id="comparison-with-real-aircraft">
-<h2>Comparison with real aircraft<a class="headerlink" href="#comparison-with-real-aircraft" title="Link to this heading">¶</a></h2>
-<p>Version 0.2.0, with the known errors of the table above, was run for 23 Airbus and Boeing aircraft on a standard day, each at the design point of its payload-range chart. Field length, payload, range and masses come from the documents of the
-manufacturers; for the three A340 the design point comes from a book. The other inputs were compared with published documents, but not all of them were changed: the wing thickness and the cruise altitude of most aircraft are those of
-older project files. With the values of the documents, the same number of designs converge and the averages change by less than one percentage point. <strong>This is an indication, not a validation:</strong> for some inputs no document was found.</p>
-<div class="table-wrapper colwidths-auto docutils container">
-<table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p></p></th>
-<th class="head"><p>thrust computed by the program</p></th>
-<th class="head"><p>real thrust given</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><strong>Designs that converge</strong></p></td>
-<td><p><strong>9 of 23</strong></p></td>
-<td><p><strong>16 of 23</strong></p></td>
-</tr>
-<tr class="row-odd"><td><p>Operating empty mass, error of those that converge</p></td>
-<td><p>+7 % on average, from −3 % to +14 %</p></td>
-<td><p>+3 % on average, from −6 % to +14 %</p></td>
-</tr>
-<tr class="row-even"><td><p>Take-off mass, error of those that converge</p></td>
-<td><p>+4 % on average, from −3 % to +9 %</p></td>
-<td><p>+1 % on average, from −5 % to +4 %</p></td>
-</tr>
-<tr class="row-odd"><td><p>Computed thrust divided by real thrust</p></td>
-<td><p>from 0.93 to 1.54</p></td>
-<td><p>–</p></td>
-</tr>
-</tbody>
-</table>
-</div>
-<ul class="simple">
-<li><p><strong>It is common that a run does not converge, and your input is not necessarily wrong.</strong> With the computed thrust, none of the eleven wide-body aircraft converged, and three smaller ones did not either (737-200, 737-400, 757-200). A later version
-will start the calculation in a safer way: in a test, every aircraft but the 737-200 then converged, with the computed thrust and with the real one.</p></li>
-<li><p><strong>The computed engine thrust is the weakest result.</strong> With the safer start, it lies between 0.9 and 2.3 times the real value, and the empty mass is then between 5 % too low and 43 % too high. The largest values are those of the 747-400; without it
-they are 1.5 times and 17 %.</p></li>
-<li><p><strong>If you know the thrust of the engine, give it.</strong> <code class="docutils literal notranslate"><span class="pre">engine.thrustTOISA</span></code> is the thrust of one engine in newtons, at sea level on a standard day. Give <code class="docutils literal notranslate"><span class="pre">engine.thrustTO</span></code> as well: 0.896 times that value for the default temperature, or the same value if you
-set <code class="docutils literal notranslate"><span class="pre">atmosphere.deltaT</span></code> to 0. The take-off field length then no longer sizes the engine: check it separately.</p></li>
-<li><p><strong>Set the temperature.</strong> Without <code class="docutils literal notranslate"><span class="pre">atmosphere.deltaT</span></code> the program takes a day 15 K above the standard one. The same nine aircraft then converge, their computed thrust is 1.1 to 1.8 times the real one, and their empty mass is 11 % too high on average.</p></li>
-<li><p><strong>At the maximum payload the agreement is worse.</strong> With that payload and the range that belongs to it, fewer designs converge, and the empty mass is about 10 % too high on average.</p></li>
-</ul>
-</section>
-<section id="inputs-that-need-care">
-<h2>Inputs that need care<a class="headerlink" href="#inputs-that-need-care" title="Link to this heading">¶</a></h2>
-<ul class="simple">
-<li><p><span id="care-names"><strong>Misspelled names</strong></span> and decimal commas do not stop the run. The program prints <a class="reference internal" href="input.html#a-value-that-the-program-does-not-use"><span class="std std-ref">a warning</span></a> and goes on without your value.</p></li>
-<li><p><span id="care-factor"><strong><code class="docutils literal notranslate"><span class="pre">factor</span></code>, the technology factor</strong></span>, is applied twice to computed values. A factor of 0.8 acts as 0.64. For a reduction of 20 %, write the square root, 0.894. A value that you fix is multiplied once.</p></li>
-<li><p><span id="care-bypass"><strong>Bypass ratio</strong></span>, <code class="docutils literal notranslate"><span class="pre">engine.bypassRatio</span></code>: always give it. Without it, the program uses 4.0 and gives no warning. The formula for the engine diameter was made for values
-from about 0 to 6. Newer engines have more. The program then uses the same formula and gives no warning: check <code class="docutils literal notranslate"><span class="pre">engine.dEngine</span></code>, or give the diameter yourself.</p></li>
-<li><p><span id="care-mach-altitude"><strong>Cruise Mach number and altitude</strong></span>: always give <code class="docutils literal notranslate"><span class="pre">aircraft.machCR</span></code> and <code class="docutils literal notranslate"><span class="pre">aircraft.altCR</span></code>. Without a Mach number, the program computes with Mach 0 and gives no warning. If you give the altitude as <code class="docutils literal notranslate"><span class="pre">atmosphere.hCR</span></code>, the
-program replaces it by 11 155 m and warns.</p></li>
-<li><p><span id="care-fixed-mass"><strong>Fixed take-off mass</strong></span>: give the design range or the mission fuel too. Without them, the range has no meaning, even if the program says <code class="docutils literal notranslate"><span class="pre">converged</span></code>.</p></li>
-<li><p><span id="care-field-length"><strong>Short take-off field</strong></span>: the computed thrust can become very high, and with it the engine mass and the empty mass. Compare the thrust-to-weight ratio with that of a similar aircraft.</p></li>
-<li><p><span id="care-too-many-inputs"><strong>Too many inputs</strong></span>: if you fix area, span and aspect ratio together, or mass, range and fuel, the program does not check that they agree. With a take-off mass that is too small, the mission fuel is negative and the run still says <code class="docutils literal notranslate"><span class="pre">converged</span></code>: check <code class="docutils literal notranslate"><span class="pre">fuel.mFM</span></code>.</p></li>
-<li><p><span id="care-slats"><strong>Very small wings or low aspect ratios</strong></span>: the area of the slats, the moving parts at the front edge of the wing, can become negative.</p></li>
-<li><p><span id="care-twist"><strong>Twist of the wing</strong></span>, <code class="docutils literal notranslate"><span class="pre">wing.twist</span></code>: the angle of the wing tip to the fuselage, −2° if you give nothing. At the root the CPACS file has 4°, as a rotation of the whole wing. With a strut the meaning changes: the tip gets 4° plus <code class="docutils literal notranslate"><span class="pre">wing.twist</span></code>.</p></li>
-<li><p><span id="care-tail-area"><strong>Area of a tail</strong></span>: if you give <code class="docutils literal notranslate"><span class="pre">htp.refArea</span></code> or <code class="docutils literal notranslate"><span class="pre">vtp.refArea</span></code>, give the aspect ratio of that tail too. With the area alone, the calculation never converges. The program prints a warning before it starts.</p></li>
-<li><p><span id="care-ttail"><strong>T-tail</strong></span>: give the mass of the horizontal tail, <code class="docutils literal notranslate"><span class="pre">htp.mHtp</span></code>, as a fixed value, because the program <a class="reference internal" href="#err-ttail">loses it</a>.</p></li>
-<li><p><span id="care-rear-pylon"><strong>Engines at the rear fuselage</strong></span>: the formula for the mass of the pylons may count the number of engines twice. The data behind it are not published, so this is not decided. Check <code class="docutils literal notranslate"><span class="pre">pylon.mPylon</span></code>.</p></li>
-<li><p><span id="care-tank-volume"><strong>Fuel volume</strong></span>: the program computes how much fuel fits in the wing, <code class="docutils literal notranslate"><span class="pre">fuel.mFuelMAX</span></code>, but it does not stop when the mission needs more. It prints a warning with the two masses.</p></li>
-<li><p><span id="care-wing-shape"><strong>Wing shapes 2 and 4</strong></span>, <code class="docutils literal notranslate"><span class="pre">wing.LoD</span></code>: the CPACS file of these wings is not correct, and <code class="docutils literal notranslate"><span class="pre">aerotess</span> <span class="pre">view</span></code> cannot show it. Use the values in <code class="docutils literal notranslate"><span class="pre">aerotess.m</span></code>.</p></li>
-</ul>
+<p><strong>These errors compensate each other.</strong> With all corrections together, the fuel of Case A changes by only −3.7 % and the take-off mass by −4.1 %, although one correction, made alone, changes the fuel by up to 18 %. The engine thrust changes by −27 %.
+A reasonable total mass does not show that each part is reasonable.</p>
+<p><code class="docutils literal notranslate"><span class="pre">legacy</span></code> also <a class="reference internal" href="corrected-edition.html#fix-bounds"><span class="std std-ref">starts the calculation in a way</span></a> that often does not converge, most of all for wide-body aircraft: your input is then not necessarily wrong. Use <code class="docutils literal notranslate"><span class="pre">corrected</span></code>.</p>
 </section>
 <section id="what-to-check-every-time">
 <h2>What to check every time<a class="headerlink" href="#what-to-check-every-time" title="Link to this heading">¶</a></h2>
 <ol class="arabic simple">
 <li><p><strong><code class="docutils literal notranslate"><span class="pre">converged</span></code> means that the numbers stopped changing,</strong> not that the design is good.</p></li>
-<li><p><span id="check-rounding"><strong>The thrust-to-weight ratio is rounded to three decimals.</strong></span> A small change in the input can cause a jump.</p></li>
+<li><p><strong>Read the warnings.</strong> They name inputs that were not used, results that are not possible, and formulas that were used outside their range.</p></li>
+<li><p><span id="check-rounding"><strong>Some results move in steps.</strong></span> A small change in the input can cause a jump, for example at a range of <a class="reference internal" href="how-it-works.html#rules-that-make-steps"><span class="std std-ref">5 550 km</span></a>. <code class="docutils literal notranslate"><span class="pre">legacy</span></code> also rounds the thrust-to-weight ratio to three decimals.</p></li>
 <li><p><strong>Add up the masses.</strong> Operating empty mass, payload and fuel must give the take-off mass.</p></li>
 <li><p><strong>Compare with a similar real aircraft</strong> and explain the differences. This is the most useful exercise. The <a class="reference internal" href="tutorial.html#compare-with-a-real-aircraft"><span class="std std-ref">tutorial</span></a> shows how.</p></li>
 </ol>
@@ -459,18 +531,18 @@ program replaces it by 11 155 m and warns.</p></li>
       <footer>
         
 <div class="related-pages">
-  <a class="next-page" href="es/instalacion.html">
-    <div class="page-info"><div class="context"><span>Next</span></div><div class="title">Instalación</div></div>
+  <a class="next-page" href="model-masses.html">
+    <div class="page-info"><div class="context"><span>Next</span></div><div class="title">Model: masses and fuel</div></div>
     <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
   </a>
-  <a class="prev-page" href="model-costs.html">
+  <a class="prev-page" href="comparison.html">
     <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
-    <div class="page-info"><div class="context"><span>Previous</span></div><div class="title">Model: operating costs</div></div>
+    <div class="page-info"><div class="context"><span>Previous</span></div><div class="title">Comparison with real aircraft</div></div>
   </a>
 </div>
 <div class="bottom-of-page">
   <div class="left-details">
-    <div>AeroTESS 0.2.0 &#183; &#169; 2026 Rodrigo Castellanos &#183; Apache License 2.0</div>
+    <div>AeroTESS 0.3.0 &#183; &#169; 2026 Rodrigo Castellanos &#183; Apache License 2.0</div>
     <div>Made with Sphinx and Furo (<a href="_static/third-party.txt">licences</a>)</div>
   </div>
 </div>
@@ -490,9 +562,9 @@ program replaces it by 11 155 m and warns.</p></li>
           <div class="toc-tree">
             <ul>
 <li><a class="reference internal" href="#">Limitations</a><ul>
-<li><a class="reference internal" href="#known-errors-in-the-formulas">Known errors in the formulas</a></li>
-<li><a class="reference internal" href="#comparison-with-real-aircraft">Comparison with real aircraft</a></li>
+<li><a class="reference internal" href="#limits-of-the-corrected-edition">What the corrected edition still does not do well</a></li>
 <li><a class="reference internal" href="#inputs-that-need-care">Inputs that need care</a></li>
+<li><a class="reference internal" href="#known-errors-in-the-formulas">Known errors of the edition <code class="docutils literal notranslate"><span class="pre">legacy</span></code></a></li>
 <li><a class="reference internal" href="#what-to-check-every-time">What to check every time</a></li>
 </ul>
 </li>
@@ -505,11 +577,11 @@ program replaces it by 11 155 m and warns.</p></li>
       
     </aside>
   </div>
-</div><script src="_static/documentation_options.js?v=f1f9ae6c"></script>
+</div><script src="_static/documentation_options.js?v=802ce435"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/scripts/furo.js?v=46bd48cc"></script>
     <script src="_static/site.js?v=47bd50ba"></script>
-    <script src="_static/params.js?v=7c54e94b"></script>
+    <script src="_static/params.js?v=3b01e5f8"></script>
     </body>
 </html>

@@ -225,13 +225,15 @@
 <p class="caption" role="heading"><span class="caption-text">Understand</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="how-it-works.html">How it works</a></li>
+<li class="toctree-l1"><a class="reference internal" href="corrected-edition.html">The corrected edition</a></li>
+<li class="toctree-l1"><a class="reference internal" href="comparison.html">Comparison with real aircraft</a></li>
+<li class="toctree-l1"><a class="reference internal" href="limitations.html">Limitations</a></li>
 <li class="toctree-l1"><a class="reference internal" href="model-masses.html">Model: masses and fuel</a></li>
 <li class="toctree-l1"><a class="reference internal" href="model-aerodynamics.html">Model: aerodynamics</a></li>
 <li class="toctree-l1"><a class="reference internal" href="model-propulsion.html">Model: propulsion</a></li>
 <li class="toctree-l1"><a class="reference internal" href="model-performance.html">Model: performance and field lengths</a></li>
 <li class="toctree-l1"><a class="reference internal" href="model-stability.html">Model: tails, centre of gravity and stability</a></li>
 <li class="toctree-l1"><a class="reference internal" href="model-costs.html">Model: operating costs</a></li>
-<li class="toctree-l1"><a class="reference internal" href="limitations.html">Limitations</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">En español</span></p>
 <ul>
@@ -289,7 +291,7 @@
 </thead>
 <tbody>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">aerotess.m</span></code></p></td>
-<td><p><strong>all the results</strong>, one per line: <code class="docutils literal notranslate"><span class="pre">wing.span=…;</span></code>. It is plain text and follows the MATLAB syntax</p></td>
+<td><p><strong>all the results</strong>, one per line: <code class="docutils literal notranslate"><span class="pre">wing.span=…;</span></code>. It is plain text and follows the MATLAB syntax. In the edition <code class="docutils literal notranslate"><span class="pre">corrected</span></code>, the line <code class="docutils literal notranslate"><span class="pre">tool.edition</span></code> names the edition</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">statuses.csv</span></code></p></td>
 <td><p>for each quantity, where its value comes from: <code class="docutils literal notranslate"><span class="pre">fix</span></code> (kept: your inputs, and a few values that the program sets itself), <code class="docutils literal notranslate"><span class="pre">calc</span></code> (computed) or <code class="docutils literal notranslate"><span class="pre">init</span></code> (a start value that was not computed). <code class="docutils literal notranslate"><span class="pre">occurrence</span></code> counts the quantities that have the same name</p></td>
@@ -304,7 +306,7 @@
 <td><p>what the conversion to CPACS added, changed or left out</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">run_summary.json</span></code></p></td>
-<td><p>how the run went: versions, input, how each input was read, the warnings, number of sweeps</p></td>
+<td><p>how the run went: version, edition, input, how each input was read, the warnings, number of iterations</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">aerotess.log</span></code>, <code class="docutils literal notranslate"><span class="pre">aerotess_console.log</span></code></p></td>
 <td><p>the messages of the calculation. You seldom need them</p></td>
@@ -337,7 +339,7 @@
 <h2>The payload-range diagram<a class="headerlink" href="#the-payload-range-diagram" title="Link to this heading">¶</a></h2>
 <p>It shows how much payload the finished aircraft can carry over which distance. For the aircraft of the tutorial, <code class="docutils literal notranslate"><span class="pre">PRpoints.csv</span></code> gives:</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>Range0;Payload0;RangeA;PayloadA;RangeB;PayloadB;RangeC;PayloadC
-0.000000;16625.000000;4153.074899;16625.000000;4640.074899;15258.874640;5458.074899;0.000000
+0.000000;16625.000000;4104.074899;16625.000000;4620.074899;15166.873232;5537.074899;0.000000
 </pre></div>
 </div>
 <ol class="arabic simple">
@@ -348,6 +350,8 @@
 </ol>
 <p>&quot;Full payload&quot; is the payload of your input, not a structural limit. Point A is not exactly your design range, because the program computes these points in a second step, with the masses
 frozen.</p>
+<p><strong>If the mission fuel does not fit in the tanks</strong>, a warning says that the diagram is <em>cut to the tanks</em>. The points A, B and C then hold only the fuel that fits. Point A lies before your design range, and point B carries
+more payload than your design. These three points do not belong to your design: give the wing more area, or the tanks more volume with <code class="docutils literal notranslate"><span class="pre">fuel.mFuelMAX</span></code>, and run it again.</p>
 <p>If only this second step fails, you still get the design: the run ends with status 0 and a warning, and without <code class="docutils literal notranslate"><span class="pre">PRpoints.csv</span></code>. <code class="docutils literal notranslate"><span class="pre">run_summary.json</span></code> says what failed.</p>
 </section>
 <section id="how-a-run-ends">
@@ -424,7 +428,7 @@ aerodynamic tables. <code class="docutils literal notranslate"><span class="pre"
 </div>
 <div class="bottom-of-page">
   <div class="left-details">
-    <div>AeroTESS 0.2.0 &#183; &#169; 2026 Rodrigo Castellanos &#183; Apache License 2.0</div>
+    <div>AeroTESS 0.3.0 &#183; &#169; 2026 Rodrigo Castellanos &#183; Apache License 2.0</div>
     <div>Made with Sphinx and Furo (<a href="_static/third-party.txt">licences</a>)</div>
   </div>
 </div>
@@ -460,11 +464,11 @@ aerodynamic tables. <code class="docutils literal notranslate"><span class="pre"
       
     </aside>
   </div>
-</div><script src="_static/documentation_options.js?v=f1f9ae6c"></script>
+</div><script src="_static/documentation_options.js?v=802ce435"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/scripts/furo.js?v=46bd48cc"></script>
     <script src="_static/site.js?v=47bd50ba"></script>
-    <script src="_static/params.js?v=7c54e94b"></script>
+    <script src="_static/params.js?v=3b01e5f8"></script>
     </body>
 </html>

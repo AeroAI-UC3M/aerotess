@@ -225,13 +225,15 @@
 <p class="caption" role="heading"><span class="caption-text">Understand</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="how-it-works.html">How it works</a></li>
+<li class="toctree-l1"><a class="reference internal" href="corrected-edition.html">The corrected edition</a></li>
+<li class="toctree-l1"><a class="reference internal" href="comparison.html">Comparison with real aircraft</a></li>
+<li class="toctree-l1"><a class="reference internal" href="limitations.html">Limitations</a></li>
 <li class="toctree-l1"><a class="reference internal" href="model-masses.html">Model: masses and fuel</a></li>
 <li class="toctree-l1"><a class="reference internal" href="model-aerodynamics.html">Model: aerodynamics</a></li>
 <li class="toctree-l1"><a class="reference internal" href="model-propulsion.html">Model: propulsion</a></li>
 <li class="toctree-l1"><a class="reference internal" href="model-performance.html">Model: performance and field lengths</a></li>
 <li class="toctree-l1"><a class="reference internal" href="model-stability.html">Model: tails, centre of gravity and stability</a></li>
 <li class="toctree-l1"><a class="reference internal" href="model-costs.html">Model: operating costs</a></li>
-<li class="toctree-l1"><a class="reference internal" href="limitations.html">Limitations</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">En español</span></p>
 <ul>
@@ -298,11 +300,13 @@ aerotess<span class="w"> </span>run<span class="w"> </span>first_aircraft.xml<sp
 <div class="warning admonition">
 <p class="admonition-title">What the results are worth</p>
 <ul class="simple">
-<li><p><strong>The models contain known errors.</strong> They are those of an older program, kept as they were. <a class="reference internal" href="limitations.html"><span class="std std-doc">Limitations</span></a> lists them.</p></li>
-<li><p><strong>AeroTESS is not validated against real aircraft.</strong> Of 23 airliners that were computed as a test, only 9 converged. Their empty mass
-came out 7 % too high on average, between 3 % too low and 14 % too high.</p></li>
-<li><p><strong>The engine thrust is the weakest result.</strong> Give the real thrust if you know it.</p></li>
-<li><p>Use the program to learn the method and to compare alternatives. Do not use it for real design decisions.</p></li>
+<li><p><strong>The errors that were found in the formulas of an older program are repaired.</strong> <a class="reference internal" href="corrected-edition.html"><span class="std std-doc">The corrected edition</span></a> lists
+every change with its reason. The option <code class="docutils literal notranslate"><span class="pre">--edition</span> <span class="pre">legacy</span></code> gives the old results.</p></li>
+<li><p><strong>The results were compared with 33 real airliners.</strong> All of them converged. On average the take-off mass came out about 2 % too high; for a
+single aircraft it was between 14 % too low and 17 % too high. This is a <a class="reference internal" href="comparison.html"><span class="std std-doc">comparison</span></a>, <strong>not a validation</strong>.</p></li>
+<li><p><strong>The engine thrust is the weakest result:</strong> between 0.65 and 1.31 times the real one. Give the real thrust if you know it.</p></li>
+<li><p>Use the program to learn the method and to compare alternatives. Do not use it for real design decisions.
+<a class="reference internal" href="limitations.html"><span class="std std-doc">Limitations</span></a> says what it does not do well.</p></li>
 </ul>
 </div>
 </section>
@@ -331,7 +335,10 @@ came out 7 % too high on average, between 3 % too low and 14 % too high.</p></li
 <tr class="row-even"><td><p>know what the program does inside</p></td>
 <td><p><a class="reference internal" href="how-it-works.html"><span class="std std-doc">How it works</span></a></p></td>
 </tr>
-<tr class="row-odd"><td><p>see the aircraft</p></td>
+<tr class="row-odd"><td><p>know what was corrected, and how good the results are</p></td>
+<td><p><a class="reference internal" href="corrected-edition.html"><span class="std std-doc">The corrected edition</span></a> and <a class="reference internal" href="comparison.html"><span class="std std-doc">Comparison with real aircraft</span></a></p></td>
+</tr>
+<tr class="row-even"><td><p>see the aircraft</p></td>
 <td><p><a class="reference internal" href="viewer.html"><span class="std std-doc">See your aircraft</span></a></p></td>
 </tr>
 </tbody>
@@ -364,7 +371,7 @@ came out 7 % too high on average, between 3 % too low and 14 % too high.</p></li
 </div>
 <div class="bottom-of-page">
   <div class="left-details">
-    <div>AeroTESS 0.2.0 &#183; &#169; 2026 Rodrigo Castellanos &#183; Apache License 2.0</div>
+    <div>AeroTESS 0.3.0 &#183; &#169; 2026 Rodrigo Castellanos &#183; Apache License 2.0</div>
     <div>Made with Sphinx and Furo (<a href="_static/third-party.txt">licences</a>)</div>
   </div>
 </div>
@@ -399,11 +406,11 @@ came out 7 % too high on average, between 3 % too low and 14 % too high.</p></li
       
     </aside>
   </div>
-</div><script src="_static/documentation_options.js?v=f1f9ae6c"></script>
+</div><script src="_static/documentation_options.js?v=802ce435"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/scripts/furo.js?v=46bd48cc"></script>
     <script src="_static/site.js?v=47bd50ba"></script>
-    <script src="_static/params.js?v=7c54e94b"></script>
+    <script src="_static/params.js?v=3b01e5f8"></script>
     </body>
 </html>

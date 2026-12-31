@@ -225,13 +225,15 @@
 <p class="caption" role="heading"><span class="caption-text">Understand</span></p>
 <ul class="current">
 <li class="toctree-l1"><a class="reference internal" href="how-it-works.html">How it works</a></li>
+<li class="toctree-l1"><a class="reference internal" href="corrected-edition.html">The corrected edition</a></li>
+<li class="toctree-l1"><a class="reference internal" href="comparison.html">Comparison with real aircraft</a></li>
+<li class="toctree-l1"><a class="reference internal" href="limitations.html">Limitations</a></li>
 <li class="toctree-l1"><a class="reference internal" href="model-masses.html">Model: masses and fuel</a></li>
 <li class="toctree-l1"><a class="reference internal" href="model-aerodynamics.html">Model: aerodynamics</a></li>
 <li class="toctree-l1"><a class="reference internal" href="model-propulsion.html">Model: propulsion</a></li>
 <li class="toctree-l1 current current-page"><a class="current reference internal" href="#">Model: performance and field lengths</a></li>
 <li class="toctree-l1"><a class="reference internal" href="model-stability.html">Model: tails, centre of gravity and stability</a></li>
 <li class="toctree-l1"><a class="reference internal" href="model-costs.html">Model: operating costs</a></li>
-<li class="toctree-l1"><a class="reference internal" href="limitations.html">Limitations</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">En español</span></p>
 <ul>
@@ -277,10 +279,29 @@
         <article role="main" id="furo-main-content">
           <section id="model-performance-and-field-lengths">
 <h1>Model: performance and field lengths<a class="headerlink" href="#model-performance-and-field-lengths" title="Link to this heading">¶</a></h1>
-<p>This page describes how AeroTESS 0.2.0 turns requirements into wing area and thrust: runway lengths, climb after an engine failure, and the flight profile. <strong>The equations are written as the program evaluates them, errors included.</strong> All known errors on this page are listed <a class="reference internal" href="#known-errors-in-performance">at the end</a>, and those of the whole program in
+<div class="important admonition">
+<p class="admonition-title">This page describes the edition <code class="docutils literal notranslate"><span class="pre">legacy</span></code></p>
+<p>Without <code class="docutils literal notranslate"><span class="pre">--edition</span></code>, the program uses the edition <a class="reference internal" href="corrected-edition.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">corrected</span></code></span></a>. These changes of <code class="docutils literal notranslate"><span class="pre">corrected</span></code> touch this page:</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="corrected-edition.html#fix-stall-margins"><span class="std std-ref">Margins over the stall speed</span></a>: <code class="docutils literal notranslate"><span class="pre">aircraft.vAPPR</span></code>, <code class="docutils literal notranslate"><span class="pre">aircraft.sLFL</span></code>, <code class="docutils literal notranslate"><span class="pre">aircraft.wsL</span></code>, <code class="docutils literal notranslate"><span class="pre">aircraft.twFAR25121a</span></code>, <code class="docutils literal notranslate"><span class="pre">aircraft.twFAR25121b</span></code></p></li>
+<li><p><a class="reference internal" href="corrected-edition.html#fix-air-density"><span class="std std-ref">Air density at the airport</span></a>: <code class="docutils literal notranslate"><span class="pre">aircraft.twTOP25</span></code></p></li>
+<li><p><a class="reference internal" href="corrected-edition.html#fix-field-length-thrust"><span class="std std-ref">Thrust from the take-off field length</span></a>: <code class="docutils literal notranslate"><span class="pre">aircraft.twTOP25</span></code></p></li>
+<li><p><a class="reference internal" href="corrected-edition.html#fix-rounding"><span class="std std-ref">Rounding of the thrust-to-weight ratio</span></a>: <code class="docutils literal notranslate"><span class="pre">aircraft.twTO</span></code></p></li>
+<li><p><a class="reference internal" href="corrected-edition.html#fix-calculated-field-length"><span class="std std-ref">Calculated take-off field length</span></a>: <code class="docutils literal notranslate"><span class="pre">aircraft.sTOFLISA</span></code></p></li>
+<li><p><a class="reference internal" href="corrected-edition.html#fix-climb-speed"><span class="std std-ref">Speed in climb and descent</span></a>: <code class="docutils literal notranslate"><span class="pre">aircraft.timeCLIMB</span></code>, <code class="docutils literal notranslate"><span class="pre">aircraft.timeDESCENT</span></code>, <code class="docutils literal notranslate"><span class="pre">aircraft.timeCLIMBAlternate</span></code></p></li>
+<li><p><a class="reference internal" href="corrected-edition.html#fix-cruise-time"><span class="std std-ref">Cruise with a given fuel</span></a>: <code class="docutils literal notranslate"><span class="pre">aircraft.desRange</span></code></p></li>
+<li><p><a class="reference internal" href="corrected-edition.html#fix-bounds"><span class="std std-ref">Bounds in the first steps</span></a>: only while the program iterates</p></li>
+</ul>
+<p>The other equations of this page are the same in both editions. In the text below, &quot;the program&quot; is the edition <code class="docutils literal notranslate"><span class="pre">legacy</span></code>.</p>
+</div>
+<p>This page describes how the edition <code class="docutils literal notranslate"><span class="pre">legacy</span></code> of AeroTESS 0.3.0 turns requirements into wing area and thrust: runway lengths, climb after an engine failure, and the flight profile. <strong>The equations are written as the program evaluates them, errors included.</strong> All known errors on this page are listed <a class="reference internal" href="#known-errors-in-performance">at the end</a>, and those of the whole program in
 <a class="reference internal" href="limitations.html"><span class="std std-doc">Limitations</span></a>.</p>
-<p>The equations were compared with the results of the program: written as below, they give its numbers. To repeat this with your own result, save <a class="reference download internal" download="" href="_downloads/58b064aa729bb78bdf4cb892e8b97b36/check_model_performance.py"><code class="xref download docutils literal notranslate"><span class="pre">check_model_performance.py</span></code></a> in your folder and type <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">check_model_performance.py</span> <span class="pre">results/aerotess.m</span></code>. It names every
-quantity that differs, also one that you fixed in the input.</p>
+<p>The equations were compared with the results of the program: written as below, they give its numbers. To repeat this with your own design, save <a class="reference download internal" download="" href="_downloads/58b064aa729bb78bdf4cb892e8b97b36/check_model_performance.py"><code class="xref download docutils literal notranslate"><span class="pre">check_model_performance.py</span></code></a> in your folder and type:</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>aerotess<span class="w"> </span>run<span class="w"> </span>design.xml<span class="w"> </span>--out<span class="w"> </span>legacy_results<span class="w"> </span>--edition<span class="w"> </span>legacy
+python<span class="w"> </span>check_model_performance.py<span class="w"> </span>legacy_results/aerotess.m
+</pre></div>
+</div>
+<p>The script names every quantity that differs, also one that you fixed in the input.</p>
 <section id="how-to-read-this-page">
 <h2>How to read this page<a class="headerlink" href="#how-to-read-this-page" title="Link to this heading">¶</a></h2>
 <p><strong>Names.</strong> Each quantity has the name used in the input and output files, for example <code class="docutils literal notranslate"><span class="pre">aircraft.sLFL</span></code>. The equations use the short symbols of the tables. g is 9.81 m/s² everywhere.</p>
@@ -411,8 +432,8 @@ sLFL  = 0.3048 * 0.3 * (0.539956803 * vAPPR)^2
 </div>
 <p><strong>What it calculates.</strong> The runway length that the rules require for a jet transport on a dry runway. The landing distance itself is 60 % of it.</p>
 <p><strong>Source.</strong> Roskam, Part I, p. 111, Eqs 3.15 and 3.16. Checked. The source gives the length in feet for a speed in knots; the other two constants convert the units.</p>
-<p><strong><a class="reference internal" href="limitations.html#err-stall-margins"><span class="std std-ref">Known error</span></a>.</strong> The factor 1.3 belongs to an older definition of the stall speed, the lowest speed seen in the stall manoeuvre. The lift coefficient of the program belongs to a stall in level flight, with a load factor of 1. For that stall speed the present rules use 1.23 (14 CFR 25.125). The approach speed is therefore about 6 % too high and the landing field length about 12 % too long.</p>
-<p><strong><a class="reference internal" href="limitations.html#err-landing-mass"><span class="std std-ref">Known error</span></a> in the input.</strong> The landing mass in WSL is a little too low, 2 % in Case A of the <a class="reference internal" href="examples.html"><span class="std std-doc">Examples</span></a>. This acts in the other direction.</p>
+<p><strong><a class="reference internal" href="limitations.html#err-stall-margins"><span class="std std-ref">Known error</span></a>, <a class="reference internal" href="corrected-edition.html#fix-stall-margins"><span class="std std-ref">corrected</span></a>.</strong> The factor 1.3 belongs to an older definition of the stall speed, the lowest speed seen in the stall manoeuvre. The lift coefficient of the program belongs to a stall in level flight, with a load factor of 1. For that stall speed the present rules use 1.23 (14 CFR 25.125). The approach speed is therefore about 6 % too high and the landing field length about 12 % too long.</p>
+<p><strong><a class="reference internal" href="limitations.html#err-landing-mass"><span class="std std-ref">Known error</span></a>, <a class="reference internal" href="corrected-edition.html#fix-landing-mass"><span class="std std-ref">corrected</span></a>, in the input.</strong> The landing mass in WSL is a little too low, 2 % in Case A of the <a class="reference internal" href="examples.html"><span class="std std-doc">Examples</span></a>. This acts in the other direction.</p>
 </section>
 <section id="wing-area-from-the-landing-field-length">
 <h3>Wing area from the landing field length<a class="headerlink" href="#wing-area-from-the-landing-field-length" title="Link to this heading">¶</a></h3>
@@ -422,6 +443,7 @@ WSTO = WSL * mTOM / mLM
 wing.refArea = mTOM / WSTO
 </pre></div>
 </div>
+<p>The constant 0.345569 is that of the code. The equation above gives 0.345509, a difference of 0.02 %.</p>
 <p>mTOM and mLM are the take-off and landing masses in kg; WSTO is <code class="docutils literal notranslate"><span class="pre">aircraft.wsTO</span></code>.</p>
 <p><strong>Source.</strong> As above; the conversion with the masses is on p. 113. Checked.</p>
 <p><strong>Effect of the old margin.</strong> The wing comes out about 12 % too large.</p>
@@ -461,7 +483,7 @@ wing.refArea = mTOM / WSTO
 </div>
 <p><strong>Used only if</strong> the take-off field length is given. It is then almost always the highest of the three values.</p>
 <p><strong>Source.</strong> Roskam, Part I, p. 98, Eqs 3.7 and 3.8. Checked: 37.5 ft per lb/ft² is 2.34 in the units used here. The line fits data of aircraft from the 1950s to the 1970s.</p>
-<p><strong><a class="reference internal" href="limitations.html#err-takeoff-density"><span class="std std-ref">Known error</span></a>.</strong> The source divides by the <strong>density</strong> ratio of the air, as its example on p. 101 shows. The program divides by the <strong>pressure</strong> ratio. On a day of 30 °C at sea level the pressure ratio is 1 and the density ratio 0.95. The program then asks for 5 % less thrust than the source.</p>
+<p><strong><a class="reference internal" href="limitations.html#err-takeoff-density"><span class="std std-ref">Known error</span></a>, <a class="reference internal" href="corrected-edition.html#fix-air-density"><span class="std std-ref">corrected</span></a>.</strong> The source divides by the <strong>density</strong> ratio of the air, as its example on p. 101 shows. The program divides by the <strong>pressure</strong> ratio. On a day of 30 °C at sea level the pressure ratio is 1 and the density ratio 0.95. The program then asks for 5 % less thrust than the source.</p>
 <p><strong>Notes</strong></p>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">aircraft.cLTO</span></code> holds the lift of the flaps at take-off, which is <a class="reference internal" href="limitations.html#err-takeoff-lift"><span class="std std-ref">too low</span></a>. The program therefore asks for too much thrust.</p></li>
@@ -535,7 +557,7 @@ CD = cD0 + dCDTO + dCDOEI + (dCDextendedLG) + CL^2/(pi*A*e)
 <p><strong>What it calculates.</strong> The thrust that lets the aircraft climb at the required angle with one engine inoperative.</p>
 <p><strong>Source.</strong> Roskam, Part I, p. 143, Eq. 3.31a, with the requirements on p. 141. Checked, also against the present rule, 14 CFR 25.121 (a) and (b). The rule asks for a slope &quot;positive&quot; for twins with the gear down; the program uses 0.00001.</p>
 <p><strong>Which one is decisive.</strong> The requirement with the gear up, in nearly all cases. Torenbeek (1982, p. 578) gives an approximate condition: the drag coefficient of the gear is smaller than the slope for the gear up multiplied by CL at V2.</p>
-<p><strong><a class="reference internal" href="limitations.html#err-stall-margins"><span class="std std-ref">Known error</span></a>.</strong> For V2 the present rules use 1.13 instead of 1.2, for the same reason as in the landing case (14 CFR 25.107). At the lower speed the aircraft needs slightly more thrust. The factor 1.1 for the lift-off belongs to the old stall speed too; the rules give none. Reduced in the same ratio it is 1.04.</p>
+<p><strong><a class="reference internal" href="limitations.html#err-stall-margins"><span class="std std-ref">Known error</span></a>, <a class="reference internal" href="corrected-edition.html#fix-stall-margins"><span class="std std-ref">corrected</span></a>.</strong> For V2 the present rules use 1.13 instead of 1.2, for the same reason as in the landing case (14 CFR 25.107). At the lower speed the aircraft needs slightly more thrust. The factor 1.1 for the lift-off belongs to the old stall speed too; the rules give none. Reduced in the same ratio it is 1.04.</p>
 </section>
 </section>
 <section id="take-off-field-length-calculated">
@@ -593,7 +615,7 @@ Q = 0.05 * rho * wing.refArea
 </div>
 <p>V2 is 1.2 times the stall speed. The search starts with V1 at the stall speed and raises it by 0.5 m/s. It ends when the two distances differ by less than 1 m, when V1 reaches V2, or after 100 steps.</p>
 <p><strong>Source.</strong> V. Gollnick, <em>Flugzeugentwurf I</em>, lecture notes. Not checked.</p>
-<p><strong>Known errors</strong></p>
+<p><strong>Known errors, <a class="reference internal" href="corrected-edition.html#fix-calculated-field-length"><span class="std std-ref">corrected</span></a></strong></p>
 <ul class="simple">
 <li><p><a class="reference internal" href="limitations.html#err-v1-search"><span class="std std-ref"><strong>The search does not find the balance.</strong></span></a> It starts at the stall speed, which is too high for most aircraft, and its steps are larger than its tolerance. It then runs to its upper limit, and the result is the length needed to stop from V2: 3 047 m in Case A of the <a class="reference internal" href="examples.html"><span class="std std-doc">Examples</span></a>, where a balanced search gives 2 039 m.</p></li>
 <li><p><a class="reference internal" href="limitations.html#err-takeoff-run"><span class="std std-ref"><strong>The aerodynamic forces are ten times too small.</strong></span></a> Q should be half the air density multiplied by the wing area. The program has 0.05 instead of 0.5.</p></li>
@@ -641,7 +663,7 @@ dist = time * Vm
 </div>
 <p>The results are <code class="docutils literal notranslate"><span class="pre">aircraft.timeCLIMB</span></code>, <code class="docutils literal notranslate"><span class="pre">aircraft.timeDESCENT</span></code> and <code class="docutils literal notranslate"><span class="pre">aircraft.timeCLIMBAlternate</span></code> in s, and <code class="docutils literal notranslate"><span class="pre">aircraft.distCLIMB</span></code> and <code class="docutils literal notranslate"><span class="pre">aircraft.distDESCENT</span></code> in m.</p>
 <p><strong>Source.</strong> Adapted from a performance tool of DLR that is not public. Not checked. For the two angles the program cites Roskam, Part I, p. 142; that page does not contain them.</p>
-<p><strong><a class="reference internal" href="limitations.html#err-climb-speed"><span class="std std-ref">Known error</span></a>.</strong> Vm should be the mean true airspeed. The true airspeed is the indicated speed <strong>divided</strong> by the square root of the density ratio, and the program multiplies by the density ratio. The mean is also wrong: only the second speed is divided by 2. The times are too long. The distances are right, because the same speed is used twice.</p>
+<p><strong><a class="reference internal" href="limitations.html#err-climb-speed"><span class="std std-ref">Known error</span></a>, <a class="reference internal" href="corrected-edition.html#fix-climb-speed"><span class="std std-ref">corrected</span></a>.</strong> Vm should be the mean true airspeed. The true airspeed is the indicated speed <strong>divided</strong> by the square root of the density ratio, and the program multiplies by the density ratio. The mean is also wrong: only the second speed is divided by 2. The times are too long. The distances are right, because the same speed is used twice.</p>
 </section>
 <section id="cruise-and-range">
 <h3>Cruise and range<a class="headerlink" href="#cruise-and-range" title="Link to this heading">¶</a></h3>
@@ -666,32 +688,44 @@ timeCR = distCR / V
 <tr class="row-odd"><th class="head"><p>Quantity</p></th>
 <th class="head"><p>Error</p></th>
 <th class="head"><p>Effect</p></th>
+<th class="head"><p>In <code class="docutils literal notranslate"><span class="pre">corrected</span></code></p></th>
 </tr>
 </thead>
 <tbody>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">aircraft.vAPPR</span></code>, <code class="docutils literal notranslate"><span class="pre">aircraft.sLFL</span></code></p></td>
 <td><p><a class="reference internal" href="limitations.html#err-stall-margins"><span class="std std-ref">factor 1.3 instead of 1.23 for the stall speed used</span></a></p></td>
 <td><p>approach speed 6 %, landing length 12 % too high; wing 12 % too large if it is sized by landing</p></td>
+<td><p><a class="reference internal" href="corrected-edition.html#fix-stall-margins"><span class="std std-ref">corrected</span></a></p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">aircraft.twFAR25121a</span></code>, <code class="docutils literal notranslate"><span class="pre">aircraft.twFAR25121b</span></code></p></td>
 <td><p><a class="reference internal" href="limitations.html#err-stall-margins"><span class="std std-ref">factors 1.1 and 1.2 instead of 1.04 and 1.13</span></a></p></td>
 <td><p>thrust for the climb slightly too low</p></td>
+<td><p><a class="reference internal" href="corrected-edition.html#fix-stall-margins"><span class="std std-ref">corrected</span></a></p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">aircraft.twTOP25</span></code></p></td>
 <td><p><a class="reference internal" href="limitations.html#err-takeoff-density"><span class="std std-ref">pressure ratio instead of density ratio</span></a></p></td>
 <td><p>5 % less thrust at 30 °C than the source asks for</p></td>
+<td><p><a class="reference internal" href="corrected-edition.html#fix-air-density"><span class="std std-ref">corrected</span></a></p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">aircraft.sTOFL</span></code>, <code class="docutils literal notranslate"><span class="pre">aircraft.sTOFLISA</span></code>, calculated</p></td>
 <td><p><a class="reference internal" href="limitations.html#err-v1-search"><span class="std std-ref">search without a balance</span></a>; <a class="reference internal" href="limitations.html#err-takeoff-run"><span class="std std-ref">dynamic pressure ten times too small</span></a></p></td>
 <td><p>far too long</p></td>
+<td><p><a class="reference internal" href="corrected-edition.html#fix-calculated-field-length"><span class="std std-ref">corrected</span></a></p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">aircraft.timeCLIMB</span></code>, <code class="docutils literal notranslate"><span class="pre">timeDESCENT</span></code>, <code class="docutils literal notranslate"><span class="pre">timeCLIMBAlternate</span></code></p></td>
 <td><p><a class="reference internal" href="limitations.html#err-climb-speed"><span class="std std-ref">true airspeed and mean speed</span></a></p></td>
 <td><p>times too long</p></td>
+<td><p><a class="reference internal" href="corrected-edition.html#fix-climb-speed"><span class="std std-ref">corrected</span></a></p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">atmosphere.hCR</span></code> given instead of <code class="docutils literal notranslate"><span class="pre">aircraft.altCR</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">aircraft.desRange</span></code>, calculated from a given fuel</p></td>
+<td><p><a class="reference internal" href="limitations.html#err-cruise-time"><span class="std std-ref">Oswald factor of the wing instead of the aircraft</span></a></p></td>
+<td><p>range too long</p></td>
+<td><p><a class="reference internal" href="corrected-edition.html#fix-cruise-time"><span class="std std-ref">corrected</span></a></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">atmosphere.hCR</span></code> given instead of <code class="docutils literal notranslate"><span class="pre">aircraft.altCR</span></code></p></td>
 <td><p><a class="reference internal" href="limitations.html#care-mach-altitude"><span class="std std-ref">the value is replaced</span></a></p></td>
 <td><p>cruise at 11 155 m</p></td>
+<td><p>the same</p></td>
 </tr>
 </tbody>
 </table>
@@ -726,7 +760,7 @@ timeCR = distCR / V
 </div>
 <div class="bottom-of-page">
   <div class="left-details">
-    <div>AeroTESS 0.2.0 &#183; &#169; 2026 Rodrigo Castellanos &#183; Apache License 2.0</div>
+    <div>AeroTESS 0.3.0 &#183; &#169; 2026 Rodrigo Castellanos &#183; Apache License 2.0</div>
     <div>Made with Sphinx and Furo (<a href="_static/third-party.txt">licences</a>)</div>
   </div>
 </div>
@@ -778,11 +812,11 @@ timeCR = distCR / V
       
     </aside>
   </div>
-</div><script src="_static/documentation_options.js?v=f1f9ae6c"></script>
+</div><script src="_static/documentation_options.js?v=802ce435"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/scripts/furo.js?v=46bd48cc"></script>
     <script src="_static/site.js?v=47bd50ba"></script>
-    <script src="_static/params.js?v=7c54e94b"></script>
+    <script src="_static/params.js?v=3b01e5f8"></script>
     </body>
 </html>

@@ -225,13 +225,15 @@
 <p class="caption" role="heading"><span class="caption-text">Understand</span></p>
 <ul class="current">
 <li class="toctree-l1"><a class="reference internal" href="how-it-works.html">How it works</a></li>
+<li class="toctree-l1"><a class="reference internal" href="corrected-edition.html">The corrected edition</a></li>
+<li class="toctree-l1"><a class="reference internal" href="comparison.html">Comparison with real aircraft</a></li>
+<li class="toctree-l1"><a class="reference internal" href="limitations.html">Limitations</a></li>
 <li class="toctree-l1"><a class="reference internal" href="model-masses.html">Model: masses and fuel</a></li>
 <li class="toctree-l1"><a class="reference internal" href="model-aerodynamics.html">Model: aerodynamics</a></li>
 <li class="toctree-l1"><a class="reference internal" href="model-propulsion.html">Model: propulsion</a></li>
 <li class="toctree-l1"><a class="reference internal" href="model-performance.html">Model: performance and field lengths</a></li>
 <li class="toctree-l1 current current-page"><a class="current reference internal" href="#">Model: tails, centre of gravity and stability</a></li>
 <li class="toctree-l1"><a class="reference internal" href="model-costs.html">Model: operating costs</a></li>
-<li class="toctree-l1"><a class="reference internal" href="limitations.html">Limitations</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">En español</span></p>
 <ul>
@@ -277,10 +279,27 @@
         <article role="main" id="furo-main-content">
           <section id="model-tails-centre-of-gravity-and-stability">
 <h1>Model: tails, centre of gravity and stability<a class="headerlink" href="#model-tails-centre-of-gravity-and-stability" title="Link to this heading">¶</a></h1>
-<p>This page describes how AeroTESS 0.2.0 sizes the tails, finds the centre of gravity and places the wing. <strong>The equations are written as the program evaluates them, errors included.</strong> All known errors on this page are listed <a class="reference internal" href="#known-errors-in-tails-and-balance">at the end</a>, and those of the whole program in
+<div class="important admonition">
+<p class="admonition-title">This page describes the edition <code class="docutils literal notranslate"><span class="pre">legacy</span></code></p>
+<p>Without <code class="docutils literal notranslate"><span class="pre">--edition</span></code>, the program uses the edition <a class="reference internal" href="corrected-edition.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">corrected</span></code></span></a>. These changes of <code class="docutils literal notranslate"><span class="pre">corrected</span></code> touch this page:</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="corrected-edition.html#fix-tail-geometry"><span class="std std-ref">Aspect ratio and sweep of the tails</span></a>: <code class="docutils literal notranslate"><span class="pre">htp.aspectRatio</span></code>, <code class="docutils literal notranslate"><span class="pre">vtp.aspectRatio</span></code>, <code class="docutils literal notranslate"><span class="pre">vtp.phiLE</span></code></p></li>
+<li><p><a class="reference internal" href="corrected-edition.html#fix-mean-chord"><span class="std std-ref">Position of the mean chord</span></a>: <code class="docutils literal notranslate"><span class="pre">wing.yMAC</span></code>, <code class="docutils literal notranslate"><span class="pre">htp.yMAC</span></code>, <code class="docutils literal notranslate"><span class="pre">vtp.yMAC</span></code></p></li>
+<li><p><a class="reference internal" href="corrected-edition.html#fix-wing-position"><span class="std std-ref">Position of the wing</span></a>: <code class="docutils literal notranslate"><span class="pre">wing.xRoot</span></code>, <code class="docutils literal notranslate"><span class="pre">aircraft.posCoG</span></code></p></li>
+<li><p><a class="reference internal" href="corrected-edition.html#fix-centres-of-gravity"><span class="std std-ref">Centres of gravity</span></a>: <code class="docutils literal notranslate"><span class="pre">htp.xMAC</span></code>, <code class="docutils literal notranslate"><span class="pre">htp.posCoG</span></code>, <code class="docutils literal notranslate"><span class="pre">vtp.posCoG</span></code>, <code class="docutils literal notranslate"><span class="pre">fuel.posCoGcenterWT</span></code>, <code class="docutils literal notranslate"><span class="pre">fuel.posCoGinnerWT</span></code>, <code class="docutils literal notranslate"><span class="pre">fuel.posCoGouterWT</span></code>, <code class="docutils literal notranslate"><span class="pre">fuel.posCoGTT</span></code></p></li>
+<li><p><a class="reference internal" href="corrected-edition.html#fix-neutral-point"><span class="std std-ref">Neutral point</span></a>: <code class="docutils literal notranslate"><span class="pre">aircraft.posNP</span></code></p></li>
+<li><p><a class="reference internal" href="corrected-edition.html#fix-strut-section"><span class="std std-ref">Wing with a strut</span></a>: the section at the strut in the CPACS file</p></li>
+</ul>
+<p>The other equations of this page are the same in both editions. In the text below, &quot;the program&quot; is the edition <code class="docutils literal notranslate"><span class="pre">legacy</span></code>.</p>
+</div>
+<p>This page describes how the edition <code class="docutils literal notranslate"><span class="pre">legacy</span></code> of AeroTESS 0.3.0 sizes the tails, finds the centre of gravity and places the wing. <strong>The equations are written as the program evaluates them, errors included.</strong> All known errors on this page are listed <a class="reference internal" href="#known-errors-in-tails-and-balance">at the end</a>, and those of the whole program in
 <a class="reference internal" href="limitations.html"><span class="std std-doc">Limitations</span></a>.</p>
-<p>The equations were compared with the results of the program: written as below, they give its numbers. To repeat this with your own result, save <a class="reference download internal" download="" href="_downloads/ac37e8c03db75a1d768bbbe9e120b05d/check_model_stability.py"><code class="xref download docutils literal notranslate"><span class="pre">check_model_stability.py</span></code></a> in your folder and type <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">check_model_stability.py</span> <span class="pre">results/aerotess.m</span></code>. It names every
-quantity that differs, also one that you fixed in the input.</p>
+<p>The equations were compared with the results of the program: written as below, they give its numbers. To repeat this with your own design, save <a class="reference download internal" download="" href="_downloads/ac37e8c03db75a1d768bbbe9e120b05d/check_model_stability.py"><code class="xref download docutils literal notranslate"><span class="pre">check_model_stability.py</span></code></a> in your folder and type:</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>aerotess<span class="w"> </span>run<span class="w"> </span>design.xml<span class="w"> </span>--out<span class="w"> </span>legacy_results<span class="w"> </span>--edition<span class="w"> </span>legacy
+python<span class="w"> </span>check_model_stability.py<span class="w"> </span>legacy_results/aerotess.m
+</pre></div>
+</div>
+<p>The script names every quantity that differs, also one that you fixed in the input.</p>
 <section id="how-to-read-this-page">
 <h2>How to read this page<a class="headerlink" href="#how-to-read-this-page" title="Link to this heading">¶</a></h2>
 <p><strong>Names.</strong> Each quantity has the name used in the input and output files, for example <code class="docutils literal notranslate"><span class="pre">htp.refArea</span></code>. The horizontal tail is <code class="docutils literal notranslate"><span class="pre">htp</span></code>, the vertical tail (fin) is <code class="docutils literal notranslate"><span class="pre">vtp</span></code>. The equations use the short symbols of the tables. Angles are in degrees.</p>
@@ -411,7 +430,7 @@ lHT, lVT = (xMAC + 0.25*cMAC of the tail) - (xMAC + 0.25*cMAC of the wing)
 </table>
 </div>
 <p><strong>Source.</strong> For the horizontal tail an internal report of Airbus (2008). Not checked. For the fin not stated.</p>
-<p id="tail-aspect-ratio"><strong><a class="reference internal" href="limitations.html#care-tail-area"><span class="std std-ref">Known error</span></a>.</strong> If you give an area or a span, the program calculates the aspect ratio as <code class="docutils literal notranslate"><span class="pre">2*span^2/refArea</span></code>, which is twice the correct value.</p>
+<p id="tail-aspect-ratio"><strong><a class="reference internal" href="limitations.html#care-tail-area"><span class="std std-ref">Known error</span></a>, <a class="reference internal" href="corrected-edition.html#fix-tail-geometry"><span class="std std-ref">corrected</span></a>.</strong> If you give an area or a span, the program calculates the aspect ratio as <code class="docutils literal notranslate"><span class="pre">2*span^2/refArea</span></code>, which is twice the correct value.</p>
 <ul class="simple">
 <li><p>With the <strong>area alone</strong>, the span grows in every step and the calculation does not converge.</p></li>
 <li><p>With the <strong>span</strong>, the area is right, but the aspect ratio in the output, the sweep of the leading edge and the lift slope are wrong.</p></li>
@@ -434,7 +453,7 @@ vtp.xMAC  = vtp.xRoot + tan(phiLE)*vtp.yMAC
 <p>A is the aspect ratio and tr the taper ratio of the tail. The end of the root chord lies at the end of the fuselage.</p>
 <p><strong>T-tail</strong> (<code class="docutils literal notranslate"><span class="pre">htp.location</span></code> = 0). The horizontal tail sits on the tip of the fin: its root chord is the tip chord of the fin, its x and z are those of the fin tip, and the taper ratio follows from area, span and root chord.</p>
 <p><strong>Source.</strong> Raymer, 6th ed., pp. 73 to 74, for the trapezoid. Checked.</p>
-<p><strong>Known errors</strong></p>
+<p><strong>Known errors, corrected:</strong> <a class="reference internal" href="corrected-edition.html#fix-mean-chord"><span class="std std-ref">mean chord</span></a>, <a class="reference internal" href="corrected-edition.html#fix-tail-geometry"><span class="std std-ref">fin</span></a>, <a class="reference internal" href="corrected-edition.html#fix-centres-of-gravity"><span class="std std-ref">dihedral</span></a></p>
 <ul class="simple">
 <li><p><a class="reference internal" href="limitations.html#err-mac-position"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">yMAC</span></code></span></a> is half the correct value for the wing and the horizontal tail: the source has span/6. For a fin, which has one side only, the correct value is span/3. The mean chords lie too far forward. In the finished aircraft, the wing ends up too far to the rear.</p></li>
 <li><p><a class="reference internal" href="limitations.html#err-fin-sweep"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">phiLE</span></code> of the fin</span></a>: the equation is that of a wing with two sides. For a fin the second term must be half as large. The sweep comes out about 5° too large.</p></li>
@@ -501,7 +520,7 @@ xEngine = wing.xRoot + (yEngine - wing.yFuselage)*tan(phiLE) - 0.1*ce - 0.66*lEn
 </pre></div>
 </div>
 <p>ce is the wing chord at the engine. <strong>Engines on the rear fuselage</strong> are placed so that the end of the cabin lies at 66 % of their length.</p>
-<p><strong>Known errors</strong></p>
+<p><strong>Known errors, <a class="reference internal" href="corrected-edition.html#fix-centres-of-gravity"><span class="std std-ref">corrected</span></a></strong></p>
 <ul class="simple">
 <li><p><a class="reference internal" href="limitations.html#err-tail-position"><span class="std std-ref">Horizontal tail and fin</span></a>: the position of the chord is found with the sweep of the <strong>trailing</strong> edge instead of the leading edge.</p></li>
 <li><p>Fin: the height is 55 % of <strong>half</strong> the height, and the distance to the mean chord is subtracted once too often.</p></li>
@@ -566,7 +585,7 @@ deda    = (4 + b^2*s/(8*xh^2)) / (2 + sqrt(4 + A^2*s))        s = 1/cos(phi25)^2
 </div>
 <p><strong>What it calculates.</strong> The position of the centre of gravity at which the aircraft would be neither stable nor unstable. Without the fuselage and the engines, which move it forward, the result is optimistic.</p>
 <p><strong>Source.</strong> For <code class="docutils literal notranslate"><span class="pre">posNP</span></code> and <code class="docutils literal notranslate"><span class="pre">cLalpha</span></code>: R. Voit-Nitschmann, <em>Einführung in die Luftfahrttechnik</em>, Universität Stuttgart (2003), pp. 49 and 107. Not checked. The form agrees with Raymer, 6th ed., p. 592, Eq. 16.9, without the fuselage. For <code class="docutils literal notranslate"><span class="pre">deda</span></code>: not stated.</p>
-<p><strong><a class="reference internal" href="limitations.html#err-neutral-point"><span class="std std-ref">Known error</span></a>.</strong> The quarter chord is added twice: the first terms should be <code class="docutils literal notranslate"><span class="pre">wing.xMAC</span> <span class="pre">+</span> <span class="pre">0.25*c</span></code>. The neutral point comes out 25 % of the mean chord too far to the rear.</p>
+<p><strong><a class="reference internal" href="limitations.html#err-neutral-point"><span class="std std-ref">Known error</span></a>, <a class="reference internal" href="corrected-edition.html#fix-neutral-point"><span class="std std-ref">corrected</span></a>.</strong> The quarter chord is added twice: the first terms should be <code class="docutils literal notranslate"><span class="pre">wing.xMAC</span> <span class="pre">+</span> <span class="pre">0.25*c</span></code>. The neutral point comes out 25 % of the mean chord too far to the rear.</p>
 <p><code class="docutils literal notranslate"><span class="pre">aircraft.static_margin</span></code> is a fixed input for the <a class="reference internal" href="#areas-from-trim-and-control-not-used">areas that are not used</a>, -0.05. It is <strong>not</strong> the static margin of the aircraft.</p>
 </section>
 <section id="twist-and-incidence-of-the-wing-wing-twist">
@@ -594,7 +613,7 @@ deda    = (4 + b^2*s/(8*xh^2)) / (2 + sqrt(4 + A^2*s))        s = 1/cos(phi25)^2
 </div>
 <p>From the root to the tip the angle changes almost linearly in the standard wing. In the file, the 4° is a rotation of the whole wing, and the sections carry the difference: 0° at the root and <code class="docutils literal notranslate"><span class="pre">wing.twist</span> <span class="pre">-</span> <span class="pre">4°</span></code> at the tip.</p>
 <p><strong>Source.</strong> Not stated. For comparison, Raymer (6th ed., pp. 85 to 87) gives a twist between 0 and -5° as typical, -3° for a first design, and an incidence of about 1° for transport aircraft.</p>
-<p><strong><a class="reference internal" href="limitations.html#err-strut-twist"><span class="std std-ref">Known error</span></a> in the file of a wing with a strut.</strong> The angle of the section at the strut is interpolated from 0° at the centre line instead of 4°. In the <a class="reference internal" href="examples.html"><span class="std std-doc">example with a strut</span></a> it is 1.2°; a linear wing would have about 2.7° there.</p>
+<p><strong><a class="reference internal" href="limitations.html#err-strut-twist"><span class="std std-ref">Known error</span></a>, <a class="reference internal" href="corrected-edition.html#fix-strut-section"><span class="std std-ref">corrected</span></a>, in the file of a wing with a strut.</strong> The angle of the section at the strut is interpolated from 0° at the centre line instead of 4°. In the <a class="reference internal" href="examples.html"><span class="std std-doc">example with a strut</span></a> it is 1.2°; <code class="docutils literal notranslate"><span class="pre">corrected</span></code> writes 2.8°.</p>
 <p><strong>Effect on the results.</strong> Very small: <code class="docutils literal notranslate"><span class="pre">wing.twist</span></code> enters the span efficiency of the wing, and the mass of a strut-braced wing. The 4° enters nothing but the file.</p>
 </section>
 <section id="known-errors-in-tails-and-balance">
@@ -605,44 +624,54 @@ deda    = (4 + b^2*s/(8*xh^2)) / (2 + sqrt(4 + A^2*s))        s = 1/cos(phi25)^2
 <tr class="row-odd"><th class="head"><p>Quantity</p></th>
 <th class="head"><p>Error</p></th>
 <th class="head"><p>Effect</p></th>
+<th class="head"><p>In <code class="docutils literal notranslate"><span class="pre">corrected</span></code></p></th>
 </tr>
 </thead>
 <tbody>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">htp.refArea</span></code> or <code class="docutils literal notranslate"><span class="pre">vtp.refArea</span></code> given alone</p></td>
 <td><p><a class="reference internal" href="limitations.html#care-tail-area"><span class="std std-ref">aspect ratio twice the correct value</span></a></p></td>
 <td><p>no convergence</p></td>
+<td><p><a class="reference internal" href="corrected-edition.html#fix-tail-geometry"><span class="std std-ref">corrected</span></a></p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">htp.span</span></code> or <code class="docutils literal notranslate"><span class="pre">vtp.span</span></code> given</p></td>
 <td><p><a class="reference internal" href="limitations.html#care-tail-area"><span class="std std-ref">the same</span></a></p></td>
 <td><p>wrong aspect ratio, sweep and lift slope of the tail</p></td>
+<td><p><a class="reference internal" href="corrected-edition.html#fix-tail-geometry"><span class="std std-ref">corrected</span></a></p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">yMAC</span></code> of wing and tails</p></td>
 <td><p><a class="reference internal" href="limitations.html#err-mac-position"><span class="std std-ref">span/12 instead of span/6 (wing, horizontal tail) and span/3 (fin)</span></a></p></td>
 <td><p>wing too far to the rear, tails too large</p></td>
+<td><p><a class="reference internal" href="corrected-edition.html#fix-mean-chord"><span class="std std-ref">corrected</span></a></p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">vtp.phiLE</span></code>, <code class="docutils literal notranslate"><span class="pre">vtp.phi50</span></code></p></td>
 <td><p><a class="reference internal" href="limitations.html#err-fin-sweep"><span class="std std-ref">equation of a wing with two sides</span></a></p></td>
 <td><p>sweep of the fin too large</p></td>
+<td><p><a class="reference internal" href="corrected-edition.html#fix-tail-geometry"><span class="std std-ref">corrected</span></a></p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">htp.xMAC</span></code></p></td>
 <td><p><a class="reference internal" href="limitations.html#err-tail-position"><span class="std std-ref">dihedral added to x</span></a></p></td>
 <td><p>very small</p></td>
+<td><p><a class="reference internal" href="corrected-edition.html#fix-centres-of-gravity"><span class="std std-ref">corrected</span></a></p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">htp.posCoG</span></code>, <code class="docutils literal notranslate"><span class="pre">vtp.posCoG</span></code></p></td>
 <td><p><a class="reference internal" href="limitations.html#err-tail-position"><span class="std std-ref">trailing edge instead of leading edge; height of the fin</span></a></p></td>
 <td><p>small</p></td>
+<td><p><a class="reference internal" href="corrected-edition.html#fix-centres-of-gravity"><span class="std std-ref">corrected</span></a></p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">fuel.posCoG...</span></code></p></td>
 <td><p><a class="reference internal" href="limitations.html#err-tank-chord"><span class="std std-ref">chord of the tanks</span></a></p></td>
 <td><p>tails slightly too small</p></td>
+<td><p><a class="reference internal" href="corrected-edition.html#fix-centres-of-gravity"><span class="std std-ref">corrected</span></a></p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">aircraft.posNP</span></code></p></td>
 <td><p><a class="reference internal" href="limitations.html#err-neutral-point"><span class="std std-ref">quarter chord added twice</span></a></p></td>
 <td><p>neutral point too far to the rear; no effect on other results</p></td>
+<td><p><a class="reference internal" href="corrected-edition.html#fix-neutral-point"><span class="std std-ref">corrected</span></a></p></td>
 </tr>
 <tr class="row-even"><td><p>section at the strut in the CPACS file</p></td>
 <td><p><a class="reference internal" href="limitations.html#err-strut-twist"><span class="std std-ref">angle interpolated from zero</span></a></p></td>
-<td><p>1.2° instead of about 2.7° in the example with a strut; no effect on other results</p></td>
+<td><p>1.2° instead of about 2.8° in the example with a strut; no effect on other results</p></td>
+<td><p><a class="reference internal" href="corrected-edition.html#fix-strut-section"><span class="std std-ref">corrected</span></a></p></td>
 </tr>
 </tbody>
 </table>
@@ -675,7 +704,7 @@ deda    = (4 + b^2*s/(8*xh^2)) / (2 + sqrt(4 + A^2*s))        s = 1/cos(phi25)^2
 </div>
 <div class="bottom-of-page">
   <div class="left-details">
-    <div>AeroTESS 0.2.0 &#183; &#169; 2026 Rodrigo Castellanos &#183; Apache License 2.0</div>
+    <div>AeroTESS 0.3.0 &#183; &#169; 2026 Rodrigo Castellanos &#183; Apache License 2.0</div>
     <div>Made with Sphinx and Furo (<a href="_static/third-party.txt">licences</a>)</div>
   </div>
 </div>
@@ -729,11 +758,11 @@ deda    = (4 + b^2*s/(8*xh^2)) / (2 + sqrt(4 + A^2*s))        s = 1/cos(phi25)^2
       
     </aside>
   </div>
-</div><script src="_static/documentation_options.js?v=f1f9ae6c"></script>
+</div><script src="_static/documentation_options.js?v=802ce435"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/scripts/furo.js?v=46bd48cc"></script>
     <script src="_static/site.js?v=47bd50ba"></script>
-    <script src="_static/params.js?v=7c54e94b"></script>
+    <script src="_static/params.js?v=3b01e5f8"></script>
     </body>
 </html>

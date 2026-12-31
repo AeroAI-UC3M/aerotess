@@ -225,13 +225,15 @@
 <p class="caption" role="heading"><span class="caption-text">Understand</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="how-it-works.html">How it works</a></li>
+<li class="toctree-l1"><a class="reference internal" href="corrected-edition.html">The corrected edition</a></li>
+<li class="toctree-l1"><a class="reference internal" href="comparison.html">Comparison with real aircraft</a></li>
+<li class="toctree-l1"><a class="reference internal" href="limitations.html">Limitations</a></li>
 <li class="toctree-l1"><a class="reference internal" href="model-masses.html">Model: masses and fuel</a></li>
 <li class="toctree-l1"><a class="reference internal" href="model-aerodynamics.html">Model: aerodynamics</a></li>
 <li class="toctree-l1"><a class="reference internal" href="model-propulsion.html">Model: propulsion</a></li>
 <li class="toctree-l1"><a class="reference internal" href="model-performance.html">Model: performance and field lengths</a></li>
 <li class="toctree-l1"><a class="reference internal" href="model-stability.html">Model: tails, centre of gravity and stability</a></li>
 <li class="toctree-l1"><a class="reference internal" href="model-costs.html">Model: operating costs</a></li>
-<li class="toctree-l1"><a class="reference internal" href="limitations.html">Limitations</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">En español</span></p>
 <ul>
@@ -325,10 +327,9 @@ aerotess<span class="w"> </span>selftest
 <p><code class="docutils literal notranslate"><span class="pre">aerotess</span> <span class="pre">selftest</span></code> runs 13 designs and compares the results with stored references. It takes from half a minute to three minutes. For a quick check with two of
 the designs, called <code class="docutils literal notranslate"><span class="pre">A</span></code> and <code class="docutils literal notranslate"><span class="pre">DC01</span></code>, use <code class="docutils literal notranslate"><span class="pre">aerotess</span> <span class="pre">selftest</span> <span class="pre">--cases</span> <span class="pre">A,DC01</span></code>. The last line must end with <code class="docutils literal notranslate"><span class="pre">-&gt;</span> <span class="pre">PASS</span></code>.</p>
 <ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">decided</span> <span class="pre">by</span> <span class="pre">tier</span> <span class="pre">2</span></code> is normal. The results are equal to the last digit only with the computer and the packages that made the references: a Mac
-with Apple silicon <em>and</em> numpy 2.5.4. With another computer or another version of numpy, which is the usual case, the numbers must agree
-within a relative difference of 0.000 000 000 1.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">PASS</span> <span class="pre">(not</span> <span class="pre">converging:</span> <span class="pre">…)</span></code> is normal too. Two of the 13 designs are meant to fail to converge.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">decided</span> <span class="pre">by</span> <span class="pre">tier</span> <span class="pre">2</span></code> is normal. The stored references were made on a Mac with Apple silicon and numpy 2.5.4. Only there are the results equal to the last digit.
+With another computer or another version of numpy, which is the usual case, the numbers must agree within a relative difference of 0.000 000 000 1.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">not</span> <span class="pre">converging:</span> <span class="pre">…</span></code> after <code class="docutils literal notranslate"><span class="pre">PASS</span></code> is normal too. Two of the 13 designs are meant to fail to converge.</p></li>
 </ul>
 <p>You are ready for the <a class="reference internal" href="tutorial.html"><span class="std std-doc">tutorial</span></a>.</p>
 </section>
@@ -384,7 +385,9 @@ aerotess<span class="w"> </span>--version
 aerotess<span class="w"> </span>selftest<span class="w"> </span>--cases<span class="w"> </span>A,DC01
 </pre></div>
 </div>
-<p><strong>From version 0.1 to 0.2.</strong> The results are the same. Some files have new names, for example <code class="docutils literal notranslate"><span class="pre">aerotess.m</span></code> for the results: the
+<p><strong>From version 0.2 to 0.3. The same command gives other numbers.</strong> The errors that were found in the formulas are repaired: see <a class="reference internal" href="corrected-edition.html"><span class="std std-doc">The corrected edition</span></a>. With <code class="docutils literal notranslate"><span class="pre">--edition</span> <span class="pre">legacy</span></code>
+you get the numbers of version 0.2 again. An input without the bypass ratio of the engine, <code class="docutils literal notranslate"><span class="pre">engine.bypassRatio</span></code>, no longer runs: add it.</p>
+<p><strong>From version 0.1 to 0.2.</strong> Some files have new names, for example <code class="docutils literal notranslate"><span class="pre">aerotess.m</span></code> for the results: the
 <a class="reference external" href="https://github.com/AeroAI-UC3M/aerotess/blob/main/CHANGELOG.md">change log</a> has a table. If a script of yours reads a result file, change the name there. Input files of version 0.1, with the block <code class="docutils literal notranslate"><span class="pre">vampZero</span></code>, still work; the program prints one line with the new name.</p>
 <p>The package is on PyPI, the public index of Python packages: <a class="reference external" href="https://pypi.org/project/aerotess">pypi.org/project/aerotess</a>.</p>
 </section>
@@ -406,7 +409,7 @@ aerotess<span class="w"> </span>selftest<span class="w"> </span>--cases<span cla
 </div>
 <div class="bottom-of-page">
   <div class="left-details">
-    <div>AeroTESS 0.2.0 &#183; &#169; 2026 Rodrigo Castellanos &#183; Apache License 2.0</div>
+    <div>AeroTESS 0.3.0 &#183; &#169; 2026 Rodrigo Castellanos &#183; Apache License 2.0</div>
     <div>Made with Sphinx and Furo (<a href="_static/third-party.txt">licences</a>)</div>
   </div>
 </div>
@@ -442,11 +445,11 @@ aerotess<span class="w"> </span>selftest<span class="w"> </span>--cases<span cla
       
     </aside>
   </div>
-</div><script src="_static/documentation_options.js?v=f1f9ae6c"></script>
+</div><script src="_static/documentation_options.js?v=802ce435"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/scripts/furo.js?v=46bd48cc"></script>
     <script src="_static/site.js?v=47bd50ba"></script>
-    <script src="_static/params.js?v=7c54e94b"></script>
+    <script src="_static/params.js?v=3b01e5f8"></script>
     </body>
 </html>

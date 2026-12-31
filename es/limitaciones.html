@@ -225,13 +225,15 @@
 <p class="caption" role="heading"><span class="caption-text">Understand</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="../how-it-works.html">How it works</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../corrected-edition.html">The corrected edition</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../comparison.html">Comparison with real aircraft</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../limitations.html">Limitations</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../model-masses.html">Model: masses and fuel</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../model-aerodynamics.html">Model: aerodynamics</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../model-propulsion.html">Model: propulsion</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../model-performance.html">Model: performance and field lengths</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../model-stability.html">Model: tails, centre of gravity and stability</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../model-costs.html">Model: operating costs</a></li>
-<li class="toctree-l1"><a class="reference internal" href="../limitations.html">Limitations</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">En español</span></p>
 <ul class="current">
@@ -278,174 +280,247 @@
           <section id="limitaciones">
 <h1>Limitaciones<a class="headerlink" href="#limitaciones" title="Link to this heading">¶</a></h1>
 <p><em>In English: <a class="reference internal" href="../limitations.html"><span class="std std-doc">Limitations</span></a>.</em></p>
-<p><strong>Lee esto antes de usar un resultado.</strong> AeroTESS reproduce <a class="reference internal" href="../about.html#acknowledgements"><span class="std std-ref">un programa anterior</span></a> de diseño conceptual, con sus errores. Gracias a eso se pueden comparar los dos, pero <strong>no</strong> significa que un
-resultado se parezca a un avión real.</p>
-<p>Usa AeroTESS para aprender el método, comparar alternativas y ver tendencias. No lo uses para decisiones de diseño reales.</p>
+<p><strong>Lee esto antes de usar un resultado.</strong> AeroTESS está hecho para aprender un método, comparar alternativas y ver tendencias. <strong>No está validado. No lo uses para decisiones de diseño reales.</strong></p>
+<p>Esta página tiene tres listas y una comprobación corta para cada cálculo. Las listas son: lo que es débil en la edición <code class="docutils literal notranslate"><span class="pre">corrected</span></code>, la que usa <code class="docutils literal notranslate"><span class="pre">aerotess</span> <span class="pre">run</span></code> si no dices nada; las entradas con las que hay que tener cuidado, en las dos ediciones; y los errores conocidos de la edición <code class="docutils literal notranslate"><span class="pre">legacy</span></code>, que da los resultados <a class="reference internal" href="../about.html#acknowledgements"><span class="std std-ref">del programa original</span></a>.
+Las páginas sobre <a class="reference internal" href="../corrected-edition.html"><span class="std std-doc">la edición corregida</span></a> y sobre <a class="reference internal" href="../comparison.html"><span class="std std-doc">la comparación con aviones reales</span></a> están en inglés.</p>
+<section id="limites-de-la-edicion-corregida">
+<span id="lo-que-la-edicion-corregida-todavia-no-hace-bien"></span><span id="lo-que-la-edición-corregida-todavía-no-hace-bien"></span><h2>Lo que la edición corregida todavía no hace bien<a class="headerlink" href="#limites-de-la-edicion-corregida" title="Link to this heading">¶</a></h2>
+<p>La edición <code class="docutils literal notranslate"><span class="pre">corrected</span></code> repara <a class="reference internal" href="../corrected-edition.html"><span class="std std-doc">los errores que se encontraron</span></a> en las fórmulas del programa original. Quedan estos puntos débiles. La mayoría vale también para <code class="docutils literal notranslate"><span class="pre">legacy</span></code>, a menudo con otras cifras; donde <code class="docutils literal notranslate"><span class="pre">legacy</span></code> se comporta de otra manera, la línea lo dice.</p>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Punto débil</p></th>
+<th class="head"><p>Dónde lo notarás</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><span id="lim-thrust"><strong>El empuje del motor sale de la longitud de despegue</strong></span> y de poco más</p></td>
+<td><p>En 33 aviones reales queda entre 0,65 y 1,31 veces el empuje real. <a class="reference internal" href="#care-thrust">Si conoces el empuje, indícalo</a></p></td>
+</tr>
+<tr class="row-odd"><td><p><span id="lim-bypass"><strong>El consumo de combustible apenas depende de la relación de derivación</strong></span>: solo baja un 5 % entre una relación de 4,5 y una de 12. En <code class="docutils literal notranslate"><span class="pre">legacy</span></code> baja un 25 % en el Caso A: no compares motores con resultados de ediciones distintas</p></td>
+<td><p>Los motores nuevos gastan demasiado en el programa: alrededor de un 23 % en dos aviones de la <a class="reference internal" href="../comparison.html#comparison-weak"><span class="std std-ref">comparación</span></a>. Si conoces el consumo en crucero, indica <code class="docutils literal notranslate"><span class="pre">engine.sfcCR</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><span id="lim-tanks"><strong>Los depósitos salen pequeños</strong></span> en la mayoría de los aviones: el combustible no cupo en 19 de 23 aviones comerciales</p></td>
+<td><p>El programa avisa con el combustible de la misión y la capacidad de los depósitos, <code class="docutils literal notranslate"><span class="pre">fuel.mFuelMAX</span></code>. El diseño conserva su combustible, pero el diagrama de carga de pago y alcance se corta en los depósitos, y sus puntos A, B y C no pertenecen a este diseño</p></td>
+</tr>
+<tr class="row-odd"><td><p><span id="lim-drawn-wing"><strong>El ala del fichero CPACS está demasiado adelante</strong></span>, entre un 25 y un 34 % de su cuerda media en cuatro aviones. En <code class="docutils literal notranslate"><span class="pre">legacy</span></code> está demasiado atrás, un 17 % en el Caso A</p></td>
+<td><p>El fichero CPACS y <code class="docutils literal notranslate"><span class="pre">aerotess</span> <span class="pre">view</span></code>. Su superficie y su flecha son correctas. Masas, resistencia y combustible usan la posición de <code class="docutils literal notranslate"><span class="pre">aerotess.m</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><span id="lim-engine-position"><strong>Los motores en el ala están demasiado adelante</strong></span>, alrededor de 1 m en el Caso A. En <code class="docutils literal notranslate"><span class="pre">legacy</span></code> están unos 0,7 m demasiado atrás</p></td>
+<td><p>El fichero CPACS y, un poco, el equilibrio del avión</p></td>
+</tr>
+<tr class="row-odd"><td><p><span id="lim-static-margin"><strong>No hay margen estático</strong></span>. Las colas se dimensionan con coeficientes estadísticos. <code class="docutils literal notranslate"><span class="pre">aircraft.static_margin</span></code> es una constante del programa, y <code class="docutils literal notranslate"><span class="pre">aircraft.posNP</span></code> no cuenta el fuselaje ni los motores</p></td>
+<td><p>No juzgues la estabilidad de tu avión con estos dos valores</p></td>
+</tr>
+<tr class="row-even"><td><p><span id="lim-field-length">La longitud de despegue calculada</span> no cuenta la distancia entre el despegue y la velocidad segura de subida</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">aircraft.sTOFLISA</span></code>, y <code class="docutils literal notranslate"><span class="pre">aircraft.sTOFL</span></code> si no la das: de media un 10 % corta en 22 aviones comerciales, de 0,61 a 1,30 veces la real, y demasiado larga cuando el avión apenas sube con un motor parado. En <code class="docutils literal notranslate"><span class="pre">legacy</span></code> salen demasiado largas <a class="reference internal" href="#err-v1-search">por otra razón</a>. No dimensionan nada</p></td>
+</tr>
+<tr class="row-odd"><td><p><span id="lim-heavy">Los aviones muy pesados de largo alcance</span> quedan fuera de los datos de la fórmula de la masa del ala</p></td>
+<td><p>La masa en vacío es incierta; la del 747-400 sale un 22 % alta. <code class="docutils literal notranslate"><span class="pre">corrected</span></code> muestra una línea</p></td>
+</tr>
+<tr class="row-even"><td><p><span id="lim-small">Los aviones pequeños</span>: las fórmulas de masa se hicieron para reactores de más de 40 t</p></td>
+<td><p>Las masas son inciertas. <code class="docutils literal notranslate"><span class="pre">corrected</span></code> muestra una línea</p></td>
+</tr>
+<tr class="row-odd"><td><p><span id="lim-rear-pylon">Motores traseros</span>: la fórmula de la masa de los pilones puede contar dos veces el número de motores</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">pylon.mPylon</span></code>. Los datos en que se basa la fórmula no están publicados, así que no está decidido</p></td>
+</tr>
+<tr class="row-even"><td><p><span id="lim-gear-wing">La masa del tren de aterrizaje no depende de la altura del ala</span> (en <code class="docutils literal notranslate"><span class="pre">legacy</span></code> sí), y la masa de un montante falta en el equilibrio</p></td>
+<td><p>Poco</p></td>
+</tr>
+<tr class="row-odd"><td><p><span id="lim-depreciation">La amortización en el coste de propiedad</span> parece equivocada. No se pudo leer su fuente</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">aircraft.COO</span></code>. El coste de operación <code class="docutils literal notranslate"><span class="pre">aircraft.DOC</span></code> no la usa</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>Cuando el programa sale del rango de una fórmula, casi siempre lo dice.</strong> Lee los avisos de cada cálculo.</p>
+<p>Lo lejos que quedan los resultados de los aviones reales está en la página <a class="reference internal" href="../comparison.html"><span class="std std-doc">Comparison with real aircraft</span></a>.</p>
+</section>
+<section id="entradas-con-las-que-hay-que-tener-cuidado">
+<h2>Entradas con las que hay que tener cuidado<a class="headerlink" href="#entradas-con-las-que-hay-que-tener-cuidado" title="Link to this heading">¶</a></h2>
+<p>Cada línea dice para qué edición vale.</p>
+<ul class="simple">
+<li><p><span id="care-names"><strong>Los nombres mal escritos</strong></span> y las comas decimales <em>(las dos ediciones)</em> no detienen el cálculo. El programa muestra <a class="reference internal" href="../input.html#a-value-that-the-program-does-not-use"><span class="std std-ref">un aviso</span></a> (en inglés) y sigue sin tu valor.</p></li>
+<li><p><span id="care-factor"><strong><code class="docutils literal notranslate"><span class="pre">factor</span></code>, el factor tecnológico</strong></span> <em>(distinto)</em>. En <code class="docutils literal notranslate"><span class="pre">corrected</span></code> multiplica una vez un valor calculado; junto a un valor que das tú no se usa, y el programa lo dice. En <code class="docutils literal notranslate"><span class="pre">legacy</span></code> se aplica dos veces a los valores calculados: 0.8 actúa como 0.64. Para una reducción del 20 % escribe allí la raíz cuadrada, 0.894.</p></li>
+<li><p><span id="care-bypass"><strong>Relación de derivación</strong></span>, <code class="docutils literal notranslate"><span class="pre">engine.bypassRatio</span></code> <em>(distinto)</em>: indícala siempre. Sin ella, <code class="docutils literal notranslate"><span class="pre">corrected</span></code> no calcula, y <code class="docutils literal notranslate"><span class="pre">legacy</span></code> toma 4,0 y avisa. En las dos ediciones, la fórmula del diámetro del motor se hizo para valores de 0 a 6, más o menos. Los motores más nuevos los superan, y para esto no hay aviso:
+comprueba <code class="docutils literal notranslate"><span class="pre">engine.dEngine</span></code> o indica tú el diámetro.</p></li>
+<li><p><span id="care-mach-altitude"><strong>Mach y altitud de crucero</strong></span> <em>(las dos ediciones)</em>: indica siempre <code class="docutils literal notranslate"><span class="pre">aircraft.machCR</span></code> y <code class="docutils literal notranslate"><span class="pre">aircraft.altCR</span></code>. Sin número de Mach, el consumo en crucero es cero; el programa avisa de que el resultado no es posible. Si pones la altitud como <code class="docutils literal notranslate"><span class="pre">atmosphere.hCR</span></code>, la sustituye por 11 155 m y te avisa.</p></li>
+<li><p><span id="care-temperature"><strong>Temperatura</strong></span>, <code class="docutils literal notranslate"><span class="pre">atmosphere.deltaT</span></code> <em>(distinto)</em>: sin ella el programa toma un día 15 °C por encima del estándar. Para el despegue ese día es peor que uno estándar, sobre todo en <code class="docutils literal notranslate"><span class="pre">legacy</span></code>, donde el motor además <a class="reference internal" href="#err-hot-day">pierde empuje</a>. Pon 0 cuando compares con datos de un día estándar.</p></li>
+<li><p><span id="care-thrust"><strong>Empuje</strong></span> <em>(distinto)</em>: si conoces el motor, indica <code class="docutils literal notranslate"><span class="pre">engine.thrustTOISA</span></code>, el empuje de un motor en newtons a nivel del mar y en un día estándar. En <code class="docutils literal notranslate"><span class="pre">corrected</span></code> basta con eso. En <code class="docutils literal notranslate"><span class="pre">legacy</span></code> indica también <code class="docutils literal notranslate"><span class="pre">engine.thrustTO</span></code>: 0.896 veces ese valor con la temperatura por defecto, o el mismo valor si <code class="docutils literal notranslate"><span class="pre">atmosphere.deltaT</span></code> es 0.
+La longitud de despegue ya no dimensiona entonces el motor: compruébala aparte.</p></li>
+<li><p><span id="care-classes"><strong>Clases de la cabina</strong></span>, <code class="docutils literal notranslate"><span class="pre">fuselage.nClasses</span></code> <em>(las dos ediciones)</em>: sin este dato el programa toma dos. Con tres clases pesan más los asientos y las cocinas: en tres aviones de fuselaje ancho, la masa en vacío es entre un 8 y un 10 % menor con dos clases que con tres. Por encima de 8 000 km de alcance de diseño el programa muestra una línea. <code class="docutils literal notranslate"><span class="pre">legacy</span></code> no tiene un valor para una clase
+(toma la fórmula de dos) y da 0 kg para más de tres.</p></li>
+<li><p><span id="care-contingency"><strong>Combustible de contingencia</strong></span>, <code class="docutils literal notranslate"><span class="pre">fuel.fContingency</span></code> <em>(solo <code class="docutils literal notranslate"><span class="pre">corrected</span></code>)</em>: es una fracción, 0.05 para un 5 %.</p></li>
+<li><p><span id="care-fixed-mass"><strong>Masa al despegue fija</strong></span> <em>(distinto)</em>: indica también el alcance de diseño o el combustible de la misión. Sin ellos, <code class="docutils literal notranslate"><span class="pre">corrected</span></code> no converge. <code class="docutils literal notranslate"><span class="pre">legacy</span></code> dice <code class="docutils literal notranslate"><span class="pre">converged</span></code>, con un alcance que no tiene sentido.</p></li>
+<li><p><span id="care-field-length"><strong>Campo de despegue corto</strong></span> <em>(las dos ediciones)</em>: el empuje calculado puede salir muy alto, y con él la masa de los motores y la masa en vacío. Compara la relación empuje/peso con la de un avión parecido. Por debajo de 1 006 m, <code class="docutils literal notranslate"><span class="pre">corrected</span></code> toma el empuje de 1 006 m y lo dice.</p></li>
+<li><p><span id="care-too-many-inputs"><strong>Datos de más</strong></span> <em>(las dos ediciones)</em>: si fijas a la vez superficie, envergadura y alargamiento, superficie del ala y longitud de aterrizaje, o masa, alcance y combustible, el programa no comprueba que sean compatibles. Con una masa al despegue demasiado pequeña, el combustible de la misión sale negativo; el programa dice <code class="docutils literal notranslate"><span class="pre">converged</span></code>, y un aviso dice que el resultado no es posible.</p></li>
+<li><p><span id="care-slats"><strong>Alas muy pequeñas o de poco alargamiento</strong></span> <em>(las dos ediciones)</em>: la superficie de los slats, las piezas móviles del borde de ataque, puede salir negativa.</p></li>
+<li><p><span id="care-twist"><strong>Torsión del ala</strong></span>, <code class="docutils literal notranslate"><span class="pre">wing.twist</span></code> <em>(las dos ediciones)</em>: el ángulo de la punta del ala respecto al fuselaje, −2° si no das nada. En la raíz el fichero CPACS tiene 4°, como giro de toda el ala. Con montante cambia el significado: la punta tiene 4° más <code class="docutils literal notranslate"><span class="pre">wing.twist</span></code>.</p></li>
+<li><p><span id="care-tail-area"><strong>Superficie de una cola</strong></span> <em>(solo <code class="docutils literal notranslate"><span class="pre">legacy</span></code>)</em>: si das <code class="docutils literal notranslate"><span class="pre">htp.refArea</span></code> o <code class="docutils literal notranslate"><span class="pre">vtp.refArea</span></code>, da también el alargamiento de esa cola. Solo con la superficie, <code class="docutils literal notranslate"><span class="pre">legacy</span></code> no converge nunca. Muestra un aviso antes de empezar. En <code class="docutils literal notranslate"><span class="pre">corrected</span></code> basta con la superficie.</p></li>
+<li><p><span id="care-ttail"><strong>Cola en T</strong></span> <em>(solo <code class="docutils literal notranslate"><span class="pre">legacy</span></code>)</em>: indica la masa de la cola horizontal, <code class="docutils literal notranslate"><span class="pre">htp.mHtp</span></code>, como valor fijo, porque <code class="docutils literal notranslate"><span class="pre">legacy</span></code> <a class="reference internal" href="#err-ttail">la pierde</a>.</p></li>
+<li><p><span id="care-wing-shape"><strong>Formas del ala 2 y 4</strong></span>, <code class="docutils literal notranslate"><span class="pre">wing.LoD</span></code> <em>(las dos ediciones)</em>: el programa no escribe el fichero CPACS de estas alas, porque no sería válido, y muestra un aviso. <code class="docutils literal notranslate"><span class="pre">aerotess</span> <span class="pre">view</span></code> no las puede mostrar. Usa los valores de <code class="docutils literal notranslate"><span class="pre">aerotess.m</span></code>.</p></li>
+</ul>
+</section>
 <section id="errores-conocidos-en-las-formulas">
-<span id="errores-conocidos-en-las-fórmulas"></span><h2>Errores conocidos en las fórmulas<a class="headerlink" href="#errores-conocidos-en-las-formulas" title="Link to this heading">¶</a></h2>
-<p>Se encontraron leyendo el código y se han comprobado. Una versión posterior los corregirá. En la versión 0.2.0 siguen todos. El <em>Caso A</em> es el primer avión de <a class="reference internal" href="../examples.html"><span class="std std-doc">Examples</span></a>.
+<span id="errores-conocidos-de-la-edicion-legacy"></span><span id="errores-conocidos-de-la-edición-legacy"></span><h2>Errores conocidos de la edición <code class="docutils literal notranslate"><span class="pre">legacy</span></code><a class="headerlink" href="#errores-conocidos-en-las-formulas" title="Link to this heading">¶</a></h2>
+<p>Esta edición da los resultados del programa original, con sus errores, para poder repetir resultados antiguos. Los errores se encontraron leyendo el código y se han comprobado. <strong>La edición <code class="docutils literal notranslate"><span class="pre">corrected</span></code> no los tiene:</strong> la última columna enlaza con la corrección (en inglés). El <em>Caso A</em> es el primer avión de <a class="reference internal" href="../examples.html"><span class="std std-doc">Examples</span></a>.
+Cada efecto es el de una corrección hecha sola, en <code class="docutils literal notranslate"><span class="pre">legacy</span></code>. La página <a class="reference internal" href="../corrected-edition.html"><span class="std std-doc">The corrected edition</span></a> suma las correcciones una tras otra, y por eso sus cifras pueden ser algo distintas.
 Las ecuaciones, con sus fuentes y sus errores, están (en inglés) en las páginas sobre <a class="reference internal" href="../model-masses.html"><span class="std std-doc">masas y combustible</span></a>, <a class="reference internal" href="../model-aerodynamics.html"><span class="std std-doc">aerodinámica</span></a>, <a class="reference internal" href="../model-propulsion.html"><span class="std std-doc">propulsión</span></a>, <a class="reference internal" href="../model-performance.html"><span class="std std-doc">actuaciones</span></a>, <a class="reference internal" href="../model-stability.html"><span class="std std-doc">colas y equilibrio</span></a> y
 <a class="reference internal" href="../model-costs.html"><span class="std std-doc">costes</span></a>.</p>
 <div class="table-wrapper colwidths-auto docutils container">
 <table class="docutils align-default">
 <thead>
-<tr class="row-odd"><th class="head"><p>Qué calcula mal</p></th>
+<tr class="row-odd"><th class="head"><p>Qué calcula mal <code class="docutils literal notranslate"><span class="pre">legacy</span></code></p></th>
 <th class="head"><p>Dónde lo notarás</p></th>
+<th class="head"><p>En <code class="docutils literal notranslate"><span class="pre">corrected</span></code></p></th>
 </tr>
 </thead>
 <tbody>
 <tr class="row-even"><td><p><span id="err-oswald"><strong>Al factor de Oswald le falta un término</strong></span>. Este factor dice cuánta resistencia causa la sustentación</p></td>
-<td><p><strong>La eficiencia aerodinámica en crucero sale demasiado alta y el combustible demasiado bajo.</strong> Con la fórmula correcta, en el Caso A la eficiencia baja un 7 % y el combustible sube un 10 %. En otros diseños la eficiencia baja entre un 1 % y un 11 %</p></td>
+<td><p><strong>La eficiencia aerodinámica en crucero sale demasiado alta y el combustible demasiado bajo.</strong> Con la fórmula correcta, en el Caso A la eficiencia baja un 7 % y el combustible sube un 10 %. En casi todos los demás diseños de prueba baja entre un 1 % y un 11 %, y en uno, un 18 %</p></td>
+<td><p><a class="reference internal" href="../corrected-edition.html#fix-oswald-factor"><span class="std std-ref">Factor de Oswald</span></a></p></td>
 </tr>
 <tr class="row-odd"><td><p><span id="err-climb-speed">La velocidad verdadera en subida y descenso sale demasiado baja</span></p></td>
 <td><p>La subida dura demasiado: 40,6 minutos en el Caso A, y 25,5 con la fórmula correcta. El combustible de subida y descenso sale alto</p></td>
+<td><p><a class="reference internal" href="../corrected-edition.html#fix-climb-speed"><span class="std std-ref">Velocidad en subida</span></a></p></td>
 </tr>
 <tr class="row-even"><td><p><span id="err-fuel-price">El precio del combustible por kilogramo está mal convertido</span></p></td>
 <td><p>0,41 $/kg en lugar de 0,64. El coste del combustible sale bajo</p></td>
+<td><p><a class="reference internal" href="../corrected-edition.html#fix-fuel-price"><span class="std std-ref">Precio del combustible</span></a></p></td>
 </tr>
 <tr class="row-odd"><td><p><span id="err-engine-capital">La masa de los motores cuenta dos veces en el coste de capital</span></p></td>
 <td><p>El coste de capital sale alto</p></td>
+<td><p><a class="reference internal" href="../corrected-edition.html#fix-engine-price"><span class="std std-ref">Precio de los motores</span></a></p></td>
 </tr>
 <tr class="row-even"><td><p><span id="err-takeoff-run">Las fuerzas aerodinámicas en la carrera de despegue salen diez veces menores</span></p></td>
 <td><p>En la longitud de despegue, pero solo cuando la calcula el programa</p></td>
+<td><p><a class="reference internal" href="../corrected-edition.html#fix-calculated-field-length"><span class="std std-ref">Longitud calculada</span></a></p></td>
 </tr>
 <tr class="row-odd"><td><p><span id="err-neutral-point">El punto neutro queda demasiado atrás</span>. En ese punto actúa la sustentación de todo el avión cuando cambia su ángulo</p></td>
 <td><p>1,06 m en el Caso A. El avión parece más estable de lo que es</p></td>
+<td><p><a class="reference internal" href="../corrected-edition.html#fix-neutral-point"><span class="std std-ref">Punto neutro</span></a></p></td>
 </tr>
 <tr class="row-even"><td><p><span id="err-mac-position">La cuerda media aerodinámica se sitúa a la mitad de su posición lateral</span>. Esta cuerda representa a toda el ala en el equilibrio del avión</p></td>
-<td><p>El ala queda demasiado atrás, unos 3,4 m en el Caso A, y las colas salen demasiado grandes</p></td>
+<td><p>El ala queda demasiado atrás, unos 3,3 m en el Caso A, y las colas salen demasiado grandes</p></td>
+<td><p><a class="reference internal" href="../corrected-edition.html#fix-mean-chord"><span class="std std-ref">Cuerda media</span></a></p></td>
 </tr>
 <tr class="row-odd"><td><p><span id="err-nose-gear">La masa del tren de morro no está en la masa en vacío</span></p></td>
 <td><p>Faltan unos 540 kg en el Caso A</p></td>
+<td><p><a class="reference internal" href="../corrected-edition.html#fix-nose-gear"><span class="std std-ref">Tren de morro</span></a></p></td>
 </tr>
 <tr class="row-even"><td><p><span id="err-takeoff-fuel">El combustible de despegue cuenta un solo motor, con el consumo de crucero</span></p></td>
 <td><p>Los dos errores se compensan en parte</p></td>
+<td><p><a class="reference internal" href="../corrected-edition.html#fix-take-off-fuel"><span class="std std-ref">Combustible de despegue</span></a></p></td>
 </tr>
 <tr class="row-odd"><td><p><span id="err-tank-chord">La cuerda en los depósitos se calcula con la mitad de la semienvergadura</span></p></td>
 <td><p>El centro de gravedad del combustible está desplazado</p></td>
+<td><p><a class="reference internal" href="../corrected-edition.html#fix-centres-of-gravity"><span class="std std-ref">Centros de gravedad</span></a></p></td>
 </tr>
 <tr class="row-even"><td><p><span id="err-tail-position">Errores pequeños en la posición de las colas</span>: se usa el borde trasero en lugar del delantero, la deriva cuenta con la mitad de su altura y el diedro desplaza el estabilizador horizontal hacia atrás</p></td>
 <td><p>Con las posiciones correctas, la masa al despegue del Caso A cambia menos de un 0,1 %</p></td>
+<td><p><a class="reference internal" href="../corrected-edition.html#fix-centres-of-gravity"><span class="std std-ref">Centros de gravedad</span></a></p></td>
 </tr>
 <tr class="row-odd"><td><p><span id="err-flap-drag">La resistencia de los flaps se divide por su superficie</span></p></td>
 <td><p>Los flaps casi no tienen resistencia en despegue y aterrizaje</p></td>
+<td><p><a class="reference internal" href="../corrected-edition.html#fix-flap-drag"><span class="std std-ref">Resistencia de los flaps</span></a></p></td>
 </tr>
 <tr class="row-even"><td><p><span id="err-gear-drag">La resistencia del tren extendido usa la masa del tren, y no la del avión al aterrizar</span></p></td>
-<td><p>La resistencia en despegue y aterrizaje sale unas diez veces menor</p></td>
+<td><p>La resistencia del tren extendido sale unas diez veces menor</p></td>
+<td><p><a class="reference internal" href="../corrected-edition.html#fix-gear-drag"><span class="std std-ref">Resistencia del tren</span></a></p></td>
 </tr>
 <tr class="row-odd"><td><p><span id="err-hot-day">El motor se dimensiona para un día 15 °C más cálido que el estándar, con una pérdida de empuje que los motores modernos no tienen hasta esa temperatura</span></p></td>
 <td><p>El empuje del motor es un 11,6 % mayor que el que pide el despegue. Motores y pilones pesan más</p></td>
+<td><p><a class="reference internal" href="../corrected-edition.html#fix-hot-day"><span class="std std-ref">Día cálido</span></a></p></td>
 </tr>
 <tr class="row-even"><td><p><span id="err-ttail"><strong>Con cola en T se pierde la masa de la cola horizontal</strong></span>: se queda en cero</p></td>
 <td><p>El avión sale demasiado ligero. En la cola en T de <a class="reference internal" href="../examples.html#t-tail"><span class="std std-ref">Examples</span></a> faltan unos 620 kg. Con ellos, la masa al despegue sube unos 1 200 kg</p></td>
+<td><p><a class="reference internal" href="../corrected-edition.html#fix-t-tail"><span class="std std-ref">Cola en T</span></a></p></td>
 </tr>
-<tr class="row-odd"><td><p><span id="err-gear-wing">En la masa del tren de aterrizaje están cambiados los factores de ala baja y ala alta</span></p></td>
+<tr class="row-odd"><td><p><span id="err-fuselage-shape">La masa del fuselaje no tiene en cuenta la forma de la sección</span></p></td>
+<td><p>Solo cuando el fuselaje es más alto que ancho, o más ancho que alto</p></td>
+<td><p><a class="reference internal" href="../corrected-edition.html#fix-fuselage-shape"><span class="std std-ref">Forma del fuselaje</span></a></p></td>
+</tr>
+<tr class="row-even"><td><p><span id="err-gear-wing">En la masa del tren de aterrizaje están cambiados los factores de ala baja y ala alta</span></p></td>
 <td><p>El tren de un avión de ala baja pesa un 8 % de más, unos 230 kg en el Caso A. Con ala alta pesa un 7 % de menos</p></td>
+<td><p><a class="reference internal" href="../corrected-edition.html#fix-gear-mass"><span class="std std-ref">Masa del tren</span></a></p></td>
 </tr>
-<tr class="row-even"><td><p><span id="err-landing-mass">La masa al aterrizaje se calcula con el alcance en metros, en una fórmula hecha para kilómetros</span></p></td>
+<tr class="row-odd"><td><p><span id="err-landing-mass">La masa al aterrizaje se calcula con el alcance en metros, en una fórmula hecha para kilómetros</span></p></td>
 <td><p>La masa al aterrizaje sale baja, sobre todo con alcances cortos. En el Caso A sale un 2 % baja, y la longitud de aterrizaje, 55 m corta. Si el aterrizaje dimensiona el ala, el ala sale pequeña</p></td>
+<td><p><a class="reference internal" href="../corrected-edition.html#fix-landing-mass"><span class="std std-ref">Masa al aterrizaje</span></a></p></td>
 </tr>
-<tr class="row-odd"><td><p><span id="err-fin-sweep">La flecha del borde de ataque de la deriva sale demasiado grande</span></p></td>
+<tr class="row-even"><td><p><span id="err-fin-sweep">La flecha del borde de ataque de la deriva sale demasiado grande</span></p></td>
 <td><p>41,4° en lugar de 36,1° en el Caso A, también en el fichero CPACS y en todas las imágenes. Las superficies de las colas cambian menos de un 4 % en los tres ejemplos</p></td>
+<td><p><a class="reference internal" href="../corrected-edition.html#fix-tail-geometry"><span class="std std-ref">Geometría de las colas</span></a></p></td>
 </tr>
-<tr class="row-even"><td><p><span id="err-engine-flow"><strong>El consumo de combustible en crucero sale alrededor de un 20 % alto</strong></span>. El caudal de aire del motor se calcula con una fórmula de despegue, pero con el empuje de crucero</p></td>
-<td><p>El combustible de la misión sale alto. Con el caudal correcto, el Caso A necesita un 18 % menos de combustible y pesa un 5 % menos. Otras carencias ocultan parte de este error: el consumo en subida es probablemente bajo y no hay combustible de contingencia. Si conoces el motor, indica <code class="docutils literal notranslate"><span class="pre">engine.sfcCR</span></code></p></td>
+<tr class="row-odd"><td><p><span id="err-tail-area">Solo con la superficie de una cola, su alargamiento sale el doble de lo correcto</span></p></td>
+<td><p>El cálculo no converge; mira <a class="reference internal" href="#care-tail-area">más arriba</a></p></td>
+<td><p><a class="reference internal" href="../corrected-edition.html#fix-tail-geometry"><span class="std std-ref">Geometría de las colas</span></a></p></td>
 </tr>
-<tr class="row-odd"><td><p><span id="err-takeoff-lift">Los flaps dan poca sustentación en el despegue</span>: 0,6 en todos los aviones, cuando los datos publicados dan cerca de 0,77</p></td>
-<td><p>El despegue pide demasiado empuje y los motores salen grandes. Con 0,77, la masa al despegue del Caso A baja un 1,5 %. Puedes dar tu propio valor, <code class="docutils literal notranslate"><span class="pre">flap.dCLmaxTO</span></code></p></td>
+<tr class="row-even"><td><p><span id="err-engine-flow"><strong>El consumo de combustible en crucero sale alrededor de un 20 % alto</strong></span> con una relación de derivación cercana a 5. Con una de 12 es entre un 5 y un 7 % menor que en <code class="docutils literal notranslate"><span class="pre">corrected</span></code>. El caudal de aire del motor se calcula con una fórmula de despegue, pero con el empuje de crucero</p></td>
+<td><p>El combustible de la misión sale alto. Solo con el caudal correcto, el Caso A necesita un 18 % menos de combustible y pesa un 5 % menos. Los dos errores siguientes ocultan una parte de este</p></td>
+<td><p><a class="reference internal" href="../corrected-edition.html#fix-air-flow"><span class="std std-ref">Caudal de aire</span></a></p></td>
 </tr>
-<tr class="row-even"><td><p><span id="err-stall-margins">Los márgenes sobre la velocidad de pérdida son antiguos, 1,3 en la aproximación y 1,2 en el despegue</span>. La sustentación máxima del programa es un valor a 1 g, y le corresponden 1,23 y 1,13</p></td>
+<tr class="row-odd"><td><p><span id="err-climb-fuel">El consumo de combustible en subida es el mismo para todos los motores</span>, 0,04 kg por newton y hora</p></td>
+<td><p>Es entre un 22 y un 35 % bajo, y con él el combustible de la subida</p></td>
+<td><p><a class="reference internal" href="../corrected-edition.html#fix-climb-consumption"><span class="std std-ref">Consumo en subida</span></a></p></td>
+</tr>
+<tr class="row-even"><td><p><span id="err-contingency">No hay combustible de contingencia</span>, aunque las normas lo exigen</p></td>
+<td><p>Las reservas salen pequeñas</p></td>
+<td><p><a class="reference internal" href="../corrected-edition.html#fix-contingency"><span class="std std-ref">Contingencia</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p><span id="err-cruise-time">Cuando se da el combustible y se calcula el alcance, la resistencia usa el factor de Oswald del ala sola</span></p></td>
+<td><p>El diagrama de carga de pago y alcance: en el Caso A su primer punto está 57 km más allá del alcance de diseño</p></td>
+<td><p><a class="reference internal" href="../corrected-edition.html#fix-cruise-time"><span class="std std-ref">Crucero con combustible dado</span></a></p></td>
+</tr>
+<tr class="row-even"><td><p><span id="err-takeoff-lift">Los flaps dan poca sustentación en el despegue</span>: 0,6 en todos los aviones, cuando los datos publicados dan cerca de 0,77</p></td>
+<td><p>El despegue pide demasiado empuje y los motores salen grandes. Con 0,77, la masa al despegue del Caso A baja un 1,5 %. Puedes dar tu propio valor, <code class="docutils literal notranslate"><span class="pre">wing.flap.dCLmaxTO</span></code></p></td>
+<td><p><a class="reference internal" href="../corrected-edition.html#fix-flap-lift"><span class="std std-ref">Sustentación de los flaps</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p><span id="err-stall-margins">Los márgenes sobre la velocidad de pérdida son antiguos, 1,3 en la aproximación y 1,2 en el despegue</span>. La sustentación máxima del programa es un valor a 1 g, y le corresponden 1,23 y 1,13</p></td>
 <td><p>Con los márgenes correctos, la longitud de aterrizaje del Caso A es un 10 % menor. Si el aterrizaje dimensiona el ala, el ala sale grande</p></td>
+<td><p><a class="reference internal" href="../corrected-edition.html#fix-stall-margins"><span class="std std-ref">Márgenes de pérdida</span></a></p></td>
 </tr>
-<tr class="row-odd"><td><p><span id="err-takeoff-density">En un día cálido, la fórmula de la longitud de despegue usa la presión del aire en lugar de la densidad</span></p></td>
+<tr class="row-even"><td><p><span id="err-takeoff-density">En un día cálido, la fórmula de la longitud de despegue usa la presión del aire en lugar de la densidad</span></p></td>
 <td><p>A 30 °C el despegue pide un 5 % menos de empuje que la fuente de la fórmula. La pérdida de empuje en día cálido, más arriba, actúa en sentido contrario y es mayor</p></td>
+<td><p><a class="reference internal" href="../corrected-edition.html#fix-air-density"><span class="std std-ref">Densidad del aire</span></a></p></td>
 </tr>
-<tr class="row-even"><td><p><span id="err-v1-search">La longitud de despegue calculada no está equilibrada</span>. El programa no encuentra la velocidad a la que frenar y seguir tras un fallo de motor necesitan la misma longitud</p></td>
+<tr class="row-odd"><td><p><span id="err-v1-search">La longitud de despegue calculada no está equilibrada</span>. El programa no encuentra la velocidad a la que frenar y seguir tras un fallo de motor necesitan la misma longitud</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">aircraft.sTOFLISA</span></code>, y <code class="docutils literal notranslate"><span class="pre">aircraft.sTOFL</span></code> si no la das, salen demasiado largas: 3 047 m en el Caso A, donde una búsqueda equilibrada da 2 039 m. No uses estos dos valores. No dimensionan nada</p></td>
+<td><p><a class="reference internal" href="../corrected-edition.html#fix-calculated-field-length"><span class="std std-ref">Longitud calculada</span></a></p></td>
 </tr>
-<tr class="row-odd"><td><p><span id="err-cost-reserves">El coste del combustible cuenta también las reservas</span>, aunque un vuelo normal no las quema</p></td>
+<tr class="row-even"><td><p><span id="err-cost-reserves">El coste del combustible cuenta también las reservas</span>, aunque un vuelo normal no las quema</p></td>
 <td><p>En el Caso A el coste del combustible sale por esto un 19 % alto. Casi compensa los errores del precio del combustible y del coste de capital: el coste total es más o menos correcto, pero su reparto no. En el coste de mantenimiento una constante es 57,7 en lugar de 57,5: 0,2 € por vuelo</p></td>
+<td><p><a class="reference internal" href="../corrected-edition.html#fix-reserve-fuel"><span class="std std-ref">Reservas</span></a></p></td>
 </tr>
-<tr class="row-even"><td><p><span id="err-strut-twist">En el fichero CPACS de un ala con montante, la sección del montante tiene un ángulo equivocado</span></p></td>
-<td><p>1,2° en lugar de unos 2,7° en el ejemplo con montante. Ningún otro resultado lo usa</p></td>
+<tr class="row-odd"><td><p><span id="err-strut-twist">En el fichero CPACS de un ala con montante, la sección del montante tiene un ángulo equivocado</span></p></td>
+<td><p>1,2° en lugar de unos 2,8° en el ejemplo con montante. Ningún otro resultado lo usa</p></td>
+<td><p><a class="reference internal" href="../corrected-edition.html#fix-strut-section"><span class="std std-ref">Sección del montante</span></a></p></td>
 </tr>
-<tr class="row-odd"><td><p><span id="err-roll-lift">El coeficiente de sustentación de la carrera de despegue usa el factor de Oswald del ala sola</span></p></td>
+<tr class="row-even"><td><p><span id="err-roll-lift">El coeficiente de sustentación de la carrera de despegue usa el factor de Oswald del ala sola</span></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">aircraft.cLROLL</span></code> sale un 4 % alto en el Caso A. Los demás resultados de los ejemplos no cambian</p></td>
+<td><p><a class="reference internal" href="../corrected-edition.html#fix-best-lift"><span class="std std-ref">Sustentación en la carrera</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p><span id="err-control-surfaces">En el fichero CPACS, las cuerdas en flaps, slats y alerones no son las del ala</span>, y un segundo slat mide el doble de lo que debe</p></td>
+<td><p>Hasta un 10 % en la cuerda. Con dos slats en la parte exterior del ala, el programa puede pararse al escribir el fichero</p></td>
+<td><p><a class="reference internal" href="../corrected-edition.html#fix-control-surfaces"><span class="std std-ref">Superficies móviles</span></a></p></td>
+</tr>
+<tr class="row-even"><td><p><span id="err-file-parts">Algunas formas detienen el programa al escribir el fichero CPACS</span>, por ejemplo <code class="docutils literal notranslate"><span class="pre">htp.LoD</span></code> 0 y 6 o <code class="docutils literal notranslate"><span class="pre">wing.LoD</span></code> 6</p></td>
+<td><p>No obtienes ningún resultado</p></td>
+<td><p><a class="reference internal" href="../corrected-edition.html#fix-file-parts"><span class="std std-ref">Formas en el fichero</span></a></p></td>
 </tr>
 </tbody>
 </table>
 </div>
-<p><strong>Estos errores se compensan entre sí.</strong> Con las correcciones medidas juntas hasta ahora, el Caso A cambia así: masa al despegue +1,6 %, combustible +4 %, eficiencia aerodinámica −6 %, superficie de la cola horizontal −12 %,
-superficie de la vertical −16 %, coste directo de operación +12 %. Que la masa total sea razonable no demuestra que lo sea cada parte. Estas cifras todavía pueden cambiar: dos correcciones no están terminadas, y los doce últimos errores de la tabla no están incluidos.</p>
-</section>
-<section id="comparacion-con-aviones-reales">
-<span id="comparación-con-aviones-reales"></span><h2>Comparación con aviones reales<a class="headerlink" href="#comparacion-con-aviones-reales" title="Link to this heading">¶</a></h2>
-<p>La versión 0.2.0, con los errores conocidos de la tabla anterior, se ha ejecutado para 23 aviones de Airbus y Boeing en un día estándar, cada uno en el punto de diseño de su diagrama de carga de pago y alcance. La longitud de despegue, la carga de
-pago, el alcance y las masas proceden de los documentos de los fabricantes; en los tres A340 el punto de diseño procede de un libro. Los demás datos de entrada se han comparado con documentos publicados, pero no todos se han
-cambiado: el espesor del ala y la altitud de crucero de la mayoría de los aviones son los de ficheros de proyecto más antiguos. Con los valores de los documentos converge el mismo número de diseños y las medias cambian menos de un punto porcentual. <strong>Es una indicación, no una validación:</strong> para algunos datos no se encontró ningún documento.</p>
-<div class="table-wrapper colwidths-auto docutils container">
-<table class="docutils align-default">
-<thead>
-<tr class="row-odd"><th class="head"><p></p></th>
-<th class="head"><p>empuje calculado por el programa</p></th>
-<th class="head"><p>empuje real como dato</p></th>
-</tr>
-</thead>
-<tbody>
-<tr class="row-even"><td><p><strong>Diseños que convergen</strong></p></td>
-<td><p><strong>9 de 23</strong></p></td>
-<td><p><strong>16 de 23</strong></p></td>
-</tr>
-<tr class="row-odd"><td><p>Masa en vacío operativa, error de los que convergen</p></td>
-<td><p>+7 % de media, de −3 % a +14 %</p></td>
-<td><p>+3 % de media, de −6 % a +14 %</p></td>
-</tr>
-<tr class="row-even"><td><p>Masa al despegue, error de los que convergen</p></td>
-<td><p>+4 % de media, de −3 % a +9 %</p></td>
-<td><p>+1 % de media, de −5 % a +4 %</p></td>
-</tr>
-<tr class="row-odd"><td><p>Empuje calculado dividido por el real</p></td>
-<td><p>de 0,93 a 1,54</p></td>
-<td><p>–</p></td>
-</tr>
-</tbody>
-</table>
-</div>
-<ul class="simple">
-<li><p><strong>Es frecuente que un cálculo no converja, y tus datos no tienen por qué estar mal.</strong> Con el empuje calculado no convergió ninguno de los once aviones de fuselaje ancho, y tampoco tres más pequeños (737-200, 737-400 y 757-200). Una versión
-posterior empezará el cálculo de forma más segura: en una prueba convergieron así todos menos el 737-200, tanto con el empuje calculado como con el real.</p></li>
-<li><p><strong>El empuje calculado es el resultado más débil.</strong> Con ese inicio más seguro queda entre 0,9 y 2,3 veces el real, y la masa en vacío sale entre un 5 % menor y un 43 % mayor. Los valores mayores son los del 747-400; sin él son 1,5 veces y un 17 %.</p></li>
-<li><p><strong>Si conoces el empuje del motor, indícalo.</strong> <code class="docutils literal notranslate"><span class="pre">engine.thrustTOISA</span></code> es el empuje de un motor en newtons, a nivel del mar y en un día estándar. Indica también <code class="docutils literal notranslate"><span class="pre">engine.thrustTO</span></code>: 0,896 veces ese valor con la temperatura por defecto, o el mismo valor si
-pones <code class="docutils literal notranslate"><span class="pre">atmosphere.deltaT</span></code> a 0. La longitud de despegue ya no dimensiona entonces el motor: compruébala aparte.</p></li>
-<li><p><strong>Indica la temperatura.</strong> Sin <code class="docutils literal notranslate"><span class="pre">atmosphere.deltaT</span></code> el programa toma un día 15 K por encima del estándar. Convergen entonces los mismos nueve aviones, su empuje calculado es de 1,1 a 1,8 veces el real y su masa en vacío sale de media un 11 % mayor.</p></li>
-<li><p><strong>Con la carga de pago máxima la concordancia es peor.</strong> Con esa carga y el alcance que le corresponde convergen menos diseños, y la masa en vacío sale de media alrededor de un 10 % mayor.</p></li>
-</ul>
-</section>
-<section id="entradas-con-las-que-hay-que-tener-cuidado">
-<h2>Entradas con las que hay que tener cuidado<a class="headerlink" href="#entradas-con-las-que-hay-que-tener-cuidado" title="Link to this heading">¶</a></h2>
-<ul class="simple">
-<li><p><span id="care-names"><strong>Los nombres mal escritos</strong></span> y las comas decimales no detienen el cálculo. El programa muestra <a class="reference internal" href="../input.html#a-value-that-the-program-does-not-use"><span class="std std-ref">un aviso</span></a> (en inglés) y sigue sin tu valor.</p></li>
-<li><p><span id="care-factor"><strong><code class="docutils literal notranslate"><span class="pre">factor</span></code>, el factor tecnológico</strong></span>, se aplica dos veces a los valores calculados. Un factor de 0.8 actúa como 0.64. Para una reducción del 20 % escribe la raíz cuadrada, 0.894. Un valor fijado por ti se multiplica una sola vez.</p></li>
-<li><p><span id="care-bypass"><strong>Relación de derivación</strong></span>, <code class="docutils literal notranslate"><span class="pre">engine.bypassRatio</span></code>: indícala siempre. Si falta, el programa usa 4,0 sin avisar. La fórmula del diámetro del motor se hizo para valores
-de 0 a 6, más o menos. Los motores más nuevos los superan. El programa usa entonces la misma fórmula, también sin avisar: comprueba <code class="docutils literal notranslate"><span class="pre">engine.dEngine</span></code> o indica tú el diámetro.</p></li>
-<li><p><span id="care-mach-altitude"><strong>Mach y altitud de crucero</strong></span>: indica siempre <code class="docutils literal notranslate"><span class="pre">aircraft.machCR</span></code> y <code class="docutils literal notranslate"><span class="pre">aircraft.altCR</span></code>. Sin número de Mach, el programa calcula con Mach 0 sin avisar. Si pones la altitud como <code class="docutils literal notranslate"><span class="pre">atmosphere.hCR</span></code>, la sustituye por 11 155 m y te avisa.</p></li>
-<li><p><span id="care-fixed-mass"><strong>Masa al despegue fija</strong></span>: indica también el alcance de diseño o el combustible de la misión. Sin ellos el alcance no tiene sentido, aunque el programa diga <code class="docutils literal notranslate"><span class="pre">converged</span></code>.</p></li>
-<li><p><span id="care-field-length"><strong>Campo de despegue corto</strong></span>: el empuje calculado puede salir muy alto, y con él la masa de los motores y la masa en vacío. Compara la relación empuje/peso con la de un avión parecido.</p></li>
-<li><p><span id="care-too-many-inputs"><strong>Datos de más</strong></span>: si fijas a la vez superficie, envergadura y alargamiento, o masa, alcance y combustible, el programa no comprueba que sean compatibles. Con una masa al despegue demasiado pequeña, el combustible de la misión sale negativo y el programa dice igualmente <code class="docutils literal notranslate"><span class="pre">converged</span></code>: comprueba <code class="docutils literal notranslate"><span class="pre">fuel.mFM</span></code>.</p></li>
-<li><p><span id="care-slats"><strong>Alas muy pequeñas o de poco alargamiento</strong></span>: la superficie de los slats, las piezas móviles del borde de ataque, puede salir negativa.</p></li>
-<li><p><span id="care-twist"><strong>Torsión del ala</strong></span>, <code class="docutils literal notranslate"><span class="pre">wing.twist</span></code>: el ángulo de la punta del ala respecto al fuselaje, −2° si no das nada. En la raíz el fichero CPACS tiene 4°, como giro de toda el ala. Con montante cambia el significado: la punta tiene 4° más <code class="docutils literal notranslate"><span class="pre">wing.twist</span></code>.</p></li>
-<li><p><span id="care-tail-area"><strong>Superficie de una cola</strong></span>: si das <code class="docutils literal notranslate"><span class="pre">htp.refArea</span></code> o <code class="docutils literal notranslate"><span class="pre">vtp.refArea</span></code>, da también el alargamiento de esa cola. Solo con la superficie, el cálculo no converge nunca. El programa muestra un aviso antes de empezar.</p></li>
-<li><p><span id="care-ttail"><strong>Cola en T</strong></span>: indica la masa de la cola horizontal, <code class="docutils literal notranslate"><span class="pre">htp.mHtp</span></code>, como valor fijo, porque el programa <a class="reference internal" href="#err-ttail">la pierde</a>.</p></li>
-<li><p><span id="care-rear-pylon"><strong>Motores en la parte trasera del fuselaje</strong></span>: la fórmula de la masa de los pilones puede contar dos veces el número de motores. Los datos en que se basa no están publicados, así que no está decidido. Comprueba <code class="docutils literal notranslate"><span class="pre">pylon.mPylon</span></code>.</p></li>
-<li><p><span id="care-tank-volume"><strong>Volumen de combustible</strong></span>: el programa calcula cuánto combustible cabe en el ala, <code class="docutils literal notranslate"><span class="pre">fuel.mFuelMAX</span></code>, pero no se detiene si la misión necesita más. Muestra un aviso con las dos masas.</p></li>
-<li><p><span id="care-wing-shape"><strong>Formas del ala 2 y 4</strong></span>, <code class="docutils literal notranslate"><span class="pre">wing.LoD</span></code>: el fichero CPACS de estas alas no es correcto y <code class="docutils literal notranslate"><span class="pre">aerotess</span> <span class="pre">view</span></code> no lo puede mostrar. Usa los valores de <code class="docutils literal notranslate"><span class="pre">aerotess.m</span></code>.</p></li>
-</ul>
+<p><strong>Estos errores se compensan entre sí.</strong> Con todas las correcciones juntas, el combustible del Caso A cambia solo un −3,7 % y la masa al despegue un −4,1 %, aunque una corrección, hecha sola, cambia el combustible hasta un 18 %. El empuje del motor cambia un −27 %.
+Que la masa total sea razonable no demuestra que lo sea cada parte.</p>
+<p>Además, <code class="docutils literal notranslate"><span class="pre">legacy</span></code> <a class="reference internal" href="../corrected-edition.html#fix-bounds"><span class="std std-ref">empieza el cálculo de una forma</span></a> que a menudo no converge, sobre todo con aviones de fuselaje ancho: tus datos no tienen por qué estar mal. Usa <code class="docutils literal notranslate"><span class="pre">corrected</span></code>.</p>
 </section>
 <section id="que-comprobar-siempre">
 <span id="qué-comprobar-siempre"></span><h2>Qué comprobar siempre<a class="headerlink" href="#que-comprobar-siempre" title="Link to this heading">¶</a></h2>
 <ol class="arabic simple">
 <li><p><strong><code class="docutils literal notranslate"><span class="pre">converged</span></code> significa que los números han dejado de cambiar,</strong> no que el diseño sea bueno.</p></li>
-<li><p><span id="check-rounding"><strong>La relación empuje/peso se redondea a tres decimales.</strong></span> Un cambio pequeño en la entrada puede producir un salto.</p></li>
+<li><p><strong>Lee los avisos.</strong> Nombran las entradas que no se han usado, los resultados que no son posibles y las fórmulas usadas fuera de su rango.</p></li>
+<li><p><span id="check-rounding"><strong>Algunos resultados van a saltos.</strong></span> Un cambio pequeño en la entrada puede producir un salto, por ejemplo con un alcance de <a class="reference internal" href="../how-it-works.html#rules-that-make-steps"><span class="std std-ref">5 550 km</span></a>. <code class="docutils literal notranslate"><span class="pre">legacy</span></code> redondea además la relación empuje/peso a tres decimales.</p></li>
 <li><p><strong>Suma las masas.</strong> Masa en vacío operativa, carga de pago y combustible tienen que dar la masa al despegue.</p></li>
 <li><p><strong>Compara con un avión real parecido</strong> y explica las diferencias. Es el ejercicio más útil. En el <a class="reference internal" href="tutorial.html#compara-con-un-avion-real"><span class="std std-ref">tutorial</span></a> se explica cómo.</p></li>
 </ol>
@@ -468,7 +543,7 @@ de 0 a 6, más o menos. Los motores más nuevos los superan. El programa usa ent
 </div>
 <div class="bottom-of-page">
   <div class="left-details">
-    <div>AeroTESS 0.2.0 &#183; &#169; 2026 Rodrigo Castellanos &#183; Apache License 2.0</div>
+    <div>AeroTESS 0.3.0 &#183; &#169; 2026 Rodrigo Castellanos &#183; Apache License 2.0</div>
     <div>Hecho con Sphinx y Furo (<a href="../_static/third-party.txt">licencias</a>)</div>
   </div>
 </div>
@@ -488,9 +563,9 @@ de 0 a 6, más o menos. Los motores más nuevos los superan. El programa usa ent
           <div class="toc-tree">
             <ul>
 <li><a class="reference internal" href="#">Limitaciones</a><ul>
-<li><a class="reference internal" href="#errores-conocidos-en-las-formulas">Errores conocidos en las fórmulas</a></li>
-<li><a class="reference internal" href="#comparacion-con-aviones-reales">Comparación con aviones reales</a></li>
+<li><a class="reference internal" href="#limites-de-la-edicion-corregida">Lo que la edición corregida todavía no hace bien</a></li>
 <li><a class="reference internal" href="#entradas-con-las-que-hay-que-tener-cuidado">Entradas con las que hay que tener cuidado</a></li>
+<li><a class="reference internal" href="#errores-conocidos-en-las-formulas">Errores conocidos de la edición <code class="docutils literal notranslate"><span class="pre">legacy</span></code></a></li>
 <li><a class="reference internal" href="#que-comprobar-siempre">Qué comprobar siempre</a></li>
 </ul>
 </li>
@@ -503,11 +578,11 @@ de 0 a 6, más o menos. Los motores más nuevos los superan. El programa usa ent
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=f1f9ae6c"></script>
+</div><script src="../_static/documentation_options.js?v=802ce435"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
     <script src="../_static/site.js?v=47bd50ba"></script>
-    <script src="../_static/params.js?v=7c54e94b"></script>
+    <script src="../_static/params.js?v=3b01e5f8"></script>
     </body>
 </html>

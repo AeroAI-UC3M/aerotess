@@ -3,7 +3,7 @@
   <head><meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
-<link rel="author" title="About these documents" href="about.html"><link rel="search" title="Search" href="search.html"><link rel="next" title="Limitations" href="limitations.html"><link rel="prev" title="Model: tails, centre of gravity and stability" href="model-stability.html">
+<link rel="author" title="About these documents" href="about.html"><link rel="search" title="Search" href="search.html"><link rel="next" title="Instalación" href="es/instalacion.html"><link rel="prev" title="Model: tails, centre of gravity and stability" href="model-stability.html">
         <link rel="prefetch" href="_static/logo-light.svg" as="image">
         <link rel="prefetch" href="_static/logo-dark.svg" as="image">
 
@@ -225,13 +225,15 @@
 <p class="caption" role="heading"><span class="caption-text">Understand</span></p>
 <ul class="current">
 <li class="toctree-l1"><a class="reference internal" href="how-it-works.html">How it works</a></li>
+<li class="toctree-l1"><a class="reference internal" href="corrected-edition.html">The corrected edition</a></li>
+<li class="toctree-l1"><a class="reference internal" href="comparison.html">Comparison with real aircraft</a></li>
+<li class="toctree-l1"><a class="reference internal" href="limitations.html">Limitations</a></li>
 <li class="toctree-l1"><a class="reference internal" href="model-masses.html">Model: masses and fuel</a></li>
 <li class="toctree-l1"><a class="reference internal" href="model-aerodynamics.html">Model: aerodynamics</a></li>
 <li class="toctree-l1"><a class="reference internal" href="model-propulsion.html">Model: propulsion</a></li>
 <li class="toctree-l1"><a class="reference internal" href="model-performance.html">Model: performance and field lengths</a></li>
 <li class="toctree-l1"><a class="reference internal" href="model-stability.html">Model: tails, centre of gravity and stability</a></li>
 <li class="toctree-l1 current current-page"><a class="current reference internal" href="#">Model: operating costs</a></li>
-<li class="toctree-l1"><a class="reference internal" href="limitations.html">Limitations</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">En español</span></p>
 <ul>
@@ -277,10 +279,24 @@
         <article role="main" id="furo-main-content">
           <section id="model-operating-costs">
 <h1>Model: operating costs<a class="headerlink" href="#model-operating-costs" title="Link to this heading">¶</a></h1>
-<p>This page describes how AeroTESS 0.2.0 calculates the direct operating costs. <strong>The equations are written as the program evaluates them, errors included.</strong> All known errors on this page are listed <a class="reference internal" href="#known-errors-in-the-costs">at the end</a>, and those of the whole program in
+<div class="important admonition">
+<p class="admonition-title">This page describes the edition <code class="docutils literal notranslate"><span class="pre">legacy</span></code></p>
+<p>Without <code class="docutils literal notranslate"><span class="pre">--edition</span></code>, the program uses the edition <a class="reference internal" href="corrected-edition.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">corrected</span></code></span></a>. These changes of <code class="docutils literal notranslate"><span class="pre">corrected</span></code> touch this page:</p>
+<ul class="simple">
+<li><p><a class="reference internal" href="corrected-edition.html#fix-fuel-price"><span class="std std-ref">Price of fuel</span></a>: <code class="docutils literal notranslate"><span class="pre">aircraft.priceFuel</span></code></p></li>
+<li><p><a class="reference internal" href="corrected-edition.html#fix-engine-price"><span class="std std-ref">Price of the engines</span></a>: <code class="docutils literal notranslate"><span class="pre">aircraft.costCap</span></code></p></li>
+<li><p><a class="reference internal" href="corrected-edition.html#fix-reserve-fuel"><span class="std std-ref">Reserve fuel</span></a>: <code class="docutils literal notranslate"><span class="pre">aircraft.costFuel</span></code>, <code class="docutils literal notranslate"><span class="pre">aircraft.costEmissionTrade</span></code>, <code class="docutils literal notranslate"><span class="pre">aircraft.costMaintenance</span></code></p></li>
+</ul>
+<p>The other equations of this page are the same in both editions. In the text below, &quot;the program&quot; is the edition <code class="docutils literal notranslate"><span class="pre">legacy</span></code>.</p>
+</div>
+<p>This page describes how the edition <code class="docutils literal notranslate"><span class="pre">legacy</span></code> of AeroTESS 0.3.0 calculates the direct operating costs. <strong>The equations are written as the program evaluates them, errors included.</strong> All known errors on this page are listed <a class="reference internal" href="#known-errors-in-the-costs">at the end</a>, and those of the whole program in
 <a class="reference internal" href="limitations.html"><span class="std std-doc">Limitations</span></a>.</p>
-<p>The equations were compared with the results of the program: written as below, they give its numbers. To repeat this with your own result, save <a class="reference download internal" download="" href="_downloads/1339eed0dd1d170a6d2e8269dd548646/check_model_costs.py"><code class="xref download docutils literal notranslate"><span class="pre">check_model_costs.py</span></code></a> in your folder and type <code class="docutils literal notranslate"><span class="pre">python</span> <span class="pre">check_model_costs.py</span> <span class="pre">results/aerotess.m</span></code>. It names every
-quantity that differs, also one that you fixed in the input.</p>
+<p>The equations were compared with the results of the program: written as below, they give its numbers. To repeat this with your own design, save <a class="reference download internal" download="" href="_downloads/1339eed0dd1d170a6d2e8269dd548646/check_model_costs.py"><code class="xref download docutils literal notranslate"><span class="pre">check_model_costs.py</span></code></a> in your folder and type:</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>aerotess<span class="w"> </span>run<span class="w"> </span>design.xml<span class="w"> </span>--out<span class="w"> </span>legacy_results<span class="w"> </span>--edition<span class="w"> </span>legacy
+python<span class="w"> </span>check_model_costs.py<span class="w"> </span>legacy_results/aerotess.m
+</pre></div>
+</div>
+<p>The script names every quantity that differs, also one that you fixed in the input.</p>
 <section id="how-to-read-this-page">
 <h2>How to read this page<a class="headerlink" href="#how-to-read-this-page" title="Link to this heading">¶</a></h2>
 <p><strong>Names.</strong> Each quantity has the name used in the output files, for example <code class="docutils literal notranslate"><span class="pre">aircraft.DOC</span></code>. The equations use the short symbols of the tables.</p>
@@ -348,7 +364,7 @@ flightCycles = (8760 - 2748.8) / (tFlight + 1.83)
 </table>
 </div>
 <p>8760 h is one year, 2748.8 h the time on the ground for maintenance and night closing, and 1.83 h the time on the ground for each flight.</p>
-<p><strong><a class="reference internal" href="limitations.html#err-climb-speed"><span class="std std-ref">Known error</span></a>.</strong> The climb and descent times are too long; see <a class="reference internal" href="model-performance.html#climb-and-descent"><span class="std std-ref">Model: performance and field lengths</span></a>. The flight time is therefore too long as well.</p>
+<p><strong><a class="reference internal" href="limitations.html#err-climb-speed"><span class="std std-ref">Known error</span></a>, <a class="reference internal" href="corrected-edition.html#fix-climb-speed"><span class="std std-ref">corrected</span></a>.</strong> The climb and descent times are too long; see <a class="reference internal" href="model-performance.html#climb-and-descent"><span class="std std-ref">Model: performance and field lengths</span></a>. The flight time is therefore too long as well.</p>
 </section>
 <section id="fixed-costs">
 <h2>Fixed costs<a class="headerlink" href="#fixed-costs" title="Link to this heading">¶</a></h2>
@@ -383,7 +399,7 @@ a = 0.05 * (1 - 0.1*w) / (1 - w)         w = (1/1.05)^14
 </table>
 </div>
 <p>The prices are 1150 € per kg for the aircraft without engines and 2500 € per kg for the engines. The interest is 5 %, the depreciation period 14 years, the residual value 10 % and the insurance 0.5 % of the price per year.</p>
-<p><strong><a class="reference internal" href="limitations.html#err-engine-capital"><span class="std std-ref">Known error</span></a>.</strong> The source multiplies the mass of <strong>one</strong> engine by the number of engines. The program does the same with the mass of all engines, so the engines are counted n times.</p>
+<p><strong><a class="reference internal" href="limitations.html#err-engine-capital"><span class="std std-ref">Known error</span></a>, <a class="reference internal" href="corrected-edition.html#fix-engine-price"><span class="std std-ref">corrected</span></a>.</strong> The source multiplies the mass of <strong>one</strong> engine by the number of engines. The program does the same with the mass of all engines, so the engines are counted n times.</p>
 </section>
 <section id="crew-aircraft-costcrew">
 <span id="crew-aircraftcostcrew"></span><h3>Crew, <code class="docutils literal notranslate"><span class="pre">aircraft.costCrew</span></code><a class="headerlink" href="#crew-aircraft-costcrew" title="Link to this heading">¶</a></h3>
@@ -425,8 +441,8 @@ priceFuel = 1.94 / 3.78541 * 0.804
 </table>
 </div>
 <p><strong>Source of the price.</strong> U.S. Energy Information Administration and Bureau of Transportation Statistics. Not checked.</p>
-<p><strong><a class="reference internal" href="limitations.html#err-fuel-price"><span class="std std-ref">Known error</span></a>.</strong> A price per litre must be <strong>divided</strong> by the density to give a price per kg. The program multiplies. It uses 0.412 $/kg; the correct value is 0.637 $/kg.</p>
-<p><strong><a class="reference internal" href="limitations.html#err-cost-reserves"><span class="std std-ref">Known error</span></a>.</strong> The method counts the fuel that the flight burns. The program counts the mission fuel, and that includes the reserves, which are normally not burnt. In the designs that were checked, the fuel cost is 14 to 31 % too high for this reason. <code class="docutils literal notranslate"><span class="pre">aircraft.costEmissionTrade</span></code> has the same error.</p>
+<p><strong><a class="reference internal" href="limitations.html#err-fuel-price"><span class="std std-ref">Known error</span></a>, <a class="reference internal" href="corrected-edition.html#fix-fuel-price"><span class="std std-ref">corrected</span></a>.</strong> A price per litre must be <strong>divided</strong> by the density to give a price per kg. The program multiplies. It uses 0.412 $/kg; the correct value is 0.637 $/kg.</p>
+<p><strong><a class="reference internal" href="limitations.html#err-cost-reserves"><span class="std std-ref">Known error</span></a>, <a class="reference internal" href="corrected-edition.html#fix-reserve-fuel"><span class="std std-ref">corrected</span></a>.</strong> The method counts the fuel that the flight burns. The program counts the mission fuel, and that includes the reserves, which are normally not burnt. In the designs that were checked, the fuel cost is 14 to 31 % too high for this reason. <code class="docutils literal notranslate"><span class="pre">aircraft.costEmissionTrade</span></code> has the same error.</p>
 <p><strong>You can give your own price</strong> with <code class="docutils literal notranslate"><span class="pre">aircraft.priceFuel</span></code> in dollars per kg.</p>
 </section>
 <section id="fees">
@@ -495,7 +511,7 @@ ME = n * ( 1.5*Ts + 30.5*tFlight + 10.6 )
 </table>
 </div>
 <p>50 € per hour is the labour rate, and 2 is the overhead as a multiple of the labour cost.</p>
-<p><strong><a class="reference internal" href="limitations.html#err-cost-reserves"><span class="std std-ref">Known error</span></a>.</strong> The second sources have 57.5 instead of 57.7. The difference is 0.2 € per flight.</p>
+<p><strong><a class="reference internal" href="limitations.html#err-cost-reserves"><span class="std std-ref">Known error</span></a>, <a class="reference internal" href="corrected-edition.html#fix-reserve-fuel"><span class="std std-ref">corrected</span></a>.</strong> The second sources have 57.5 instead of 57.7. The difference is 0.2 € per flight.</p>
 </section>
 </section>
 <section id="the-second-account-aircraft-coo-and-aircraft-coc">
@@ -527,32 +543,39 @@ costInsurance    = 0.01 * priceAircraft / (tFlight*flights)
 <tr class="row-odd"><th class="head"><p>Quantity</p></th>
 <th class="head"><p>Error</p></th>
 <th class="head"><p>Effect</p></th>
+<th class="head"><p>In <code class="docutils literal notranslate"><span class="pre">corrected</span></code></p></th>
 </tr>
 </thead>
 <tbody>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">aircraft.priceFuel</span></code></p></td>
 <td><p><a class="reference internal" href="limitations.html#err-fuel-price"><span class="std std-ref">multiplied by the density instead of divided</span></a></p></td>
 <td><p>fuel cost 35 % too low</p></td>
+<td><p><a class="reference internal" href="corrected-edition.html#fix-fuel-price"><span class="std std-ref">corrected</span></a></p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">aircraft.costFuel</span></code>, <code class="docutils literal notranslate"><span class="pre">aircraft.costEmissionTrade</span></code></p></td>
 <td><p><a class="reference internal" href="limitations.html#err-cost-reserves"><span class="std std-ref">reserves counted as burnt</span></a></p></td>
 <td><p>14 to 31 % too high</p></td>
+<td><p><a class="reference internal" href="corrected-edition.html#fix-reserve-fuel"><span class="std std-ref">corrected</span></a></p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">aircraft.costCap</span></code></p></td>
 <td><p><a class="reference internal" href="limitations.html#err-engine-capital"><span class="std std-ref">mass of all engines multiplied by the number of engines</span></a></p></td>
 <td><p>capital cost too high</p></td>
+<td><p><a class="reference internal" href="corrected-edition.html#fix-engine-price"><span class="std std-ref">corrected</span></a></p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">aircraft.costMaintenance</span></code></p></td>
 <td><p><a class="reference internal" href="limitations.html#err-cost-reserves"><span class="std std-ref">57.7 instead of 57.5</span></a></p></td>
 <td><p>0.2 € per flight</p></td>
+<td><p><a class="reference internal" href="corrected-edition.html#fix-reserve-fuel"><span class="std std-ref">corrected</span></a></p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">aircraft.costDepreciation</span></code></p></td>
 <td><p>residual value used as interest rate: not decided</p></td>
 <td><p>possibly 23 % too low; only <code class="docutils literal notranslate"><span class="pre">aircraft.COO</span></code></p></td>
+<td><p><a class="reference internal" href="limitations.html#lim-depreciation"><span class="std std-ref">the same</span></a></p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">aircraft.tFlight</span></code></p></td>
 <td><p><a class="reference internal" href="limitations.html#err-climb-speed"><span class="std std-ref">climb and descent times too long</span></a></p></td>
 <td><p>all costs per hour slightly wrong</p></td>
+<td><p><a class="reference internal" href="corrected-edition.html#fix-climb-speed"><span class="std std-ref">corrected</span></a></p></td>
 </tr>
 </tbody>
 </table>
@@ -576,8 +599,8 @@ costInsurance    = 0.01 * priceAircraft / (tFlight*flights)
       <footer>
         
 <div class="related-pages">
-  <a class="next-page" href="limitations.html">
-    <div class="page-info"><div class="context"><span>Next</span></div><div class="title">Limitations</div></div>
+  <a class="next-page" href="es/instalacion.html">
+    <div class="page-info"><div class="context"><span>Next</span></div><div class="title">Instalación</div></div>
     <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
   </a>
   <a class="prev-page" href="model-stability.html">
@@ -587,7 +610,7 @@ costInsurance    = 0.01 * priceAircraft / (tFlight*flights)
 </div>
 <div class="bottom-of-page">
   <div class="left-details">
-    <div>AeroTESS 0.2.0 &#183; &#169; 2026 Rodrigo Castellanos &#183; Apache License 2.0</div>
+    <div>AeroTESS 0.3.0 &#183; &#169; 2026 Rodrigo Castellanos &#183; Apache License 2.0</div>
     <div>Made with Sphinx and Furo (<a href="_static/third-party.txt">licences</a>)</div>
   </div>
 </div>
@@ -635,11 +658,11 @@ costInsurance    = 0.01 * priceAircraft / (tFlight*flights)
       
     </aside>
   </div>
-</div><script src="_static/documentation_options.js?v=f1f9ae6c"></script>
+</div><script src="_static/documentation_options.js?v=802ce435"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/scripts/furo.js?v=46bd48cc"></script>
     <script src="_static/site.js?v=47bd50ba"></script>
-    <script src="_static/params.js?v=7c54e94b"></script>
+    <script src="_static/params.js?v=3b01e5f8"></script>
     </body>
 </html>

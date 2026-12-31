@@ -1,0 +1,788 @@
+<!doctype html>
+<html class="no-js" lang="en" data-content_root="./">
+  <head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="author" title="About these documents" href="about.html"><link rel="search" title="Search" href="search.html"><link rel="next" title="Comparison with real aircraft" href="comparison.html"><link rel="prev" title="How it works" href="how-it-works.html">
+        <link rel="prefetch" href="_static/logo-light.svg" as="image">
+        <link rel="prefetch" href="_static/logo-dark.svg" as="image">
+
+    <link rel="shortcut icon" href="_static/favicon.svg"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
+        <title>The corrected edition - AeroTESS</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=d111a655" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/furo-extensions.css?v=8dab3a3b" />
+    <link rel="stylesheet" type="text/css" href="_static/site.css?v=59406304" />
+    <link rel="stylesheet" type="text/css" href="_static/params.css?v=18115647" />
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #f2f2f2;
+  --color-code-foreground: #1e1e1e;
+  --color-brand-primary: #011577;
+  --color-brand-content: #0b2bb0;
+  --color-brand-visited: #4a2f8f;
+  --color-accent: #EC6A1E;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  --color-brand-primary: #aebcff;
+  --color-brand-content: #9fb0ff;
+  --color-brand-visited: #c5b3ff;
+  --color-accent: #EC6A1E;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  --color-brand-primary: #aebcff;
+  --color-brand-content: #9fb0ff;
+  --color-brand-visited: #c5b3ff;
+  --color-accent: #EC6A1E;
+  
+      }
+    }
+  }
+</style></head>
+  <body>
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"/>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"/>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"/>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"/>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"/>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"/>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"/>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"/>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"/>
+      <circle cx="14.5" cy="9.55" r="3.6"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"/>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"/>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"/>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"/>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"/>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"/>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"/>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+      <path d="M13.5 6.5l4 4" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+      <path
+        d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle site navigation sidebar">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc" aria-label="Toggle table of contents sidebar">
+<label class="overlay sidebar-overlay" for="__navigation"></label>
+<label class="overlay toc-overlay" for="__toc"></label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+
+
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <span class="icon"><svg><use href="#svg-menu"></use></svg></span>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="index.html"><div class="brand">AeroTESS</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon" for="__toc">
+        <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><a class="sidebar-brand" href="index.html">
+  <div class="sidebar-logo-container">
+    <img class="sidebar-logo only-light" src="_static/logo-light.svg" alt="Light Logo"/>
+    <img class="sidebar-logo only-dark" src="_static/logo-dark.svg" alt="Dark Logo"/>
+  </div>
+  
+  
+</a><form class="sidebar-search-container" method="get" action="search.html" role="search">
+  <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
+  <p class="caption" role="heading"><span class="caption-text">Start</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="install.html">Install</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tutorial.html">Tutorial: your first aircraft</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Use</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="input.html">Input</a></li>
+<li class="toctree-l1"><a class="reference internal" href="output.html">Output</a></li>
+<li class="toctree-l1"><a class="reference internal" href="parameters.html">Parameters</a></li>
+<li class="toctree-l1"><a class="reference internal" href="viewer.html">See your aircraft</a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples.html">Examples</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Understand</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="how-it-works.html">How it works</a></li>
+<li class="toctree-l1 current current-page"><a class="current reference internal" href="#">The corrected edition</a></li>
+<li class="toctree-l1"><a class="reference internal" href="comparison.html">Comparison with real aircraft</a></li>
+<li class="toctree-l1"><a class="reference internal" href="limitations.html">Limitations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="model-masses.html">Model: masses and fuel</a></li>
+<li class="toctree-l1"><a class="reference internal" href="model-aerodynamics.html">Model: aerodynamics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="model-propulsion.html">Model: propulsion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="model-performance.html">Model: performance and field lengths</a></li>
+<li class="toctree-l1"><a class="reference internal" href="model-stability.html">Model: tails, centre of gravity and stability</a></li>
+<li class="toctree-l1"><a class="reference internal" href="model-costs.html">Model: operating costs</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">En español</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="es/instalacion.html">Instalación</a></li>
+<li class="toctree-l1"><a class="reference internal" href="es/tutorial.html">Tutorial: tu primer avión</a></li>
+<li class="toctree-l1"><a class="reference internal" href="es/limitaciones.html">Limitaciones</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">More</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="related.html">Related software</a></li>
+<li class="toctree-l1"><a class="reference internal" href="about.html">About</a></li>
+</ul>
+
+</div>
+</div>
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          <div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon" for="__toc">
+            <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          <section id="the-corrected-edition">
+<h1>The corrected edition<a class="headerlink" href="#the-corrected-edition" title="Link to this heading">¶</a></h1>
+<p>AeroTESS 0.3.0 holds two editions of the calculation. <strong><code class="docutils literal notranslate"><span class="pre">legacy</span></code></strong> gives the results of the original program, errors included. <strong><code class="docutils literal notranslate"><span class="pre">corrected</span></code></strong>, the default, has the same method and the same inputs, with a few new ones; the errors that were found in its formulas are repaired.
+This page lists every change: what the old program does, what is right, and where that is written.</p>
+<p>Use <code class="docutils literal notranslate"><span class="pre">legacy</span></code> to repeat old results:</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>aerotess<span class="w"> </span>run<span class="w"> </span>design.xml<span class="w"> </span>--out<span class="w"> </span>results<span class="w"> </span>--edition<span class="w"> </span>legacy
+</pre></div>
+</div>
+<p>Use <code class="docutils literal notranslate"><span class="pre">corrected</span></code> for everything else. <strong>It is not a validated design tool.</strong> A repaired formula is closer to its source, but one repair alone does not always bring the result closer to a real aircraft, because some errors of the old program cancelled each other.
+What all of them together are worth is on the page <a class="reference internal" href="comparison.html"><span class="std std-doc">Comparison with real aircraft</span></a>.</p>
+<section id="how-to-read-this-page">
+<h2>How to read this page<a class="headerlink" href="#how-to-read-this-page" title="Link to this heading">¶</a></h2>
+<p>Every change has a label.</p>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Label</p></th>
+<th class="head"><p>Meaning</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><strong>Error</strong></p></td>
+<td><p>The program departs from the source that it cites, from a definition, or from geometry. There is one right answer.</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>Choice</strong></p></td>
+<td><p>The old formula does what its author wanted. We replaced it because newer or better supported data exist. Another author could choose differently.</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>Numerical</strong></p></td>
+<td><p>A change of the calculation method, not of the physics.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Some errors needed a new formula for the repair. The text then names it.</p>
+<p><strong>Effect</strong> is the change of the take-off mass, the empty mass and the fuel of <em>Case A</em>, the first aircraft in <a class="reference internal" href="examples.html"><span class="std std-doc">Examples</span></a>, when this change is added to all changes above it. It was measured once for this page: the changes were switched on one after the other, in the order of the page. In another order, or for another aircraft, the numbers are
+different. &quot;No visible effect&quot; means less than 0.05 % in all three.</p>
+<p>A value that you fix in the input wins over a calculated one, in both editions. In the rare case that the program does not keep a value of yours, it prints a warning.</p>
+</section>
+<section id="summary-of-the-choices">
+<h2>Summary of the choices<a class="headerlink" href="#summary-of-the-choices" title="Link to this heading">¶</a></h2>
+<p>Six changes are choices. If you compare your results with another method, look at these first.</p>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Choice</p></th>
+<th class="head"><p><code class="docutils literal notranslate"><span class="pre">legacy</span></code></p></th>
+<th class="head"><p><code class="docutils literal notranslate"><span class="pre">corrected</span></code></p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><a class="reference internal" href="#fix-hot-day">Thrust on a hot day</a></p></td>
+<td><p>falls by 10.4 % at 15 °C above standard</p></td>
+<td><p>stays constant</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fix-flap-lift">Flap lift at take-off</a></p></td>
+<td><p>0.6</p></td>
+<td><p>0.77</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#fix-field-length-thrust">Thrust from the take-off field length</a></p></td>
+<td><p>line of Roskam</p></td>
+<td><p>line of Takahashi</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fix-installed-engine">Fuel consumption of the installed engine</a></p></td>
+<td><p>equal to that of the bare engine</p></td>
+<td><p>4 % higher</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#fix-gear-mass">Mass of the landing gear</a></p></td>
+<td><p>law of Torenbeek</p></td>
+<td><p>law of the LTH handbook</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#fix-operator-items">Operator items with one class</a></p></td>
+<td><p>law for two classes</p></td>
+<td><p>the same law with 0.845 times the seats</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="start-of-the-calculation">
+<h2>Start of the calculation<a class="headerlink" href="#start-of-the-calculation" title="Link to this heading">¶</a></h2>
+<section id="fix-bounds">
+<span id="bounds-in-the-first-steps"></span><h3>Bounds in the first steps<a class="headerlink" href="#fix-bounds" title="Link to this heading">¶</a></h3>
+<p><strong>Numerical.</strong> The mass depends on the thrust and the thrust on the mass. In the old program both can grow without limit in the first steps, and many large aircraft never converge. The corrected edition limits the take-off mass, the thrust-to-weight ratio and the fuel of every flight segment while it iterates. A run that ends on a limit is reported as not converged, with the name of the limit. <em>Source:</em> none; our own method.</p>
+<p><strong>Effect:</strong> no visible effect in this example. It acts where the old program does not converge, most of all in large aircraft: in a test with the old formulas, limits of this kind let 22 of 23 airliners converge instead of 9.</p>
+</section>
+<section id="fix-rounding">
+<span id="rounding-of-the-thrust-to-weight-ratio"></span><h3>Rounding of the thrust-to-weight ratio<a class="headerlink" href="#fix-rounding" title="Link to this heading">¶</a></h3>
+<p><strong>Numerical.</strong> The old program rounds the required thrust-to-weight ratio to three decimals. A very small change of an input can then move the result by a full step. The corrected edition does not round. <em>Source:</em> none; our own method.</p>
+<p><strong>Effect:</strong> no visible effect in this example.</p>
+</section>
+</section>
+<section id="aerodynamics">
+<h2>Aerodynamics<a class="headerlink" href="#aerodynamics" title="Link to this heading">¶</a></h2>
+<section id="fix-oswald-factor">
+<span id="oswald-factor"></span><h3>Oswald factor<a class="headerlink" href="#fix-oswald-factor" title="Link to this heading">¶</a></h3>
+<p><strong>Error.</strong> This factor says how much drag the lift causes. It contains a term that grows with the zero-lift drag. The source multiplies this term by pi times the aspect ratio; the old program leaves that out. The lift-to-drag ratio comes out too high and the fuel too low. <em>Source:</em> Niţă and Scholz (2012), Eq. 39b.</p>
+<p><strong>Effect:</strong> take-off mass +2.6 %, empty mass +1.2 %, fuel +9.6 %. The lift-to-drag ratio in cruise falls from 19.0 to 17.6.</p>
+</section>
+<section id="fix-best-lift">
+<span id="best-lift-in-the-take-off-run"></span><h3>Best lift in the take-off run<a class="headerlink" href="#fix-best-lift" title="Link to this heading">¶</a></h3>
+<p><strong>Error.</strong> The best lift coefficient on the runway depends on the drag of the whole aircraft. The old program inserts the Oswald factor of the wing alone; the corrected edition uses that of the aircraft. <em>Source:</em> definition of the drag polar.</p>
+<p><strong>Effect:</strong> no visible effect in this example. <code class="docutils literal notranslate"><span class="pre">aircraft.cLROLL</span></code> is a value for information.</p>
+</section>
+<section id="fix-flap-drag">
+<span id="drag-of-the-flaps"></span><h3>Drag of the flaps<a class="headerlink" href="#fix-flap-drag" title="Link to this heading">¶</a></h3>
+<p><strong>Error.</strong> The flap drag is a coefficient, but the old program divides it once more by the flap area, uses the flap span of one side of the wing and assumes a flap angle of 65° for landing. Almost no flap drag is left. The corrected edition uses the equation of Raymer with both sides of the wing. <em>Source:</em> Raymer (2018), Eq. 12.61.</p>
+<p><strong>New inputs:</strong> the flap angles <code class="docutils literal notranslate"><span class="pre">wing.flap.deltaTO</span></code> for take-off (20° if you give nothing) and <code class="docutils literal notranslate"><span class="pre">wing.flap.deltaL</span></code> for landing (40°).</p>
+<p><strong>Effect:</strong> no visible effect in this example. The drag coefficient of the flaps at take-off rises from 0.0022 to 0.0127. It acts where the climb after an engine failure sizes the engines, and not the take-off field.</p>
+</section>
+<section id="fix-gear-drag">
+<span id="drag-of-the-landing-gear"></span><h3>Drag of the landing gear<a class="headerlink" href="#fix-gear-drag" title="Link to this heading">¶</a></h3>
+<p><strong>Error.</strong> The equation needs the mass of the aircraft; the old program inserts the mass of the landing gear. The drag comes out about ten times too small. The corrected edition uses an equation with the wing loading and the take-off mass. <em>Source:</em> Mair and Birdsall, as given by Sun et al. (2018), Eq. 7.</p>
+<p><strong>Effect:</strong> no visible effect in this example. The drag coefficient of the gear rises from 0.0027 to 0.0272. It acts where the climb with the gear down sizes the engines.</p>
+</section>
+</section>
+<section id="take-off-and-landing">
+<h2>Take-off and landing<a class="headerlink" href="#take-off-and-landing" title="Link to this heading">¶</a></h2>
+<section id="fix-hot-day">
+<span id="thrust-on-a-hot-day"></span><h3>Thrust on a hot day<a class="headerlink" href="#fix-hot-day" title="Link to this heading">¶</a></h3>
+<p><strong>Choice.</strong> The old program lets the thrust fall with temperature and makes the engine 11.6 % larger for a day 15 °C above standard. Current turbofans are flat-rated: they keep their take-off thrust up to about that temperature, so the corrected edition has no loss. <em>Source:</em> type-certificate data sheets of EASA for the Airbus A310, A340 and A380.</p>
+<p><strong>Effect:</strong> take-off mass −2.0 %, empty mass −2.7 %, fuel −2.0 %.</p>
+</section>
+<section id="fix-air-density">
+<span id="air-density-at-the-airport"></span><h3>Air density at the airport<a class="headerlink" href="#fix-air-density" title="Link to this heading">¶</a></h3>
+<p><strong>Error.</strong> The relation for the take-off field length contains the density ratio of the air. The old program uses the pressure ratio, which does not change with temperature. On a hot day it asks for 5 % too little thrust. <em>Source:</em> Roskam, Part I, p. 98 and the example on p. 101.</p>
+<p><strong>Effect:</strong> take-off mass +1.0 %, empty mass +1.3 %, fuel +1.2 %.</p>
+</section>
+<section id="fix-flap-lift">
+<span id="flap-lift-at-take-off"></span><h3>Flap lift at take-off<a class="headerlink" href="#fix-flap-lift" title="Link to this heading">¶</a></h3>
+<p><strong>Choice.</strong> The old program adds 0.6 to the maximum lift coefficient, for every aircraft and without a source. Two textbooks give 60 to 80 % of the gain at landing. The corrected edition uses 0.77, which is 64 % of the gain at landing. <em>Source:</em> Raymer (2018), p. 415; Jenkinson et al. (1999), p. 167. Within this range the value was chosen with published field lengths of airliners.</p>
+<p><strong>Effect:</strong> take-off mass −1.6 %, empty mass −2.1 %, fuel −1.9 %. If you know a better value, give <code class="docutils literal notranslate"><span class="pre">wing.flap.dCLmaxTO</span></code>.</p>
+</section>
+<section id="fix-stall-margins">
+<span id="margins-over-the-stall-speed"></span><h3>Margins over the stall speed<a class="headerlink" href="#fix-stall-margins" title="Link to this heading">¶</a></h3>
+<p><strong>Error.</strong> The old factors, 1.3 for the approach, 1.2 for the climb after take-off and 1.1 at lift-off, belong to an older definition of the stall speed. The program uses the stall in level flight, and to that belong 1.23 and 1.13. The rule gives no number for lift-off; 1.04 follows from the same conversion. <em>Source:</em> 14 CFR 25.107 and 25.125.</p>
+<p><strong>Effect:</strong> no visible effect in this example. The landing field length falls from 2 253 to 2 017 m. The change acts on the masses where the landing sizes the wing.</p>
+</section>
+<section id="fix-field-length-thrust">
+<span id="thrust-from-the-take-off-field-length"></span><h3>Thrust from the take-off field length<a class="headerlink" href="#fix-field-length-thrust" title="Link to this heading">¶</a></h3>
+<p><strong>Choice.</strong> The old program uses a line fitted to jets of the 1950s to 1970s. The corrected edition uses a newer line, which belongs to the same definition of the stall speed as the rest of the program and which its author compared with the flight manuals of transport jets. For fields longer than about 1 300 m it asks for less thrust. The line begins at 1 006 m: for a shorter field the program takes the thrust of 1 006 m and says so. <em>Source:</em> Takahashi (2025), Eq. 13, instead of Roskam, Part I, Eq. 3.8.</p>
+<p><strong>Effect:</strong> take-off mass −1.5 %, empty mass −2.0 %, fuel −1.8 %.</p>
+</section>
+<section id="fix-calculated-field-length">
+<span id="calculated-take-off-field-length"></span><h3>Calculated take-off field length<a class="headerlink" href="#fix-calculated-field-length" title="Link to this heading">¶</a></h3>
+<p><strong>Error.</strong> On the runway the old program uses 0.05 instead of 0.5 in the dynamic pressure, so lift and drag are ten times too small. It also misses the decision speed, at which stopping and continuing need the same distance, and its result is much too long. The corrected edition finds this speed by halving an interval and uses a realistic lift coefficient of 0.7 on the ground. <em>Source:</em> definition of the dynamic pressure; Jenkinson et al. (1999), p. 402, for the lift coefficient.</p>
+<p><strong>Effect:</strong> no visible effect in this example. The length <code class="docutils literal notranslate"><span class="pre">aircraft.sTOFLISA</span></code> falls from 2 777 to 2 054 m. It is only an output; no other result uses it.</p>
+</section>
+</section>
+<section id="engine-and-fuel">
+<h2>Engine and fuel<a class="headerlink" href="#engine-and-fuel" title="Link to this heading">¶</a></h2>
+<p>The first four changes belong together. The first one lowers the fuel, the other three raise it. A program with only one of them can be further from a real aircraft than the old one.</p>
+<section id="fix-air-flow">
+<span id="air-flow-of-the-engine-in-cruise"></span><h3>Air flow of the engine in cruise<a class="headerlink" href="#fix-air-flow" title="Link to this heading">¶</a></h3>
+<p><strong>Error.</strong> The equation gives the air flow at take-off, but the old program feeds it with the thrust in cruise. The consumption in cruise comes out about 20 % too high for a bypass ratio near 5. The corrected edition calculates the air flow at sea level and transfers it to the cruise altitude and Mach number. <em>Source:</em> our own fit to two published engine tables, Mattingly et al. (2002), Table C.3, and the engine data file of Jenkinson et al. (1999). It holds for a take-off thrust of 20 to 406 kN and a bypass ratio of 1.0 to 8.4; outside, the program prints a line.</p>
+<p><strong>Effect:</strong> take-off mass −3.6 %, empty mass −1.4 %, fuel −13.1 %.</p>
+</section>
+<section id="fix-climb-consumption">
+<span id="fuel-consumption-in-climb"></span><h3>Fuel consumption in climb<a class="headerlink" href="#fix-climb-consumption" title="Link to this heading">¶</a></h3>
+<p><strong>Error.</strong> The old program uses 0.04 kg per newton and hour for every engine. No source is given, and the value is 22 to 35 % too low. The corrected edition derives the consumption in climb from that in cruise. <em>Source:</em> Mattingly et al. (2002), Eq. 3.54.</p>
+<p><strong>Effect:</strong> take-off mass +1.6 %, empty mass +0.6 %, fuel +6.6 %.</p>
+</section>
+<section id="fix-contingency">
+<span id="contingency-fuel"></span><h3>Contingency fuel<a class="headerlink" href="#fix-contingency" title="Link to this heading">¶</a></h3>
+<p><strong>Error.</strong> The reserves of the old program contain the flight to another airport and the holding, but not the contingency fuel that the rules demand. The corrected edition adds 5 % of the trip fuel, and at least the fuel for five minutes of holding. <em>Source:</em> EASA, AMC1 CAT.OP.MPA.181(c).</p>
+<p><strong>New input:</strong> <code class="docutils literal notranslate"><span class="pre">fuel.fContingency</span></code>, the share of the trip fuel (0.05 if you give nothing).</p>
+<p><strong>Effect:</strong> take-off mass +1.4 %, empty mass +0.5 %, fuel +5.3 %.</p>
+</section>
+<section id="fix-installed-engine">
+<span id="installed-engine"></span><h3>Installed engine<a class="headerlink" href="#fix-installed-engine" title="Link to this heading">¶</a></h3>
+<p><strong>Choice.</strong> The old program uses the consumption of an engine on a test stand. In the aircraft the engine also delivers air and electric power, and its intake has losses. The corrected edition divides the calculated consumption by 0.96. <em>Source:</em> Torenbeek (1982), p. 153.</p>
+<p><strong>Effect:</strong> take-off mass +1.2 %, empty mass +0.5 %, fuel +4.4 %.</p>
+</section>
+<section id="fix-take-off-fuel">
+<span id="take-off-fuel"></span><h3>Take-off fuel<a class="headerlink" href="#fix-take-off-fuel" title="Link to this heading">¶</a></h3>
+<p><strong>Error.</strong> The old program counts the fuel of one engine and uses the consumption in cruise. Both are wrong, and they nearly cancel for a twin. The corrected edition counts all engines and takes the consumption at take-off from measured data, as a function of the bypass ratio. <em>Source:</em> ICAO engine emissions databank, issue 27.</p>
+<p><strong>Effect:</strong> take-off mass +0.1 %, fuel +0.3 %; no visible effect on the empty mass.</p>
+</section>
+<section id="fix-climb-speed">
+<span id="speed-in-climb-and-descent"></span><h3>Speed in climb and descent<a class="headerlink" href="#fix-climb-speed" title="Link to this heading">¶</a></h3>
+<p><strong>Error.</strong> The true airspeed is the indicated airspeed divided by the square root of the density ratio. The old program multiplies by the density ratio, and it also averages the two speeds wrongly. The climb takes too long and burns too much fuel. <em>Source:</em> Raymer (2018), p. 969.</p>
+<p><strong>Effect:</strong> take-off mass −2.3 %, empty mass −0.9 %, fuel −8.3 %.</p>
+</section>
+<section id="fix-cruise-time">
+<span id="cruise-with-a-given-fuel"></span><h3>Cruise with a given fuel<a class="headerlink" href="#fix-cruise-time" title="Link to this heading">¶</a></h3>
+<p><strong>Error.</strong> When the fuel is given and the range is wanted, the old program calculates the drag with the Oswald factor of the wing alone, and not with that of the aircraft. The <a class="reference internal" href="output.html#the-payload-range-diagram"><span class="std std-ref">payload-range diagram</span></a> is made this way, so its point with the payload and the fuel of the design has not the design range. The corrected edition uses the factor of the aircraft. <em>Source:</em> definition of the drag polar.</p>
+<p><strong>Effect:</strong> no visible effect in this example. The change acts on the payload-range diagram and on designs with a given mission fuel. Case A has a design range of 4 100 km. Point A of its diagram lies at 4 157 km in <code class="docutils literal notranslate"><span class="pre">legacy</span></code> and at 4 104 km in <code class="docutils literal notranslate"><span class="pre">corrected</span></code>; the rest comes from the steps of the calculation.</p>
+</section>
+</section>
+<section id="masses">
+<h2>Masses<a class="headerlink" href="#masses" title="Link to this heading">¶</a></h2>
+<section id="fix-landing-mass">
+<span id="maximum-landing-mass"></span><h3>Maximum landing mass<a class="headerlink" href="#fix-landing-mass" title="Link to this heading">¶</a></h3>
+<p><strong>Error.</strong> The share of the fuel that is still on board at landing falls with the range. The source needs the range in kilometres; the old program inserts metres, and the share becomes 0.2 for every aircraft. The landing mass is too low, most of all for short ranges. <em>Source:</em> Torenbeek (1982), p. 275, Eq. 8-2.</p>
+<p><strong>Effect:</strong> no visible effect in this example. The landing mass rises from 70 458 to 72 169 kg. The change acts on the other masses where the landing sizes the wing.</p>
+</section>
+<section id="fix-nose-gear">
+<span id="nose-landing-gear"></span><h3>Nose landing gear<a class="headerlink" href="#fix-nose-gear" title="Link to this heading">¶</a></h3>
+<p><strong>Error.</strong> The old program calculates the mass of the nose gear but does not add it to the empty mass. The corrected edition adds it. <em>Source:</em> definition of the empty mass.</p>
+<p><strong>Effect:</strong> take-off mass +0.4 %, empty mass +0.7 %, fuel +0.2 %. This step also puts the exchanged factors of the next section right.</p>
+</section>
+<section id="fix-gear-mass">
+<span id="mass-of-the-landing-gear"></span><h3>Mass of the landing gear<a class="headerlink" href="#fix-gear-mass" title="Link to this heading">¶</a></h3>
+<p><strong>Choice.</strong> The wing and fuselage laws of the program already contain the fittings of the landing gear, and the law of Torenbeek most likely counts them a second time. The corrected edition uses the gear law of the same handbook as the other groups, with 10 % of the mass in the nose gear and 90 % in the main gear. <em>Source:</em> LTH handbook, as reprinted in Pape (2018), Eq. 2.9.</p>
+<p><strong>Note:</strong> the old program also has an error here. The factors for low and high wings are exchanged, which makes the gear 8 % too heavy for a low wing (Roskam, Part V, p. 82). The new law has no such factor. It holds for jets above 40 t; below, the program prints a line.</p>
+<p><strong>Effect:</strong> take-off mass −0.7 %, empty mass −1.1 %, fuel −0.5 %.</p>
+</section>
+<section id="fix-operator-items">
+<span id="operator-items"></span><h3>Operator items<a class="headerlink" href="#fix-operator-items" title="Link to this heading">¶</a></h3>
+<p><strong>Choice.</strong> Operator items are, for example, seats, galleys, water and crew. The old program uses the law for two classes also for a single class, where more seats fit into the same cabin, and gives 0 kg for more than three classes. The corrected edition inserts 0.845 times the seats for a single class, the mean ratio of two-class to single-class seats of 18 aircraft types, and uses the law for three classes above three. <em>Source:</em> Pape (2018), Eqs. 2.15 and 2.16; aircraft data file of Jenkinson et al. (1999).</p>
+<p><strong>Effect:</strong> no visible effect in this example. It has two classes; the change acts on cabins with one class or with more than three. In both editions, <a class="reference internal" href="limitations.html#care-classes"><span class="std std-ref">give the number of classes</span></a>.</p>
+</section>
+<section id="fix-fuselage-shape">
+<span id="fuselage-that-is-not-circular"></span><h3>Fuselage that is not circular<a class="headerlink" href="#fix-fuselage-shape" title="Link to this heading">¶</a></h3>
+<p><strong>Error.</strong> For a fuselage that is higher than wide, the law needs the mean of height and width as diameter and a factor for the shape. The old program sets this factor to 1. The corrected edition uses both parts of the law. <em>Source:</em> Pape (2018), Eqs. 2.3 and 2.4.</p>
+<p><strong>New inputs:</strong> <code class="docutils literal notranslate"><span class="pre">fuselage.height</span></code> and <code class="docutils literal notranslate"><span class="pre">fuselage.width</span></code>. Give both or none; without them nothing changes.</p>
+<p><strong>Effect:</strong> no visible effect in this example. The change acts when you give height and width.</p>
+</section>
+<section id="fix-t-tail">
+<span id="t-tail"></span><h3>T-tail<a class="headerlink" href="#fix-t-tail" title="Link to this heading">¶</a></h3>
+<p><strong>Error.</strong> With a T-tail the old program calculates the mass of the horizontal tail and loses the result: the mass stays at zero. The corrected edition uses the law of the conventional tail, and it makes the fin heavier, because the fin carries the horizontal tail. <em>Source:</em> Torenbeek (1982), p. 282, for the factor of the fin.</p>
+<p><strong>Effect:</strong> no visible effect in this example. The change acts on aircraft with a T-tail; see the <a class="reference internal" href="examples.html#t-tail"><span class="std std-ref">example</span></a>.</p>
+</section>
+<section id="fix-factors">
+<span id="correction-factors"></span><h3>Correction factors<a class="headerlink" href="#fix-factors" title="Link to this heading">¶</a></h3>
+<p><strong>Error.</strong> You can multiply a calculated parameter by a factor. The old program applies the factor twice, so that 0.9 acts like 0.81. The corrected edition applies it once. A factor next to a value that you fix is not used, and the program says so. <em>Source:</em> description of the input.</p>
+<p><strong>Effect:</strong> no visible effect in this example. The change acts when your input has a factor.</p>
+</section>
+</section>
+<section id="tails-positions-and-stability">
+<h2>Tails, positions and stability<a class="headerlink" href="#tails-positions-and-stability" title="Link to this heading">¶</a></h2>
+<section id="fix-tail-geometry">
+<span id="aspect-ratio-and-sweep-of-the-tails"></span><h3>Aspect ratio and sweep of the tails<a class="headerlink" href="#fix-tail-geometry" title="Link to this heading">¶</a></h3>
+<p><strong>Error.</strong> A fin has one side, a wing has two, and the old program mixes the two. A tail area alone gives twice the right aspect ratio and no convergence, and the leading edge of the fin is swept too much. The corrected edition uses one definition everywhere. <em>Source:</em> geometry.</p>
+<p><strong>Effect:</strong> no visible effect in this example.</p>
+</section>
+<section id="fix-mean-chord">
+<span id="position-of-the-mean-chord"></span><h3>Position of the mean chord<a class="headerlink" href="#fix-mean-chord" title="Link to this heading">¶</a></h3>
+<p><strong>Error.</strong> The old program puts the mean aerodynamic chord of the wing at half its distance from the centre line; the tails have the same error. The wing then ends up too far to the rear and the tails too large. <em>Source:</em> Raymer (2018), p. 74, Fig. 4.17.</p>
+<p><strong>Effect:</strong> take-off mass −0.7 %, empty mass −0.7 %, fuel −1.6 %. The wing moves forward by 3.3 m, and both tails become smaller.</p>
+</section>
+<section id="fix-wing-position">
+<span id="position-of-the-wing"></span><h3>Position of the wing<a class="headerlink" href="#fix-wing-position" title="Link to this heading">¶</a></h3>
+<p><strong>Numerical.</strong> The old program moves the wing along the fuselage until the rearmost centre of gravity lies between 30 and 32 % of the mean chord, and stops there. The final position then depends on the start of the calculation. The corrected edition has one target, 30 %, so that there is one solution. <em>Source:</em> none; our own method.</p>
+<p><strong>Effect:</strong> fuel +0.1 %; no visible effect on the take-off mass and the empty mass.</p>
+</section>
+<section id="fix-centres-of-gravity">
+<span id="centres-of-gravity"></span><h3>Centres of gravity<a class="headerlink" href="#fix-centres-of-gravity" title="Link to this heading">¶</a></h3>
+<p><strong>Error.</strong> Five small errors of geometry are repaired. The chords at the fuel tanks are calculated with half the span; the tails use the sweep of the trailing edge instead of the leading edge; the height of the fin is halved; the distance to its mean chord is subtracted once too often; and the dihedral of the horizontal tail moves it to the rear instead of upwards. <em>Source:</em> geometry; Jenkinson et al. (1999), p. 148.</p>
+<p><strong>Effect:</strong> take-off mass +0.1 %, empty mass +0.1 %, fuel +0.2 %.</p>
+</section>
+<section id="fix-neutral-point">
+<span id="neutral-point"></span><h3>Neutral point<a class="headerlink" href="#fix-neutral-point" title="Link to this heading">¶</a></h3>
+<p><strong>Error.</strong> The old program adds a quarter of the mean chord twice. The neutral point lies too far to the rear and the aircraft looks more stable than it is. <em>Source:</em> Raymer (2018), p. 592, Eq. 16.9.</p>
+<p><strong>Effect:</strong> no visible effect in this example. <code class="docutils literal notranslate"><span class="pre">aircraft.posNP</span></code> is only an output. It moves forward by 1.06 m.</p>
+</section>
+</section>
+<section id="costs">
+<h2>Costs<a class="headerlink" href="#costs" title="Link to this heading">¶</a></h2>
+<p>The three changes belong together, because the errors nearly cancel in the total: with all three, the operating cost <code class="docutils literal notranslate"><span class="pre">aircraft.DOC</span></code> of Case A changes only from 5 337 to 5 321 € per flight hour.</p>
+<section id="fix-fuel-price">
+<span id="price-of-fuel"></span><h3>Price of fuel<a class="headerlink" href="#fix-fuel-price" title="Link to this heading">¶</a></h3>
+<p><strong>Error.</strong> A price per litre must be divided by the density to give a price per kilogram. The old program multiplies, and the fuel is 35 % too cheap. <em>Source:</em> units.</p>
+<p><strong>Effect:</strong> no visible effect in this example. The operating cost rises by 10.3 %.</p>
+</section>
+<section id="fix-engine-price">
+<span id="price-of-the-engines"></span><h3>Price of the engines<a class="headerlink" href="#fix-engine-price" title="Link to this heading">¶</a></h3>
+<p><strong>Error.</strong> The old program multiplies the mass of all engines by the number of engines. The capital cost is too high. <em>Source:</em> the engine law already gives the mass of all engines.</p>
+<p><strong>Effect:</strong> no visible effect in this example. The operating cost falls by 3.9 %.</p>
+</section>
+<section id="fix-reserve-fuel">
+<span id="reserve-fuel"></span><h3>Reserve fuel<a class="headerlink" href="#fix-reserve-fuel" title="Link to this heading">¶</a></h3>
+<p><strong>Error.</strong> The old program charges the reserve fuel on every flight, although it normally stays in the tanks. The corrected edition charges the fuel that is burnt, for the fuel cost and for the emission trade. A constant of the maintenance cost changes at the same time, from 57.7 to the 57.5 € per flight of the sources. <em>Source:</em> definition of the trip fuel; for the constant, the references on the page about <a class="reference internal" href="model-costs.html#references"><span class="std std-ref">costs</span></a>.</p>
+<p><strong>Effect:</strong> no visible effect in this example. The operating cost falls by 5.9 %.</p>
+</section>
+</section>
+<section id="cpacs-file">
+<h2>CPACS file<a class="headerlink" href="#cpacs-file" title="Link to this heading">¶</a></h2>
+<p>These three changes act on the file <code class="docutils literal notranslate"><span class="pre">toolOutput_cpacs3.xml</span></code> and on the picture of <code class="docutils literal notranslate"><span class="pre">aerotess</span> <span class="pre">view</span></code>. They change no other result.</p>
+<section id="fix-strut-section">
+<span id="wing-with-a-strut"></span><h3>Wing with a strut<a class="headerlink" href="#fix-strut-section" title="Link to this heading">¶</a></h3>
+<p><strong>Error.</strong> The angle of the wing section at the strut is interpolated from zero instead of from the angle of the wing root. <em>Source:</em> geometry.</p>
+<p><strong>Effect:</strong> no visible effect in this example.</p>
+</section>
+<section id="fix-control-surfaces">
+<span id="flaps-slats-and-ailerons"></span><h3>Flaps, slats and ailerons<a class="headerlink" href="#fix-control-surfaces" title="Link to this heading">¶</a></h3>
+<p><strong>Error.</strong> The chord of the wing at the end of a flap, a slat or an aileron is calculated with a wrong width of the fuselage and can differ by up to 10 % from the wing in the same file. When the outer wing has two slats, the second one is twice as long as it should be and can end beyond the wing tip; the program then stops. <em>Source:</em> geometry.</p>
+<p><strong>Effect:</strong> no visible effect in this example on the masses and the fuel.</p>
+</section>
+<section id="fix-file-parts">
+<span id="shapes-that-the-file-cannot-hold"></span><h3>Shapes that the file cannot hold<a class="headerlink" href="#fix-file-parts" title="Link to this heading">¶</a></h3>
+<p><strong>Error.</strong> With some values of <code class="docutils literal notranslate"><span class="pre">LoD</span></code>, the level of detail of a wing or a tail, the old program stops with an error while it writes the file, and you get no result. The corrected edition leaves out this part of the aircraft and finishes. <code class="docutils literal notranslate"><span class="pre">aerotess.log</span></code> says what is missing. <em>Source:</em> none; a defect of the software.</p>
+<p><strong>Effect:</strong> no visible effect in this example.</p>
+</section>
+</section>
+<section id="checks-of-the-input">
+<h2>Checks of the input<a class="headerlink" href="#checks-of-the-input" title="Link to this heading">¶</a></h2>
+<p>These are not changes of a formula, but you notice them:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">corrected</span></code> does not run without <code class="docutils literal notranslate"><span class="pre">engine.bypassRatio</span></code>. <code class="docutils literal notranslate"><span class="pre">legacy</span></code> takes 4.0 and prints a warning.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">corrected</span></code> prints a line when the wing lies outside the range of the formula for its mass, and when another formula leaves its range.</p></li>
+<li><p>Both editions print a line when the design range is above 8 000 km and the number of cabin classes is not given.</p></li>
+</ul>
+</section>
+<section id="all-changes-together">
+<h2>All changes together<a class="headerlink" href="#all-changes-together" title="Link to this heading">¶</a></h2>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Case A</p></th>
+<th class="head text-right"><p><code class="docutils literal notranslate"><span class="pre">legacy</span></code></p></th>
+<th class="head text-right"><p><code class="docutils literal notranslate"><span class="pre">corrected</span></code></p></th>
+<th class="head text-right"><p>Change</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Take-off mass</p></td>
+<td class="text-right"><p>87 133 kg</p></td>
+<td class="text-right"><p>83 569 kg</p></td>
+<td class="text-right"><p>−4.1 %</p></td>
+</tr>
+<tr class="row-odd"><td><p>Operating empty mass</p></td>
+<td class="text-right"><p>49 580 kg</p></td>
+<td class="text-right"><p>46 672 kg</p></td>
+<td class="text-right"><p>−5.9 %</p></td>
+</tr>
+<tr class="row-even"><td><p>Mission fuel</p></td>
+<td class="text-right"><p>17 702 kg</p></td>
+<td class="text-right"><p>17 047 kg</p></td>
+<td class="text-right"><p>−3.7 %</p></td>
+</tr>
+<tr class="row-odd"><td><p>Lift-to-drag ratio in cruise</p></td>
+<td class="text-right"><p>19.0</p></td>
+<td class="text-right"><p>17.8</p></td>
+<td class="text-right"><p>−6.1 %</p></td>
+</tr>
+<tr class="row-even"><td><p>Thrust of one engine, sea level, standard day</p></td>
+<td class="text-right"><p>168.9 kN</p></td>
+<td class="text-right"><p>123.1 kN</p></td>
+<td class="text-right"><p>−27.1 %</p></td>
+</tr>
+<tr class="row-odd"><td><p>Operating cost per flight hour</p></td>
+<td class="text-right"><p>5 360 €</p></td>
+<td class="text-right"><p>5 321 €</p></td>
+<td class="text-right"><p>−0.7 %</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="not-changed">
+<span id="what-was-not-changed"></span><h2>What was not changed<a class="headerlink" href="#not-changed" title="Link to this heading">¶</a></h2>
+<p>These points are left. Each one links to its line in <a class="reference internal" href="limitations.html"><span class="std std-doc">Limitations</span></a>.</p>
+<ul class="simple">
+<li><p><strong>The engine thrust</strong> still follows <a class="reference internal" href="limitations.html#lim-thrust"><span class="std std-ref">from the take-off field length</span></a> and from little else.</p></li>
+<li><p><strong>The cycle of the engine.</strong> Since <a class="reference internal" href="#fix-air-flow">the change of the air flow</a>, the consumption <a class="reference internal" href="limitations.html#lim-bypass"><span class="std std-ref">hardly depends on the bypass ratio</span></a>: it falls by 5 % from a ratio of 4.5 to 12, in <code class="docutils literal notranslate"><span class="pre">legacy</span></code> by 25 %.</p></li>
+<li><p><strong>The formula for the volume of the tanks.</strong> It gives <a class="reference internal" href="limitations.html#lim-tanks"><span class="std std-ref">too little volume</span></a> for most aircraft.</p></li>
+<li><p><strong>The position of the wing in the CPACS file.</strong> It stands <a class="reference internal" href="limitations.html#lim-drawn-wing"><span class="std std-ref">too far forward</span></a>.</p></li>
+<li><p><strong>The position of engines on the wing.</strong> They stand <a class="reference internal" href="limitations.html#lim-engine-position"><span class="std std-ref">too far forward</span></a> too.</p></li>
+<li><p><strong>The static margin.</strong> There is <a class="reference internal" href="limitations.html#lim-static-margin"><span class="std std-ref">no calculation of it</span></a>.</p></li>
+<li><p><strong>The distance between lift-off and the safe climb speed</strong> is missing in the <a class="reference internal" href="limitations.html#lim-field-length"><span class="std std-ref">calculated field length</span></a>.</p></li>
+<li><p><strong>The formula for the wing mass.</strong> It was made for a wing loading of 450 to 750 kg/m²; <a class="reference internal" href="limitations.html#lim-heavy"><span class="std std-ref">very heavy long-range aircraft</span></a> lie above.</p></li>
+<li><p><strong>The mass formulas of the handbook</strong> were made for jets above 40 t: see <a class="reference internal" href="limitations.html#lim-small"><span class="std std-ref">small aircraft</span></a>.</p></li>
+<li><p><strong>The pylon mass of rear engines</strong> looks wrong, but <a class="reference internal" href="limitations.html#lim-rear-pylon"><span class="std std-ref">its data are not published</span></a>.</p></li>
+<li><p><strong>The height of the wing</strong> has <a class="reference internal" href="limitations.html#lim-gear-wing"><span class="std std-ref">no effect on the landing gear</span></a>.</p></li>
+<li><p><strong>The depreciation in the cost of ownership</strong> looks wrong, but <a class="reference internal" href="limitations.html#lim-depreciation"><span class="std std-ref">its source could not be read</span></a>.</p></li>
+</ul>
+</section>
+<section id="references">
+<h2>References<a class="headerlink" href="#references" title="Link to this heading">¶</a></h2>
+<ul class="simple">
+<li><p>14 CFR Part 25, <em>Airworthiness Standards: Transport Category Airplanes</em>, sections 25.107 and 25.125.</p></li>
+<li><p>EASA, <em>Easy Access Rules for Air Operations</em>, AMC1 CAT.OP.MPA.181.</p></li>
+<li><p>EASA, <em>Type-Certificate Data Sheets</em> A.015 (Airbus A340), A.110 (Airbus A380) and A.172 (Airbus A300 and A310).</p></li>
+<li><p>ICAO, <em>Aircraft Engine Emissions Databank</em>, issue 27.</p></li>
+<li><p>Jenkinson, L. R., Simpkin, P., Rhodes, D. (1999). <em>Civil Jet Aircraft Design.</em> Arnold. With the data files on the website of the publisher.</p></li>
+<li><p>Mattingly, J. D., Heiser, W. H., Pratt, D. T. (2002). <em>Aircraft Engine Design</em>, 2nd ed. AIAA.</p></li>
+<li><p>Niţă, M., Scholz, D. (2012). <em>Estimating the Oswald Factor from Basic Aircraft Geometrical Parameters.</em> Deutscher Luft- und Raumfahrtkongress 2012.</p></li>
+<li><p>Pape, A. (2018). <em>Analyse der neuen LTH-Methode zur Massenschätzung von Flugzeugbaugruppen.</em> HAW Hamburg. It reprints and checks the laws of the LTH handbook (Dorbath 2013), which has a restricted circulation.</p></li>
+<li><p>Raymer, D. P. (2018). <em>Aircraft Design: A Conceptual Approach</em>, 6th ed. AIAA.</p></li>
+<li><p>Roskam, J. (2018). <em>Airplane Design, Part I: Preliminary Sizing of Airplanes</em>, and <em>Part V: Component Weight Estimation.</em> DARcorporation, Lawrence, Kansas.</p></li>
+<li><p>Sun, J., Hoekstra, J. M., Ellerbroek, J. (2018). <em>Aircraft Drag Polar Estimation Based on a Stochastic Hierarchical Model.</em> Eighth SESAR Innovation Days, Salzburg.</p></li>
+<li><p>Takahashi, T. T. (2025). Development of improved empirical take-off equations. <em>Aerospace</em> 12, 695.</p></li>
+<li><p>Torenbeek, E. (1982). <em>Synthesis of Subsonic Airplane Design.</em> Delft University Press.</p></li>
+</ul>
+</section>
+</section>
+
+        </article>
+      </div>
+      <footer>
+        
+<div class="related-pages">
+  <a class="next-page" href="comparison.html">
+    <div class="page-info"><div class="context"><span>Next</span></div><div class="title">Comparison with real aircraft</div></div>
+    <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+  </a>
+  <a class="prev-page" href="how-it-works.html">
+    <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+    <div class="page-info"><div class="context"><span>Previous</span></div><div class="title">How it works</div></div>
+  </a>
+</div>
+<div class="bottom-of-page">
+  <div class="left-details">
+    <div>AeroTESS 0.3.0 &#183; &#169; 2026 Rodrigo Castellanos &#183; Apache License 2.0</div>
+    <div>Made with Sphinx and Furo (<a href="_static/third-party.txt">licences</a>)</div>
+  </div>
+</div>
+
+      </footer>
+    </div>
+    <aside class="toc-drawer">
+      
+      
+      <div class="toc-sticky toc-scroll">
+        <div class="toc-title-container">
+          <span class="toc-title">
+            On this page
+          </span>
+        </div>
+        <div class="toc-tree-container">
+          <div class="toc-tree">
+            <ul>
+<li><a class="reference internal" href="#">The corrected edition</a><ul>
+<li><a class="reference internal" href="#how-to-read-this-page">How to read this page</a></li>
+<li><a class="reference internal" href="#summary-of-the-choices">Summary of the choices</a></li>
+<li><a class="reference internal" href="#start-of-the-calculation">Start of the calculation</a><ul>
+<li><a class="reference internal" href="#fix-bounds">Bounds in the first steps</a></li>
+<li><a class="reference internal" href="#fix-rounding">Rounding of the thrust-to-weight ratio</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#aerodynamics">Aerodynamics</a><ul>
+<li><a class="reference internal" href="#fix-oswald-factor">Oswald factor</a></li>
+<li><a class="reference internal" href="#fix-best-lift">Best lift in the take-off run</a></li>
+<li><a class="reference internal" href="#fix-flap-drag">Drag of the flaps</a></li>
+<li><a class="reference internal" href="#fix-gear-drag">Drag of the landing gear</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#take-off-and-landing">Take-off and landing</a><ul>
+<li><a class="reference internal" href="#fix-hot-day">Thrust on a hot day</a></li>
+<li><a class="reference internal" href="#fix-air-density">Air density at the airport</a></li>
+<li><a class="reference internal" href="#fix-flap-lift">Flap lift at take-off</a></li>
+<li><a class="reference internal" href="#fix-stall-margins">Margins over the stall speed</a></li>
+<li><a class="reference internal" href="#fix-field-length-thrust">Thrust from the take-off field length</a></li>
+<li><a class="reference internal" href="#fix-calculated-field-length">Calculated take-off field length</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#engine-and-fuel">Engine and fuel</a><ul>
+<li><a class="reference internal" href="#fix-air-flow">Air flow of the engine in cruise</a></li>
+<li><a class="reference internal" href="#fix-climb-consumption">Fuel consumption in climb</a></li>
+<li><a class="reference internal" href="#fix-contingency">Contingency fuel</a></li>
+<li><a class="reference internal" href="#fix-installed-engine">Installed engine</a></li>
+<li><a class="reference internal" href="#fix-take-off-fuel">Take-off fuel</a></li>
+<li><a class="reference internal" href="#fix-climb-speed">Speed in climb and descent</a></li>
+<li><a class="reference internal" href="#fix-cruise-time">Cruise with a given fuel</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#masses">Masses</a><ul>
+<li><a class="reference internal" href="#fix-landing-mass">Maximum landing mass</a></li>
+<li><a class="reference internal" href="#fix-nose-gear">Nose landing gear</a></li>
+<li><a class="reference internal" href="#fix-gear-mass">Mass of the landing gear</a></li>
+<li><a class="reference internal" href="#fix-operator-items">Operator items</a></li>
+<li><a class="reference internal" href="#fix-fuselage-shape">Fuselage that is not circular</a></li>
+<li><a class="reference internal" href="#fix-t-tail">T-tail</a></li>
+<li><a class="reference internal" href="#fix-factors">Correction factors</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#tails-positions-and-stability">Tails, positions and stability</a><ul>
+<li><a class="reference internal" href="#fix-tail-geometry">Aspect ratio and sweep of the tails</a></li>
+<li><a class="reference internal" href="#fix-mean-chord">Position of the mean chord</a></li>
+<li><a class="reference internal" href="#fix-wing-position">Position of the wing</a></li>
+<li><a class="reference internal" href="#fix-centres-of-gravity">Centres of gravity</a></li>
+<li><a class="reference internal" href="#fix-neutral-point">Neutral point</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#costs">Costs</a><ul>
+<li><a class="reference internal" href="#fix-fuel-price">Price of fuel</a></li>
+<li><a class="reference internal" href="#fix-engine-price">Price of the engines</a></li>
+<li><a class="reference internal" href="#fix-reserve-fuel">Reserve fuel</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#cpacs-file">CPACS file</a><ul>
+<li><a class="reference internal" href="#fix-strut-section">Wing with a strut</a></li>
+<li><a class="reference internal" href="#fix-control-surfaces">Flaps, slats and ailerons</a></li>
+<li><a class="reference internal" href="#fix-file-parts">Shapes that the file cannot hold</a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#checks-of-the-input">Checks of the input</a></li>
+<li><a class="reference internal" href="#all-changes-together">All changes together</a></li>
+<li><a class="reference internal" href="#not-changed">What was not changed</a></li>
+<li><a class="reference internal" href="#references">References</a></li>
+</ul>
+</li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+      
+      
+    </aside>
+  </div>
+</div><script src="_static/documentation_options.js?v=802ce435"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/scripts/furo.js?v=46bd48cc"></script>
+    <script src="_static/site.js?v=47bd50ba"></script>
+    <script src="_static/params.js?v=3b01e5f8"></script>
+    </body>
+</html>

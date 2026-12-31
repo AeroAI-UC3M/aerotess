@@ -225,13 +225,15 @@
 <p class="caption" role="heading"><span class="caption-text">Understand</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="how-it-works.html">How it works</a></li>
+<li class="toctree-l1"><a class="reference internal" href="corrected-edition.html">The corrected edition</a></li>
+<li class="toctree-l1"><a class="reference internal" href="comparison.html">Comparison with real aircraft</a></li>
+<li class="toctree-l1"><a class="reference internal" href="limitations.html">Limitations</a></li>
 <li class="toctree-l1"><a class="reference internal" href="model-masses.html">Model: masses and fuel</a></li>
 <li class="toctree-l1"><a class="reference internal" href="model-aerodynamics.html">Model: aerodynamics</a></li>
 <li class="toctree-l1"><a class="reference internal" href="model-propulsion.html">Model: propulsion</a></li>
 <li class="toctree-l1"><a class="reference internal" href="model-performance.html">Model: performance and field lengths</a></li>
 <li class="toctree-l1"><a class="reference internal" href="model-stability.html">Model: tails, centre of gravity and stability</a></li>
 <li class="toctree-l1"><a class="reference internal" href="model-costs.html">Model: operating costs</a></li>
-<li class="toctree-l1"><a class="reference internal" href="limitations.html">Limitations</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">En español</span></p>
 <ul>
@@ -334,7 +336,7 @@
 <td><p>leave it out, or write <code class="docutils literal notranslate"><span class="pre">fix</span></code>: your value is kept. With any other text, your value is only a start value: the first guess, which the program replaces by the computed one</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">factor</span></code></p></td>
-<td><p>a technology factor: a number that multiplies the quantity, for example to study a lighter wing. <strong>For a computed quantity it acts twice</strong>: read <a class="reference internal" href="limitations.html#inputs-that-need-care"><span class="std std-ref">Limitations</span></a> first</p></td>
+<td><p>a technology factor: a number that multiplies a <em>computed</em> quantity, for example 0.8 for a wing that is 20 % lighter. Next to a value that you give it is not used, and the program says so. In the edition <code class="docutils literal notranslate"><span class="pre">legacy</span></code> it <a class="reference internal" href="limitations.html#care-factor"><span class="std std-ref">acts in another way</span></a></p></td>
 </tr>
 </tbody>
 </table>
@@ -357,11 +359,11 @@
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">aircraft.machCR</span></code></p></td>
 <td><p>–</p></td>
-<td><p>without it, the program computes with Mach 0 and gives no warning</p></td>
+<td><p>without it, the program computes with Mach 0: no fuel is burned in cruise, and a warning says that the result is not possible</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">aircraft.altCR</span></code></p></td>
 <td><p>m</p></td>
-<td><p>the cruise altitude. The program replaces <code class="docutils literal notranslate"><span class="pre">atmosphere.hCR</span></code> and warns</p></td>
+<td><p>the cruise altitude. Do not give it as <code class="docutils literal notranslate"><span class="pre">atmosphere.hCR</span></code>: the program replaces that value by its own and warns</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">payload.paxSeats</span></code></p></td>
 <td><p>–</p></td>
@@ -377,17 +379,56 @@
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">engine.nEngine</span></code>, <code class="docutils literal notranslate"><span class="pre">engine.bypassRatio</span></code></p></td>
 <td><p>–, –</p></td>
-<td><p>without the bypass ratio, the program uses 4.0 and gives no warning</p></td>
+<td><p>the number of engines and their bypass ratio. <strong>Without the bypass ratio the program does not run</strong></p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">aircraft.sTOFL</span></code> <strong>or</strong> <code class="docutils literal notranslate"><span class="pre">engine.thrustTOISA</span></code> with <code class="docutils literal notranslate"><span class="pre">engine.thrustTO</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">aircraft.sTOFL</span></code> <strong>or</strong> <code class="docutils literal notranslate"><span class="pre">engine.thrustTOISA</span></code></p></td>
 <td><p>m, N</p></td>
-<td><p>what sizes the engine: a take-off field length, or the real thrust of one engine</p></td>
+<td><p>what sizes the engine: a take-off field length, or the real thrust of one engine at sea level on a standard day</p></td>
 </tr>
 </tbody>
 </table>
 </div>
 <p>Do not fix quantities that depend on each other, such as area, span and aspect ratio together. The program does not check that they agree.</p>
-<p>If you give the area of a tail, <code class="docutils literal notranslate"><span class="pre">htp.refArea</span></code> or <code class="docutils literal notranslate"><span class="pre">vtp.refArea</span></code>, give the aspect ratio of that tail too. With the area alone the design does not converge. The program says so before the run starts.</p>
+<p><a class="reference internal" href="limitations.html#inputs-that-need-care"><span class="std std-ref">Limitations</span></a> says more about the inputs that need care, for example the temperature and the number of cabin classes.</p>
+</section>
+<section id="new-inputs">
+<span id="inputs-that-only-the-edition-corrected-has"></span><h2>Inputs that only the edition <code class="docutils literal notranslate"><span class="pre">corrected</span></code> has<a class="headerlink" href="#new-inputs" title="Link to this heading">¶</a></h2>
+<p>You can leave them out: each one has a default value. In the edition <code class="docutils literal notranslate"><span class="pre">legacy</span></code> they have no effect, and the program says that there is no parameter with this name.</p>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>component, name</p></th>
+<th class="head"><p>unit</p></th>
+<th class="head"><p>default</p></th>
+<th class="head"><p>meaning</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">fuel</span></code> <code class="docutils literal notranslate"><span class="pre">fContingency</span></code></p></td>
+<td><p>–</p></td>
+<td><p>0.05</p></td>
+<td><p>contingency fuel, as a fraction of the fuel of the flight without the reserves. The program takes at least the fuel for 5 minutes of holding</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">fuselage</span></code> <code class="docutils literal notranslate"><span class="pre">height</span></code> and <code class="docutils literal notranslate"><span class="pre">width</span></code></p></td>
+<td><p>m</p></td>
+<td><p>the diameter, <code class="docutils literal notranslate"><span class="pre">fuselage.dfus</span></code></p></td>
+<td><p>outer height and width of the fuselage. Give both or none. The diameter is then their mean, unless you give it too, and the fuselage becomes heavier if they differ</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">wing.flap</span></code> <code class="docutils literal notranslate"><span class="pre">deltaTO</span></code></p></td>
+<td><p>°</p></td>
+<td><p>20</p></td>
+<td><p>angle of the flaps at take-off. It changes the drag only. The lift has its own input, <code class="docutils literal notranslate"><span class="pre">dCLmaxTO</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">wing.flap</span></code> <code class="docutils literal notranslate"><span class="pre">deltaL</span></code></p></td>
+<td><p>°</p></td>
+<td><p>40</p></td>
+<td><p>angle of the flaps at landing. It changes the drag only. The lift has its own input, <code class="docutils literal notranslate"><span class="pre">dCLmaxL</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">dCLmaxTO</span></code> of the component <code class="docutils literal notranslate"><span class="pre">wing.flap</span></code>, the lift that the flaps add at take-off, exists in both editions. Its default is 0.77 in <code class="docutils literal notranslate"><span class="pre">corrected</span></code> and 0.6 in <code class="docutils literal notranslate"><span class="pre">legacy</span></code>.</p>
+<p>In the results, the names of the flaps are shorter: <code class="docutils literal notranslate"><span class="pre">flap.deltaTO</span></code>.</p>
 </section>
 <section id="ignored-inputs">
 <span id="a-value-that-the-program-does-not-use"></span><h2>A value that the program does not use<a class="headerlink" href="#ignored-inputs" title="Link to this heading">¶</a></h2>
@@ -399,7 +440,7 @@ and look right, with a value that is not yours. <strong>Read the warnings of eve
 <p>An example: in the input of the tutorial, write <code class="docutils literal notranslate"><span class="pre">aspectratio</span></code> instead of <code class="docutils literal notranslate"><span class="pre">aspectRatio</span></code>. The run converges, but the wing has an aspect ratio of
 10.32, computed by the program, instead of 9.5. The first line of the output tells you:</p>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>aerotess: warning: input wing.aspectratio was not used: there is no parameter with this name
-aerotess: converged; checked sweeps per calcAuto run [472, 6, 7, 8]; outputs in misspelled (… s)
+aerotess: converged after 415 iterations; outputs in misspelled (edition corrected, … s)
 aerotess: CPACS 3.5.1 output toolOutput_cpacs3.xml (IDREF integrity ok; XSD not checked (schema not available))
 </pre></div>
 </div>
@@ -416,7 +457,7 @@ the input block or a part of it, and if it replaces a value that you fixed. The 
 </div>
 <p>It adds a strut that supports the wing from the fuselage. See the high-wing aircraft in <a class="reference internal" href="examples.html"><span class="std std-doc">Examples</span></a>.</p>
 <p>An optional file <code class="docutils literal notranslate"><span class="pre">configuration.json</span></code> changes the settings of the solver. You give it with <code class="docutils literal notranslate"><span class="pre">--config</span> <span class="pre">FILE</span></code>. If there is one in the folder <em>above</em> the folder of the
-input, it is used without asking. The setting that matters is the largest number of sweeps, <code class="docutils literal notranslate"><span class="pre">{&quot;maxIterations&quot;:</span> <span class="pre">1000}</span></code>, which is also the default. A design that has not converged after 1 000 sweeps
+input, it is used without asking. The setting that matters is the largest number of iterations, <code class="docutils literal notranslate"><span class="pre">{&quot;maxIterations&quot;:</span> <span class="pre">1000}</span></code>, which is also the default. A design that has not converged after 1 000 iterations
 rarely converges after more.</p>
 </section>
 <section id="other-options">
@@ -432,13 +473,16 @@ rarely converges after more.</p>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--out</span> <span class="pre">FOLDER</span></code></p></td>
 <td><p>where the results go. The folder must be new or empty</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--quiet</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--edition</span> <span class="pre">legacy</span></code></p></td>
+<td><p>use the formulas of the older program, with their errors, as the versions before 0.3 did. Without this option the program uses the edition <code class="docutils literal notranslate"><span class="pre">corrected</span></code>. <a class="reference internal" href="corrected-edition.html"><span class="std std-doc">The corrected edition</span></a> compares the two</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--quiet</span></code></p></td>
 <td><p>print only the warnings when the run succeeds</p></td>
 </tr>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--no-cpacs3</span></code></p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--no-cpacs3</span></code></p></td>
 <td><p>do not write the CPACS file. <code class="docutils literal notranslate"><span class="pre">aerotess</span> <span class="pre">view</span></code> needs it</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--cpacs3</span></code></p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--cpacs3</span></code></p></td>
 <td><p>stop with an error if the CPACS file cannot be written because the package lxml is missing</p></td>
 </tr>
 </tbody>
@@ -452,6 +496,7 @@ rarely converges after more.</p>
 <li><p>the file does not exist or is not well-formed XML;</p></li>
 <li><p>it contains <code class="docutils literal notranslate"><span class="pre">&lt;!DOCTYPE</span></code> or <code class="docutils literal notranslate"><span class="pre">&lt;!ENTITY</span></code>. They can make a file read other files, so they are not accepted;</p></li>
 <li><p>it describes an aircraft model or an engine in CPACS (<code class="docutils literal notranslate"><span class="pre">/cpacs/vehicles/…</span></code>). AeroTESS cannot start from existing geometry;</p></li>
+<li><p>the bypass ratio of the engine is missing, or an input of the table <a class="reference internal" href="#new-inputs">above</a> has a value that it cannot have, for example a negative contingency fuel (edition <code class="docutils literal notranslate"><span class="pre">corrected</span></code>);</p></li>
 <li><p>the folder after <code class="docutils literal notranslate"><span class="pre">--out</span></code> is not empty.</p></li>
 </ul>
 <p>AeroTESS reads the input as data. It never executes it.</p>
@@ -474,7 +519,7 @@ rarely converges after more.</p>
 </div>
 <div class="bottom-of-page">
   <div class="left-details">
-    <div>AeroTESS 0.2.0 &#183; &#169; 2026 Rodrigo Castellanos &#183; Apache License 2.0</div>
+    <div>AeroTESS 0.3.0 &#183; &#169; 2026 Rodrigo Castellanos &#183; Apache License 2.0</div>
     <div>Made with Sphinx and Furo (<a href="_static/third-party.txt">licences</a>)</div>
   </div>
 </div>
@@ -497,6 +542,7 @@ rarely converges after more.</p>
 <li><a class="reference internal" href="#the-file">The file</a></li>
 <li><a class="reference internal" href="#what-you-can-write-for-a-parameter">What you can write for a parameter</a></li>
 <li><a class="reference internal" href="#the-values-to-give-in-every-input">The values to give in every input</a></li>
+<li><a class="reference internal" href="#new-inputs">Inputs that only the edition <code class="docutils literal notranslate"><span class="pre">corrected</span></code> has</a></li>
 <li><a class="reference internal" href="#ignored-inputs">A value that the program does not use</a></li>
 <li><a class="reference internal" href="#settings">Settings</a></li>
 <li><a class="reference internal" href="#other-options">Other options</a></li>
@@ -512,11 +558,11 @@ rarely converges after more.</p>
       
     </aside>
   </div>
-</div><script src="_static/documentation_options.js?v=f1f9ae6c"></script>
+</div><script src="_static/documentation_options.js?v=802ce435"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/scripts/furo.js?v=46bd48cc"></script>
     <script src="_static/site.js?v=47bd50ba"></script>
-    <script src="_static/params.js?v=7c54e94b"></script>
+    <script src="_static/params.js?v=3b01e5f8"></script>
     </body>
 </html>

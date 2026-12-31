@@ -225,13 +225,15 @@
 <p class="caption" role="heading"><span class="caption-text">Understand</span></p>
 <ul>
 <li class="toctree-l1"><a class="reference internal" href="how-it-works.html">How it works</a></li>
+<li class="toctree-l1"><a class="reference internal" href="corrected-edition.html">The corrected edition</a></li>
+<li class="toctree-l1"><a class="reference internal" href="comparison.html">Comparison with real aircraft</a></li>
+<li class="toctree-l1"><a class="reference internal" href="limitations.html">Limitations</a></li>
 <li class="toctree-l1"><a class="reference internal" href="model-masses.html">Model: masses and fuel</a></li>
 <li class="toctree-l1"><a class="reference internal" href="model-aerodynamics.html">Model: aerodynamics</a></li>
 <li class="toctree-l1"><a class="reference internal" href="model-propulsion.html">Model: propulsion</a></li>
 <li class="toctree-l1"><a class="reference internal" href="model-performance.html">Model: performance and field lengths</a></li>
 <li class="toctree-l1"><a class="reference internal" href="model-stability.html">Model: tails, centre of gravity and stability</a></li>
 <li class="toctree-l1"><a class="reference internal" href="model-costs.html">Model: operating costs</a></li>
-<li class="toctree-l1"><a class="reference internal" href="limitations.html">Limitations</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">En español</span></p>
 <ul>
@@ -291,10 +293,10 @@
 <section id="cite-it">
 <h2>Cite it<a class="headerlink" href="#cite-it" title="Link to this heading">¶</a></h2>
 <blockquote>
-<div><p>Castellanos, R. (2026). <em>AeroTESS: Aeronautical Tool for Engineering Sizing and Synthesis</em> (version 0.2.0) [Computer software].
+<div><p>Castellanos, R. (2026). <em>AeroTESS: Aeronautical Tool for Engineering Sizing and Synthesis</em> (version 0.3.0) [Computer software].
 https://github.com/AeroAI-UC3M/aerotess</p>
 </div></blockquote>
-<p>Always give the version, because the results can change with it. The command <code class="docutils literal notranslate"><span class="pre">aerotess</span> <span class="pre">--version</span></code> shows it.</p>
+<p>Always give the version and the edition, for example &quot;version 0.3.0, edition corrected&quot;, because the results change with them. Every run prints the edition, and <code class="docutils literal notranslate"><span class="pre">aerotess</span> <span class="pre">--version</span></code> shows the version.</p>
 </section>
 <section id="licence">
 <h2>Licence<a class="headerlink" href="#licence" title="Link to this heading">¶</a></h2>
@@ -303,15 +305,17 @@ licence and the notices. It comes without any warranty.</p>
 </section>
 <section id="changes">
 <h2>Changes<a class="headerlink" href="#changes" title="Link to this heading">¶</a></h2>
+<p><strong>0.3.0</strong> (31 December 2026): <strong>the same command gives other numbers.</strong> The default edition is now <code class="docutils literal notranslate"><span class="pre">corrected</span></code>, with 37 <a class="reference internal" href="corrected-edition.html"><span class="std std-doc">changes</span></a> in the formulas: 28 repaired errors, 6 choices and 3 changes of the calculation method. <code class="docutils literal notranslate"><span class="pre">--edition</span> <span class="pre">legacy</span></code> gives the numbers of 0.2.0.
+New: five inputs, warnings outside the range of a formula, and a <a class="reference internal" href="comparison.html"><span class="std std-doc">comparison with real aircraft</span></a>. The bypass ratio of the engine is required.</p>
 <p><strong>0.2.0</strong> (30 December 2026): new names for the result files, the input block and the package; <code class="docutils literal notranslate"><span class="pre">aerotess</span> <span class="pre">view</span></code>; warnings for values that are not used, for fuel that does not fit in the
 tanks and for a tail area without aspect ratio. The results are those of 0.1.2. The <a class="reference external" href="https://github.com/AeroAI-UC3M/aerotess/blob/main/CHANGELOG.md">change log</a> has a table of the old and the new names.</p>
 <p><strong>0.1.2</strong> (29 December 2026): first public version.</p>
 </section>
 <section id="reproducibility">
 <h2>Reproducibility<a class="headerlink" href="#reproducibility" title="Link to this heading">¶</a></h2>
-<p>AeroTESS gives the same results as the program it comes from, within a relative difference of 0.000 000 000 1 in the reference cases. With the same type of computer and
-the same version of numpy, repeated runs are equal to the last digit. So you can <em>reproduce</em> a result. This does not say that the <em>models</em> are right: for that, read
-<a class="reference internal" href="limitations.html"><span class="std std-doc">Limitations</span></a>.</p>
+<p>With the same type of computer and the same version of numpy, repeated runs are equal to the last digit. On other computers the numbers agree within a relative difference of 0.000 000 000 1. The edition <code class="docutils literal notranslate"><span class="pre">legacy</span></code> also gives the
+results of the program it comes from, with the same accuracy, in the reference cases. So you can <em>reproduce</em> a result. This does not say that the <em>models</em> are right: for that, read <a class="reference internal" href="limitations.html"><span class="std std-doc">Limitations</span></a> and
+<a class="reference internal" href="comparison.html"><span class="std std-doc">Comparison with real aircraft</span></a>.</p>
 </section>
 <section id="acknowledgements">
 <h2>Acknowledgements<a class="headerlink" href="#acknowledgements" title="Link to this heading">¶</a></h2>
@@ -334,7 +338,7 @@ part in the development of AeroTESS and does not support it.</p>
 </div>
 <div class="bottom-of-page">
   <div class="left-details">
-    <div>AeroTESS 0.2.0 &#183; &#169; 2026 Rodrigo Castellanos &#183; Apache License 2.0</div>
+    <div>AeroTESS 0.3.0 &#183; &#169; 2026 Rodrigo Castellanos &#183; Apache License 2.0</div>
     <div>Made with Sphinx and Furo (<a href="_static/third-party.txt">licences</a>)</div>
   </div>
 </div>
@@ -372,11 +376,11 @@ part in the development of AeroTESS and does not support it.</p>
       
     </aside>
   </div>
-</div><script src="_static/documentation_options.js?v=f1f9ae6c"></script>
+</div><script src="_static/documentation_options.js?v=802ce435"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/scripts/furo.js?v=46bd48cc"></script>
     <script src="_static/site.js?v=47bd50ba"></script>
-    <script src="_static/params.js?v=7c54e94b"></script>
+    <script src="_static/params.js?v=3b01e5f8"></script>
     </body>
 </html>
