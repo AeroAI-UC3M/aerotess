@@ -12,36 +12,26 @@ file. It is made for teaching and research.
 - **Documentation:** <https://aeroai-uc3m.github.io/aerotess/> (tutorial also in Spanish)
 - **Source and examples:** <https://github.com/AeroAI-UC3M/aerotess>
 
-The models are those of an older program (see Acknowledgements), converted to Python 3 and otherwise unchanged,
-**including their errors**. On the reference build, AeroTESS reproduces the original Python 2.7 program within a relative
-tolerance of 1e-10 for the documented benchmark cases (not bit for bit).
+The formulas start from those of an older program (see Acknowledgements), converted to Python 3. AeroTESS holds them in two
+*editions*: `corrected`, the default, repairs the errors that were found; `legacy` keeps the formulas as they were and gives the
+numbers of the original program.
+
+**Since version 0.3 the same command gives other numbers.** `--edition legacy` gives those of the versions before.
 
 ## Read this before you use a result
 
-AeroTESS reproduces a historical set of models. It is suitable for learning a sizing method and for comparing
-alternatives. It is **not validated against real aircraft** and must not be used for
-real design decisions. Known errors of the model, all still present:
-
-- The Oswald factor lacks a term, so the cruise lift-to-drag ratio is too high and the fuel too low. In the example
-  case, the correct formula lowers the lift-to-drag ratio by 7 % and raises the fuel by 10 %.
-- The mean aerodynamic chord is placed at half its lateral position: the wing is too far aft and the tails are too large.
-- True airspeed in climb and descent, the nose-gear mass, take-off fuel, flap drag, landing-gear drag, the neutral
-  point, the fuel price and the engine capital cost are also computed wrongly.
-- The errors partly cancel in the total mass. A plausible take-off mass does not show that the rest is right.
-- The fuel consumption in cruise is about 20 % too high; the low consumption in climb and the missing contingency fuel
-  hide a part of it.
-- A technology `factor` is applied twice to calculated values, and a missing `engine.bypassRatio` or cruise Mach number
-  is replaced without a warning.
-
-The [limitations](https://aeroai-uc3m.github.io/aerotess/limitations.html) page has the full list.
-
-**Comparison with real aircraft.** This version, with its known errors, was run for 23 airliners of Airbus and Boeing. The result is
-an indication, not a validation. With the engine thrust computed by the program, fewer than half of the designs converged. The
-computed thrust is the weakest result: for most of the aircraft it is clearly higher than the real one. The table is on the
-[limitations](https://aeroai-uc3m.github.io/aerotess/limitations.html) page.
-
-Give the real thrust if you know it (`engine.thrustTOISA` and `engine.thrustTO`). A run that does not converge is common, and the
-input is not necessarily wrong.
+- **The known errors of the formulas are repaired** in the edition `corrected`.
+  [The corrected edition](https://aeroai-uc3m.github.io/aerotess/corrected-edition.html) lists every change with its reason, its
+  source and its effect.
+- **The results were compared with 33 real airliners.** On average the masses came out close to the real ones, but single aircraft
+  are far off. The numbers, and how the comparison was made, are on the page
+  [Comparison with real aircraft](https://aeroai-uc3m.github.io/aerotess/comparison.html).
+- **This is a comparison, not a validation.** AeroTESS is suitable for learning a sizing method and for comparing alternatives.
+  It must not be used for real design decisions.
+- **The engine thrust is the weakest result.** It can be far too low or far too high. Give the real thrust if you know it
+  (`engine.thrustTOISA`).
+- Read the warnings of every run. The [limitations](https://aeroai-uc3m.github.io/aerotess/limitations.html) page says what the
+  program does not do well, and which inputs need care.
 
 ## Install
 
@@ -55,9 +45,9 @@ aerotess selftest
 
 `aerotess selftest` is the installation check: it runs the packaged cases and compares the results with packaged
 references. It ends with `-> PASS` and exit status 0 when the installation is correct (1–3 minutes;
-`aerotess selftest --cases A,DC01` takes less than a minute). On the reference build (Apple-silicon Mac) the results
-are byte-identical to the references; on every other computer the numbers are compared within the tolerance policy
-`platform_v2`, and the summary line says `decided by tier 2`, which is expected. If the `aerotess` command is not
+`aerotess selftest --cases A,DC01` takes less than a minute). On the reference build (Apple-silicon Mac with numpy 2.5.4) the results
+are byte-identical to the references; on every other computer the numbers must agree within a relative
+difference of 1e-10, and the summary line says `decided by tier 2`, which is expected. If the `aerotess` command is not
 found, use `python -m aerotess` (Windows: `py -m aerotess`).
 
 To update an older version: `python -m pip install --upgrade aerotess`.
@@ -69,7 +59,8 @@ aerotess run path/to/toolInput.xml --out results
 aerotess view results
 ```
 
-The second command shows the aircraft in the browser: 3D shape, three-view drawing, main results and payload-range diagram.
+The run ends with a line such as `aerotess: converged after 415 iterations; outputs in results (edition corrected, 3.8 s)`.
+With `--edition legacy` it uses the formulas of the older program. The second command shows the aircraft in the browser: 3D shape, three-view drawing, main results and payload-range diagram.
 
 The input is a CPACS file with a `/cpacs/toolspecific/aerotess` block. Input files of version 0.1, with the block `vampZero`, still work; the program prints one line with the new name.
 A minimal input:
@@ -97,7 +88,7 @@ A minimal input:
 </components></aerotess></toolspecific></cpacs>
 ```
 
-Units are SI (metres, kilograms, newtons); angles are in degrees. Outputs in `results`: `aerotess.m` (all parameters),
+Units are SI (metres, kilograms, newtons); angles are in degrees. The bypass ratio of the engine is required. Outputs in `results`: `aerotess.m` (all parameters),
 `statuses.csv`, `PRpoints.csv`, the logs, `run_summary.json`, `toolOutput_cpacs3.xml` (CPACS 3.5.1) and
 `cpacs3_repairs.json` (what the CPACS conversion added or left out). Exit status: 0 converged, 2 refused input or
 file-system error, 3 not converged (`ResultOnError.m`), 4 overflow, 5 calculation or export error (one line names the
@@ -131,13 +122,13 @@ self-contained check kit; the release notes state what was run on which platform
 
 ## Changes
 
-Version 0.2 gives new names to the result files, the input block and the calculation package. The calculation and every
-number are those of version 0.1. The [change log](https://github.com/AeroAI-UC3M/aerotess/blob/main/CHANGELOG.md) has a table of the old and the new names.
+Version 0.3 makes `corrected` the default edition, so the numbers change; it also has five new inputs, more warnings and a
+comparison with real aircraft. Version 0.2 gave new names to the result files, the input block and the calculation package. The [change log](https://github.com/AeroAI-UC3M/aerotess/blob/main/CHANGELOG.md) has the details.
 
 ## Licence
 
 Apache License 2.0. The files `LICENSE` and `NOTICE` in the package give the terms and the copyright notices, and
-`aerotess/core/MODIFICATIONS.md` lists the modifications of the calculation core. Dependencies: numpy (BSD-3-Clause and others) and lxml (BSD-3-Clause).
+`aerotess/core/MODIFICATIONS.md` and `aerotess/corrected/MODIFICATIONS.md` list the modifications of the calculation core. Dependencies: numpy (BSD-3-Clause and others) and lxml (BSD-3-Clause).
 
 ## Author
 
@@ -147,5 +138,5 @@ Rodrigo Castellanos, Universidad Carlos III de Madrid.
 
 The calculation core of AeroTESS is built on VAMPzero 0.8.1b0, developed at the German Aerospace Center (DLR) and
 licensed under the Apache License 2.0, in the version used for years in aircraft design courses at Universidad Carlos
-III de Madrid. Its copyright notices are kept in the source files. DLR took no part in the development of AeroTESS and
+III de Madrid. Its copyright notices are kept in the source files. AeroTESS, not DLR, is responsible for the corrections. DLR took no part in the development of AeroTESS and
 does not support it.

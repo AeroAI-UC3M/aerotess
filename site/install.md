@@ -59,10 +59,9 @@ aerotess selftest
 `aerotess selftest` runs 13 designs and compares the results with stored references. It takes from half a minute to three minutes. For a quick check with two of
 the designs, called `A` and `DC01`, use `aerotess selftest --cases A,DC01`. The last line must end with `-> PASS`.
 
-- `decided by tier 2` is normal. The results are equal to the last digit only with the computer and the packages that made the references: a Mac
-  with Apple silicon *and* numpy 2.5.4. With another computer or another version of numpy, which is the usual case, the numbers must agree
-  within a relative difference of 0.000 000 000 1.
-- `PASS (not converging: …)` is normal too. Two of the 13 designs are meant to fail to converge.
+- `decided by tier 2` is normal. The stored references were made on a Mac with Apple silicon and numpy 2.5.4. Only there are the results equal to the last digit.
+  With another computer or another version of numpy, which is the usual case, the numbers must agree within a relative difference of 0.000 000 000 1.
+- `not converging: …` after `PASS` is normal too. Two of the 13 designs are meant to fail to converge.
 
 You are ready for the [tutorial](tutorial.md).
 
@@ -91,7 +90,10 @@ aerotess --version
 aerotess selftest --cases A,DC01
 ```
 
-**From version 0.1 to 0.2.** The results are the same. Some files have new names, for example `aerotess.m` for the results: the
+**From version 0.2 to 0.3. The same command gives other numbers.** The errors that were found in the formulas are repaired: see [The corrected edition](corrected-edition.md). With `--edition legacy`
+you get the numbers of version 0.2 again. An input without the bypass ratio of the engine, `engine.bypassRatio`, no longer runs: add it.
+
+**From version 0.1 to 0.2.** Some files have new names, for example `aerotess.m` for the results: the
 [change log](https://github.com/AeroAI-UC3M/aerotess/blob/main/CHANGELOG.md) has a table. If a script of yours reads a result file, change the name there. Input files of version 0.1, with the block `vampZero`, still work; the program prints one line with the new name.
 
 The package is on PyPI, the public index of Python packages: [pypi.org/project/aerotess](https://pypi.org/project/aerotess).

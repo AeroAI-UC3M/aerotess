@@ -1,25 +1,27 @@
 """AeroTESS: conceptual sizing of transport aircraft from the command line.
 
-The calculation code is the package `aerotess.core` (edition "legacy"): an older program of the German Aerospace Center
-(DLR), Apache-2.0, that runs under Python 3 with the same models (see NOTICE and core/MODIFICATIONS.md). The other
-modules read the input, run the original driver sequence and write the outputs; they contain no calculation code.
+The calculation code is in two packages, one for each edition (editions.py). `aerotess.core` (edition "legacy") is an older program
+of the German Aerospace Center (DLR), Apache-2.0, that runs under Python 3 with the same models (see NOTICE and
+core/MODIFICATIONS.md). `aerotess.corrected` (edition "corrected", the default) is the same program with corrections
+(corrected/MODIFICATIONS.md).
+The other modules read the input, run the original driver sequence and write the outputs; they contain no calculation code.
 """
 
-__version__ = "0.2.0"
-EDITION = "legacy"
-# Digests of src/aerotess/core recorded when the source was frozen (AT-0037; analysis/AT-0037/frozen_source_legacy.tsv).
+__version__ = "0.3.0"
+EDITION = "corrected"                                 # the edition of `aerotess run` and `aerotess selftest` without --edition
+# Digests of src/aerotess/core recorded when the source was frozen.
 # Rule: SHA-256 of the lines "<sha256 of the file>  <path relative to src/>\n" sorted by path, 621 .py files.
-# Edition legacy = the generated edition F1DOE (the core of the versions 0.1) with the new names and nothing else (DEC-0132).
+# Edition legacy = the generated edition F1DOE (the core of the versions 0.1) with the new names and nothing else.
 SOURCE_DIGEST = "dc571ed411f4a2162d35641bdac99ac68bbdf25bfc87c807756e8d487049d402"
 SOURCE_DIGEST_WITHOUT_NOTICES = "4212d36a18fa4f9657f9859b40f9cfc6245440d8b1f1ec39fa28c8e9c1f93218"
 GENERATOR_MANIFEST_DIGEST = "e1901f136fef90be8c1fe3d583cd938eafc20773d0c0c49290beafda27b8903b"
 
 
-# AT-0029 (B6, AT-0025 startup_window.md option 2): when this process is the `aerotess` command (console script or
+# When this process is the `aerotess` command (console script or
 # `python -m aerotess`), a counting SIGINT handler is installed as soon as the package is imported, so a Ctrl-C during
 # the rest of the start-up is counted instead of raising a KeyboardInterrupt traceback; cli.Interrupts.install() takes
 # over the count and the previous handler. Importing the package in any other process (tests, library use) changes
-# nothing. The interpreter's own start-up (site, runpy) still comes before it (DEC-0080 (5)).
+# nothing. The interpreter's own start-up (site, runpy) still comes before it.
 EARLY = {"count": 0, "previous": None, "installed": False}
 
 
@@ -59,4 +61,6 @@ if is_command_process():
 
 
 def version_text():
-    return "AeroTESS %s\nedition %s\nsource digest %s" % (__version__, EDITION, SOURCE_DIGEST)
+    from .editions import DEFAULT, EDITIONS
+    return "AeroTESS %s\n%s" % (__version__, "\n".join("edition %s%s\nsource digest %s" % (
+        e.name, " (default)" if e.name == DEFAULT else "", e.digest) for e in EDITIONS.values()))

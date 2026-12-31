@@ -311,7 +311,7 @@ def load_geometry(xml_path):
 
 # -------------------------------------------------------------------------------------------------------- result files
 def read_results(folder):
-    """(values of aerotess.m, names set by the input, points of PRpoints.csv or None, AeroTESS version or None);
+    """(values of aerotess.m, names set by the input, points of PRpoints.csv or None, version and edition or None);
     refuses unusable folders."""
     folder = pathlib.Path(folder)
     if not folder.is_dir():
@@ -334,6 +334,9 @@ def read_results(folder):
     result_file = RESULT_FILE
     if not (folder / RESULT_FILE).is_file() and (folder / OLD_RESULT_FILE).is_file():
         result_file = OLD_RESULT_FILE
+    cpacs = summary.get("cpacs3")
+    if not (folder / CPACS_FILE).is_file() and isinstance(cpacs, dict) and "wing.LoD" in str(cpacs.get("reason")):
+        raise ViewError("this run has no shape to show: %s." % clean(cpacs["reason"], 300))
     for name in (CPACS_FILE, result_file):
         if not (folder / name).is_file():
             raise ViewError("%s is missing in this folder. Give the output folder of a finished run; if the run was made "
@@ -347,7 +350,15 @@ def read_results(folder):
     inputs = {str(i.get("target")) for i in (given if isinstance(given, list) else ())
               if isinstance(i, dict) and "setValueFix" in str(i.get("actions"))
               and i.get("status") in (None, "", "fix")}               # any other status: the model computes the value again
-    return values, inputs, read_range_points(folder / RANGE_FILE), summary.get("aerotess")
+    return values, inputs, read_range_points(folder / RANGE_FILE), version_of(summary)
+
+
+def version_of(summary):
+    """Version and edition of the run, or None if the summary does not say it."""
+    version, edition = summary.get("aerotess"), summary.get("edition")
+    if not version:
+        return None
+    return clean(version, 30) + (", edition %s" % clean(edition, 30) if edition in ("legacy", "corrected") else "")
 
 
 def read_range_points(path):
@@ -590,7 +601,7 @@ RESULTS = (
     ("aircraft.wsTO", "Wing loading at take-off", 1, 0, "kg/m\u00b2"),
     ("aircraft.sTOFL", "Take-off field length, at the airport conditions", 1, 0, "m"),
     ("aircraft.sLFL", "Landing field length", 1, 0, "m"),
-    ("aircraft.vAPPR", "Approach speed (1.3 times the stall speed)", 1, 0, "km/h"),
+    ("aircraft.vAPPR", "Approach speed", 1, 0, "km/h"),
     ("aircraft.DOC", "Direct operating cost per flight hour", 1, 0, "EUR/h"),
 )
 DIMENSIONS = (
@@ -679,18 +690,28 @@ def range_section(points, values):
     # Meaning of the points: calcPayloadRange in Aircraft/aircraft.py.
     text = {"0": "design payload, no range", "A": "design payload; fuel up to the take-off mass, or full tanks if that is less",
             "B": "full tanks at the take-off mass; the rest is payload", "C": "the fuel of B, no payload"}
-    rows = "".join('<tr><th scope="row">%s</th><td class="n">%s</td><td class="n">%s</td><td>%s</td></tr>'
-                   % (n, fmt(p[0]), fmt(p[1]), text[n]) for n, p in zip("0ABC", points))
     notes = []
-    if points[2][1] > points[0][1] * 1.0001:
+    fuel, tank = value_of(values, "fuel.mFM"), value_of(values, "fuel.mFuelMAX")
+    more = points[2][1] > points[0][1]
+    if more and None not in (fuel, tank) and fuel > tank:                                # messages.about_diagram says the same
+        return range_figure(points, design, text, [
+            "<strong>The diagram is cut to the tanks.</strong> Its points A, B and C hold the %s kg of fuel that fit in the tanks, not the "
+            "mission fuel (%s kg). <strong>They do not belong to this design:</strong> point A ends at %s km%s, and point B has %s kg of "
+            "payload, the design %s kg." % (fmt(tank), fmt(fuel), fmt(points[1][0]),
+                                            " and the design range is %s km" % fmt(design) if design else "", fmt(points[2][1]), fmt(points[0][1]))])
+    if more and points[2][1] > points[0][1] * 1.0001:
         notes.append("Point B carries more than the design payload%s: with full tanks this design does not reach its take-off "
                      "mass at the design payload. The line is drawn as the program wrote it."
                      % (" and lies at a shorter range than A" if points[2][0] < points[1][0] else ""))
     if design and design > points[1][0] * 1.01:
-        fuel, tank = value_of(values, "fuel.mFM"), value_of(values, "fuel.mFuelMAX")
-        notes.append("The design range (%s km) lies beyond point A (%s km)%s."
-                     % (fmt(design), fmt(points[1][0]), ": with the design payload, the tanks do not hold enough fuel for it"
-                        if None not in (fuel, tank) and fuel > tank else ""))
+        notes.append("The design range (%s km) lies beyond point A (%s km)." % (fmt(design), fmt(points[1][0])))
+    return range_figure(points, design, text, notes)
+
+
+def range_figure(points, design, text, notes):
+    """The diagram, the table of its points and the notes below."""
+    rows = "".join('<tr><th scope="row">%s</th><td class="n">%s</td><td class="n">%s</td><td>%s</td></tr>'
+                   % (n, fmt(p[0]), fmt(p[1]), text[n]) for n, p in zip("0ABC", points))
     return ('<figure>%s</figure><table class="points"><caption>Corner points</caption><thead><tr><th scope="col">Point</th>'
             '<th scope="col" class="n">Range (km)</th><th scope="col" class="n">Payload (kg)</th><th scope="col">Meaning</th></tr>'
             '</thead><tbody>%s</tbody></table>%s' % (range_diagram(points, design), rows,
@@ -727,7 +748,8 @@ def build_page(results_dir, *, title=None, note=None):
     fill = {
         "TITLE": heading, "MARKER": MARKER, "HEADING": heading,
         "NOTE": '<p class="note">%s</p>' % esc(note, 600) if note else "",
-        "VERSION": "Computed with AeroTESS %s." % esc(version, 30) if version else "Computed with AeroTESS.",
+        "VERSION": "Computed with AeroTESS %s." % esc(version, 70) if version else "Computed with AeroTESS.",
+        "HONEST": HONEST["corrected" if version and version.endswith("edition corrected") else None],
         "TOGGLES": toggles, "DRAWING": drawing(parts), "ENGINES": engine_note(values, parts),
         "DIMENSIONS": table("Main dimensions", measured + result_rows(values, inputs, DIMENSIONS)),
         "INPUTS": '<p>Values marked <span class="in">input</span> were given by the user; the others come from the model.</p>'
@@ -841,6 +863,9 @@ ICON = """<?xml version="1.0" encoding="UTF-8"?>
 </svg>
 """
 
+HONEST = {None: "These are results of a conceptual sizing model with known errors. They are not validated against real aircraft.",
+          "corrected": "These are results of a conceptual sizing model with simple formulas. The model was compared with real aircraft, but it is not "
+                       "validated. The thrust is its weakest result."}
 PAGE = """<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -859,7 +884,7 @@ PAGE = """<!DOCTYPE html>
 <h1>@@HEADING@@</h1>
 <p class="sub">@@VERSION@@</p>
 @@NOTE@@
-<p class="honest">These are results of a conceptual sizing model with known errors. They are not validated against real aircraft.</p>
+<p class="honest">@@HONEST@@</p>
 </header>
 <section id="view" hidden>
 <h2>3D view</h2>
@@ -886,6 +911,7 @@ PAGE = """<!DOCTYPE html>
 <section>
 <h2>What is drawn</h2>
 <p>Fuselage, wing and tail surfaces (and struts, if there are any) are the sections stored in the result file, joined with straight lines.</p>
+<p>The wing does not stand exactly where the calculation has it: a quarter to a third of its mean chord too far forward in the edition corrected, about a sixth too far aft in the edition legacy. Its area and its sweep are right.</p>
 <p>@@ENGINES@@</p>
 <p><b>Not drawn:</b> landing gear, engine pylons, flaps and other control surfaces.</p>
 </section>

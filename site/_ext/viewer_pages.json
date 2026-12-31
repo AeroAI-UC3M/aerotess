@@ -13,6 +13,6 @@
  },
  "dc08": {
   "title": "T-tail",
-  "note": "A test case of the package. It is an example, not a validated design. The mass of the horizontal tail is missing in the results: a known error."
+  "note": "A test case of the package. It is an example, not a validated design."
  }
 }

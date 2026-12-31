@@ -1,9 +1,9 @@
 {
- "aircraft.DOC": [
+ "aircraft.COO": [
   {
-   "anchor": "err-cost-reserves",
-   "relation": "affected",
-   "label": "The fuel cost counts the reserves too"
+   "anchor": "lim-depreciation",
+   "relation": "weak",
+   "label": "The formula looks wrong; its source could not be read"
   }
  ],
  "aircraft.altCR": [
@@ -13,106 +13,73 @@
    "label": "Always give the cruise Mach number and altitude"
   }
  ],
- "aircraft.cDL": [
-  {
-   "anchor": "err-flap-drag",
-   "relation": "affected",
-   "label": "The flap drag is divided by the flap area"
-  },
-  {
-   "anchor": "err-gear-drag",
-   "relation": "affected",
-   "label": "The drag of the extended landing gear uses the gear mass"
-  }
- ],
- "aircraft.cDTO": [
-  {
-   "anchor": "err-flap-drag",
-   "relation": "affected",
-   "label": "The flap drag is divided by the flap area"
-  },
-  {
-   "anchor": "err-gear-drag",
-   "relation": "affected",
-   "label": "The drag of the extended landing gear uses the gear mass"
-  }
- ],
  "aircraft.cLROLL": [
   {
-   "anchor": "err-roll-lift",
-   "relation": "error",
-   "label": "The Oswald factor is that of the wing alone"
-  }
- ],
- "aircraft.cLTO": [
-  {
-   "anchor": "err-takeoff-lift",
-   "relation": "affected",
-   "label": "The flaps give too little lift at take-off"
+   "anchor": "fix-best-lift",
+   "relation": "changed",
+   "label": "Best lift in the take-off run"
   }
  ],
  "aircraft.costCap": [
   {
-   "anchor": "err-engine-capital",
-   "relation": "error",
-   "label": "The engine mass is counted twice in the capital cost"
+   "anchor": "fix-engine-price",
+   "relation": "changed",
+   "label": "Price of the engines"
+  }
+ ],
+ "aircraft.costDepreciation": [
+  {
+   "anchor": "lim-depreciation",
+   "relation": "weak",
+   "label": "The formula looks wrong; its source could not be read"
   }
  ],
  "aircraft.costEmissionTrade": [
   {
-   "anchor": "err-cost-reserves",
-   "relation": "error",
-   "label": "The reserves are counted too"
+   "anchor": "fix-reserve-fuel",
+   "relation": "changed",
+   "label": "Reserve fuel"
   }
  ],
  "aircraft.costFuel": [
   {
-   "anchor": "err-fuel-price",
-   "relation": "affected",
-   "label": "The fuel price per kilogram is converted wrongly"
-  },
+   "anchor": "fix-reserve-fuel",
+   "relation": "changed",
+   "label": "Reserve fuel"
+  }
+ ],
+ "aircraft.costMaintenance": [
   {
-   "anchor": "err-cost-reserves",
-   "relation": "error",
-   "label": "The reserves are counted too"
+   "anchor": "fix-reserve-fuel",
+   "relation": "changed",
+   "label": "Reserve fuel"
   }
  ],
  "aircraft.desRange": [
+  {
+   "anchor": "fix-cruise-time",
+   "relation": "changed",
+   "label": "Cruise with a given fuel"
+  },
   {
    "anchor": "care-too-many-inputs",
    "relation": "care",
    "label": "The program does not check that too many inputs agree"
   }
  ],
- "aircraft.distCLIMB": [
-  {
-   "anchor": "err-climb-speed",
-   "relation": "error",
-   "label": "The true airspeed is too low here too, but it cancels: the distance is right"
-  }
- ],
- "aircraft.distDESCENT": [
-  {
-   "anchor": "err-climb-speed",
-   "relation": "error",
-   "label": "The true airspeed is too low here too, but it cancels: the distance is right"
-  }
- ],
- "aircraft.loDCR": [
-  {
-   "anchor": "err-oswald",
-   "relation": "affected",
-   "label": "The Oswald factor lacks a term"
-  }
- ],
  "aircraft.mLM": [
   {
-   "anchor": "err-landing-mass",
-   "relation": "error",
-   "label": "The range is used in metres instead of kilometres"
+   "anchor": "fix-landing-mass",
+   "relation": "changed",
+   "label": "Maximum landing mass"
   }
  ],
  "aircraft.mTOM": [
+  {
+   "anchor": "fix-bounds",
+   "relation": "changed",
+   "label": "Bounds in the first steps"
+  },
   {
    "anchor": "care-fixed-mass",
    "relation": "care",
@@ -122,11 +89,6 @@
    "anchor": "care-too-many-inputs",
    "relation": "care",
    "label": "The program does not check that too many inputs agree"
-  },
-  {
-   "anchor": "err-engine-flow",
-   "relation": "affected",
-   "label": "The fuel consumption in cruise is about 20 % too high"
   }
  ],
  "aircraft.machCR": [
@@ -138,395 +100,514 @@
  ],
  "aircraft.oEM": [
   {
-   "anchor": "err-nose-gear",
-   "relation": "error",
-   "label": "The mass of the nose gear is missing from the operating empty mass"
+   "anchor": "fix-nose-gear",
+   "relation": "changed",
+   "label": "Nose landing gear"
+  }
+ ],
+ "aircraft.oIM": [
+  {
+   "anchor": "fix-operator-items",
+   "relation": "changed",
+   "label": "Operator items"
   },
   {
-   "anchor": "err-ttail",
-   "relation": "affected",
-   "label": "With a T-tail, the mass of the horizontal tail is missing"
+   "anchor": "care-classes",
+   "relation": "care",
+   "label": "It depends on the number of cabin classes"
   }
  ],
  "aircraft.oswald": [
   {
-   "anchor": "err-oswald",
-   "relation": "error",
-   "label": "The Oswald factor lacks a term"
+   "anchor": "fix-oswald-factor",
+   "relation": "changed",
+   "label": "Oswald factor"
+  }
+ ],
+ "aircraft.posCoG": [
+  {
+   "anchor": "fix-wing-position",
+   "relation": "changed",
+   "label": "Position of the wing"
   }
  ],
  "aircraft.posNP": [
   {
-   "anchor": "err-neutral-point",
-   "relation": "error",
-   "label": "The neutral point is too far aft"
+   "anchor": "fix-neutral-point",
+   "relation": "changed",
+   "label": "Neutral point"
+  },
+  {
+   "anchor": "lim-static-margin",
+   "relation": "weak",
+   "label": "There is no static margin"
   }
  ],
  "aircraft.priceFuel": [
   {
-   "anchor": "err-fuel-price",
-   "relation": "error",
-   "label": "The fuel price per kilogram is converted wrongly"
+   "anchor": "fix-fuel-price",
+   "relation": "changed",
+   "label": "Price of fuel"
   }
  ],
  "aircraft.sLFL": [
   {
-   "anchor": "err-landing-mass",
-   "relation": "affected",
-   "label": "The landing mass is too low"
+   "anchor": "fix-stall-margins",
+   "relation": "changed",
+   "label": "Margins over the stall speed"
   },
   {
-   "anchor": "err-stall-margins",
-   "relation": "error",
-   "label": "Old margins over the stall speed"
+   "anchor": "care-too-many-inputs",
+   "relation": "care",
+   "label": "The program does not check that too many inputs agree"
   }
  ],
  "aircraft.sTOFL": [
   {
-   "anchor": "err-takeoff-run",
-   "relation": "error",
-   "label": "The aerodynamic forces in the take-off run are ten times too small"
+   "anchor": "fix-calculated-field-length",
+   "relation": "changed",
+   "label": "Calculated take-off field length"
+  },
+  {
+   "anchor": "lim-field-length",
+   "relation": "weak",
+   "label": "The computed length lacks the distance after lift-off"
   },
   {
    "anchor": "care-field-length",
    "relation": "care",
    "label": "A short take-off field length can give a very high thrust"
-  },
-  {
-   "anchor": "err-v1-search",
-   "relation": "error",
-   "label": "The computed length is not balanced and far too long"
   }
  ],
  "aircraft.sTOFLISA": [
   {
-   "anchor": "err-takeoff-run",
-   "relation": "error",
-   "label": "The aerodynamic forces in the take-off run are ten times too small"
+   "anchor": "fix-calculated-field-length",
+   "relation": "changed",
+   "label": "Calculated take-off field length"
   },
   {
-   "anchor": "err-v1-search",
-   "relation": "error",
-   "label": "The computed length is not balanced and far too long"
+   "anchor": "lim-field-length",
+   "relation": "weak",
+   "label": "The computed length lacks the distance after lift-off"
+  }
+ ],
+ "aircraft.static_margin": [
+  {
+   "anchor": "lim-static-margin",
+   "relation": "weak",
+   "label": "There is no static margin"
   }
  ],
  "aircraft.timeCLIMB": [
   {
-   "anchor": "err-climb-speed",
-   "relation": "error",
-   "label": "The true airspeed in climb and descent is too low"
+   "anchor": "fix-climb-speed",
+   "relation": "changed",
+   "label": "Speed in climb and descent"
   }
  ],
  "aircraft.timeCLIMBAlternate": [
   {
-   "anchor": "err-climb-speed",
-   "relation": "error",
-   "label": "The true airspeed in climb and descent is too low"
+   "anchor": "fix-climb-speed",
+   "relation": "changed",
+   "label": "Speed in climb and descent"
+  }
+ ],
+ "aircraft.timeCR": [
+  {
+   "anchor": "fix-cruise-time",
+   "relation": "changed",
+   "label": "Cruise with a given fuel"
   }
  ],
  "aircraft.timeDESCENT": [
   {
-   "anchor": "err-climb-speed",
-   "relation": "error",
-   "label": "The true airspeed in climb and descent is too low"
+   "anchor": "fix-climb-speed",
+   "relation": "changed",
+   "label": "Speed in climb and descent"
+  }
+ ],
+ "aircraft.twFAR25121a": [
+  {
+   "anchor": "fix-stall-margins",
+   "relation": "changed",
+   "label": "Margins over the stall speed"
   }
  ],
  "aircraft.twFAR25121b": [
   {
-   "anchor": "err-stall-margins",
-   "relation": "error",
-   "label": "Old margins over the stall speed"
+   "anchor": "fix-stall-margins",
+   "relation": "changed",
+   "label": "Margins over the stall speed"
   }
  ],
  "aircraft.twTO": [
   {
-   "anchor": "check-rounding",
-   "relation": "care",
-   "label": "The thrust-to-weight ratio is rounded to three decimals"
+   "anchor": "fix-rounding",
+   "relation": "changed",
+   "label": "Rounding of the thrust-to-weight ratio"
   },
   {
-   "anchor": "err-takeoff-lift",
-   "relation": "affected",
-   "label": "The flaps give too little lift at take-off"
+   "anchor": "fix-bounds",
+   "relation": "changed",
+   "label": "Bounds in the first steps"
+  },
+  {
+   "anchor": "lim-thrust",
+   "relation": "weak",
+   "label": "The engine thrust follows from the take-off field length"
   }
  ],
  "aircraft.twTOP25": [
   {
-   "anchor": "err-takeoff-density",
-   "relation": "error",
-   "label": "The pressure of the air is used instead of its density"
+   "anchor": "fix-air-density",
+   "relation": "changed",
+   "label": "Air density at the airport"
+  },
+  {
+   "anchor": "fix-field-length-thrust",
+   "relation": "changed",
+   "label": "Thrust from the take-off field length"
+  }
+ ],
+ "aircraft.vAPPR": [
+  {
+   "anchor": "fix-stall-margins",
+   "relation": "changed",
+   "label": "Margins over the stall speed"
   }
  ],
  "aircraft.wsL": [
   {
-   "anchor": "err-landing-mass",
-   "relation": "affected",
-   "label": "The landing mass is too low"
-  },
-  {
-   "anchor": "err-stall-margins",
-   "relation": "error",
-   "label": "Old margins over the stall speed"
+   "anchor": "fix-stall-margins",
+   "relation": "changed",
+   "label": "Margins over the stall speed"
   }
  ],
  "atmosphere.deltaT": [
   {
-   "anchor": "err-hot-day",
+   "anchor": "care-temperature",
    "relation": "care",
-   "label": "The engine is sized for a hot day, with a thrust loss that modern engines do not have"
+   "label": "Without it, the day is 15 °C above the standard one"
   }
  ],
  "atmosphere.hCR": [
   {
    "anchor": "care-mach-altitude",
    "relation": "care",
-   "label": "The program ignores this value as an input: give aircraft.altCR"
+   "label": "The program replaces a value given here: give aircraft.altCR"
   }
  ],
  "engine.bypassRatio": [
   {
    "anchor": "care-bypass",
    "relation": "care",
-   "label": "Always give the bypass ratio"
-  }
- ],
- "engine.etaProp": [
-  {
-   "anchor": "err-engine-flow",
-   "relation": "affected",
-   "label": "The fuel consumption in cruise is about 20 % too high"
+   "label": "Required: without it the program does not run"
   }
  ],
  "engine.mDotEngine": [
   {
-   "anchor": "err-engine-flow",
-   "relation": "error",
-   "label": "The air flow comes from a formula for take-off, used with the thrust in cruise"
+   "anchor": "fix-air-flow",
+   "relation": "changed",
+   "label": "Air flow of the engine in cruise"
   }
  ],
- "engine.mEngine": [
+ "engine.sfcCLIMB": [
   {
-   "anchor": "err-hot-day",
-   "relation": "affected",
-   "label": "The engine is sized for a hot day, with a thrust loss that modern engines do not have"
+   "anchor": "fix-climb-consumption",
+   "relation": "changed",
+   "label": "Fuel consumption in climb"
   }
  ],
  "engine.sfcCR": [
   {
-   "anchor": "err-engine-flow",
-   "relation": "affected",
-   "label": "The fuel consumption in cruise is about 20 % too high"
+   "anchor": "fix-installed-engine",
+   "relation": "changed",
+   "label": "Installed engine"
+  },
+  {
+   "anchor": "lim-bypass",
+   "relation": "weak",
+   "label": "It hardly depends on the bypass ratio"
   }
  ],
  "engine.thrustTO": [
   {
-   "anchor": "care-field-length",
-   "relation": "affected",
-   "label": "A short take-off field length can give a very high thrust"
-  },
-  {
-   "anchor": "err-takeoff-lift",
-   "relation": "affected",
-   "label": "The flaps give too little lift at take-off"
+   "anchor": "lim-thrust",
+   "relation": "weak",
+   "label": "The engine thrust follows from the take-off field length"
   }
  ],
  "engine.thrustTOISA": [
   {
-   "anchor": "err-hot-day",
-   "relation": "error",
-   "label": "The engine is sized for a hot day, with a thrust loss that modern engines do not have"
+   "anchor": "fix-hot-day",
+   "relation": "changed",
+   "label": "Thrust on a hot day"
+  },
+  {
+   "anchor": "lim-thrust",
+   "relation": "weak",
+   "label": "The engine thrust follows from the take-off field length"
+  },
+  {
+   "anchor": "care-thrust",
+   "relation": "care",
+   "label": "If you know the thrust, give it here"
+  }
+ ],
+ "engine.xEngine": [
+  {
+   "anchor": "lim-engine-position",
+   "relation": "weak",
+   "label": "Engines on the wing stand too far forward"
   }
  ],
  "flap.dCDL": [
   {
-   "anchor": "err-flap-drag",
-   "relation": "error",
-   "label": "The flap drag is divided by the flap area"
+   "anchor": "fix-flap-drag",
+   "relation": "changed",
+   "label": "Drag of the flaps"
   }
  ],
  "flap.dCDTO": [
   {
-   "anchor": "err-flap-drag",
-   "relation": "error",
-   "label": "The flap drag is divided by the flap area"
+   "anchor": "fix-flap-drag",
+   "relation": "changed",
+   "label": "Drag of the flaps"
   }
  ],
  "flap.dCLmaxTO": [
   {
-   "anchor": "err-takeoff-lift",
-   "relation": "error",
-   "label": "0.6 for every aircraft, where published data give about 0.77"
+   "anchor": "fix-flap-lift",
+   "relation": "changed",
+   "label": "Flap lift at take-off"
+  }
+ ],
+ "flap.deltaL": [
+  {
+   "anchor": "fix-flap-drag",
+   "relation": "changed",
+   "label": "Drag of the flaps"
+  }
+ ],
+ "flap.deltaTO": [
+  {
+   "anchor": "fix-flap-drag",
+   "relation": "changed",
+   "label": "Drag of the flaps"
+  }
+ ],
+ "fuel.fContingency": [
+  {
+   "anchor": "fix-contingency",
+   "relation": "changed",
+   "label": "Contingency fuel"
+  },
+  {
+   "anchor": "care-contingency",
+   "relation": "care",
+   "label": "A fraction, not a percentage"
   }
  ],
  "fuel.mFM": [
   {
-   "anchor": "err-oswald",
-   "relation": "affected",
-   "label": "The Oswald factor lacks a term"
+   "anchor": "fix-bounds",
+   "relation": "changed",
+   "label": "Bounds in the first steps"
   },
   {
    "anchor": "care-too-many-inputs",
    "relation": "care",
    "label": "The program does not check that too many inputs agree"
-  },
-  {
-   "anchor": "err-engine-flow",
-   "relation": "affected",
-   "label": "The fuel consumption in cruise is about 20 % too high"
   }
  ],
  "fuel.mFuelCLIMB": [
   {
-   "anchor": "err-climb-speed",
-   "relation": "error",
-   "label": "The true airspeed in climb and descent is too low"
+   "anchor": "fix-climb-consumption",
+   "relation": "changed",
+   "label": "Fuel consumption in climb"
+  },
+  {
+   "anchor": "fix-climb-speed",
+   "relation": "changed",
+   "label": "Speed in climb and descent"
   }
  ],
  "fuel.mFuelCLIMBAlternate": [
   {
-   "anchor": "err-climb-speed",
-   "relation": "error",
-   "label": "The true airspeed in climb and descent is too low"
-  }
- ],
- "fuel.mFuelCR": [
+   "anchor": "fix-climb-consumption",
+   "relation": "changed",
+   "label": "Fuel consumption in climb"
+  },
   {
-   "anchor": "err-engine-flow",
-   "relation": "affected",
-   "label": "The fuel consumption in cruise is about 20 % too high"
+   "anchor": "fix-climb-speed",
+   "relation": "changed",
+   "label": "Speed in climb and descent"
   }
  ],
  "fuel.mFuelDESCENT": [
   {
-   "anchor": "err-climb-speed",
-   "relation": "error",
-   "label": "The true airspeed in climb and descent is too low"
+   "anchor": "fix-climb-consumption",
+   "relation": "changed",
+   "label": "Fuel consumption in climb"
+  },
+  {
+   "anchor": "fix-climb-speed",
+   "relation": "changed",
+   "label": "Speed in climb and descent"
   }
  ],
  "fuel.mFuelMAX": [
   {
-   "anchor": "care-tank-volume",
-   "relation": "care",
-   "label": "The program does not stop when the mission fuel is larger than the tanks"
+   "anchor": "lim-tanks",
+   "relation": "weak",
+   "label": "The tanks come out too small for most aircraft"
+  }
+ ],
+ "fuel.mFuelRES": [
+  {
+   "anchor": "fix-contingency",
+   "relation": "changed",
+   "label": "Contingency fuel"
   }
  ],
  "fuel.mFuelTO": [
   {
-   "anchor": "err-takeoff-fuel",
-   "relation": "error",
-   "label": "The take-off fuel counts one engine, with the cruise fuel consumption"
-  }
- ],
- "fuel.posCoG": [
-  {
-   "anchor": "err-tank-chord",
-   "relation": "affected",
-   "label": "The chord in the fuel tanks uses half of the half span"
+   "anchor": "fix-take-off-fuel",
+   "relation": "changed",
+   "label": "Take-off fuel"
   }
  ],
  "fuel.posCoGTT": [
   {
-   "anchor": "err-tank-chord",
-   "relation": "error",
-   "label": "The chord in the fuel tanks uses half of the half span"
+   "anchor": "fix-centres-of-gravity",
+   "relation": "changed",
+   "label": "Centres of gravity"
   }
  ],
  "fuel.posCoGcenterWT": [
   {
-   "anchor": "err-tank-chord",
-   "relation": "error",
-   "label": "The chord in the fuel tanks uses half of the half span"
+   "anchor": "fix-centres-of-gravity",
+   "relation": "changed",
+   "label": "Centres of gravity"
   }
  ],
  "fuel.posCoGinnerWT": [
   {
-   "anchor": "err-tank-chord",
-   "relation": "error",
-   "label": "The chord in the fuel tanks uses half of the half span"
+   "anchor": "fix-centres-of-gravity",
+   "relation": "changed",
+   "label": "Centres of gravity"
   }
  ],
  "fuel.posCoGouterWT": [
   {
-   "anchor": "err-tank-chord",
-   "relation": "error",
-   "label": "The chord in the fuel tanks uses half of the half span"
+   "anchor": "fix-centres-of-gravity",
+   "relation": "changed",
+   "label": "Centres of gravity"
+  }
+ ],
+ "fuselage.height": [
+  {
+   "anchor": "fix-fuselage-shape",
+   "relation": "changed",
+   "label": "Fuselage that is not circular"
+  }
+ ],
+ "fuselage.mStructure": [
+  {
+   "anchor": "fix-fuselage-shape",
+   "relation": "changed",
+   "label": "Fuselage that is not circular"
+  }
+ ],
+ "fuselage.nClasses": [
+  {
+   "anchor": "care-classes",
+   "relation": "care",
+   "label": "Give the number of cabin classes"
+  }
+ ],
+ "fuselage.width": [
+  {
+   "anchor": "fix-fuselage-shape",
+   "relation": "changed",
+   "label": "Fuselage that is not circular"
+  }
+ ],
+ "htp.aspectRatio": [
+  {
+   "anchor": "fix-tail-geometry",
+   "relation": "changed",
+   "label": "Aspect ratio and sweep of the tails"
   }
  ],
  "htp.mHtp": [
   {
-   "anchor": "err-ttail",
-   "relation": "error",
-   "label": "With a T-tail, the mass of the horizontal tail stays at zero"
-  },
-  {
-   "anchor": "care-ttail",
-   "relation": "care",
-   "label": "With a T-tail, give the mass as a fixed value"
+   "anchor": "fix-t-tail",
+   "relation": "changed",
+   "label": "T-tail"
   }
  ],
  "htp.posCoG": [
   {
-   "anchor": "err-tail-position",
-   "relation": "error",
-   "label": "Small errors in the position of the tails"
-  }
- ],
- "htp.refArea": [
-  {
-   "anchor": "err-mac-position",
-   "relation": "affected",
-   "label": "The mean aerodynamic chord is placed at half its lateral position"
-  },
-  {
-   "anchor": "care-tail-area",
-   "relation": "care",
-   "label": "Give the aspect ratio of the tail together with its area"
+   "anchor": "fix-centres-of-gravity",
+   "relation": "changed",
+   "label": "Centres of gravity"
   }
  ],
  "htp.xMAC": [
   {
-   "anchor": "err-tail-position",
-   "relation": "error",
-   "label": "Small errors in the position of the tails"
+   "anchor": "fix-centres-of-gravity",
+   "relation": "changed",
+   "label": "Centres of gravity"
   }
  ],
  "htp.yMAC": [
   {
-   "anchor": "err-mac-position",
-   "relation": "error",
-   "label": "The mean aerodynamic chord is placed at half its lateral position"
+   "anchor": "fix-mean-chord",
+   "relation": "changed",
+   "label": "Position of the mean chord"
   }
  ],
  "landingGear.dCDextendedLG": [
   {
-   "anchor": "err-gear-drag",
-   "relation": "error",
-   "label": "The drag of the extended landing gear uses the gear mass"
+   "anchor": "fix-gear-drag",
+   "relation": "changed",
+   "label": "Drag of the landing gear"
   }
  ],
  "landingGear.mLandingGear": [
   {
-   "anchor": "err-gear-wing",
-   "relation": "error",
-   "label": "The factors for low and high wings are exchanged"
+   "anchor": "fix-gear-mass",
+   "relation": "changed",
+   "label": "Mass of the landing gear"
+  },
+  {
+   "anchor": "lim-small",
+   "relation": "weak",
+   "label": "The formula was made for jets above 40 t"
+  },
+  {
+   "anchor": "lim-gear-wing",
+   "relation": "weak",
+   "label": "The mass of the landing gear does not depend on the height of the wing"
   }
  ],
  "landingGear.mNoseGear": [
   {
-   "anchor": "err-gear-wing",
-   "relation": "error",
-   "label": "The factors for low and high wings are exchanged"
+   "anchor": "fix-gear-mass",
+   "relation": "changed",
+   "label": "Mass of the landing gear"
+  },
+  {
+   "anchor": "lim-small",
+   "relation": "weak",
+   "label": "The formula was made for jets above 40 t"
   }
  ],
  "pylon.mPylon": [
   {
-   "anchor": "err-hot-day",
-   "relation": "affected",
-   "label": "The engine is sized for a hot day, with a thrust loss that modern engines do not have"
-  },
-  {
-   "anchor": "care-rear-pylon",
-   "relation": "care",
+   "anchor": "lim-rear-pylon",
+   "relation": "weak",
    "label": "Engines at the rear fuselage: the number of engines may count twice"
   }
  ],
@@ -537,58 +618,67 @@
    "label": "The slat area can become negative"
   }
  ],
+ "strut.active": [
+  {
+   "anchor": "fix-strut-section",
+   "relation": "changed",
+   "label": "Wing with a strut"
+  }
+ ],
  "strut.yMAC": [
   {
-   "anchor": "err-mac-position",
-   "relation": "error",
-   "label": "The mean aerodynamic chord is placed too close to the root"
+   "anchor": "fix-mean-chord",
+   "relation": "changed",
+   "label": "Position of the mean chord"
+  }
+ ],
+ "vtp.aspectRatio": [
+  {
+   "anchor": "fix-tail-geometry",
+   "relation": "changed",
+   "label": "Aspect ratio and sweep of the tails"
+  }
+ ],
+ "vtp.mVtp": [
+  {
+   "anchor": "fix-t-tail",
+   "relation": "changed",
+   "label": "T-tail"
   }
  ],
  "vtp.phi50": [
   {
-   "anchor": "err-fin-sweep",
-   "relation": "error",
-   "label": "The formula is that of a wing with two sides"
+   "anchor": "fix-tail-geometry",
+   "relation": "changed",
+   "label": "Aspect ratio and sweep of the tails"
   }
  ],
  "vtp.phiLE": [
   {
-   "anchor": "err-fin-sweep",
-   "relation": "error",
-   "label": "The formula is that of a wing with two sides"
-  }
- ],
- "vtp.phiTE": [
-  {
-   "anchor": "err-fin-sweep",
-   "relation": "affected",
-   "label": "The sweep of the front edge is too large"
+   "anchor": "fix-tail-geometry",
+   "relation": "changed",
+   "label": "Aspect ratio and sweep of the tails"
   }
  ],
  "vtp.posCoG": [
   {
-   "anchor": "err-tail-position",
-   "relation": "error",
-   "label": "Small errors in the position of the tails"
-  }
- ],
- "vtp.refArea": [
-  {
-   "anchor": "err-mac-position",
-   "relation": "affected",
-   "label": "The mean aerodynamic chord is placed at half its lateral position"
-  },
-  {
-   "anchor": "care-tail-area",
-   "relation": "care",
-   "label": "Give the aspect ratio of the tail together with its area"
+   "anchor": "fix-centres-of-gravity",
+   "relation": "changed",
+   "label": "Centres of gravity"
   }
  ],
  "vtp.yMAC": [
   {
-   "anchor": "err-mac-position",
-   "relation": "error",
-   "label": "The mean aerodynamic chord is placed too close to the root"
+   "anchor": "fix-mean-chord",
+   "relation": "changed",
+   "label": "Position of the mean chord"
+  }
+ ],
+ "wing.LoD": [
+  {
+   "anchor": "care-wing-shape",
+   "relation": "care",
+   "label": "With 2 and 4 the program writes no CPACS file"
   }
  ],
  "wing.aspectRatio": [
@@ -596,6 +686,20 @@
    "anchor": "care-too-many-inputs",
    "relation": "care",
    "label": "The program does not check that too many inputs agree"
+  }
+ ],
+ "wing.location": [
+  {
+   "anchor": "lim-gear-wing",
+   "relation": "weak",
+   "label": "The mass of the landing gear does not depend on the height of the wing"
+  }
+ ],
+ "wing.mWing": [
+  {
+   "anchor": "lim-heavy",
+   "relation": "weak",
+   "label": "Very heavy long-range aircraft lie outside the data"
   }
  ],
  "wing.refArea": [
@@ -617,25 +721,25 @@
    "anchor": "care-twist",
    "relation": "care",
    "label": "The angle of the tip to the fuselage; with a strut the meaning changes"
-  },
-  {
-   "anchor": "err-strut-twist",
-   "relation": "affected",
-   "label": "With a strut, the CPACS file has a wrong angle at the strut"
   }
  ],
  "wing.xRoot": [
   {
-   "anchor": "err-mac-position",
-   "relation": "affected",
-   "label": "The mean aerodynamic chord is placed at half its lateral position"
+   "anchor": "fix-wing-position",
+   "relation": "changed",
+   "label": "Position of the wing"
+  },
+  {
+   "anchor": "lim-drawn-wing",
+   "relation": "weak",
+   "label": "The wing in the CPACS file stands further forward than this value"
   }
  ],
  "wing.yMAC": [
   {
-   "anchor": "err-mac-position",
-   "relation": "error",
-   "label": "The mean aerodynamic chord is placed at half its lateral position"
+   "anchor": "fix-mean-chord",
+   "relation": "changed",
+   "label": "Position of the mean chord"
   }
  ]
 }

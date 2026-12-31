@@ -1,10 +1,33 @@
 # Model: performance and field lengths
 
-This page describes how AeroTESS @{version} turns requirements into wing area and thrust: runway lengths, climb after an engine failure, and the flight profile. **The equations are written as the program evaluates them, errors included.** All known errors on this page are listed [at the end](#known-errors-in-performance), and those of the whole program in
+:::{admonition} This page describes the edition `legacy`
+:class: important
+
+Without `--edition`, the program uses the edition [`corrected`](corrected-edition.md). These changes of `corrected` touch this page:
+
+- [Margins over the stall speed](corrected-edition.md#fix-stall-margins): `aircraft.vAPPR`, `aircraft.sLFL`, `aircraft.wsL`, `aircraft.twFAR25121a`, `aircraft.twFAR25121b`
+- [Air density at the airport](corrected-edition.md#fix-air-density): `aircraft.twTOP25`
+- [Thrust from the take-off field length](corrected-edition.md#fix-field-length-thrust): `aircraft.twTOP25`
+- [Rounding of the thrust-to-weight ratio](corrected-edition.md#fix-rounding): `aircraft.twTO`
+- [Calculated take-off field length](corrected-edition.md#fix-calculated-field-length): `aircraft.sTOFLISA`
+- [Speed in climb and descent](corrected-edition.md#fix-climb-speed): `aircraft.timeCLIMB`, `aircraft.timeDESCENT`, `aircraft.timeCLIMBAlternate`
+- [Cruise with a given fuel](corrected-edition.md#fix-cruise-time): `aircraft.desRange`
+- [Bounds in the first steps](corrected-edition.md#fix-bounds): only while the program iterates
+
+The other equations of this page are the same in both editions. In the text below, "the program" is the edition `legacy`.
+:::
+
+This page describes how the edition `legacy` of AeroTESS @{version} turns requirements into wing area and thrust: runway lengths, climb after an engine failure, and the flight profile. **The equations are written as the program evaluates them, errors included.** All known errors on this page are listed [at the end](#known-errors-in-performance), and those of the whole program in
 [Limitations](limitations.md).
 
-The equations were compared with the results of the program: written as below, they give its numbers. To repeat this with your own result, save {download}`check_model_performance.py <_static/downloads/check_model_performance.py>` in your folder and type `python check_model_performance.py results/aerotess.m`. It names every
-quantity that differs, also one that you fixed in the input.
+The equations were compared with the results of the program: written as below, they give its numbers. To repeat this with your own design, save {download}`check_model_performance.py <_static/downloads/check_model_performance.py>` in your folder and type:
+
+```sh
+aerotess run design.xml --out legacy_results --edition legacy
+python check_model_performance.py legacy_results/aerotess.m
+```
+
+The script names every quantity that differs, also one that you fixed in the input.
 
 ## How to read this page
 
@@ -75,9 +98,9 @@ sLFL  = 0.3048 * 0.3 * (0.539956803 * vAPPR)^2
 
 **Source.** Roskam, Part I, p. 111, Eqs 3.15 and 3.16. Checked. The source gives the length in feet for a speed in knots; the other two constants convert the units.
 
-**[Known error](limitations.md#err-stall-margins).** The factor 1.3 belongs to an older definition of the stall speed, the lowest speed seen in the stall manoeuvre. The lift coefficient of the program belongs to a stall in level flight, with a load factor of 1. For that stall speed the present rules use 1.23 (14 CFR 25.125). The approach speed is therefore about 6 % too high and the landing field length about 12 % too long.
+**[Known error](limitations.md#err-stall-margins), [corrected](corrected-edition.md#fix-stall-margins).** The factor 1.3 belongs to an older definition of the stall speed, the lowest speed seen in the stall manoeuvre. The lift coefficient of the program belongs to a stall in level flight, with a load factor of 1. For that stall speed the present rules use 1.23 (14 CFR 25.125). The approach speed is therefore about 6 % too high and the landing field length about 12 % too long.
 
-**[Known error](limitations.md#err-landing-mass) in the input.** The landing mass in WSL is a little too low, 2 % in Case A of the [Examples](examples.md). This acts in the other direction.
+**[Known error](limitations.md#err-landing-mass), [corrected](corrected-edition.md#fix-landing-mass), in the input.** The landing mass in WSL is a little too low, 2 % in Case A of the [Examples](examples.md). This acts in the other direction.
 
 ### Wing area from the landing field length
 
@@ -88,6 +111,8 @@ WSL  = ( sqrt(sLFL/0.345569) / 1.3 )^2 * CLL * rho / (2*g)
 WSTO = WSL * mTOM / mLM
 wing.refArea = mTOM / WSTO
 ```
+
+The constant 0.345569 is that of the code. The equation above gives 0.345509, a difference of 0.02 %.
 
 mTOM and mLM are the take-off and landing masses in kg; WSTO is `aircraft.wsTO`.
 
@@ -116,7 +141,7 @@ TW = 2.34 * WSTO * 101325 / ( pa * CLTO * sTOFL )
 
 **Source.** Roskam, Part I, p. 98, Eqs 3.7 and 3.8. Checked: 37.5 ft per lb/ft² is 2.34 in the units used here. The line fits data of aircraft from the 1950s to the 1970s.
 
-**[Known error](limitations.md#err-takeoff-density).** The source divides by the **density** ratio of the air, as its example on p. 101 shows. The program divides by the **pressure** ratio. On a day of 30 °C at sea level the pressure ratio is 1 and the density ratio 0.95. The program then asks for 5 % less thrust than the source.
+**[Known error](limitations.md#err-takeoff-density), [corrected](corrected-edition.md#fix-air-density).** The source divides by the **density** ratio of the air, as its example on p. 101 shows. The program divides by the **pressure** ratio. On a day of 30 °C at sea level the pressure ratio is 1 and the density ratio 0.95. The program then asks for 5 % less thrust than the source.
 
 **Notes**
 
@@ -153,7 +178,7 @@ CD = cD0 + dCDTO + dCDOEI + (dCDextendedLG) + CL^2/(pi*A*e)
 
 **Which one is decisive.** The requirement with the gear up, in nearly all cases. Torenbeek (1982, p. 578) gives an approximate condition: the drag coefficient of the gear is smaller than the slope for the gear up multiplied by CL at V2.
 
-**[Known error](limitations.md#err-stall-margins).** For V2 the present rules use 1.13 instead of 1.2, for the same reason as in the landing case (14 CFR 25.107). At the lower speed the aircraft needs slightly more thrust. The factor 1.1 for the lift-off belongs to the old stall speed too; the rules give none. Reduced in the same ratio it is 1.04.
+**[Known error](limitations.md#err-stall-margins), [corrected](corrected-edition.md#fix-stall-margins).** For V2 the present rules use 1.13 instead of 1.2, for the same reason as in the landing case (14 CFR 25.107). At the lower speed the aircraft needs slightly more thrust. The factor 1.1 for the lift-off belongs to the old stall speed too; the rules give none. Reduced in the same ratio it is 1.04.
 
 ## Take-off field length, calculated
 
@@ -196,9 +221,9 @@ V2 is 1.2 times the stall speed. The search starts with V1 at the stall speed an
 
 **Source.** V. Gollnick, *Flugzeugentwurf I*, lecture notes. Not checked.
 
-**Known errors**
+**Known errors, [corrected](corrected-edition.md#fix-calculated-field-length)**
 
-- [**The search does not find the balance.**](limitations.md#err-v1-search) It starts at the stall speed, which is too high for most aircraft, and its steps are larger than its tolerance. It then runs to its upper limit, and the result is the length needed to stop from V2: @{case_a:aircraft.sTOFLISA|0} m in Case A of the [Examples](examples.md), where a balanced search gives 2 039 m.
+- [**The search does not find the balance.**](limitations.md#err-v1-search) It starts at the stall speed, which is too high for most aircraft, and its steps are larger than its tolerance. It then runs to its upper limit, and the result is the length needed to stop from V2: @{legacy_case_a:aircraft.sTOFLISA|0} m in Case A of the [Examples](examples.md), where a balanced search gives 2 039 m.
 - [**The aerodynamic forces are ten times too small.**](limitations.md#err-takeoff-run) Q should be half the air density multiplied by the wing area. The program has 0.05 instead of 0.5.
 - **The lift on the runway is that of the lift-off,** CLTO/1.1². While an aircraft rolls it has about 0.7 (Jenkinson et al. 1999, p. 402). With the small forces of the second error this changes little.
 
@@ -227,7 +252,7 @@ The results are `aircraft.timeCLIMB`, `aircraft.timeDESCENT` and `aircraft.timeC
 
 **Source.** Adapted from a performance tool of DLR that is not public. Not checked. For the two angles the program cites Roskam, Part I, p. 142; that page does not contain them.
 
-**[Known error](limitations.md#err-climb-speed).** Vm should be the mean true airspeed. The true airspeed is the indicated speed **divided** by the square root of the density ratio, and the program multiplies by the density ratio. The mean is also wrong: only the second speed is divided by 2. The times are too long. The distances are right, because the same speed is used twice.
+**[Known error](limitations.md#err-climb-speed), [corrected](corrected-edition.md#fix-climb-speed).** Vm should be the mean true airspeed. The true airspeed is the indicated speed **divided** by the square root of the density ratio, and the program multiplies by the density ratio. The mean is also wrong: only the second speed is divided by 2. The times are too long. The distances are right, because the same speed is used twice.
 
 ### Cruise and range
 
@@ -247,14 +272,15 @@ If the design range is not given, the program flies the cruise in steps of 1 km 
 
 ## Known errors in performance
 
-| Quantity | Error | Effect |
-|---|---|---|
-| `aircraft.vAPPR`, `aircraft.sLFL` | [factor 1.3 instead of 1.23 for the stall speed used](limitations.md#err-stall-margins) | approach speed 6 %, landing length 12 % too high; wing 12 % too large if it is sized by landing |
-| `aircraft.twFAR25121a`, `aircraft.twFAR25121b` | [factors 1.1 and 1.2 instead of 1.04 and 1.13](limitations.md#err-stall-margins) | thrust for the climb slightly too low |
-| `aircraft.twTOP25` | [pressure ratio instead of density ratio](limitations.md#err-takeoff-density) | 5 % less thrust at 30 °C than the source asks for |
-| `aircraft.sTOFL`, `aircraft.sTOFLISA`, calculated | [search without a balance](limitations.md#err-v1-search); [dynamic pressure ten times too small](limitations.md#err-takeoff-run) | far too long |
-| `aircraft.timeCLIMB`, `timeDESCENT`, `timeCLIMBAlternate` | [true airspeed and mean speed](limitations.md#err-climb-speed) | times too long |
-| `atmosphere.hCR` given instead of `aircraft.altCR` | [the value is replaced](limitations.md#care-mach-altitude) | cruise at 11 155 m |
+| Quantity | Error | Effect | In `corrected` |
+|---|---|---|---|
+| `aircraft.vAPPR`, `aircraft.sLFL` | [factor 1.3 instead of 1.23 for the stall speed used](limitations.md#err-stall-margins) | approach speed 6 %, landing length 12 % too high; wing 12 % too large if it is sized by landing | [corrected](corrected-edition.md#fix-stall-margins) |
+| `aircraft.twFAR25121a`, `aircraft.twFAR25121b` | [factors 1.1 and 1.2 instead of 1.04 and 1.13](limitations.md#err-stall-margins) | thrust for the climb slightly too low | [corrected](corrected-edition.md#fix-stall-margins) |
+| `aircraft.twTOP25` | [pressure ratio instead of density ratio](limitations.md#err-takeoff-density) | 5 % less thrust at 30 °C than the source asks for | [corrected](corrected-edition.md#fix-air-density) |
+| `aircraft.sTOFL`, `aircraft.sTOFLISA`, calculated | [search without a balance](limitations.md#err-v1-search); [dynamic pressure ten times too small](limitations.md#err-takeoff-run) | far too long | [corrected](corrected-edition.md#fix-calculated-field-length) |
+| `aircraft.timeCLIMB`, `timeDESCENT`, `timeCLIMBAlternate` | [true airspeed and mean speed](limitations.md#err-climb-speed) | times too long | [corrected](corrected-edition.md#fix-climb-speed) |
+| `aircraft.desRange`, calculated from a given fuel | [Oswald factor of the wing instead of the aircraft](limitations.md#err-cruise-time) | range too long | [corrected](corrected-edition.md#fix-cruise-time) |
+| `atmosphere.hCR` given instead of `aircraft.altCR` | [the value is replaced](limitations.md#care-mach-altitude) | cruise at 11 155 m | the same |
 
 ## References
 

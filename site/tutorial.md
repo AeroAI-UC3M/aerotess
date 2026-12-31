@@ -45,10 +45,11 @@ After a few seconds you see:
 @{console:first}
 ```
 
-- **`converged`** means that the numbers stopped changing from one pass to the next. A pass over all the quantities is called a *sweep*; the list shows how
-  many sweeps were needed. The first number belongs to the design, the other three to the payload-range diagram. `converged` does not mean that the design is good.
+- **`converged`** means that the numbers stopped changing from one pass to the next. A pass over all the quantities is called an *iteration*. `converged` does not mean that the design is good.
+- **`edition corrected`** says which set of formulas was used. It is the default. The other one, `legacy`, has the formulas of an older program, with their errors:
+  [The corrected edition](corrected-edition.md) compares the two.
 - The results are in the new folder `first`. To run again, choose another name: AeroTESS never overwrites results.
-- The second line is about the CPACS file, a common format for aircraft data. You need it to draw the aircraft. The note `XSD not checked` is
+- The line with `CPACS 3.5.1 output` is about the CPACS file, a common format for aircraft data. You need it to draw the aircraft. The note `XSD not checked` is
   normal.
 
 ## 3. Read the main results
@@ -74,7 +75,7 @@ Never use a result that you have not checked. Two checks take a minute.
 
 **The masses must add up.** Empty mass, payload and fuel together are the take-off mass:
 
-@{first:aircraft.oEM|0} + @{first:payload.mPayload|0} + @{first:fuel.mFM|0} = @{calc:first.sum|0} kg
+@{first:aircraft.oEM|0} + @{first:payload.mPayload|0} + @{first:fuel.mFM|0} = @{calc:first.sum|0} kg (the last digit can differ, because the masses are rounded)
 
 **The thrust-to-weight ratio must be reasonable.** It is the thrust of all engines divided by the weight of the aircraft, which is its mass times
 9.81 m/s². For a twin-engine airliner, expect a value near 0.3. Here:
@@ -95,7 +96,7 @@ python check_masses.py first
 @{console:check_masses}
 ```
 
-The last line compares the fuel that the mission needs with the fuel that fits in the wing. **AeroTESS does not stop when the fuel does not fit**, it prints a warning: then
+The last line compares the fuel that the mission needs with the fuel that fits in the wing. **AeroTESS does not stop when the fuel does not fit**, it prints warnings: then
 this value is above 1. Here the tanks are @{calc:first.tank_use|0} % full.
 
 ## 5. Look at the aircraft
@@ -160,7 +161,7 @@ Save {download}`range_study.py <_static/downloads/range_study.py>` in your folde
 python range_study.py
 ```
 
-The 14 runs take about half a minute on a fast computer and leave about 100 MB in the folder `range_study`. You can delete it afterwards.
+The 14 runs take about half a minute on a fast computer and leave about 85 MB in the folder `range_study`. You can delete it afterwards.
 
 ```text
 @{console:range_study}
@@ -179,7 +180,7 @@ The masses grow with the range, and faster and faster: the aircraft must also ca
 Real aircraft do not change in steps. If you compare two designs on different sides of a limit, you compare two rules. The next limits are at
 8 325 and 13 875 km. The class is in the results as `aircraft.rangeType`.
 
-**Does the fuel fit?** The wing of this aircraft holds @{first:fuel.mFuelMAX|0} kg of fuel (`fuel.mFuelMAX`). For the longest ranges, the script also showed the warning that the fuel does not fit. Open `range_study.csv` and look for the first range that needs
+**Does the fuel fit?** The wing of this aircraft holds @{first:fuel.mFuelMAX|0} kg of fuel (`fuel.mFuelMAX`). For the longest ranges, the script also showed the warnings that the fuel does not fit and, for the last ones, that the wing is outside the range of the law for its mass. Open `range_study.csv` and look for the first range that needs
 more: it is @{calc:study.first_over_tank|0} km. From this range on, the designs converged, but they cannot be built like this. They need a larger wing.
 
 ## 8. When a design does not converge
@@ -194,17 +195,18 @@ aerotess run too_small.xml --out too_small
 @{console:too_small}
 ```
 
-The masses grew from sweep to sweep until they had no meaning. The folder has no `aerotess.m`, but a file `ResultOnError.m`: **do not use its numbers**.
+The line that starts with `aerotess: warning` says why the program stopped: the design asks for engines with a thrust of more than 0.7 times its weight. A real twin-engine airliner has about 0.3. The folder has no
+`aerotess.m`, but a file `ResultOnError.m`: **do not use its numbers**.
 
-Here is what happened. The wing is too small for this aircraft. Each square metre must carry a lot of lift, which means much drag, much thrust and much fuel. More fuel and
-heavier engines make the aircraft heavier, and a heavier aircraft needs even more thrust and fuel. The circle never closes.
+Here is what happened. The wing is too small for this aircraft. Each square metre must carry a lot of lift, so the aircraft needs a lot of thrust to take off from the same runway. Larger
+engines and more fuel make it heavier, and a heavier aircraft needs even more thrust. The circle does not close.
 
 What to do, in this order:
 
-1. **Look for a mistake in the input.** The program prints a warning for a misspelled name or a decimal comma, and goes on without your value. See [Input](input.md#a-value-that-the-program-does-not-use).
+1. **Read the warnings and look for a mistake in the input.** The program prints a warning for a misspelled name or a decimal comma, and goes on without your value. See [Input](input.md#a-value-that-the-program-does-not-use).
 2. **Give the design a chance.** Use a larger wing, a shorter range or a longer take-off field.
-3. **Give the real engine thrust** if you know it ([how](limitations.md#comparison-with-real-aircraft)).
-4. **Accept it.** In a test with the data of 23 real airliners, 14 did not converge. That is a [limit of the model](limitations.md#comparison-with-real-aircraft), not your error.
+3. **Give the real engine thrust** if you know it ([how](limitations.md#inputs-that-need-care)).
+4. **Ask whether the requirements fit together.** The data of 33 real airliners all [converged](comparison.md). A design that does not converge often asks for an aircraft that nobody could build like this.
 
 Try the second one. Copy `too_small.xml` to `larger_wing.xml` and set the wing area (`refArea`) to 220:
 
@@ -218,8 +220,10 @@ python check_masses.py larger_wing
 ```
 
 It converges, with a take-off mass of @{larger_wing:aircraft.mTOM|0} kg and a thrust-to-weight ratio of @{calc:larger_wing.thrust_to_weight|3}. The fuel is
-@{calc:larger_wing.tank_use|0} % of what the tanks hold: so this wing is still too small for the fuel, as the warning says. A design that converges is not finished. The ratio is also high for a twin-engine
+@{calc:larger_wing.tank_use|0} % of what the tanks hold: so this wing is still too small for the fuel, as the warnings say. A design that converges is not finished. The ratio is also high for a twin-engine
 airliner: compare it with a real one.
+
+Read the first warning too. Each square metre of this wing carries more than in the aircraft from which the formula for the wing mass was made, so the wing mass is less certain here.
 
 ## 9. Compare with a real aircraft
 
@@ -239,16 +243,16 @@ table:
 | thrust-to-weight ratio, sea level, standard day | @{calc:first.thrust_to_weight_isa|3} | | |
 
 The thrust that is published for an engine is normally the thrust at sea level on a standard day. In the results this is `engine.thrustTOISA`, here
-@{first:engine.thrustTOISA|0} N, and the last row uses it. The ratio of section 4 is lower, because `engine.thrustTO` is the thrust on a day 15 °C warmer.
+@{first:engine.thrustTOISA|0} N, and the last row uses it. `engine.thrustTO`, the thrust on a day 15 °C warmer, is almost the same: modern engines keep their take-off thrust up to about that temperature.
 
 Then explain each difference. Ask yourself:
 
 - Is it the same aircraft? Compare the same number of seats, the same payload and the same range.
 - Is it the same definition? "Empty mass" has several.
-- Is it a [known error](limitations.md) of the model? The drag, the engine thrust and the tails are affected.
+- Is it a [weak point](limitations.md) of the model? The engine thrust is the first one to suspect. [Comparison with real aircraft](comparison.md) shows how large the differences were for 33 airliners.
 
 ## Where to go next
 
 - [Input](input.md): everything you can write in an input file.
-- [How it works](how-it-works.md): what happens in a sweep.
+- [How it works](how-it-works.md): what happens in an iteration.
 - [Limitations](limitations.md): read it before you use a result in a report.

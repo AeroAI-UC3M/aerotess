@@ -1,4 +1,4 @@
-"""CPACS 2 (export of the core) -> CPACS 3.5.1 transformation (AT-0015, DEC-0040; AT-0016, DEC-0043).
+"""CPACS 2 (export of the core) -> CPACS 3.5.1 transformation.
 
 Input: the CPACS 2 intermediate written by the core's own export layer (export.cpacsExport, AeroTESS.setUIDs,
 AeroTESS.exportToolspecific). Output: a CPACS 3.5.1 tree. Every element of the output is either copied unchanged
@@ -6,10 +6,10 @@ from the intermediate, moved or converted from it by a numbered rule below, or a
 the intermediate or in the run (AeroTESS version, edition, source digest). Nothing is invented: content that 3.5.1
 requires but that has no source is not filled with made-up values; the enclosing optional element is dropped instead,
 and every drop, move, conversion, addition and uID repair is recorded (repairs list -> cpacs3_repairs.json). The one
-exception is an owner-decided, flagged convention (AT-0016 header, DEC-0043): C1 below (rule A2), stated in the file
+exception is a flagged convention: C1 below (rule A2), stated in the file
 itself, in cpacs3_repairs.json ("conventions") and in run_summary.json.
 
-Rules (ids are used in mapping.csv and cpacs3_repairs.json; evidence classes [VS] XSD/code, [INF] inference):
+Rules (ids are used in mapping.csv and cpacs3_repairs.json; "inferred" marks what the schema does not say):
   H1  header: creator, timestamp move into versionInfos/versionInfo; header/cpacsVersion "2.0" (deprecated in 3.5.1)
       is dropped; the versionInfo gets cpacsVersion 3.5.1, @version = header/version, and a description naming
       the AeroTESS version, edition and frozen-source digest.
@@ -23,29 +23,29 @@ Rules (ids are used in mapping.csv and cpacs3_repairs.json; evidence classes [VS
       ribs dropped by S1).
   C1  spoilers: dropped. 3.5.1 requires a deflection path; AeroTESS writes none.
   C2  control-surface borders: etaLE/etaTE/xsiLE/xsiTE (number text in CPACS 2) become etaIsoLineType/xsiIsoLineType
-      (<eta>|<xsi> with the same text, <referenceUID> = uID of the enclosing componentSegment). Evidence [VS]: the
+      (<eta>|<xsi> with the same text, <referenceUID> = uID of the enclosing componentSegment). Evidence: the
       AeroTESS export computes these coordinates on the componentSegment's spar positions and chord
       (Lib/CPACS/Export/Wing/ControlSurface/*); 3.5.1 docs: a componentSegment reference means componentSegment eta/xsi.
   C3  deflection path steps: relDeflection -> controlParameter (same text), steps sorted by ascending control
-      parameter. Evidence [VS]: 3.5.1 controlParameter documentation (arbitrary floats, 0 = undeflected and within the
+      parameter. Evidence: 3.5.1 controlParameter documentation (arbitrary floats, 0 = undeflected and within the
       range, ascending, no repeats) and relDeflection's documented meaning "relative deflection" in 3.5.1's old
-      performance-map type; [INF] that it is the successor. Applied only when the values are unique and the range
+      performance-map type; that it is the successor is inferred. Applied only when the values are unique and the range
       contains 0; otherwise the device is dropped (path is required).
   C4  tracks: track/eta -> track/etaPosition (<eta> same text, <referenceUID> = uID of the device; 3.5.1 docs: "eta
       refers to the control surface"); trackStructure (requires struts and jointPositions) and the track actuator
       (refers to undefined actuators and materials) are dropped.
   C5  cruiseRollers and actuators of devices: dropped (required material definitions; undefined actuators).
   G1  landingGear (CPACS 2 noseGears/mainGears): dropped; 3.5.1 landingGears/landingGear requires a componentAssembly
-      or totalLength (with a transformation), which AeroTESS does not provide. AT-0016 (owner choice C2: write it only
-      if a parameter of the core provides totalLength, static proof): no such parameter exists [VS]: the landingGear
+      or totalLength (with a transformation), which AeroTESS does not provide: no parameter
+      of the core gives it: the landingGear
       component (AircraftTypes/Conventional/LandingGear/landingGear.py:45-55) holds mLandingGear, mNoseGear,
       dCDextendedLG, eta, xsi and the x/y/z positions of the main and nose gear; zLandingGear (Position/
       zLandingGear.py:23-55) is "the z-position of the landing gear", a position, not a gear length; totalLength
       occurs only in the generateDS bindings (Lib/CPACS/cpacs.py), never assigned; Wing/Geometry/dihedral.py:42 notes
-      that a landing-gear length would be needed and is not available. Analysis: analysis/AT-0016/c2_landing_gear.md.
+      that a landing-gear length would be needed and is not available.
   A1  analyses/aeroPerformanceMap: dropped; 3.5.1 aeroMap requires boundary conditions and coefficients (the CPACS 2
       map holds only condition vectors).
-  A2  analyses/massBreakdown (AT-0016, owner choice C1 = (a); AT-0015: dropped). 3.5.1 designMasses requires mMRM
+  A2  analyses/massBreakdown. 3.5.1 designMasses requires mMRM
       (maximum ramp mass), which AeroTESS does not compute. Convention C1: mMRM is added with <mass> = the text of
       designMasses/mTOM/mass (copied, checked by the value oracle) and <description> = MMRM_CONVENTION (zero taxi
       fuel); its uID is generated by U1. Every other mass element is copied unchanged. mOEM/mEM is dropped: 3.5.1
@@ -55,7 +55,7 @@ Rules (ids are used in mapping.csv and cpacs3_repairs.json; evidence classes [VS
       or a required part (designMasses, payload, fuel, mOEM, each with massDescription/mass) is missing, the whole
       massBreakdown is dropped (C1 = (b) behaviour for that file). analyses is dropped when empty.
   P1  global/paxSeats -> global/payload/paxSeats/required and global/machCruise ->
-      global/performanceTargets/cruiseMach/required (same documented quantity; requirementType) [VS].
+      global/performanceTargets/cruiseMach/required (same documented quantity; requirementType).
   W1  weightAndBalance coG: the CPACS 2 point with vector x/y/z becomes a 3.5.1 point list, one point per vector
       item (no value changed).
   E1  engines: the engine definition /cpacs/vehicles/engines/engine has uID "" and the model's engine position refers
@@ -79,7 +79,7 @@ IDREF_NAMES_SIMPLE = ("mCargo", "mPax", "operatingAirline", "positionXUidEnd", "
                       "positionXUidMin", "positionXUidStart")
 DEVICES = ("trailingEdgeDevice", "leadingEdgeDevice", "spoiler")
 BORDER_ISO = {"etaLE": "eta", "etaTE": "eta", "xsiLE": "xsi", "xsiTE": "xsi"}
-# AT-0016 convention C1 (owner choice, DEC-0043); the text is written into designMasses/mMRM/description
+# Convention C1; the text is written into designMasses/mMRM/description
 MMRM_CONVENTION = ("AeroTESS convention C1: maximum ramp mass not computed by the program; set equal to mTOM "
                    "(zero taxi fuel)")
 MASS_REQUIRED = ("designMasses", "payload", "fuel", "mOEM")        # massBreakdownType (xsd:all, all required)
@@ -153,13 +153,13 @@ def rule_header(c):
             h.remove(old)
             vi.append(old)
             c.record("H1", "move", c.origin[old], cpacs3_path=c.path(old), evidence="3.5.1 header/versionInfos "
-                     "(header/cpacsVersion documentation names versionInfos) [VS]")
+                     "(header/cpacsVersion documentation names versionInfos)")
     _sub(vi, "cpacsVersion", CPACS_VERSION)
     desc = "CPACS %s output of %s" % (CPACS_VERSION, c.meta.get("producer", "AeroTESS"))
     _sub(vi, "description", desc)
     c.record("H1", "add", c.path(vi), values=[("cpacsVersion", CPACS_VERSION), ("description", desc),
                                               ("@version", vi.get("version"))],
-             evidence="versionInfo requires cpacsVersion, description, timestamp, creator, @version [VS]")
+             evidence="versionInfo requires cpacsVersion, description, timestamp, creator, @version")
     if cv is not None:
         c.drop("H1", cv, "header/cpacsVersion is deprecated in 3.5.1 and its value '2.0' would state the wrong "
                          "version; the CPACS version is versionInfo/cpacsVersion")
@@ -204,7 +204,7 @@ def rule_borders(c):
         _sub(el, "referenceUID", cs.get("uID"))
         c.record("C2", "convert", c.origin[el], cpacs3_path=c.path(child), values=[(kind, (text or "").strip()),
                  ("referenceUID", cs.get("uID"))], evidence="etaIsoLineType/xsiIsoLineType; coordinates computed on "
-                 "the componentSegment by the AeroTESS export [VS]")
+                 "the componentSegment by the AeroTESS export")
 
 
 def rule_paths(c):
@@ -233,13 +233,13 @@ def rule_paths(c):
             st.replace(rd, new)
             c.origin[new] = c.origin[rd]
             c.record("C3", "convert", c.origin[rd], cpacs3_path=c.path(new), values=[("controlParameter", rd.text)],
-                     evidence="controlParameter documentation [VS]; successor of relDeflection [INF]")
+                     evidence="controlParameter documentation; that it is the successor of relDeflection is inferred")
         order = sorted(items, key=lambda it: float(it[0].find("controlParameter").text))
         if [it[0] for it in order] != [it[0] for it in items]:
             for st, _ in order:
                 steps.append(st)            # re-append in ascending order
             c.record("C3", "reorder", c.path(steps), values=[("controlParameter order", [v for v in sorted(values)])],
-                     evidence="3.5.1: steps sorted in ascending order of the control parameter [VS]")
+                     evidence="3.5.1: steps sorted in ascending order of the control parameter")
 
 
 def rule_tracks(c):
@@ -253,7 +253,7 @@ def rule_tracks(c):
             _sub(pos, "referenceUID", dev.get("uID"))
             c.record("C4", "convert", c.origin[eta], cpacs3_path=c.path(pos), values=[("eta", (eta.text or "").strip()),
                      ("referenceUID", dev.get("uID"))], evidence="controlSurfaceTrackTypeType/etaPosition: 'eta refers "
-                     "to the control surface' [VS]")
+                     "to the control surface'")
         ts = tr.find("trackStructure")
         if ts is not None:
             c.drop("C4", ts, "trackStructure requires struts and jointPositions (no source) and refers to materials")
@@ -287,7 +287,7 @@ def _has_mass(el):
 
 
 def rule_mass_breakdown(c, mb):
-    """A2 with convention C1 (AT-0016): see the module docstring."""
+    """A2 with convention C1: see the module docstring."""
     dm = mb.find("designMasses")
     tom = dm.find("mTOM/mass") if dm is not None else None
     missing = [p for p in MASS_REQUIRED if mb.find(p) is None]
@@ -314,8 +314,8 @@ def rule_mass_breakdown(c, mb):
     c.origin[mass] = c.origin[tom]          # value oracle: mMRM/mass must equal the intermediate's mTOM/mass
     c.record("A2", "add", c.path(mrm), convention="C1", source=c.origin[tom],
              values=[("description", MMRM_CONVENTION), ("mass", (tom.text or "").strip())],
-             evidence="owner choice C1 = (a) (AT-0016 header, DEC-0043); 3.5.1 designMassesType requires mMRM "
-                      "(genericMassType: mass required, description optional) [VS]")
+             evidence="convention C1 of AeroTESS; 3.5.1 designMassesType requires mMRM "
+                      "(genericMassType: mass required, description optional)")
 
 
 def conventions(tree):
@@ -327,7 +327,7 @@ def conventions(tree):
             out.append({"id": "C1", "path": tree.getpath(m), "uID": m.get("uID"), "statement": MMRM_CONVENTION,
                         "mass": (m.findtext("mass") or "").strip(),
                         "value_source": "designMasses/mTOM/mass of the CPACS 2 intermediate (value oracle)",
-                        "decision": "owner choice C1 = (a), AT-0016 header (DEC-0043)"})
+                        "decision": "convention C1 of AeroTESS"})
     return out
 
 
@@ -348,7 +348,7 @@ def rule_global(c):
         el.tag = "required"
         req.append(el)
         c.record("P1", "convert", c.origin[el], cpacs3_path=c.path(el), values=[("required", (el.text or "").strip())],
-                 evidence="3.5.1 global/%s/%s documented as '%s' (requirementType: required value) [VS]; AeroTESS "
+                 evidence="3.5.1 global/%s/%s documented as '%s' (requirementType: required value); AeroTESS "
                           "writes the design requirement" % (cont, new, {"paxSeats": "Number of passenger seats",
                                                                         "cruiseMach": "Cruise Mach number"}[new]))
 
@@ -385,13 +385,13 @@ def rule_weight_balance(c):
         c.splits.append((cog, c.origin[cog]))
         c.record("W1", "convert", c.origin[cog], cpacs3_path=c.path(cog), values=[("points", count)],
                  evidence="3.5.1 weightAndBalanceCaseType/coG is pointListType (point x/y/z scalars); the CPACS 2 "
-                          "vectors are split item by item [VS]")
+                          "vectors are split item by item")
 
 
 def rule_landing_gear(c):
     for lg in c.root.xpath("/cpacs/vehicles/aircraft/model/landingGear"):
         c.drop("G1", lg, "3.5.1 landingGears/landingGear requires componentAssembly or totalLength (no source; "
-                         "AT-0016 static search: no AeroTESS parameter defines a landing-gear length)")
+                         "no AeroTESS parameter defines a landing-gear length)")
 
 
 def rule_engines(c):
@@ -402,7 +402,7 @@ def rule_engines(c):
         new = targets.pop()
         defs[0].set("uID", new)
         c.record("E1", "uid-retarget", defs[0], values=[("uID", new)], evidence="single engine definition; the engine "
-                 "position's engineUID '%s' was written by AeroTESS.setUIDs (aerotess/core/__init__.py:267) [VS]" % new)
+                 "position's engineUID '%s' was written by AeroTESS.setUIDs (aerotess/core/__init__.py:267)" % new)
     for el in c.root.xpath("/cpacs/vehicles/aircraft/model/engines/engine | /cpacs/vehicles/engines/engine"):
         if el.find("name") is None and el.get("uID"):
             n = _sub(el, "name", el.get("uID"), 0)

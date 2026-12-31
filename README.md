@@ -19,9 +19,13 @@ made for teaching and research.
 
 ## Read this before you use a result
 
-The models are those of a historical program, converted to Python 3 and otherwise unchanged, **including their errors**. AeroTESS is
-**not validated against real aircraft**. Use it to learn a sizing method and to compare alternatives, not for real design decisions.
-The known errors are listed under *Limitations* in the documentation.
+The formulas are those of an older program, with the errors that were found in them repaired: see
+[The corrected edition](https://aeroai-uc3m.github.io/aerotess/corrected-edition.html). The results were
+[compared with 33 real airliners](https://aeroai-uc3m.github.io/aerotess/comparison.html), but AeroTESS is **not validated**, and the engine
+thrust is its weakest result. Use it to learn a sizing method and to compare alternatives, not for real design decisions.
+[Limitations](https://aeroai-uc3m.github.io/aerotess/limitations.html) says what it does not do well.
+
+**Since version 0.3 the same command gives other numbers.** `--edition legacy` gives those of the versions before, with the errors.
 
 ## Three commands to start
 
@@ -44,7 +48,7 @@ aerotess view first
 
 | folder | content |
 |---|---|
-| `src/` | the source of version 0.2.0, the same files as in the package on PyPI |
+| `src/` | the source of version 0.3.0, the same files as in the package on PyPI |
 | `examples/` | a first input, and the example case with its CPACS file |
 | `assets/logo/` | the logos and the icon |
 | `site/` | the sources of the documentation and the script that builds it |
@@ -62,5 +66,6 @@ Rodrigo Castellanos, Universidad Carlos III de Madrid.
 ## Acknowledgements
 
 The calculation core of AeroTESS is built on VAMPzero 0.8.1b0, developed at the German Aerospace Center (DLR) and licensed under the
-Apache License 2.0. Its copyright notices are kept in the source files, and `src/aerotess/core/MODIFICATIONS.md` lists the changes. DLR
+Apache License 2.0. Its copyright notices are kept in the source files, and `MODIFICATIONS.md` in
+`src/aerotess/core/` and `src/aerotess/corrected/` lists the changes. AeroTESS is responsible for the corrections, not DLR. DLR
 took no part in the development of AeroTESS and does not support it.

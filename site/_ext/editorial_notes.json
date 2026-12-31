@@ -1,5 +1,5 @@
 {
- "about": "Corrections of texts of the source code, for the page only. 'code' is literally in the code (check), 'evidence' lines are paths below aerotess/core/AircraftTypes/Conventional (check_evidence). 'field' of an item overrides that of its note: description, unit, wiki or method:<name>.",
+ "about": "Corrections of texts of the source code, for the page only. 'code' is literally in the code (check), 'evidence' lines are paths below aerotess/corrected/AircraftTypes/Conventional (check_evidence). 'field' of an item overrides that of its note: description, unit, wiki or method:<name>.",
  "notes": [
   {
    "id": "fl1",
@@ -208,12 +208,12 @@
    "why": "“Staudruck” is German for dynamic pressure. The formula is half the density times the square of the true airspeed, which is a pressure (N/m2) and not a force (N).",
    "evidence": [
     {
-     "at": "Atmosphere/Cruise/qCR.py:36",
-     "code": "return 0.5 * rhoCR * py2_pow(TASCR, 2)"
+     "at": "Atmosphere/Cruise/qCR.py:40",
+     "code": "return 0.5 * rhoCR * TASCR ** 2"
     },
     {
-     "at": "Atmosphere/FL160/qFL160.py:36",
-     "code": "return 0.5 * rhoFL160 * py2_pow(TASFL160, 2)"
+     "at": "Atmosphere/FL160/qFL160.py:40",
+     "code": "return 0.5 * rhoFL160 * TASFL160 ** 2"
     }
    ]
   },
@@ -281,12 +281,12 @@
    "why": "The formula divides two densities, so the unit m/s is wrong.",
    "evidence": [
     {
-     "at": "Atmosphere/Airport/sigmaAP.py:36",
-     "code": "return py2_div(rhoAP, rhoA[0])"
+     "at": "Atmosphere/Airport/sigmaAP.py:40",
+     "code": "return rhoAP / rhoA[0]"
     },
     {
-     "at": "Atmosphere/FL160/sigmaFL160.py:36",
-     "code": "return py2_div(rhoFL160, rhoA[0])"
+     "at": "Atmosphere/FL160/sigmaFL160.py:39",
+     "code": "return rhoFL160 / rhoA[0]"
     },
     {
      "at": "Atmosphere/atmosphere.py:167",
@@ -332,7 +332,7 @@
      "code": "uID(cpacsPath='/cpacs/toolspecific/aerotess/aircraftModelUID'"
     },
     {
-     "at": "Wing/wing.py:102",
+     "at": "Wing/wing.py:101",
      "code": "cpacsPath='/cpacs/toolspecific/aerotess/wingUID'"
     }
    ]
@@ -345,7 +345,7 @@
     {
      "parameter": "aircraft.vAPPR",
      "code": "",
-     "shown": "Approach speed. The calculation of the landing field length (`aircraft.sLFL`) sets it to 1.3 times the stall speed."
+     "shown": "Approach speed. The calculation of the landing field length (`aircraft.sLFL`) sets it to 1.23 times the stall speed."
     },
     {
      "parameter": "aircraft.vAPPR",
@@ -354,18 +354,18 @@
      "shown": "km/h"
     }
    ],
-   "why": "The formula multiplies the stall speed in m/s by 1.3 and by 3.6, which gives km/h.",
+   "why": "The formula multiplies the stall speed in m/s by 1.23 and by 3.6, which gives km/h.",
    "evidence": [
     {
-     "at": "Aircraft/Performance/sLFL.py:42",
-     "code": "Vs = sqrt(py2_div(2 * wsL * 9.81, rhoAP * cLL))"
+     "at": "Aircraft/Performance/sLFL.py:48",
+     "code": "Vs = sqrt(2 * wsL * 9.81 / (rhoAP * cLL))"
     },
     {
-     "at": "Aircraft/Performance/sLFL.py:43",
-     "code": "Va = 1.3 * Vs * 3.6"
+     "at": "Aircraft/Performance/sLFL.py:51",
+     "code": "Va = 1.23 * Vs * 3.6"
     },
     {
-     "at": "Aircraft/Performance/sLFL.py:44",
+     "at": "Aircraft/Performance/sLFL.py:52",
      "code": "self.parent.vAPPR = parameter(Va, name='vAPPR'"
     }
    ]
@@ -459,16 +459,16 @@
    "why": "The formula of each parameter shows what it is.",
    "evidence": [
     {
-     "at": "Aircraft/Aerodynamic/cDL.py:54",
+     "at": "Aircraft/Aerodynamic/cDL.py:58",
      "code": "cLL = self.parent.cLL.getValue()"
     },
     {
      "at": "Aircraft/DOC/costAircraftMaintenance.py:40",
-     "code": "costMaterial = py2_div(oEM, 1000.0)"
+     "code": "costMaterial = oEM / 1000.0"
     },
     {
      "at": "Aircraft/DOC/costEngineMaintenance.py:42",
-     "code": "cost = py2_div(nEngine * (1.5 * thrustTO"
+     "code": "cost = nEngine * (1.5 * thrustTO + 30.5 * tFlight + 10.6) / tFlight"
     },
     {
      "at": "Aircraft/Performance/gammaDESCENT.py:23",
@@ -479,15 +479,15 @@
      "code": "d * log10(paxSeats) + eR * vcabin + f * sTOFL"
     },
     {
-     "at": "Fuel/Mass/mFuelCLIMB.py:83",
+     "at": "Fuel/Mass/mFuelCLIMB.py:76",
      "code": "sfcCLIMB"
     },
     {
-     "at": "Fuselage/Aerodynamic/formFactor.py:42",
-     "code": "f = py2_div(lfus, dfus)"
+     "at": "Fuselage/Aerodynamic/formFactor.py:46",
+     "code": "f = lfus / dfus"
     },
     {
-     "at": "Htp/Geometry/cRoot.py:50",
+     "at": "Htp/Geometry/cRoot.py:53",
      "code": "refArea = self.parent.refArea.getValue()"
     },
     {
@@ -545,7 +545,7 @@
     },
     {
      "at": "Aircraft/DOC/costFuel.py:43",
-     "code": "* mFM, tFlight)"
+     "code": "costFuel = USDexchangeEURO * priceFuel * mFM / tFlight"
     }
    ]
   },
@@ -568,7 +568,7 @@
     },
     {
      "at": "Aircraft/DOC/utilization.py:44",
-     "code": "utilization = py2_div(hourPerAnno - annualDowntime"
+     "code": "utilization = (hourPerAnno - annualDowntime) / (1 + desRange / (1000.0 * tFlight) * blockTimeSupplement / (desRange / 1000.0))"
     }
    ]
   },
@@ -586,16 +586,16 @@
    "why": "The method returns the ratio of the consumer price indices of 2011 and 2001.",
    "evidence": [
     {
-     "at": "Aircraft/DOC/inflation.py:39",
+     "at": "Aircraft/DOC/inflation.py:43",
      "code": "year_origin = 2001"
     },
     {
-     "at": "Aircraft/DOC/inflation.py:40",
+     "at": "Aircraft/DOC/inflation.py:44",
      "code": "year_target = 2011"
     },
     {
-     "at": "Aircraft/DOC/inflation.py:54",
-     "code": "return py2_div(CPI_target, CPI_origin)"
+     "at": "Aircraft/DOC/inflation.py:63",
+     "code": "return CPI_target / CPI_origin"
     }
    ]
   },
@@ -618,12 +618,12 @@
    "why": "The formula has no term for strips on the horizontal tail.",
    "evidence": [
     {
-     "at": "Aircraft/Aerodynamic/cDL.py:56",
-     "code": "cDL = cD0 + dCDL + cLL * cDMINoffset + py2_div(py2_pow(cLL, 2), pi * AR * Oswald) + dCDextendedLG"
+     "at": "Aircraft/Aerodynamic/cDL.py:61",
+     "code": "cDL = cD0 + dCDL + cLL * cDMINoffset"
     },
     {
-     "at": "Aircraft/Aerodynamic/cDTO.py:56",
-     "code": "cDTO = cD0 + dCDTO + cLTO * cDMINoffset + py2_div(py2_pow(cLTO, 2), pi * AR * Oswald) + dCDextendedLG"
+     "at": "Aircraft/Aerodynamic/cDTO.py:61",
+     "code": "cDTO = cD0 + dCDTO + cLTO * cDMINoffset"
     }
    ]
   },
@@ -653,8 +653,8 @@
    "why": "The last step turns the relative position into a position in metres: it multiplies by the chord `wing.cMAC` and adds `wing.xMAC`.",
    "evidence": [
     {
-     "at": "Aircraft/CoG/posNP.py:48",
-     "code": "return temp2 * cMAC + xMAC + 0.25 * cMAC"
+     "at": "Aircraft/CoG/posNP.py:53",
+     "code": "return temp2 * cMAC + xMAC"
     }
    ]
   },
@@ -727,7 +727,7 @@
   },
   {
    "id": "reserves",
-   "title": "The three parts of the reserve fuel.",
+   "title": "Three parts of the reserve fuel.",
    "field": "description",
    "items": [
     {
@@ -773,8 +773,8 @@
      "code": "sfcLoiter = 0.04"
     },
     {
-     "at": "Fuel/Mass/mFuelRES.py:66",
-     "code": "mFuel = mFuelClimbAlternate + mFuelCRAlternate + mFuelLoiter"
+     "at": "Fuel/Mass/mFuelRES.py:103",
+     "code": "mFuel = _physics.with_contingency("
     }
    ]
   },
@@ -837,11 +837,11 @@
     },
     {
      "at": "Aircraft/Sizing/wsL.py:73",
-     "code": "Va = py2_pow(py2_div(sLFL, 0.345569), 0.5)"
+     "code": "Va = py2_pow(sLFL / 0.345569, 0.5)"
     },
     {
      "at": "Aircraft/Sizing/wsL.py:75",
-     "code": "py2_pow(Vsl, 2) * CLmaxL * rhoAP"
+     "code": "return py2_div(Vsl ** 2 * CLmaxL * rhoAP, 2) / 9.81"
     },
     {
      "at": "Engine/Propulsion/thrustTO.py:37",
@@ -871,7 +871,7 @@
    "why": "The formula reads `atmosphere.rhoAP`, which depends on the height of the airport and on the temperature offset.",
    "evidence": [
     {
-     "at": "Aircraft/Performance/sLFL.py:41",
+     "at": "Aircraft/Performance/sLFL.py:45",
      "code": "rhoAP = self.parent.atmosphere.rhoAP.getValue()"
     }
    ]
@@ -891,7 +891,7 @@
    "evidence": [
     {
      "at": "Engine/Geometry/dEngine.py:40",
-     "code": "return 0.15 * py2_pow(py2_div(Tto, 1000.0), 0.5) * py2_pow(e, 0.04 * bPR)"
+     "code": "return 0.15 * py2_pow(Tto / 1000.0, 0.5)"
     }
    ]
   },
@@ -1043,8 +1043,8 @@
      "code": "* FF * wetArea * q + drag_interference"
     },
     {
-     "at": "Aircraft/Aerodynamic/cD0.py:50",
-     "code": "return py2_div(CD0c, Aref)"
+     "at": "Aircraft/Aerodynamic/cD0.py:58",
+     "code": "return CD0c / Aref"
     }
    ]
   },
@@ -1062,8 +1062,8 @@
    "why": "The method rounds up.",
    "evidence": [
     {
-     "at": "Fuselage/Cabin/nRow.py:40",
-     "code": "nRow = np.ceil(py2_div(paxSeats, nPaxR))"
+     "at": "Fuselage/Cabin/nRow.py:46",
+     "code": "nRow = np.ceil(paxSeats / nPaxR)"
     }
    ]
   },
@@ -1120,7 +1120,7 @@
    "why": "The method reads the location of the horizontal tail.",
    "evidence": [
     {
-     "at": "Htp/Geometry/cRoot.py:37",
+     "at": "Htp/Geometry/cRoot.py:39",
      "code": "location = self.parent.location.getValue()"
     },
     {
@@ -1132,11 +1132,11 @@
      "code": "location = self.parent.location.getValue()"
     },
     {
-     "at": "Htp/Geometry/xRoot.py:56",
+     "at": "Htp/Geometry/xRoot.py:55",
      "code": "location = self.parent.location.getValue()"
     },
     {
-     "at": "Htp/Geometry/zRoot.py:55",
+     "at": "Htp/Geometry/zRoot.py:54",
      "code": "location = self.parent.location.getValue()"
     }
    ]
@@ -1188,7 +1188,7 @@
     },
     {
      "at": "Htp/Aerodynamic/detadalpha.py:47",
-     "code": "dalphaW_dalpha = 1 - py2_div(py2_pow(4 + py2_pow(aspectRatioWing, 2)"
+     "code": "dalphaW_dalpha = 1 - py2_div(py2_pow(4 + aspectRatioWing ** 2 * (py2_div(1, cos(py2_div(phi25Wing * pi, 180)) ** 2) - machCR ** 2), 0.5) - 2 - span ** 2 / (8 * x ** 2) * (py2_div(1, cos(py2_div(phi25Wing * pi, 180)) ** 2) - machCR ** 2), 2 + py2_pow(4 + aspectRatioWing ** 2 * (py2_div(1, cos(py2_div(phi25Wing * pi, 180)) ** 2) - machCR ** 2), 0.5))"
     }
    ]
   },
@@ -1211,12 +1211,12 @@
    "why": "The formulas have no thrust-to-weight ratio.",
    "evidence": [
     {
-     "at": "Htp/Geometry/cHT.py:42",
-     "code": "a = py2_div(lf * py2_pow(Df, 2), Sw * cMAC)"
+     "at": "Htp/Geometry/cHT.py:46",
+     "code": "a = (lf * Df**2) / (Sw * cMAC)"
     },
     {
-     "at": "Vtp/Geometry/cVT.py:43",
-     "code": "b = py2_div(py2_pow(Df, 2) * lf, Sw * span)"
+     "at": "Vtp/Geometry/cVT.py:48",
+     "code": "b = (Df**2 * lf) / (Sw * span)"
     }
    ]
   },
@@ -1234,11 +1234,11 @@
    "why": "The method adds 10 % of the mean aerodynamic chord to the rearmost centre of gravity and compares nothing.",
    "evidence": [
     {
-     "at": "LandingGear/Position/xLandingGear.py:46",
-     "code": "xLG_cog = posCoGMax + 0.1 * cMAC"
+     "at": "LandingGear/Position/xLandingGear.py:53",
+     "code": "xLG_cog = posCoGMax + .1 * cMAC"
     },
     {
-     "at": "LandingGear/Position/xLandingGear.py:47",
+     "at": "LandingGear/Position/xLandingGear.py:55",
      "code": "return xLG_cog"
     }
    ]
@@ -1262,8 +1262,8 @@
    "why": "The code calculates the span from the two ends of one strut, and it multiplies by two only for the area.",
    "evidence": [
     {
-     "at": "Strut/Geometry/span.py:42",
-     "code": "return sqrt(py2_pow(xRoot - xTip, 2) + py2_pow(yRoot - yTip, 2) + py2_pow(zRoot - zTip, 2)).real"
+     "at": "Strut/Geometry/span.py:48",
+     "code": "return sqrt((xRoot-xTip)**2"
     },
     {
      "at": "Strut/Geometry/refArea.py:46",
@@ -1294,7 +1294,7 @@
      "code": "return phi25"
     },
     {
-     "at": "Strut/Geometry/phiTE.py:49",
+     "at": "Strut/Geometry/phiTE.py:54",
      "code": "return phi25"
     }
    ]
@@ -1379,7 +1379,7 @@
    "why": "The code puts the horizontal tail of a T-tail at the root of the vertical tail plus this span.",
    "evidence": [
     {
-     "at": "Htp/Geometry/zRoot.py:77",
+     "at": "Htp/Geometry/zRoot.py:76",
      "code": "return zRootVTP + spanVTP"
     },
     {
@@ -1402,7 +1402,7 @@
    "why": "The code compares the cruise Mach number with the critical one. It reads the drag divergence Mach number but does not use it.",
    "evidence": [
     {
-     "at": "Wing/Aerodynamic/cDw.py:45",
+     "at": "Wing/Aerodynamic/cDw.py:51",
      "code": "if machCR >= machCrit:"
     }
    ]
@@ -1463,8 +1463,8 @@
    "why": "The formula uses neither the height of the wing root nor the theorem of Pythagoras.",
    "evidence": [
     {
-     "at": "Wing/CPACS/yFuselage.py:39",
-     "code": "return py2_div(dfus, 2.0)"
+     "at": "Wing/CPACS/yFuselage.py:45",
+     "code": "return dfus / 2."
     }
    ]
   }

@@ -45,10 +45,11 @@ A los pocos segundos aparece:
 @{console:first}
 ```
 
-- **`converged`** quiere decir que los números han dejado de cambiar de una pasada a la siguiente. Cada pasada por todas las magnitudes se llama *sweep*
-  (barrido); la lista dice cuántas hicieron falta. El primer número es el del diseño; los otros tres son del diagrama de carga de pago y alcance. `converged` no quiere decir que el diseño sea bueno.
+- **`converged`** quiere decir que los números han dejado de cambiar de una pasada a la siguiente. Cada pasada por todas las magnitudes es una *iteración* (*iteration*). `converged` no quiere decir que el diseño sea bueno.
+- **`edition corrected`** indica qué conjunto de fórmulas se ha usado. Es la edición por defecto. La otra, `legacy`, tiene las fórmulas de un programa anterior, con sus errores.
+  [The corrected edition](../corrected-edition.md) (en inglés) compara las dos.
 - Los resultados están en la carpeta nueva `first`. Para repetir el cálculo elige otro nombre: AeroTESS nunca sobrescribe resultados.
-- La segunda línea se refiere al fichero CPACS, un formato común para datos de aviones. Lo necesitas para dibujar el avión. La nota `XSD not
+- La línea con `CPACS 3.5.1 output` se refiere al fichero CPACS, un formato común para datos de aviones. Lo necesitas para dibujar el avión. La nota `XSD not
   checked` es normal.
 
 ## 3. Lee los resultados principales
@@ -74,7 +75,7 @@ No uses un resultado que no hayas comprobado. Hay dos comprobaciones que llevan 
 
 **Las masas tienen que cuadrar.** Masa en vacío, carga de pago y combustible dan la masa al despegue:
 
-@{first:aircraft.oEM|0} + @{first:payload.mPayload|0} + @{first:fuel.mFM|0} = @{calc:first.sum|0} kg
+@{first:aircraft.oEM|0} + @{first:payload.mPayload|0} + @{first:fuel.mFM|0} = @{calc:first.sum|0} kg (la última cifra puede variar, porque las masas están redondeadas)
 
 **La relación empuje/peso tiene que ser razonable.** Es el empuje de todos los motores dividido por el peso del avión, que es su masa por
 9,81 m/s². En un avión comercial de dos motores espera un valor cercano a 0,3. Aquí:
@@ -95,7 +96,7 @@ python check_masses.py first
 @{console:check_masses}
 ```
 
-La última línea compara el combustible que pide la misión con el que cabe en el ala. **AeroTESS no se detiene si el combustible no cabe**, sino que muestra un aviso: entonces
+La última línea compara el combustible que pide la misión con el que cabe en el ala. **AeroTESS no se detiene si el combustible no cabe**, sino que muestra avisos: entonces
 este valor es mayor que 1. Aquí los depósitos van al @{calc:first.tank_use|0} %.
 
 ## 5. Mira el avión
@@ -162,7 +163,7 @@ Guarda {download}`range_study.py <../_static/downloads/range_study.py>` en tu ca
 python range_study.py
 ```
 
-Los 14 cálculos tardan alrededor de medio minuto en un ordenador rápido y dejan unos 100 MB en la carpeta `range_study`. Después puedes borrarla.
+Los 14 cálculos tardan alrededor de medio minuto en un ordenador rápido y dejan unos 85 MB en la carpeta `range_study`. Después puedes borrarla.
 
 ```text
 @{console:range_study}
@@ -183,7 +184,7 @@ A partir de ahí:
 Los aviones reales no cambian a saltos. Si comparas dos diseños a distinto lado de un límite, comparas dos reglas. Los límites siguientes están en
 8 325 y 13 875 km. La clase aparece en los resultados como `aircraft.rangeType`.
 
-**¿Cabe el combustible?** En el ala de este avión caben @{first:fuel.mFuelMAX|0} kg (`fuel.mFuelMAX`). Con los alcances más largos, el script también mostró el aviso de que el combustible no cabe. Abre `range_study.csv` y busca el primer alcance que necesita más:
+**¿Cabe el combustible?** En el ala de este avión caben @{first:fuel.mFuelMAX|0} kg (`fuel.mFuelMAX`). Con los alcances más largos, el script también mostró los avisos de que el combustible no cabe y, en los últimos, de que el ala queda fuera del rango de la ley de su masa. Abre `range_study.csv` y busca el primer alcance que necesita más:
 @{calc:study.first_over_tank|0} km. Desde ese alcance, los diseños han convergido, pero no se pueden construir así. Necesitan un ala mayor.
 
 ## 8. Cuando un diseño no converge
@@ -198,20 +199,19 @@ aerotess run too_small.xml --out too_small
 @{console:too_small}
 ```
 
-Las masas crecieron de barrido en barrido hasta perder todo sentido. En la carpeta no hay `aerotess.m`, sino un fichero `ResultOnError.m`: **no uses
-sus números**.
+La línea que empieza por `aerotess: warning` dice por qué se ha detenido el programa: el diseño pide motores con un empuje de más de 0,7 veces su peso. Un avión comercial real de dos motores tiene alrededor de 0,3. En la carpeta no hay
+`aerotess.m`, sino un fichero `ResultOnError.m`: **no uses sus números**.
 
-Ha pasado lo siguiente. El ala es demasiado pequeña para este avión. Tiene que volar con mucha sustentación por metro cuadrado, y eso trae mucha
-resistencia, mucho empuje y mucho combustible. Con más combustible y motores más pesados, el avión pesa más, y entonces necesita todavía más empuje y más
-combustible. El círculo no se cierra.
+Ha pasado lo siguiente. El ala es demasiado pequeña para este avión. Cada metro cuadrado tiene que dar mucha sustentación, así que el avión necesita mucho empuje para despegar de la misma pista. Con motores
+más grandes y más combustible pesa más, y un avión más pesado necesita todavía más empuje. El círculo no se cierra.
 
 Qué hacer, por este orden:
 
-1. **Busca un error en la entrada.** Si un nombre está mal escrito o hay una coma decimal, el programa muestra un aviso y sigue sin tu valor. Lo explica
+1. **Lee los avisos y busca un error en la entrada.** Si un nombre está mal escrito o hay una coma decimal, el programa muestra un aviso y sigue sin tu valor. Lo explica
    [Input](../input.md#a-value-that-the-program-does-not-use) (en inglés).
 2. **Dale una oportunidad al diseño.** Prueba un ala mayor, menos alcance o una pista de despegue más larga.
-3. **Indica el empuje real del motor**, si lo conoces ([cómo](limitaciones.md#comparacion-con-aviones-reales)).
-4. **Acéptalo.** En una prueba con los datos de 23 aviones comerciales reales, 14 no convergieron. Es un [límite del modelo](limitaciones.md#comparacion-con-aviones-reales), no un error tuyo.
+3. **Indica el empuje real del motor**, si lo conoces ([cómo](limitaciones.md#entradas-con-las-que-hay-que-tener-cuidado)).
+4. **Pregúntate si los requisitos son compatibles.** Con los datos de 33 aviones comerciales reales, todos los cálculos [convergieron](../comparison.md). Un diseño que no converge suele pedir un avión que nadie podría construir así.
 
 Prueba lo segundo. Copia `too_small.xml` como `larger_wing.xml` y pon la superficie del ala (`refArea`) en 220:
 
@@ -225,8 +225,10 @@ python check_masses.py larger_wing
 ```
 
 Converge, con una masa al despegue de @{larger_wing:aircraft.mTOM|0} kg y una relación empuje/peso de @{calc:larger_wing.thrust_to_weight|3}. El combustible es el
-@{calc:larger_wing.tank_use|0} % de lo que cabe en los depósitos: esta ala todavía es pequeña para el combustible, como dice el aviso. Que un diseño converja no significa que esté terminado. La relación
+@{calc:larger_wing.tank_use|0} % de lo que cabe en los depósitos: esta ala todavía es pequeña para el combustible, como dicen los avisos. Que un diseño converja no significa que esté terminado. La relación
 empuje/peso también es alta para un avión de dos motores: compárala con la de uno real.
+
+Lee también el primer aviso. Cada metro cuadrado de esta ala soporta más peso que en los aviones con los que se hizo la fórmula de la masa del ala, así que aquí esa masa es menos segura.
 
 ## 9. Compara con un avión real
 
@@ -246,15 +248,15 @@ tabla:
 | relación empuje/peso, a nivel del mar y en un día estándar | @{calc:first.thrust_to_weight_isa|3} | | |
 
 El empuje que se publica de un motor suele ser el que da a nivel del mar en un día estándar. En los resultados es `engine.thrustTOISA`, aquí
-@{first:engine.thrustTOISA|0} N, y con él está calculada la última fila. La relación del apartado 4 es menor, porque `engine.thrustTO` es el empuje en un día 15 °C más cálido.
+@{first:engine.thrustTOISA|0} N, y con él está calculada la última fila. `engine.thrustTO`, el empuje en un día 15 °C más cálido, es casi igual: los motores modernos mantienen el empuje de despegue hasta esa temperatura, más o menos.
 
 Después explica cada diferencia. Pregúntate:
 
 - ¿Es el mismo avión? Compara con los mismos asientos, la misma carga de pago y el mismo alcance.
 - ¿Es la misma definición? «Masa en vacío» tiene varias.
-- ¿Es un [error conocido](limitaciones.md) del modelo? Afectan a la resistencia, al empuje y a las colas.
+- ¿Es un [punto débil](limitaciones.md) del modelo? Sospecha primero del empuje. [Comparison with real aircraft](../comparison.md) (en inglés) muestra las diferencias en 33 aviones comerciales.
 
 ## Cómo seguir
 
 - [Limitaciones](limitaciones.md): léelas antes de usar un resultado en un trabajo.
-- [Input](../input.md) y [How it works](../how-it-works.md), en inglés: todo lo que puedes escribir en la entrada y qué ocurre en cada barrido.
+- [Input](../input.md) y [How it works](../how-it-works.md), en inglés: todo lo que puedes escribir en la entrada y qué ocurre en cada iteración.

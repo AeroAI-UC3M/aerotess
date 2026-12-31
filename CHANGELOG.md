@@ -1,5 +1,22 @@
 # Changes
 
+## 0.3.0 (2026-12-31)
+
+**The same command gives other numbers than 0.2.0.** `aerotess run` uses the new edition `corrected`, in which the errors found in the formulas of the original program are repaired. The numbers of 0.2.0 are still there, unchanged: `aerotess run design.xml --out results --edition legacy`.
+In Case A, the first aircraft of the page [Examples](https://aeroai-uc3m.github.io/aerotess/examples.html), the take-off mass falls by 4.1 %, the empty mass by 5.9 %, the mission fuel by 3.7 % and the engine thrust by 27.1 %.
+
+- `corrected`, the default: the same method and, but for the points below, the same inputs, with 37 changes. [The corrected edition](https://aeroai-uc3m.github.io/aerotess/corrected-edition.html) explains each one, with its source and its effect.
+- `legacy`: the models of 0.2.0 with every known error. All numbers in `aerotess.m` are identical to 0.2.0.
+- Compared with 33 real airliners. With `corrected`, all of them converge. The engine thrust is the weakest result. This is [a comparison, not a validation](https://aeroai-uc3m.github.io/aerotess/comparison.html).
+- **`engine.bypassRatio` is required** in `corrected`. Without it the run stops with exit status 2.
+- In `corrected`, a `factor` next to a value that you give is not used, and the program says so. On a computed value the factor acts once, not twice.
+- New inputs, all optional and only for `corrected`: `fuel.fContingency`, `fuselage.height` with `fuselage.width`, `wing.flap.deltaTO`, `wing.flap.deltaL`.
+- `aerotess selftest` checks `corrected`; `aerotess selftest --edition all` checks both editions.
+- New warnings: for results that are not possible, for a calculation that does not end, for wrong settings and for a payload-range diagram that is cut to the tanks.
+- `aerotess.log` has a limit: at most 20 MB for the design and 5 MB for each point of the diagram.
+- With the wing shapes 2 and 4 (`wing.LoD`) no CPACS file is written any more, because it was not valid.
+- To update: `python -m pip install --upgrade aerotess`.
+
 ## 0.2.0 (2026-12-30)
 
 New names for files, input and package, and four small functions. **The results are those of 0.1.2**: the calculation did not change, and every number is the same.

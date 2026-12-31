@@ -31,11 +31,13 @@ The second command checks the installation with two stored designs, called `A` a
 :::{admonition} What the results are worth
 :class: warning
 
-- **The models contain known errors.** They are those of an older program, kept as they were. [Limitations](limitations.md) lists them.
-- **AeroTESS is not validated against real aircraft.** Of 23 airliners that were computed as a test, only 9 converged. Their empty mass
-  came out 7 % too high on average, between 3 % too low and 14 % too high.
-- **The engine thrust is the weakest result.** Give the real thrust if you know it.
+- **The errors that were found in the formulas of an older program are repaired.** [The corrected edition](corrected-edition.md) lists
+  every change with its reason. The option `--edition legacy` gives the old results.
+- **The results were compared with 33 real airliners.** All of them converged. On average the take-off mass came out about 2 % too high; for a
+  single aircraft it was between 14 % too low and 17 % too high. This is a [comparison](comparison.md), **not a validation**.
+- **The engine thrust is the weakest result:** between 0.65 and 1.31 times the real one. Give the real thrust if you know it.
 - Use the program to learn the method and to compare alternatives. Do not use it for real design decisions.
+  [Limitations](limitations.md) says what it does not do well.
 :::
 
 ## Where to go next
@@ -47,6 +49,7 @@ The second command checks the installation with two stored designs, called `A` a
 | write your own input | [Input](input.md) and [Parameters](parameters.md) |
 | understand the files of a run | [Output](output.md) |
 | know what the program does inside | [How it works](how-it-works.md) |
+| know what was corrected, and how good the results are | [The corrected edition](corrected-edition.md) and [Comparison with real aircraft](comparison.md) |
 | see the aircraft | [See your aircraft](viewer.md) |
 
 **En español:** [Instalación](es/instalacion.md), [Tutorial](es/tutorial.md) y [Limitaciones](es/limitaciones.md).
@@ -75,13 +78,15 @@ examples
 :caption: Understand
 
 how-it-works
+corrected-edition
+comparison
+limitations
 model-masses
 model-aerodynamics
 model-propulsion
 model-performance
 model-stability
 model-costs
-limitations
 ```
 
 ```{toctree}

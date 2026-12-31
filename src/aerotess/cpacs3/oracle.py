@@ -1,4 +1,4 @@
-"""Value oracle of the CPACS 3.5.1 output (AT-0015, DEC-0030/0040).
+"""Value oracle of the CPACS 3.5.1 output.
 
 Every element of toolOutput_cpacs3.xml that comes from the CPACS 2 intermediate (copied, moved or converted) must carry
 the same text and the same attributes as its source element there. The source of an element is its own indexed path,

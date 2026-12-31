@@ -61,10 +61,9 @@ aerotess selftest
 `aerotess selftest` calcula 13 diseños y compara los resultados con unas referencias guardadas. Tarda entre medio minuto y tres minutos. Para una
 comprobación rápida con dos de los diseños, llamados `A` y `DC01`, usa `aerotess selftest --cases A,DC01`. La última línea debe terminar en `-> PASS`.
 
-- `decided by tier 2` es normal. Los resultados solo coinciden hasta la última cifra con el ordenador y los paquetes con los que se
-  hicieron las referencias: un Mac con Apple silicon *y* numpy 2.5.4. Con otro ordenador u otra versión de numpy, que es lo habitual, los números
-  deben coincidir con una diferencia relativa menor que 0,000 000 000 1.
-- `PASS (not converging: …)` también es normal. Dos de los 13 diseños están pensados para no converger.
+- `decided by tier 2` es normal. Las referencias guardadas se hicieron en un Mac con Apple silicon y numpy 2.5.4. Solo ahí coinciden los resultados hasta la última cifra.
+  Con otro ordenador u otra versión de numpy, que es lo habitual, los números deben coincidir con una diferencia relativa menor que 0,000 000 000 1.
+- `not converging: …` después de `PASS` también es normal. Dos de los 13 diseños están pensados para no converger.
 
 Ya puedes empezar el [tutorial](tutorial.md).
 
@@ -93,7 +92,10 @@ aerotess --version
 aerotess selftest --cases A,DC01
 ```
 
-**De la versión 0.1 a la 0.2.** Los resultados son los mismos. Algunos ficheros tienen un nombre nuevo, por ejemplo `aerotess.m` para los resultados: el
+**De la versión 0.2 a la 0.3. La misma orden da otros números.** Los errores que se encontraron en las fórmulas están corregidos: mira [The corrected edition](../corrected-edition.md) (en inglés). Con `--edition legacy`
+vuelves a obtener los números de la versión 0.2. Una entrada sin la relación de derivación del motor, `engine.bypassRatio`, ya no se calcula: añádela.
+
+**De la versión 0.1 a la 0.2.** Algunos ficheros tienen un nombre nuevo, por ejemplo `aerotess.m` para los resultados: el
 [registro de cambios](https://github.com/AeroAI-UC3M/aerotess/blob/main/CHANGELOG.md) (en inglés) tiene una tabla. Si un script tuyo lee un fichero de resultados, cambia allí el nombre. Los ficheros de entrada de la versión 0.1, con el bloque `vampZero`, siguen funcionando; el programa muestra una línea con el nombre nuevo.
 
 El paquete está en PyPI, el índice público de paquetes de Python: [pypi.org/project/aerotess](https://pypi.org/project/aerotess).

@@ -1,31 +1,32 @@
-"""Command line: `aerotess run INPUT.xml --out DIR [--config FILE] [--cpacs3 | --no-cpacs3] [--quiet]`,
-`aerotess selftest [--cases ID,...] [--tier 1|2|auto] [--keep DIR] [--quiet]`,
+"""Command line: `aerotess run INPUT.xml --out DIR [--edition legacy|corrected] [--config FILE] [--cpacs3 | --no-cpacs3] [--quiet]`,
+`aerotess selftest [--edition legacy|corrected|all] [--cases ID,...] [--tier 1|2|auto] [--keep DIR] [--quiet]`,
 `aerotess view RESULTS_DIR [--out FILE.html] [--title TEXT] [--note TEXT] [--no-open]` and `aerotess --version`.
 If the `aerotess` command is not found (on Windows the Python Scripts folder is often not on PATH), the same commands
 run as `python -m aerotess ...` or, on Windows, `py -m aerotess ...`.
 
-CPACS output (AT-0015, AT-0017): by default the export layer runs and toolOutput_cpacs3.xml is written; lxml is a
-normal dependency since AT-0017. If lxml cannot be imported, a note is printed and the other outputs are written. --cpacs3 requires it (exit 2 if missing); --no-cpacs3 skips it.
+CPACS output: by default the export layer runs and toolOutput_cpacs3.xml is written; lxml is a
+normal dependency. If lxml cannot be imported, a note is printed and the other outputs are written. --cpacs3 requires it (exit 2 if missing); --no-cpacs3 skips it.
 
 Exit status: 0 converged (run) or every case passed (selftest); 1 the self-test failed; 2 usage error, refused input,
 missing dependency or file-system error; 3 the design did not converge (NotConvergingError, ResultOnError.m written);
-4 OverflowError during the calculation; 5 calculation or export error (AT-0030, K12): an exception of the calculation
+4 OverflowError during the calculation; 5 calculation or export error: an exception of the calculation
 or the CPACS export; nothing is published, one line names the kept run log (aerotess.log in the run's staging folder
 next to --out, with the traceback), no traceback on the console; 130 interrupted (Ctrl-C), no traceback: `aerotess run` prints one line on the
-error stream and removes its temporary folders (AT-0022); `aerotess selftest` stops its running cases, starts no further
-case, removes its temporary work directory and prints one line that says so (AT-0023, DEC-0071 (2)).
+error stream and removes its temporary folders; `aerotess selftest` stops its running cases, starts no further
+case, removes its temporary work directory and prints one line that says so.
 
-Outputs of `aerotess run` (AT-0025, DEC-0080): --out must not exist or be an empty folder; the outputs are written into
+Outputs of `aerotess run`: --out must not exist or be an empty folder; the outputs are written into
 a staging folder next to it and published into it when the run has finished. An interrupted run leaves --out as it was
 ("interrupted; no outputs were written"); an interrupt during or after the publication leaves the complete outputs
 ("interrupted after the run had finished; its outputs in DIR are complete"); both end with status 130.
-Ctrl-C from the start of the command to its end (AT-0025, DEC-0081): see main(). Before main() runs (the interpreter's
+Ctrl-C from the start of the command to its end: see main(). Before main() runs (the interpreter's
 start-up, about 20 ms) Ctrl-C may end the command with the platform's interrupt code and no message; nothing is written
-then (DEC-0080 (5)).
+then.
 
 Console output is plain ASCII apart from file paths; characters the console cannot encode (e.g. a Windows cp1252/cp850
-console or a redirected output) are written as backslash escapes instead of failing (AT-0017).
+console or a redirected output) are written as backslash escapes instead of failing. A pipe whose reader has gone is not an error.
 """
+import errno
 import os
 import signal
 import sys
@@ -34,7 +35,7 @@ from . import version_text
 
 MIN_PYTHON = (3, 12)
 EXIT_SELFTEST_FAILED, EXIT_USAGE, EXIT_INTERRUPTED = 1, 2, 130
-EXIT_CALC_ERROR = 5                    # AT-0030 (K12, DEC-0103); the same value as runner.EXIT_CALC_ERROR
+EXIT_CALC_ERROR = 5                    # the same value as runner.EXIT_CALC_ERROR
 EXIT_PUBLISHED = (0, 3, 4)             # `aerotess run` statuses whose outputs are published (converged, 3, 4)
 EPILOG = ("exit status: 0 converged / self-test passed; 1 self-test failed; 2 usage error, refused input, missing "
           "dependency or file-system error; 3 not converging (ResultOnError.m written); 4 overflow in the calculation;"
@@ -44,7 +45,7 @@ EPILOG = ("exit status: 0 converged / self-test passed; 1 self-test failed; 2 us
 
 
 class Interrupts(object):
-    """Deterministic Ctrl-C (AT-0024, F-1, DEC-0077; in runner.py until AT-0025). The frozen source has bare `except:`
+    """Deterministic Ctrl-C. The frozen source has bare `except:`
     clauses (47; e.g. Handler/Parameter.py:427-431) that also catch the KeyboardInterrupt of a Ctrl-C, after which the
     calculation went on and the run could end normally (exit 0). While installed, the SIGINT handler counts every
     interrupt; in the raising mode it also raises KeyboardInterrupt, as Python's own handler does, so an interrupt that
@@ -60,7 +61,7 @@ class Interrupts(object):
         self.previous = None
         self.installed = False
         self.unraisable_hook = None
-        self.suppressed = 0                            # AT-0029 (B4): KeyboardInterrupts of callbacks, already counted
+        self.suppressed = 0                            # KeyboardInterrupts of callbacks, already counted
 
     def handler(self, signum, frame):
         self.count += 1
@@ -68,9 +69,9 @@ class Interrupts(object):
             raise KeyboardInterrupt
 
     def install(self):
-        """Install the handler in the holding mode. AT-0029 (B6): the counting handler that the package installs at
+        """Install the handler in the holding mode. The counting handler that the package installs at
         import time in the aerotess command (aerotess.EARLY) hands over its count and the handler it replaced.
-        AT-0029 (B4): while installed, a KeyboardInterrupt raised by the handler inside a callback that Python cannot
+        While installed, a KeyboardInterrupt raised by the handler inside a callback that Python cannot
         propagate (a weak-reference callback of the import system) is not printed as "Exception ignored ..." by the
         unraisable-exception hook: the handler counted it before raising, so check() acts on it; every other
         unraisable exception goes to the previous hook."""
@@ -116,7 +117,7 @@ class Interrupts(object):
         if self.installed:
             signal.signal(signal.SIGINT, self.previous if to is None else to)
             self.installed = False
-            if sys.unraisablehook == self.unraisable:  # AT-0029 (B4)
+            if sys.unraisablehook == self.unraisable:
                 sys.unraisablehook = self.unraisable_hook
         return self.count > 0
 
@@ -159,8 +160,8 @@ def entries(path):
 
 
 def interrupted_text(out, before):
-    """The line printed when `aerotess run` is interrupted before its outputs were published (AT-0022). Since AT-0025
-    the run publishes nothing then, so --out is as it was: "no outputs were written". The other wording is kept for an
+    """The line printed when `aerotess run` is interrupted before its outputs were published.
+    The run publishes nothing then, so --out is as it was: "no outputs were written". The other wording is for an
     entry that appeared in --out all the same (the run never overwrites, so any new entry would be partial)."""
     new = sorted(entries(out) - before)
     if not new:
@@ -171,8 +172,8 @@ def interrupted_text(out, before):
 
 
 def interrupted_line(out, before, e=None):
-    """The line printed when `aerotess run` is interrupted (AT-0025): whether the outputs were published, and the run's
-    temporary folders that could not be removed (DEC-0080 (3))."""
+    """The line printed when `aerotess run` is interrupted: whether the outputs were published, and the run's
+    temporary folders that could not be removed."""
     if getattr(e, "published", False):
         text = published_text(out)
     else:
@@ -192,7 +193,7 @@ def left_text(left):
 
 
 def build_parser():
-    import argparse                                # imported here: the start-up before main() stays short (AT-0025)
+    import argparse                                # imported here: the start-up before main() stays short
 
     class _Parser(argparse.ArgumentParser):
         def error(self, message):                  # argparse's own usage errors exit with status 2 as well
@@ -208,6 +209,10 @@ def build_parser():
     r.add_argument("input", metavar="INPUT.xml", help="CPACS file with a /cpacs/toolspecific/aerotess block")
     r.add_argument("--out", required=True, metavar="DIR", help="output directory: a new or empty folder (the outputs "
                                                                "are published into it when the run has finished)")
+    from .editions import DEFAULT, EDITIONS
+    r.add_argument("--edition", choices=tuple(EDITIONS), default=DEFAULT,
+                   help="corrected: the errors found in the formulas of the older program are repaired; legacy: the "
+                        "models of that program with these errors, every number of the versions before 0.3 (default: %s)" % DEFAULT)
     r.add_argument("--config", default=None, metavar="FILE",
                    help="configuration.json (default: <input dir>/../configuration.json if present)")
     g = r.add_mutually_exclusive_group()
@@ -220,17 +225,19 @@ def build_parser():
     t = sub.add_parser("selftest", help="check the installation: run the packaged cases and compare the outputs with "
                                         "the packaged references (about 1-3 minutes; --cases A,DC01 is a quick check)",
                        epilog=EPILOG)
+    t.add_argument("--edition", choices=tuple(EDITIONS) + ("all",), default=DEFAULT,
+                   help="the edition to check, or all (default: %s)" % DEFAULT)
     t.add_argument("--cases", metavar="ID,...", default=None,
                    help="cases to run: A, DC01 ... DC12 (comma-separated; default: all 13)")
     t.add_argument("--tier", choices=("1", "2", "auto"), default="auto",
-                   help="1 = byte identity (reference build: macOS arm64 with numpy 2.5.4), 2 = platform_v2 "
-                        "comparison, auto (default) = 1 on the reference build with a case that is not "
+                   help="1 = byte identity (reference build: macOS arm64 with numpy 2.5.4), 2 = equal "
+                        "within 1e-10, auto (default) = 1 on the reference build with a case that is not "
                         "byte-identical re-evaluated under 2, else 2")
     t.add_argument("--keep", metavar="DIR", default=None,
                    help="keep the run outputs and selftest_summary.json in DIR (a new or empty folder)")
     t.add_argument("--jobs", type=int, default=0, metavar="N", help="parallel runs (default: up to 4)")
     t.add_argument("--quiet", action="store_true", help="print only failures and the summary line")
-    t.add_argument("--data", default=None, help=argparse.SUPPRESS)           # tests only: another data directory
+    t.add_argument("--data", default=None, help=argparse.SUPPRESS)           # another data directory
     from . import view
     view.add_arguments(sub.add_parser("view", help="show the results of one run in the browser", description=view.DESCRIPTION,
                                       epilog=view.EPILOG))
@@ -241,16 +248,20 @@ def main(argv=None):
     """The command line; returns the exit status. Called without argv (the console script and `python -m aerotess`) it
     is the process's entry point, and for `aerotess run` the process ends here.
 
-    Ctrl-C (AT-0025, DEC-0081): Interrupts is installed first and counts every interrupt (holding mode). `aerotess run`
+    Ctrl-C: Interrupts is installed first and counts every interrupt (holding mode). `aerotess run`
     passes it to the runner, which raises during the calculation and checks before every output and before the
     publication. Other commands get the previous handler back once the arguments are read (selftest has its own Ctrl-C
     handling). At the end of `aerotess run`, the handler is replaced by the platform's default action and the count is
     read once more: an interrupt up to then gives one line and status 130, a later one ends the process with the
     platform's interrupt code. As entry point the process then ends with os._exit after flushing its output, so that no
-    interrupt can land in the interpreter's shutdown (about 35 ms with numpy and lxml loaded; measured in AT-0025),
+    interrupt can land in the interpreter's shutdown (about 35 ms with numpy and lxml loaded),
     where it would end the process without a line or with status 0."""
     interrupts = Interrupts()
     interrupts.install()
+    entry = argv is None
+    if entry:
+        # a stream that is closed from the start (`>&-`) is None: its text goes nowhere
+        sys.stdout, sys.stderr = (PipeStream(open(os.devnull, "w", encoding="utf-8") if s is None else s) for s in (sys.stdout, sys.stderr))
     try:
         old = python_too_old()
         if old:
@@ -261,10 +272,15 @@ def main(argv=None):
         a = build_parser().parse_args(argv)
     except BaseException:                          # argparse: --help, usage errors (SystemExit)
         interrupts.restore()
+        if entry:
+            flush_output()
         raise
     if a.cmd != "run":
-        return other_command(a, interrupts.restore())
-    return end_run(run_or_interrupted(a, interrupts), a.out, interrupts, argv is None)
+        code = other_command(a, interrupts.restore())
+        if entry:
+            flush_output()
+        return code
+    return end_run(run_or_interrupted(a, interrupts), a.out, interrupts, entry)
 
 
 def other_command(a, interrupted):
@@ -281,11 +297,11 @@ def other_command(a, interrupted):
             if interrupted:
                 raise KeyboardInterrupt
             return selftest.main(cases=a.cases, tier=a.tier, keep=a.keep, quiet=a.quiet, jobs=a.jobs,
-                                 data_dir=a.data)
+                                 data_dir=a.data, edition=a.edition)
         except selftest.UsageError as e:
             sys.stderr.write("aerotess selftest: error: %s\n" % e)
             return EXIT_USAGE
-        except KeyboardInterrupt as e:             # Ctrl-C: one line, no traceback; selftest.main cleaned up (AT-0023)
+        except KeyboardInterrupt as e:             # Ctrl-C: one line, no traceback; selftest.main cleaned up
             sys.stderr.write("aerotess selftest: %s\n" % getattr(e, "text", "interrupted before any case was run"))
             return EXIT_INTERRUPTED
     if a.cmd == "view":
@@ -320,7 +336,7 @@ def run_or_interrupted(a, interrupts):
 
 
 def end_run(code, out, interrupts, entry):
-    """The end of `aerotess run` (AT-0025, DEC-0081 (a)): the last count of interrupts, then the platform's default
+    """The end of `aerotess run`: the last count of interrupts, then the platform's default
     action for Ctrl-C (entry point) or the caller's handler; as entry point the process ends here."""
     flush_output()
     if interrupts.restore(signal.SIG_DFL if entry else None) and code != EXIT_INTERRUPTED:
@@ -333,6 +349,34 @@ def end_run(code, out, interrupts, entry):
     return code
 
 
+class PipeStream(object):
+    """A console stream whose reader may go away (`aerotess ... | head`). What is written after that goes nowhere: no traceback, and the
+    command ends with its own exit status. Every other error of the stream stays an error."""
+
+    def __init__(self, stream):
+        self._stream = stream
+
+    def __getattr__(self, name):
+        return getattr(self._stream, name)
+
+    def _do(self, action, *args):
+        try:
+            return action(*args)
+        except OSError as e:
+            if e.errno != errno.EPIPE and not (os.name == "nt" and e.errno == errno.EINVAL):      # Windows: "Invalid argument"
+                raise
+            nowhere = os.open(os.devnull, os.O_WRONLY)
+            os.dup2(nowhere, self._stream.fileno())                       # also for the text still in the buffer
+            os.close(nowhere)
+
+    def write(self, text):
+        self._do(self._stream.write, text)
+        return len(text)
+
+    def flush(self):
+        self._do(self._stream.flush)
+
+
 def flush_output():
     for s in (sys.stdout, sys.stderr):
         try:
@@ -340,6 +384,18 @@ def flush_output():
                 s.flush()
         except (OSError, ValueError):
             pass
+
+
+def outcome_text(summary):
+    """The end of a calculation in the words of a user."""
+    outcome = str(summary.get("outcome"))
+    runs = summary.get("calcAuto_iteration_lines") or [0]          # lines of the log: the six iterations before the first test are among them
+    if outcome == "converged":
+        return "converged after %d iterations" % runs[0]
+    if outcome == "NotConvergingError":
+        return "the design does not converge (stopped after %d iterations; the last values are in %s)" % (
+            runs[0], summary.get("result_on_error_file"))
+    return "the calculation stopped: " + outcome
 
 
 def run_command(a, interrupts=None):
@@ -351,9 +407,14 @@ def run_command(a, interrupts=None):
         told.append(text)
         sys.stderr.write("aerotess: warning: %s\n" % text)
         sys.stderr.flush()
+
+    def progress(text):
+        sys.stderr.write("aerotess: %s (Ctrl-C stops the run)\n" % text)
+        sys.stderr.flush()
     try:
         code, summary = runner.run(a.input, a.out, a.config, cpacs3=a.cpacs3,
-                                   write_cpacs2=a.write_cpacs2_intermediate, interrupts=interrupts, tell=tell)
+                                   write_cpacs2=a.write_cpacs2_intermediate, interrupts=interrupts, tell=tell, edition=a.edition,
+                                   progress=None if a.quiet else progress)
     except runner.InputError as e:
         if interrupts is not None:
             interrupts.check()                     # Ctrl-C first: one line
@@ -364,7 +425,7 @@ def run_command(a, interrupts=None):
             interrupts.check()
         sys.stderr.write("aerotess: file-system error: %s%s\n" % (e, left_text(getattr(e, "left", None))))
         return EXIT_USAGE
-    except runner.RunError as e:                   # K12 (AT-0030, DEC-0103): one line, no traceback, nothing published
+    except runner.RunError as e:                   # one line, no traceback, nothing published
         if interrupts is not None:
             interrupts.check()
         sys.stderr.write("aerotess: %s%s\n" % (e.line(), left_text(e.left)))
@@ -376,14 +437,13 @@ def run_command(a, interrupts=None):
             sys.stderr.write("aerotess: warning: %s\n" % w)
     if not a.quiet or code != 0:
         stream = sys.stdout if code == 0 else sys.stderr
-        it = summary.get("calcAuto_iteration_lines")
-        stream.write("aerotess: %s; checked sweeps per calcAuto run %s; outputs in %s (%.1f s)\n" % (
-            summary.get("outcome"), it, a.out, summary.get("seconds", 0.0)))
+        stream.write("aerotess: %s; outputs in %s (edition %s, %.1f s)\n" % (
+            outcome_text(summary), a.out, summary.get("edition"), summary.get("seconds", 0.0)))
         if summary.get("python_warnings"):
             stream.write("aerotess: %d Python warning(s) of the calculation written to aerotess_console.log\n"
                          % summary["python_warnings"])
     c3 = summary.get("cpacs3") or {}
-    if code == 0 and not c3.get("written") and a.cpacs3 is None:
+    if code == 0 and not c3.get("written") and a.cpacs3 is None and c3.get("reason") not in (summary.get("warnings") or ()):
         sys.stderr.write("aerotess: note: no CPACS output: %s\n" % c3.get("reason", "not written"))
     elif code == 0 and c3.get("written") and not a.quiet:
         sys.stdout.write("aerotess: CPACS 3.5.1 output %s (%s)\n" % (c3.get("file"), c3.get("validation", "")))

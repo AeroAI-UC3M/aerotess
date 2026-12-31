@@ -1,5 +1,4 @@
-"""Output writers. Ported from experimental/py3exp/aerotess_legacy.py and harness/stage4_solver.py, harness/common.py
-(AT-0007/0008); formats as the original program wrote them on the historical Windows host.
+"""Output writers. Formats as the original program wrote them on the historical Windows host.
 """
 import collections
 import csv
@@ -42,6 +41,13 @@ def write_m(aircraft, path):
     with open(path, "w", encoding="utf-8", newline="\n") as f:
         f.writelines(lines)
     return len(lines), anomalies
+
+
+def add_edition(path, name):
+    """The last line of the results file of an edition other than `legacy`. The file of `legacy` has no such line: it is, byte by byte, the
+    file of the versions before 0.3."""
+    with open(path, "a", encoding="utf-8", newline="\n") as f:
+        f.write("tool.edition='%s';\n" % name)
 
 
 def count_lines(path):

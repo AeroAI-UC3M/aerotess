@@ -1,7 +1,7 @@
-"""Tier-2 output verification (DEC-0039): `.m` and `PRpoints.csv` of a run against reference outputs under the
+"""Tier-2 output verification: `.m` and `PRpoints.csv` of a run against reference outputs under the
 `platform_v2` policy, stdlib only.
 
-Vendored minimal subset of the AeroTESS comparator `tools/compare` 0.4.0 (AT-0003/AT-0013), so that the product test
+Vendored minimal subset of the AeroTESS comparator `tools/compare` 0.4.0, so that the product test
 suite stays self-contained:
   parse_m, parse_csv            <- tools/compare/parsers.py (parse_m, parse_csv; no vectors in these two kinds)
   classify_text, compare_values <- tools/compare/core.py (classify_text, p12, compare_values)
@@ -14,7 +14,7 @@ Tier-2 verdict for one case: PASS when the exit code, the termination (outcome),
 checked-sweep counts per calcAuto run and the set of output files equal the reference, and every `.m` and
 `PRpoints.csv` record is `identical` or `within_tol` (input-fixed and discrete keys exact).
 
-Non-converging runs (AT-0021, DEC-0065, option C): when the reference run ended with exit status 3
+Non-converging runs: when the reference run ended with exit status 3
 (NotConvergingError), the values of ResultOnError.m are not compared in tier 2. They are the state after the iteration
 has diverged (the first non-finite value appears at sweep 37 in DC03 and 17 in DC04), and they change with the
 interpreter, e.g. under Python 3.14 (gh-69639). The exact checks above still apply, and the file must hold the same
@@ -48,7 +48,7 @@ GOOD = ("identical", "within_tol")
 NOT_CONVERGING_EXIT = 3                          # NotConvergingError: ResultOnError.m instead of aerotess.m
 RESULT_ON_ERROR = "ResultOnError.m"
 
-# AT-0017: the reference build of the byte references (tier 1) is macOS on Apple silicon with numpy 2.5.4; any other
+# the reference build of the byte references (tier 1) is macOS on Apple silicon with numpy 2.5.4; any other
 # platform or numpy version is tier 2. Used by tests/_common.py and `aerotess selftest`.
 REFERENCE_BUILD = {"label": "macOS arm64", "sys_platform": "darwin", "machine": "arm64", "numpy": "2.5.4"}
 
@@ -240,7 +240,7 @@ def verify_case(out_dir, ref_dir, exact_keys, exit_code, ref_exit, sweeps=None, 
         res["checks"]["sweep_counts"] = list(sweeps or []) == list(ref_sweeps)
     not_converging = ref_exit == NOT_CONVERGING_EXIT
     if not_converging:
-        res["not_converging_rule"] = ("DEC-0065: %s values not compared (state after divergence); exit code, "
+        res["not_converging_rule"] = ("%s values not compared (state after divergence); exit code, "
                                       "termination, sweep counts, statuses and file set exact" % RESULT_ON_ERROR)
     lstat = rstat = None
     if "statuses.csv" in expected:
@@ -270,7 +270,7 @@ def verify_case(out_dir, ref_dir, exact_keys, exit_code, ref_exit, sweeps=None, 
         entry["parse_errors"] = lerr + rerr
         bad = [(key_name(k), k[3], c) for k, c in classes if c not in GOOD]
         if not_converging and fn == RESULT_ON_ERROR:
-            # DEC-0065: only the record structure must agree; the values are information
+            # only the record structure must agree; the values are information
             entry["values_compared"] = False
             devs = [relative_deviation(left[k], right[k]) for k in left if k in right]
             finite = [d for d in devs if d is not None]

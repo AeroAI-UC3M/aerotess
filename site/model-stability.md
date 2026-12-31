@@ -1,10 +1,31 @@
 # Model: tails, centre of gravity and stability
 
-This page describes how AeroTESS @{version} sizes the tails, finds the centre of gravity and places the wing. **The equations are written as the program evaluates them, errors included.** All known errors on this page are listed [at the end](#known-errors-in-tails-and-balance), and those of the whole program in
+:::{admonition} This page describes the edition `legacy`
+:class: important
+
+Without `--edition`, the program uses the edition [`corrected`](corrected-edition.md). These changes of `corrected` touch this page:
+
+- [Aspect ratio and sweep of the tails](corrected-edition.md#fix-tail-geometry): `htp.aspectRatio`, `vtp.aspectRatio`, `vtp.phiLE`
+- [Position of the mean chord](corrected-edition.md#fix-mean-chord): `wing.yMAC`, `htp.yMAC`, `vtp.yMAC`
+- [Position of the wing](corrected-edition.md#fix-wing-position): `wing.xRoot`, `aircraft.posCoG`
+- [Centres of gravity](corrected-edition.md#fix-centres-of-gravity): `htp.xMAC`, `htp.posCoG`, `vtp.posCoG`, `fuel.posCoGcenterWT`, `fuel.posCoGinnerWT`, `fuel.posCoGouterWT`, `fuel.posCoGTT`
+- [Neutral point](corrected-edition.md#fix-neutral-point): `aircraft.posNP`
+- [Wing with a strut](corrected-edition.md#fix-strut-section): the section at the strut in the CPACS file
+
+The other equations of this page are the same in both editions. In the text below, "the program" is the edition `legacy`.
+:::
+
+This page describes how the edition `legacy` of AeroTESS @{version} sizes the tails, finds the centre of gravity and places the wing. **The equations are written as the program evaluates them, errors included.** All known errors on this page are listed [at the end](#known-errors-in-tails-and-balance), and those of the whole program in
 [Limitations](limitations.md).
 
-The equations were compared with the results of the program: written as below, they give its numbers. To repeat this with your own result, save {download}`check_model_stability.py <_static/downloads/check_model_stability.py>` in your folder and type `python check_model_stability.py results/aerotess.m`. It names every
-quantity that differs, also one that you fixed in the input.
+The equations were compared with the results of the program: written as below, they give its numbers. To repeat this with your own design, save {download}`check_model_stability.py <_static/downloads/check_model_stability.py>` in your folder and type:
+
+```sh
+aerotess run design.xml --out legacy_results --edition legacy
+python check_model_stability.py legacy_results/aerotess.m
+```
+
+The script names every quantity that differs, also one that you fixed in the input.
 
 ## How to read this page
 
@@ -86,7 +107,7 @@ lHT, lVT = (xMAC + 0.25*cMAC of the tail) - (xMAC + 0.25*cMAC of the wing)
 **Source.** For the horizontal tail an internal report of Airbus (2008). Not checked. For the fin not stated.
 
 (tail-aspect-ratio)=
-**[Known error](limitations.md#care-tail-area).** If you give an area or a span, the program calculates the aspect ratio as `2*span^2/refArea`, which is twice the correct value.
+**[Known error](limitations.md#care-tail-area), [corrected](corrected-edition.md#fix-tail-geometry).** If you give an area or a span, the program calculates the aspect ratio as `2*span^2/refArea`, which is twice the correct value.
 
 - With the **area alone**, the span grows in every step and the calculation does not converge.
 - With the **span**, the area is right, but the aspect ratio in the output, the sweep of the leading edge and the lift slope are wrong.
@@ -113,7 +134,7 @@ A is the aspect ratio and tr the taper ratio of the tail. The end of the root ch
 
 **Source.** Raymer, 6th ed., pp. 73 to 74, for the trapezoid. Checked.
 
-**Known errors**
+**Known errors, corrected:** [mean chord](corrected-edition.md#fix-mean-chord), [fin](corrected-edition.md#fix-tail-geometry), [dihedral](corrected-edition.md#fix-centres-of-gravity)
 
 - [`yMAC`](limitations.md#err-mac-position) is half the correct value for the wing and the horizontal tail: the source has span/6. For a fin, which has one side only, the correct value is span/3. The mean chords lie too far forward. In the finished aircraft, the wing ends up too far to the rear.
 - [`phiLE` of the fin](limitations.md#err-fin-sweep): the equation is that of a wing with two sides. For a fin the second term must be half as large. The sweep comes out about 5° too large.
@@ -146,7 +167,7 @@ xEngine = wing.xRoot + (yEngine - wing.yFuselage)*tan(phiLE) - 0.1*ce - 0.66*lEn
 
 ce is the wing chord at the engine. **Engines on the rear fuselage** are placed so that the end of the cabin lies at 66 % of their length.
 
-**Known errors**
+**Known errors, [corrected](corrected-edition.md#fix-centres-of-gravity)**
 
 - [Horizontal tail and fin](limitations.md#err-tail-position): the position of the chord is found with the sweep of the **trailing** edge instead of the leading edge.
 - Fin: the height is 55 % of **half** the height, and the distance to the mean chord is subtracted once too often.
@@ -203,7 +224,7 @@ deda    = (4 + b^2*s/(8*xh^2)) / (2 + sqrt(4 + A^2*s))        s = 1/cos(phi25)^2
 
 **Source.** For `posNP` and `cLalpha`: R. Voit-Nitschmann, *Einführung in die Luftfahrttechnik*, Universität Stuttgart (2003), pp. 49 and 107. Not checked. The form agrees with Raymer, 6th ed., p. 592, Eq. 16.9, without the fuselage. For `deda`: not stated.
 
-**[Known error](limitations.md#err-neutral-point).** The quarter chord is added twice: the first terms should be `wing.xMAC + 0.25*c`. The neutral point comes out 25 % of the mean chord too far to the rear.
+**[Known error](limitations.md#err-neutral-point), [corrected](corrected-edition.md#fix-neutral-point).** The quarter chord is added twice: the first terms should be `wing.xMAC + 0.25*c`. The neutral point comes out 25 % of the mean chord too far to the rear.
 
 `aircraft.static_margin` is a fixed input for the [areas that are not used](#areas-from-trim-and-control-not-used), -0.05. It is **not** the static margin of the aircraft.
 
@@ -220,23 +241,23 @@ From the root to the tip the angle changes almost linearly in the standard wing.
 
 **Source.** Not stated. For comparison, Raymer (6th ed., pp. 85 to 87) gives a twist between 0 and -5° as typical, -3° for a first design, and an incidence of about 1° for transport aircraft.
 
-**[Known error](limitations.md#err-strut-twist) in the file of a wing with a strut.** The angle of the section at the strut is interpolated from 0° at the centre line instead of 4°. In the [example with a strut](examples.md) it is 1.2°; a linear wing would have about 2.7° there.
+**[Known error](limitations.md#err-strut-twist), [corrected](corrected-edition.md#fix-strut-section), in the file of a wing with a strut.** The angle of the section at the strut is interpolated from 0° at the centre line instead of 4°. In the [example with a strut](examples.md) it is 1.2°; `corrected` writes 2.8°.
 
 **Effect on the results.** Very small: `wing.twist` enters the span efficiency of the wing, and the mass of a strut-braced wing. The 4° enters nothing but the file.
 
 ## Known errors in tails and balance
 
-| Quantity | Error | Effect |
-|---|---|---|
-| `htp.refArea` or `vtp.refArea` given alone | [aspect ratio twice the correct value](limitations.md#care-tail-area) | no convergence |
-| `htp.span` or `vtp.span` given | [the same](limitations.md#care-tail-area) | wrong aspect ratio, sweep and lift slope of the tail |
-| `yMAC` of wing and tails | [span/12 instead of span/6 (wing, horizontal tail) and span/3 (fin)](limitations.md#err-mac-position) | wing too far to the rear, tails too large |
-| `vtp.phiLE`, `vtp.phi50` | [equation of a wing with two sides](limitations.md#err-fin-sweep) | sweep of the fin too large |
-| `htp.xMAC` | [dihedral added to x](limitations.md#err-tail-position) | very small |
-| `htp.posCoG`, `vtp.posCoG` | [trailing edge instead of leading edge; height of the fin](limitations.md#err-tail-position) | small |
-| `fuel.posCoG...` | [chord of the tanks](limitations.md#err-tank-chord) | tails slightly too small |
-| `aircraft.posNP` | [quarter chord added twice](limitations.md#err-neutral-point) | neutral point too far to the rear; no effect on other results |
-| section at the strut in the CPACS file | [angle interpolated from zero](limitations.md#err-strut-twist) | 1.2° instead of about 2.7° in the example with a strut; no effect on other results |
+| Quantity | Error | Effect | In `corrected` |
+|---|---|---|---|
+| `htp.refArea` or `vtp.refArea` given alone | [aspect ratio twice the correct value](limitations.md#care-tail-area) | no convergence | [corrected](corrected-edition.md#fix-tail-geometry) |
+| `htp.span` or `vtp.span` given | [the same](limitations.md#care-tail-area) | wrong aspect ratio, sweep and lift slope of the tail | [corrected](corrected-edition.md#fix-tail-geometry) |
+| `yMAC` of wing and tails | [span/12 instead of span/6 (wing, horizontal tail) and span/3 (fin)](limitations.md#err-mac-position) | wing too far to the rear, tails too large | [corrected](corrected-edition.md#fix-mean-chord) |
+| `vtp.phiLE`, `vtp.phi50` | [equation of a wing with two sides](limitations.md#err-fin-sweep) | sweep of the fin too large | [corrected](corrected-edition.md#fix-tail-geometry) |
+| `htp.xMAC` | [dihedral added to x](limitations.md#err-tail-position) | very small | [corrected](corrected-edition.md#fix-centres-of-gravity) |
+| `htp.posCoG`, `vtp.posCoG` | [trailing edge instead of leading edge; height of the fin](limitations.md#err-tail-position) | small | [corrected](corrected-edition.md#fix-centres-of-gravity) |
+| `fuel.posCoG...` | [chord of the tanks](limitations.md#err-tank-chord) | tails slightly too small | [corrected](corrected-edition.md#fix-centres-of-gravity) |
+| `aircraft.posNP` | [quarter chord added twice](limitations.md#err-neutral-point) | neutral point too far to the rear; no effect on other results | [corrected](corrected-edition.md#fix-neutral-point) |
+| section at the strut in the CPACS file | [angle interpolated from zero](limitations.md#err-strut-twist) | 1.2° instead of about 2.8° in the example with a strut; no effect on other results | [corrected](corrected-edition.md#fix-strut-section) |
 
 ## References
 

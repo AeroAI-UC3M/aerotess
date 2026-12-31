@@ -1,4 +1,4 @@
-"""Parsing, serialisation and validation helpers of the CPACS 3.5.1 output (AT-0015). Needs lxml."""
+"""Parsing, serialisation and validation helpers of the CPACS 3.5.1 output. Needs lxml."""
 import hashlib
 import os
 

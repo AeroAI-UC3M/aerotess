@@ -1,9 +1,35 @@
 # Model: masses and fuel
 
-This page describes how AeroTESS @{version} calculates the masses of an aircraft. **The equations are written as the program evaluates them, errors included.** All known errors on this page are listed [at the end](#known-errors-on-this-page), and those of the whole program in [Limitations](limitations.md).
+:::{admonition} This page describes the edition `legacy`
+:class: important
 
-The equations were compared with the results of the program: written as below, they give its numbers. To repeat this with your own result, save {download}`check_model_masses.py <_static/downloads/check_model_masses.py>` in your folder and type `python check_model_masses.py results/aerotess.m`. It names every
-quantity that differs, also one that you fixed in the input.
+Without `--edition`, the program uses the edition [`corrected`](corrected-edition.md). These changes of `corrected` touch this page:
+
+- [Take-off fuel](corrected-edition.md#fix-take-off-fuel): `fuel.mFuelTO`
+- [Consumption in climb](corrected-edition.md#fix-climb-consumption): `fuel.mFuelCLIMB`, `fuel.mFuelDESCENT`, `fuel.mFuelCLIMBAlternate`
+- [Speed in climb and descent](corrected-edition.md#fix-climb-speed): `fuel.mFuelCLIMB`, `fuel.mFuelDESCENT`, `fuel.mFuelCLIMBAlternate`
+- [Contingency fuel](corrected-edition.md#fix-contingency): `fuel.mFuelRES`
+- [Maximum landing mass](corrected-edition.md#fix-landing-mass): `aircraft.mLM`
+- [Nose landing gear](corrected-edition.md#fix-nose-gear): `aircraft.oEM`
+- [Mass of the landing gear](corrected-edition.md#fix-gear-mass): `landingGear.mLandingGear`, `landingGear.mNoseGear`
+- [Operator items](corrected-edition.md#fix-operator-items): `aircraft.oIM`
+- [Fuselage that is not circular](corrected-edition.md#fix-fuselage-shape): `fuselage.mStructure`, if you give height and width
+- [T-tail](corrected-edition.md#fix-t-tail): `htp.mHtp`, `vtp.mVtp`
+- [Correction factors](corrected-edition.md#fix-factors): every calculated parameter that has a `factor` in the input
+
+The other equations of this page are the same in both editions. In the text below, "the program" is the edition `legacy`.
+:::
+
+This page describes how the edition `legacy` of AeroTESS @{version} calculates the masses of an aircraft. **The equations are written as the program evaluates them, errors included.** All known errors on this page are listed [at the end](#known-errors-on-this-page), and those of the whole program in [Limitations](limitations.md).
+
+The equations were compared with the results of the program: written as below, they give its numbers. To repeat this with your own design, save {download}`check_model_masses.py <_static/downloads/check_model_masses.py>` in your folder and type:
+
+```sh
+aerotess run design.xml --out legacy_results --edition legacy
+python check_model_masses.py legacy_results/aerotess.m
+```
+
+The script names every quantity that differs, also one that you fixed in the input.
 
 The pages on [aerodynamics](model-aerodynamics.md), [propulsion](model-propulsion.md), [performance](model-performance.md), [tails and balance](model-stability.md) and [costs](model-costs.md) have the same form.
 
@@ -13,9 +39,9 @@ The pages on [aerodynamics](model-aerodynamics.md), [propulsion](model-propulsio
 
 **Constants.** The program uses g = 9.81 m/s2.
 
-**Given or calculated.** A value given in the input as fixed is never recalculated. All others are recalculated in every sweep until the design no longer changes.
+**Given or calculated.** A value given in the input as fixed is never recalculated. All others are recalculated in every iteration until the design no longer changes.
 
-**Technology factor.** Every calculated parameter can carry a `factor`. In this version the factor is applied twice to calculated values, so a factor of 0.9 acts as 0.81. Use its square root until this is corrected ([more](limitations.md#care-factor)).
+**Technology factor.** Every calculated parameter can carry a `factor`. In `legacy` the factor is applied twice to calculated values, so a factor of 0.9 acts as 0.81: use its square root there ([more](limitations.md#care-factor)).
 
 **Source status.** Each source has one of these marks:
 
@@ -43,7 +69,7 @@ All values are in kg.
 
 **What these terms mean here.** The take-off mass is the mass needed for the design mission. The zero-fuel mass uses the design payload, not the structural limit of the aircraft. Certified maximum masses can therefore be higher.
 
-**Known error.** The mass of the nose landing gear is calculated but not added to the operating empty mass.
+**[Known error](limitations.md#err-nose-gear), [corrected](corrected-edition.md#fix-nose-gear).** The mass of the nose landing gear is calculated but not added to the operating empty mass.
 
 **Source.** Component breakdown: *Luftfahrttechnisches Handbuch* (LTH). Checked in a second source: Pape (2018), p. 23, Eq. 2.17.
 
@@ -65,7 +91,7 @@ mLM = mZFW + (0.2 + 0.9 * exp(-R / 1854)) * (mTOM - mZFW)
 
 **Source.** Torenbeek (1982), p. 275, Eq. 8-2. Checked.
 
-**Known error.** The reference length 1854 is in km, but the program inserts the range in metres. The exponential term is then always zero and the share is 0.2 for every aircraft. The source gives:
+**[Known error](limitations.md#err-landing-mass), [corrected](corrected-edition.md#fix-landing-mass).** The reference length 1854 is in km, but the program inserts the range in metres. The exponential term is then always zero and the share is 0.2 for every aircraft. The source gives:
 
 | Range, km | 1000 | 2000 | 4000 | 6000 | 10 000 |
 |---|---|---|---|---|---|
@@ -155,7 +181,7 @@ The other symbols are those of [the wing](#wing-mass).
 
 **Source.** Böhnke (2015), p. 127, Eqs. 4.39 and 4.40. Checked; the thesis prints the strut constants with fewer digits. The thesis itself rates the strut equation as less precise than the wing equation (p. 129).
 
-**Note.** The program does not warn when an input lies outside these limits.
+**Note.** The edition `legacy` does not warn when an input lies outside these limits. `corrected` prints a line, with the limits written in the code: aspect ratio 12-17, thickness ratio 0.10-0.14, `wing.twist` -10 to -4 deg, sweep 10-25 deg, take-off mass 60-90 t, joint position 0.5-0.75, strut chord 0.1-0.2.
 
 ### Laws of the LTH handbook
 
@@ -189,7 +215,7 @@ Sh is `htp.refArea` in m2 and tc is `htp.tcAVG`.
 
 **Source.** Pape (2018), p. 18, Eq. 2.6. Checked in a second source.
 
-**Known error.** For a T-tail (`htp.location` = 0) the program has another equation, `8.6068 * Sh^1.3047`, but its result is lost. The mass of the horizontal tail stays at zero and is missing in the empty mass. For a T-tail, give `htp.mHtp` as a fixed input ([more](limitations.md#err-ttail)).
+**[Known error](limitations.md#err-ttail), [corrected](corrected-edition.md#fix-t-tail).** For a T-tail (`htp.location` = 0) the program has another equation, `8.6068 * Sh^1.3047`, but its result is lost. The mass of the horizontal tail stays at zero and is missing in the empty mass. For a T-tail, give `htp.mHtp` as a fixed input ([more](limitations.md#err-ttail)).
 
 ### Vertical tail, `vtp.mVtp`
 
@@ -215,7 +241,7 @@ mTOM is `aircraft.mTOM` in kg. In the program, kw is 1.08 for a low wing and 1.0
 
 **Source.** Torenbeek (1982), p. 282, Eq. 8-17 (with the wing factor), and p. 283, Table 8-6. Checked. All constants agree with the values for kilograms. The program names p. 282 for both.
 
-**Known errors**
+**[Known errors](limitations.md#err-gear-wing), [corrected](corrected-edition.md#fix-gear-mass)**
 
 - **The wing factor is reversed.** The source gives 1.0 for low wings and 1.08 for high wings. In the program, every low-wing aircraft gets a gear that is 8 % too heavy.
 - The nose gear is not added to the [empty mass](#mass-sum). The two errors act in opposite directions.
@@ -295,7 +321,7 @@ three classes:       oIM = 35.782 * paxSeats^1.1141
 
 - The source separates the two equations by **range**: the first for short and medium range, the second for long range. The program separates them by the number of classes. A long-range aircraft with two classes therefore gets the lighter equation.
 - Use the number of seats of the typical layout, not the certified maximum.
-- With four or more classes the program calculates nothing: the value is 0 kg, and the total mass is too low. Only `aerotess.log` has a line on this.
+- With four or more classes the program calculates nothing: the value is 0 kg, and the total mass is too low. The program prints a warning.
 
 (fuel)=
 ## Fuel
@@ -307,7 +333,7 @@ range given:          mFM = mFuelTO + mFuelCLIMB + mFuelCR + mFuelDESCENT + mFue
 take-off mass given:  mFM = mTOM - oEM - mPayload
 ```
 
-If both are given, the second equation applies and the range is not enforced. If neither is given, the result has no meaning, even if the program converges. Only `aerotess.log` has a line on this.
+If both are given, the second equation applies and the range is not enforced. If neither is given, the result has no meaning, even if the program converges. The program prints a warning.
 
 **Method.** The program does not use the Breguet equation for the mission. In each segment it finds the thrust from the balance of forces and multiplies it by time and specific fuel consumption. The method was adapted from a performance tool of DLR (2011), which is not public; not checked. The program also cites the Airbus brochure *Getting to Grips with Aircraft Performance* (2002), pp. 129, 149, 159 and 174. Its table of contents confirms the chapters on cruise, climb, descent and fuel planning; the equations on the pages were not checked.
 
@@ -336,7 +362,7 @@ mFuelTO = (120/3600) * thrustTO * sfcCR
 
 Two minutes at take-off thrust. `engine.thrustTO` is in N for one engine; `engine.sfcCR` is the specific consumption in cruise, in kg/(N h).
 
-**Known errors**
+**[Known errors](limitations.md#err-takeoff-fuel), [corrected](corrected-edition.md#fix-take-off-fuel)**
 
 - The thrust is that of **one** engine. The fuel of the others is missing.
 - The specific consumption is that of cruise. At take-off it is much lower: for modern turbofans of 80 kN or more, the ICAO engine emissions databank (Issue 27) gives about 0.024 to 0.040 kg/(N h).
@@ -363,7 +389,7 @@ mFuelCLIMB = (t/3600) * (F1 + F2)/2 * sfcCLIMB
 
 The mass is the take-off mass less take-off fuel at the lower end, and less climb fuel at the upper end. A lift coefficient outside 0 to 3 is replaced by 0.5.
 
-**Known error.** True airspeed at the lower end is calculated as `V * sigma`, where sigma is the density ratio. The correct relation is `V / sqrt(sigma)`. The time of climb contains the same error.
+**[Known error](limitations.md#err-climb-speed), [corrected](corrected-edition.md#fix-climb-speed).** True airspeed at the lower end is calculated as `V * sigma`, where sigma is the density ratio. The correct relation is `V / sqrt(sigma)`. The time of climb contains the same error.
 
 (fuel-cruise)=
 ### Cruise, `fuel.mFuelCR`
@@ -378,7 +404,7 @@ V is the true airspeed in cruise in m/s and D the drag in N at the current mass.
 
 If the mission fuel is given instead of the range, the cruise fuel is what remains after all other segments.
 
-**Known error.** If only the take-off mass is given, without range and without mission fuel, the program calculates the cruise fuel from the distance and the distance from the cruise fuel. Neither fixes the other, and the resulting range has no meaning. Always give the range or the mission fuel.
+**[Known error](limitations.md#care-fixed-mass).** If only the take-off mass is given, without range and without mission fuel, the program calculates the cruise fuel from the distance and the distance from the cruise fuel. Neither fixes the other, and the resulting range has no meaning. Always give the range or the mission fuel.
 
 **Notes**
 
@@ -395,7 +421,7 @@ t is `aircraft.timeDESCENT` in s and `engine.sfcLOI` is fixed at 0.041 kg/(N h).
 
 **Note.** The thrust is set equal to the drag, as in level flight. In a real descent part of the drag is balanced by the weight and the engines run near idle. The descent fuel is therefore on the high side.
 
-**Known error.** The airspeed error of [the climb](#fuel-climb) also applies here.
+**[Known error](limitations.md#err-climb-speed), [corrected](corrected-edition.md#fix-climb-speed).** The airspeed error of [the climb](#fuel-climb) also applies here.
 
 ### Reserve, `fuel.mFuelRES`
 
@@ -415,9 +441,9 @@ mFuelLOI = (oEM + mPayload) * ( exp(1800 * (0.04/3600) * g / (CL/CD)) - 1 )
 
 CL/CD is calculated at 16 000 ft and Mach 0.5, for the zero-fuel mass plus the holding fuel. The consumption of 0.04 kg/(N h) is fixed in this equation.
 
-**Compared with operating rules.** The European rules ask for 30 minutes of holding at 1500 ft for turbine aircraft, and for contingency fuel, normally 5 % of the trip fuel (EASA, AMC to CAT.OP.MPA; read by automatic text extraction). The program holds at 16 000 ft and has **no contingency fuel**. The reserve is therefore a simplified one.
+**Compared with operating rules.** The European rules ask for 30 minutes of holding at 1500 ft for turbine aircraft, and for contingency fuel, normally 5 % of the trip fuel (EASA, AMC to CAT.OP.MPA; read by automatic text extraction). The program holds at 16 000 ft and has [**no contingency fuel**](limitations.md#err-contingency) ([corrected](corrected-edition.md#fix-contingency)).
 
-**Known error.** The airspeed error of [the climb](#fuel-climb) also applies to the climb to the alternate, at both ends.
+**[Known error](limitations.md#err-climb-speed), [corrected](corrected-edition.md#fix-climb-speed).** The airspeed error of [the climb](#fuel-climb) also applies to the climb to the alternate, at both ends.
 
 ### Tank capacity, `fuel.mFuelMAX`
 
@@ -443,17 +469,18 @@ mFuelMAX = 775 * (2/3) * (b/2) * 0.32 * cr^2 * tcr
 
 ## Known errors on this page
 
-| Quantity | Error | Effect |
-|---|---|---|
-| `aircraft.mLM` | [range in m instead of km](limitations.md#err-landing-mass) | landing mass too low, mainly for short ranges |
-| `landingGear.mLandingGear`, `mNoseGear` | [factors for low and high wing exchanged](limitations.md#err-gear-wing) | 8 % too heavy for low wings, 7 % too light for high wings |
-| `aircraft.oEM` | [nose gear not added](limitations.md#err-nose-gear) | empty mass too low |
-| `htp.mHtp` | [result lost for a T-tail](limitations.md#err-ttail) | mass of the horizontal tail missing |
-| `fuel.mFuelTO` | [one engine only; cruise consumption](limitations.md#err-takeoff-fuel) | errors of opposite sign |
-| `fuel.mFuelCLIMB`, `mFuelDESCENT`, `mFuelCLIMBAlternate` | [true airspeed `V*sigma` instead of `V/sqrt(sigma)`](limitations.md#err-climb-speed) | wrong time, thrust and fuel |
-| `fuel.mFuelCR` | [take-off mass given without range or mission fuel: fuel and distance defined by each other](limitations.md#care-fixed-mass) | range without meaning |
-| `factor` of any parameter | [applied twice](limitations.md#care-factor) | a factor f acts as f^2 |
-| `pylon.mPylon`, rear engines | [number of engines possibly counted twice](limitations.md#care-rear-pylon) | not decided |
+| Quantity | Error | Effect | In `corrected` |
+|---|---|---|---|
+| `aircraft.mLM` | [range in m instead of km](limitations.md#err-landing-mass) | landing mass too low, mainly for short ranges | [corrected](corrected-edition.md#fix-landing-mass) |
+| `landingGear.mLandingGear`, `mNoseGear` | [factors for low and high wing exchanged](limitations.md#err-gear-wing) | 8 % too heavy for low wings, 7 % too light for high wings | [corrected](corrected-edition.md#fix-gear-mass) |
+| `aircraft.oEM` | [nose gear not added](limitations.md#err-nose-gear) | empty mass too low | [corrected](corrected-edition.md#fix-nose-gear) |
+| `htp.mHtp` | [result lost for a T-tail](limitations.md#err-ttail) | mass of the horizontal tail missing | [corrected](corrected-edition.md#fix-t-tail) |
+| `fuel.mFuelRES` | [no contingency fuel](limitations.md#err-contingency) | reserves too small | [corrected](corrected-edition.md#fix-contingency) |
+| `fuel.mFuelTO` | [one engine only; cruise consumption](limitations.md#err-takeoff-fuel) | errors of opposite sign | [corrected](corrected-edition.md#fix-take-off-fuel) |
+| `fuel.mFuelCLIMB`, `mFuelDESCENT`, `mFuelCLIMBAlternate` | [true airspeed `V*sigma` instead of `V/sqrt(sigma)`](limitations.md#err-climb-speed) | wrong time, thrust and fuel | [corrected](corrected-edition.md#fix-climb-speed) |
+| `fuel.mFuelCR` | [take-off mass given without range or mission fuel: fuel and distance defined by each other](limitations.md#care-fixed-mass) | range without meaning | does not converge: give one of the two |
+| `factor` of any parameter | [applied twice](limitations.md#care-factor) | a factor f acts as f^2 | [applied once](corrected-edition.md#fix-factors) |
+| `pylon.mPylon`, rear engines | [number of engines possibly counted twice](limitations.md#lim-rear-pylon) | not decided | [the same](limitations.md#lim-rear-pylon) |
 
 ## References
 

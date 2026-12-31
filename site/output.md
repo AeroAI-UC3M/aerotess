@@ -6,12 +6,12 @@ A run writes its results into the folder that you give after `--out`. The files 
 
 | file | content |
 |---|---|
-| `aerotess.m` | **all the results**, one per line: `wing.span=…;`. It is plain text and follows the MATLAB syntax |
+| `aerotess.m` | **all the results**, one per line: `wing.span=…;`. It is plain text and follows the MATLAB syntax. In the edition `corrected`, the line `tool.edition` names the edition |
 | `statuses.csv` | for each quantity, where its value comes from: `fix` (kept: your inputs, and a few values that the program sets itself), `calc` (computed) or `init` (a start value that was not computed). `occurrence` counts the quantities that have the same name |
 | `PRpoints.csv` | the four corners of the payload-range diagram, ranges in km and payloads in kg |
 | `toolOutput_cpacs3.xml` | the aircraft in the format CPACS 3.5.1: geometry, engines and masses |
 | `cpacs3_repairs.json` | what the conversion to CPACS added, changed or left out |
-| `run_summary.json` | how the run went: versions, input, how each input was read, the warnings, number of sweeps |
+| `run_summary.json` | how the run went: version, edition, input, how each input was read, the warnings, number of iterations |
 | `aerotess.log`, `aerotess_console.log` | the messages of the calculation. You seldom need them |
 | `ResultOnError.m` | only when the design does not converge. **Its numbers have no meaning** |
 
@@ -50,6 +50,9 @@ It shows how much payload the finished aircraft can carry over which distance. F
 
 "Full payload" is the payload of your input, not a structural limit. Point A is not exactly your design range, because the program computes these points in a second step, with the masses
 frozen.
+
+**If the mission fuel does not fit in the tanks**, a warning says that the diagram is *cut to the tanks*. The points A, B and C then hold only the fuel that fits. Point A lies before your design range, and point B carries
+more payload than your design. These three points do not belong to your design: give the wing more area, or the tanks more volume with `fuel.mFuelMAX`, and run it again.
 
 If only this second step fails, you still get the design: the run ends with status 0 and a warning, and without `PRpoints.csv`. `run_summary.json` says what failed.
 

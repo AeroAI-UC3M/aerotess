@@ -1,4 +1,4 @@
-"""Warnings of `aerotess run` for the user (0.2): inputs that had no effect, inputs that cannot converge, and results that need a second
+"""Warnings of `aerotess run` for the user: inputs that had no effect, inputs that cannot converge, and results that need a second
 look. They change no number and no exit status. The texts go to the error stream and to "warnings" in run_summary.json."""
 import math
 
@@ -77,29 +77,60 @@ def about_input(rec):
         if rec[what] and not _finite(rec[what]):
             return "input %s: the %s '%s' is not a finite number" % (name, what, shown(rec[what]))
     if rec["status"] and rec["status"] not in KNOWN_STATUS:
-        return "input %s: the status '%s' is unknown; the program knows fix and calc, and takes this value as not fixed" % (
+        return "input %s: the status '%s' is unknown; the program knows fix, calc and init, and takes this value as not fixed" % (
             name, shown(rec["status"]))
     if not rec["actions"]:
         return "input %s has no value; it was not used" % name
     return None
 
 
-def about_inputs(records):
-    """The warnings that can be given before the calculation starts."""
-    out = [w for w in map(about_input, records) if w]
+def _wrong_component(rec):
+    """The component that does not exist when the value still went to a parameter, else None."""
+    lost = _lost(rec)
+    if not rec["name"] or not lost or rec["name"] in lost or any(" failed: " in a for a in rec["actions"]):
+        return None
+    return ".".join(lost)
+
+
+def about_inputs(records, edition="legacy"):
+    """The warnings that can be given before the calculation starts. A tail area alone stops only the edition legacy from converging."""
+    out, same = [], {}
+    for r in records:
+        w, lost = about_input(r), _wrong_component(r)
+        if w and lost:                                      # one line for all inputs with the same wrong component
+            same.setdefault(lost, []).append(r)
+            if len(same[lost]) == 1:
+                out.append((lost, w))
+        elif w:
+            out.append((None, w))
+    out = [w if lost is None or len(same[lost]) == 1 else "%d inputs: there is no component '%s'; their values went to %s" % (
+        len(same[lost]), shown(lost), ", ".join(r["target"] for r in same[lost])) for lost, w in out]
+    given = {}
+    for r in records:
+        if r["actions"] and r["name"] and r.get("final_status") is not None:
+            given.setdefault(r["target"], []).append(r)
+    for target, rs in given.items():
+        if len(rs) > 1:
+            out.append("input %s is given %d times: the last one counts (%s)" % (
+                target, len(rs), ", ".join("%s %s" % (k, shown(rs[-1][k])) for k in ("value", "factor", "status") if rs[-1][k])))
+    for r in given.get("engine.sfcCR", [])[-1:]:
+        if r["final_status"] == "fix" and _finite(r["value"]) and not SFC_OF_JETS[0] <= float(r["value"]) <= SFC_OF_JETS[1]:
+            out.append("input engine.sfcCR: %s kg/(N h) is not the cruise consumption of a jet engine (about 0.05 to 0.1): check the unit%s" % (
+                shown(r["value"]), ". The calculation can take for ever" if 0. < float(r["value"]) < SFC_OF_JETS[0] else ""))
     fixed = {}
     for r in records:                                       # the last line for a parameter counts
         if r.get("final_status") is not None:
             fixed[r["target"]] = r["final_status"] == "fix"
-    for tail, text in TAILS.items():
+    for tail, text in TAILS.items() if edition == "legacy" else ():
         if fixed.get(tail + ".refArea") and not fixed.get(tail + ".aspectRatio") and not fixed.get(tail + ".span"):
             out.append("%s.refArea is given without %s.aspectRatio: this design will not converge. Give the aspect ratio of the %s as well"
                        % (tail, tail, text))
     return out
 
 
-def about_kept_values(aircraft, records):
-    """The warnings for fixed values that a converged calculation did not keep (the last line for a parameter counts)."""
+def about_kept_values(aircraft, records, factor_counts=True):
+    """The warnings for fixed values that a converged calculation did not keep (the last line for a parameter counts).
+    factor_counts: a given value is multiplied by its factor once (edition legacy); the corrected edition takes it as it is."""
     out = []
     for r in {r["target"]: r for r in records if r.get("final_status") is not None}.values():
         if r["final_status"] != "fix" or not _finite(r["value"]):
@@ -108,19 +139,108 @@ def about_kept_values(aircraft, records):
         for step in r["resolved_trace"]:
             param = param if step.startswith("(") else getattr(param, step)
         given, now = float(r["value"]), dict.get(param, "value")
-        if _finite(r["factor"]):                                          # a fixed value is multiplied by its factor once
+        if _finite(r["factor"]) and factor_counts:
             given *= float(r["factor"])
+        elif _finite(r["factor"]) and float(r["factor"]) != 1.:
+            out.append("input %s: the factor %s was not used: the value is given, and this edition takes it as it is" % (_name(r), shown(r["factor"])))
         if isinstance(now, (int, float)) and math.isfinite(now) and abs(now - given) > 1e-9 * max(abs(now), abs(given)):
             out.append("input %s: the calculation did not keep this value: %.6g became %.6g" % (_name(r), given, now))
     return out
 
 
+MUST_BE_POSITIVE = (("aircraft", "mTOM"), ("aircraft", "oEM"), ("aircraft", "oIM"), ("fuel", "mFM"), ("wing", "refArea"), ("wing", "mWing"),
+                    ("fuselage", "mFuselage"), ("engine", "thrustTOISA"), ("engine", "mEngine"), ("aircraft", "loDCR"), ("engine", "sfcCR"))
+HINTS = {"fuel.mFM": ". The masses that are given leave no room for the fuel, or neither the range nor the fuel is given",
+         "aircraft.oIM": ". The program has a law for two and for three cabin classes; for others give aircraft.oIM"}
+SFC_OF_JETS = (0.02, 0.2)                                    # kg/(N h); wide, for the unit only (1 lb/(lbf h) = 0.102 kg/(N h))
+LONG_RANGE = 8.e6                                           # m
+LONGEST_RUNWAY = 1.e4                                       # m; above every paved runway in service (about 5.5 km)
+
+
+def refused_input(records):
+    """Edition corrected: why a value of one of its inputs cannot be used, or None. The edition itself checks the sign and that a
+    value is there, but it reads a value that is not a number as zero."""
+    last = {r["target"]: r for r in records if r.get("final_status") is not None}
+    for target, positive in (("engine.bypassRatio", False), ("fuel.fContingency", False), ("fuselage.height", True), ("fuselage.width", True),
+                             ("flap.deltaTO", False), ("flap.deltaL", False)):
+        r = last.get(target)
+        if r and r["final_status"] == "fix" and any(a.startswith("setValueFix") for a in r["actions"]) and not (
+                _finite(r["value"]) and (float(r["value"]) > 0. or not positive)):
+            return "%s is %s. Give a %snumber" % (_name(r), shown(r["value"]), "positive " if positive else "finite ")
+    return None
+
+
+def missing_inputs(aircraft):
+    """The line for an input that every design needs and that this one does not have (edition legacy; the corrected edition refuses it)."""
+    if aircraft.engine.bypassRatio.getStatus() == "fix":
+        return []
+    return ["engine.bypassRatio is not given with the status fix: the program takes 4.0, or a value from the engine diameter with a relation that does "
+            "not hold. Give the bypass ratio of the engine"]
+
+
+def assumed_classes(aircraft):
+    """The line for a design of long range without a number of cabin classes (edition legacy; the corrected edition has its own)."""
+    reach = dict.get(aircraft.desRange, "value")
+    if aircraft.fuselage.nClasses.getStatus() == "fix" or not _finite(reach) or float(reach) <= LONG_RANGE:
+        return []
+    return ["cabin: two cabin classes assumed, because fuselage.nClasses is not given; the design range is %.0f km" % (float(reach) / 1000.)]
+
+
+def about_edition(edition, aircraft):
+    """What the corrected edition says about a converged design: values outside the range of the relations it uses."""
+    if edition.name != "corrected":
+        return assumed_classes(aircraft)
+    physics = edition.module("_physics")
+    out = []
+    if aircraft.fuel.mFuelTO.getStatus() != "fix":
+        out += physics.sfc_takeoff_range(dict.get(aircraft.engine.bypassRatio, "value"), dict.get(aircraft.engine.thrustTOISA, "value"))
+    return out + physics.range_messages(aircraft)
+
+
+def wing_without_cpacs(aircraft):
+    """The line for a wing whose export the original program did not finish (levels 2 and 4 of wing.LoD), else None."""
+    level = dict.get(aircraft.wing.LoD, "value")
+    if level not in (2, 4):
+        return None
+    return ("no CPACS file was written: the export of the wing shape wing.LoD = %d is not complete (profiles are missing). Every other output "
+            "is complete; for a CPACS file use wing.LoD = 1" % level)
+
+
+def about_diagram(data, mission_fuel):
+    """The line for a payload-range diagram that is cut to the tanks, or None. data: what calcPayloadRange returned; mission_fuel: that of
+    the design. If the take-off mass leaves more room for fuel than the tanks have, the calculation of the diagram takes full tanks for its
+    points A, B and C. A then lies before the design range, and B gets the mass that is left as payload."""
+    payload, tanks = data["payload"], data["maxFuel"]
+    if not (_finite(mission_fuel) and _finite(tanks) and float(mission_fuel) > float(tanks) and payload[2] > payload[1]):
+        return None
+    return ("the payload-range diagram is cut to the tanks: its points A, B and C hold the %.0f kg of fuel that fit in the tanks, not the "
+            "mission fuel. They do not belong to this design (point B has %.0f kg of payload, the design %.0f kg)"
+            % (tanks, payload[2], payload[1]))
+
+
 def about_results(aircraft):
-    """The warnings about a converged design."""
+    """The warnings about a converged design: results that no aircraft can have, and fuel that does not fit in the tanks."""
+    out = []
+    slow = dict.get(aircraft.machCR, "value") == 0.
+    for component, name in MUST_BE_POSITIVE:
+        param = getattr(aircraft if component == "aircraft" else getattr(aircraft, component), name)
+        value = dict.get(param, "value")
+        if isinstance(value, complex):
+            value = value.real
+        if not isinstance(value, (int, float)):
+            continue
+        if param.getStatus() != "fix" and not (_finite(value) and float(value) > 0.):
+            key = component + "." + name
+            unit = dict.get(param, "unit")
+            hint = ". The cruise Mach number is 0: give aircraft.machCR and aircraft.altCR" if slow and key not in HINTS else HINTS.get(key, "")
+            out.append("this result is not possible: %s = %.6g%s%s" % (key, float(value), " " + unit if unit else "", hint))
+    distance = dict.get(aircraft.sTOFLISA, "value")
+    if isinstance(distance, (int, float)) and math.isfinite(distance) and distance > LONGEST_RUNWAY:
+        out.append("this result is not possible: aircraft.sTOFLISA = %.0f m, a take-off distance that no runway has" % distance)
     try:
         need, room = (float(p.getValue()) for p in (aircraft.fuel.mFM, aircraft.fuel.mFuelMAX))
     except (AttributeError, TypeError, ValueError):
-        return []
+        return out
     if math.isfinite(need) and math.isfinite(room) and need > room:
-        return ["the mission fuel does not fit in the tanks: fuel.mFM = %.0f kg, fuel.mFuelMAX = %.0f kg" % (need, room)]
-    return []
+        out.append("the mission fuel does not fit in the tanks: fuel.mFM = %.0f kg, fuel.mFuelMAX = %.0f kg" % (need, room))
+    return out

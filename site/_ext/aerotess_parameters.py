@@ -21,8 +21,10 @@ import re
 import subprocess
 import sys
 
-PACKAGE = "aerotess.core.AircraftTypes.Conventional."
-BASE = "aerotess.core.Handler.Parameter"
+EDITION = "corrected"                                     # the default edition: the one the browser describes
+PACKAGE = "aerotess.%s.AircraftTypes.Conventional." % EDITION
+BASE = "aerotess.%s.Handler.Parameter" % EDITION
+NEW_INPUTS = "aerotess.%s._physics" % EDITION             # the parameters that the original program does not have
 STATUS = {"fix": "input", "calc": "calculated", "init": "start value"}
 MISSING = "not stated in the code"
 
@@ -66,17 +68,25 @@ NAMES_LEFT_OUT = (
 # A sentence that the code never finished.
 UNFINISHED = ("calculates the",)
 
-LIMITATIONS = "limitations.html#"
+LIMITATIONS, CORRECTIONS = "limitations.html#", "corrected-edition.html#"
 ANCHORS = (
-    "err-oswald", "err-climb-speed", "err-fuel-price", "err-engine-capital", "err-takeoff-run",
-    "err-neutral-point", "err-mac-position", "err-nose-gear", "err-takeoff-fuel", "err-tank-chord",
-    "err-tail-position",
-    "err-flap-drag", "err-gear-drag", "err-hot-day", "err-ttail", "err-gear-wing", "err-landing-mass",
-    "err-fin-sweep", "err-engine-flow", "err-takeoff-lift", "err-stall-margins", "err-takeoff-density",
-    "err-v1-search", "err-cost-reserves", "err-strut-twist", "err-roll-lift", "care-rear-pylon", "care-factor",
-    "care-bypass", "care-mach-altitude", "care-fixed-mass", "care-field-length", "care-too-many-inputs",
-    "care-slats", "care-twist", "care-tail-area", "care-ttail", "care-tank-volume", "care-names", "check-rounding")
-RELATIONS = {"error": "Known error here", "affected": "Affected by", "care": "Needs care"}
+    "fix-bounds", "fix-rounding", "fix-oswald-factor", "fix-best-lift", "fix-flap-drag", "fix-gear-drag", "fix-hot-day", "fix-air-density",
+    "fix-flap-lift", "fix-stall-margins", "fix-field-length-thrust", "fix-calculated-field-length", "fix-air-flow", "fix-climb-consumption",
+    "fix-contingency", "fix-installed-engine", "fix-take-off-fuel", "fix-climb-speed", "fix-cruise-time", "fix-landing-mass", "fix-nose-gear",
+    "fix-gear-mass", "fix-operator-items", "fix-fuselage-shape", "fix-t-tail", "fix-factors", "fix-tail-geometry", "fix-mean-chord",
+    "fix-wing-position", "fix-centres-of-gravity", "fix-neutral-point", "fix-fuel-price", "fix-engine-price", "fix-reserve-fuel",
+    "fix-strut-section", "fix-control-surfaces", "fix-file-parts",
+    "lim-thrust", "lim-bypass", "lim-tanks", "lim-drawn-wing", "lim-engine-position", "lim-static-margin", "lim-field-length", "lim-heavy",
+    "lim-small", "lim-rear-pylon", "lim-gear-wing", "lim-depreciation",
+    "care-names", "care-factor", "care-bypass", "care-mach-altitude", "care-temperature", "care-thrust", "care-classes", "care-contingency",
+    "care-fixed-mass", "care-field-length", "care-too-many-inputs", "care-slats", "care-twist", "care-wing-shape")
+RELATIONS = {"changed": "Changed", "weak": "Weak point", "care": "Needs care"}
+
+
+def address(anchor):
+    return (CORRECTIONS if anchor.startswith("fix-") else LIMITATIONS) + anchor
+
+
 NOTE_FIELDS = ("description", "unit", "wiki")            # and "method:<name of the method>"
 
 
@@ -163,8 +173,8 @@ def _child(input_xml, out_dir, result):
     The names of the calculation methods that ran are observed with sys.monitoring, which changes nothing in the run."""
     import ast
     from aerotess import runner
-    from aerotess.core.Handler.Component import component
-    from aerotess.core.Handler.Parameter import parameter
+    from aerotess.corrected.Handler.Component import component
+    from aerotess.corrected.Handler.Parameter import parameter
 
     last = {}                                                    # id(parameter) -> methods run in its last calculation
     mon, tool = sys.monitoring, sys.monitoring.PROFILER_ID
@@ -192,6 +202,8 @@ def _child(input_xml, out_dir, result):
     facts, trees = {}, {}
 
     def method_facts(f):
+        if f.__name__ == "<lambda>":                             # a new input without a calculation (NEW_INPUTS)
+            return {"empty": True, "constant": False}
         if f not in facts:
             path = f.__code__.co_filename
             if path not in trees:
@@ -270,7 +282,7 @@ def _child(input_xml, out_dir, result):
 
     runner.importlib.import_module = import_module
     runner.writers.write_statuses = write_statuses
-    code = runner.run(input_xml, out_dir)[0]
+    code = runner.run(input_xml, out_dir, edition=EDITION)[0]
     with open(result, "w", encoding="utf-8") as f:
         json.dump({"exit": code, "tree": tree, "records": records}, f)
 
@@ -351,16 +363,16 @@ def collect(input_xml, workdir):
         raw[r["name"]] = same
         doc = parse_doc(r["doc"])
         module = r["module"][len(PACKAGE):] if r["module"].startswith(PACKAGE) else r["module"]
-        folder = module.split(".")[-2] if r["own_class"] else r["folder"]
+        folder = module.split(".")[-2] if r["own_class"] and r["module"] != NEW_INPUTS else r["folder"]
         if module.startswith("Atmosphere."):
             folder = "Atmosphere"
         home = r["home"][len(PACKAGE):]
-        shared = module.split(".")[0] if r["own_class"] and not module.startswith(home + ".") else None
+        shared = module.split(".")[0] if r["own_class"] and r["module"] != NEW_INPUTS and not module.startswith(home + ".") else None
         merged[r["name"]] = {
             "name": r["name"], "component": r["component"], "discipline": folder, "module": module,
             "own_class": r["own_class"], "shared_from": shared, "unit": r["unit"], "unit_in_text": doc["unit"],
             "status": STATUS[r["status"]], "in_input_file": r["name"] in data["given"], "used": r["used"],
-            "default": r["default"], "description": doc["text"], "source": doc["source"], "author": doc["author"], "wiki": doc["wiki"],
+            "default": (value if r["status"] == "init" else None) if r["module"] == NEW_INPUTS else r["default"], "description": doc["text"], "source": doc["source"], "author": doc["author"], "wiki": doc["wiki"],
             "todo": doc["todo"], "ran": r["ran"], "instances": [inst],
             "methods": [dict(name=m["name"], reachable=m["reachable"], empty=m["empty"], constant=m["constant"],
                              **{k: v for k, v in parse_doc(m["doc"]).items() if k != "unit"}) for m in r["methods"]]}
@@ -670,11 +682,11 @@ class _Page:
         no_source = not shown_sources(reachable_sources(p))
         attrs = list(dict.fromkeys(i["attribute"] for i in inst if i["attribute"] != name.split(".", 1)[1]))
         chips = ['<span class="atp-chip atp-%s">%s</span>' % (key, chip)]
-        if links:
-            relation = {x["relation"] for x in links if x["anchor"].startswith("err-")}
-            chips.append('<span class="atp-chip atp-err">%s</span>' % (
-                "known error" if "error" in relation else "affected by a known error" if "affected" in relation
-                else "needs care"))
+        relation = {x["relation"] for x in links}
+        if relation & {"weak", "care"}:
+            chips.append('<span class="atp-chip atp-err">%s</span>' % ("weak point" if "weak" in relation else "needs care"))
+        if "changed" in relation:
+            chips.append('<span class="atp-chip atp-note">differs from legacy</span>')
         if noted:
             chips.append('<span class="atp-chip atp-note">text corrected</span>')
         short = _short(desc) if desc else (
@@ -702,11 +714,15 @@ class _Page:
             row("Name in the source code", ", ".join("<code>%s</code>" % _esc(a) for a in attrs))
         models = ['<a href="model-%s.html">%s</a>' % (_esc(page), _esc(x["title"])) for page, x in self.models.items() if name in x["parameters"]]
         if models:
-            row("Equation and source", "On the page " + " and ".join(models))
-        if links:
+            row("Equation and source", "On the page %s, which describes the edition <code>legacy</code>%s" % (
+                " and ".join(models), ". Here the equation is another one: see the next line" if "changed" in relation else ". This equation is the same"))
+        if "changed" in relation:
+            row("Differs from the edition <code>legacy</code>", "<ul>%s</ul>" % "".join(
+                '<li><a href="%s">%s</a></li>' % (_esc(address(x["anchor"])), _esc(x["label"])) for x in links if x["relation"] == "changed"))
+        if relation & {"weak", "care"}:
             row("Known limitations", "<ul>%s</ul>" % "".join(
-                '<li>%s: <a href="%s%s">%s</a></li>' % (RELATIONS[x["relation"]], LIMITATIONS, _esc(x["anchor"]), _esc(x["label"]))
-                for x in links))
+                '<li>%s: <a href="%s">%s</a></li>' % (RELATIONS[x["relation"]], _esc(address(x["anchor"])), _esc(x["label"]))
+                for x in links if x["relation"] != "changed"))
         row("Unit", '<span%s>%s</span>%s' % (' class="atp-none"' if state == "missing" and not uhits else "",
                                               _esc(unit_long), self.mark(uhits)))
         row("In the example", _esc(sentence))
@@ -725,8 +741,8 @@ class _Page:
         if wiki or whits:
             row("More about it", " ".join(_link_urls(w) for w in wiki.split()) + self.mark(whits))
         row("Discipline", _esc(DISCIPLINES.get(p["discipline"], p["discipline"])))
-        row("Module", "<code>%s</code>" % _esc((PACKAGE if p["module"] != BASE else "") + p["module"]))
-        flags = " data-err" * bool(links) + " data-nosrc" * no_source
+        row("Module", "<code>%s</code>" % _esc((PACKAGE if p["module"] not in (BASE, NEW_INPUTS) else "") + p["module"]))
+        flags = " data-err" * bool(relation & {"weak", "care"}) + " data-changed" * ("changed" in relation) + " data-nosrc" * no_source
         return ('<details class="atp-p" id="%s" data-s="%s"%s><summary><span class="atp-name">%s</span>'
                 '<span class="atp-val"><span class="atp-num">%s</span> <span class="atp-unit">%s</span></span>'
                 '<span class="atp-desc">%s</span><span class="atp-chips">%s</span></summary><dl>%s</dl></details>') % (
@@ -777,7 +793,8 @@ class _Page:
     def counts(self):
         keys = [self.status(p)[0] for p in self.cat["parameters"]]
         return {"input": keys.count("input"), "fixed": keys.count("fixed"), "calc": keys.count("calc"), "start": keys.count("start"),
-                "unused": keys.count("unused"), "err": sum(p["name"] in self.links for p in self.cat["parameters"]),
+                "unused": keys.count("unused"), "err": sum(any(x["relation"] != "changed" for x in self.links.get(p["name"], ())) for p in self.cat["parameters"]),
+                "changed": sum(any(x["relation"] == "changed" for x in self.links.get(p["name"], ())) for p in self.cat["parameters"]),
                 "nosrc": sum(not shown_sources(reachable_sources(p)) for p in self.cat["parameters"])}
 
     def html(self):
@@ -789,16 +806,17 @@ class _Page:
         controls = (
             '<form class="atp-controls" role="search" hidden><p><label for="atp-q">Search name, description or source</label>'
             '<input type="search" id="atp-q" autocomplete="off" spellcheck="false"></p>'
-            '<fieldset><legend>In the example</legend>%s%s%s%s%s</fieldset><fieldset><legend>Only entries with</legend>%s%s</fieldset>'
+            '<fieldset><legend>In the example</legend>%s%s%s%s%s</fieldset><fieldset><legend>Only entries with</legend>%s%s%s</fieldset>'
             '<p class="atp-line"><span id="atp-count" role="status" aria-live="polite">%d parameters</span> '
             '<button type="button" data-do="open">Expand all shown</button> <button type="button" data-do="close">Collapse all</button> '
             '<button type="reset">Clear the filter</button></p></form>'
             '<p id="atp-empty" hidden>No parameter matches. Try a shorter word or clear the filter.</p>') % (
             box("input", "Input", k["input"]), box("calc", "Calculated", k["calc"]), box("fixed", "Fixed by the program", k["fixed"]),
-            box("start", "Start value", k["start"]), box("unused", "Not used", k["unused"]), box("err", "Known error or needs care", k["err"]),
+            box("start", "Start value", k["start"]), box("unused", "Not used", k["unused"]), box("err", "Weak point or needs care", k["err"]),
+            box("changed", "Difference to the edition legacy", k["changed"]),
             box("nosrc", "Source not stated", k["nosrc"]), self.cat["names"])
         return ('<div class="atp" data-total="%d"><p class="atp-intro">%d parameters in %d components. The values come from '
-                "one run of the example aircraft, at the converged design point. Texts, units and sources "
+                "one run of the example aircraft with the edition <code>corrected</code>, at the converged design point. Texts, units and sources "
                 "are those of the source code; a corrected text is marked and shows the original. Select a parameter to see its "
                 "full record.</p>"
                 '%s<nav class="atp-tree" aria-label="Components">%s<p><a href="#atp-notes">Corrected texts</a> '

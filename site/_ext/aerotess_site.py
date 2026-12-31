@@ -41,7 +41,7 @@ def fill(app, docname, source):
         run, name = m["run"], m["name"]
         if run == "console":
             return data["console"][name]
-        if run in ("version", "date", "study") and name is None:
+        if run in ("version", "date", "year", "study") and name is None:
             return data[run].rstrip()
         value = data["calc"][name] if run == "calc" else data["runs"][run][name]
         value = float(value)

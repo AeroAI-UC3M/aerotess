@@ -1,5 +1,5 @@
 """Toolspecific input reader: a pure-Python replacement for the TiXI-based importer of the original program
-(aerotess/core/Lib/GUI/gui.py importGUI). Ported from experimental/py3exp/harness/gui_reader.py (AT-0007).
+(aerotess/core/Lib/GUI/gui.py importGUI).
 
 The XML file is parsed with expat; DOCTYPE and ENTITY declarations are refused. The traversal and the
 per-parameter actions re-state, without changes, the rules of gui.py:
@@ -12,7 +12,7 @@ per-parameter actions re-state, without changes, the rules of gui.py:
     fail (gui.py:98-113); then factor (setFactor(float)), value (setValueFix(float)), status (param['status'] =
     text) and exportTS, each in its own try/except that only records (bare except, as in gui.py).
 Nothing is evaluated (no eval/exec of input text).
-The block has the name of 0.2 or the one of 0.1 (AT-0037, DEC-0132): input_block().
+The block has the name of 0.2 or the one of 0.1: input_block().
 """
 import xml.parsers.expat
 

@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "aerotess"
-version = "0.2.0"
+version = "0.3.0"
 description = "AeroTESS: conceptual sizing of transport aircraft from the command line, with CPACS 3.5.1 output"
 readme = "docs/user/PYPI_README.md"
 requires-python = ">=3.12"
@@ -51,7 +51,9 @@ include = ["aerotess", "aerotess.*"]
 
 [tool.setuptools.package-data]
 "aerotess.core" = ["MODIFICATIONS.md"]
+"aerotess.corrected" = ["MODIFICATIONS.md"]
 "aerotess.cpacs3" = ["mapping.csv"]
 # inputs and references of `aerotess selftest`
-aerotess = ["selftest_data/references.json", "selftest_data/references.zip", "selftest_data/cases/*/configuration.json",
+aerotess = ["selftest_data/references.json", "selftest_data/references.zip", "selftest_data/corrected/references.json",
+            "selftest_data/corrected/references.zip", "selftest_data/cases/*/configuration.json",
             "selftest_data/cases/*/ToolInput/*.xml"]

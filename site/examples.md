@@ -3,7 +3,7 @@
 Three designs to explore. They share the same requirements and differ in one feature, so you can see what that feature does.
 
 :::{warning}
-These are **examples, not validated aircraft**. They contain the [known errors](limitations.md) of the model.
+These are **examples, not validated aircraft**. The [weak points](limitations.md) of the model are in them too, most of all in the engine thrust.
 :::
 
 All three have 175 seats, a range of 4 100 km, a cruise at Mach 0.785 and 11 000 m, a take-off field of 2 400 m, and a wing of 125 m² with an aspect ratio of 9.5. A
@@ -13,7 +13,8 @@ passenger with baggage counts 102 kg, and there are 2 000 kg of cargo.
 |---|---:|---:|---:|
 | take-off mass | @{case_a:aircraft.mTOM|0} kg | @{dc07:aircraft.mTOM|0} kg | @{dc08:aircraft.mTOM|0} kg |
 | operating empty mass | @{case_a:aircraft.oEM|0} kg | @{dc07:aircraft.oEM|0} kg | @{dc08:aircraft.oEM|0} kg |
-| mass of the horizontal tail | @{case_a:htp.mHtp|0} kg | @{dc07:htp.mHtp|0} kg | **@{dc08:htp.mHtp|0} kg, an error** |
+| mass of the horizontal tail | @{case_a:htp.mHtp|0} kg | @{dc07:htp.mHtp|0} kg | @{dc08:htp.mHtp|0} kg |
+| mass of the vertical tail | @{case_a:vtp.mVtp|0} kg | @{dc07:vtp.mVtp|0} kg | @{dc08:vtp.mVtp|0} kg |
 | wing mass | @{case_a:wing.mWing|0} kg | @{dc07:wing.mWing|0} kg | @{dc08:wing.mWing|0} kg |
 | strut mass | – | @{dc07:strut.mStrut|0} kg | – |
 | mission fuel | @{case_a:fuel.mFM|0} kg | @{dc07:fuel.mFM|0} kg | @{dc08:fuel.mFM|0} kg |
@@ -34,7 +35,7 @@ the [tutorial](tutorial.md), with cargo, heavier passengers and two more engine 
 
 The setting `includeStrut` puts the wing on top of the fuselage and supports it with a strut on each side. A supported wing can be lighter; the strut adds its own mass and
 drag. The program uses another formula for the mass of this wing. That formula was made for slender wings, with aspect ratios from 12 to 17. **This wing, with 9.5, is outside that
-range**: do not conclude from the numbers that a strut saves this much.
+range**, and so is its twist. A warning of the run says so: do not conclude from the numbers that a strut saves this much.
 
 :::{aircraft} dc07
 :title: The same requirements, with a high wing and a strut.
@@ -44,12 +45,13 @@ range**: do not conclude from the numbers that a strut saves this much.
 
 The input `htp.location` with the value 0 puts the horizontal tail on top of the vertical tail.
 
-:::{warning}
-This result contains an [error of the program](limitations.md#err-ttail): **the mass of the horizontal tail is zero.** So do not conclude from the table that a T-tail makes an aircraft lighter.
-:::
+There the horizontal tail stands further back, on the swept fin. Its lever is longer, so it can be smaller and lighter. But the vertical tail has to carry it and becomes heavier. In this example the two effects nearly cancel
+in the empty mass.
 
-You can give the missing mass yourself. The formula that the program has for a T-tail, but does not use, gives about 620 kg for this tail. With `htp.mHtp` fixed at 620, the empty mass becomes
-@{dc08_mass:aircraft.oEM|0} kg and the take-off mass @{dc08_mass:aircraft.mTOM|0} kg, almost the same as in Case A.
+:::{note}
+The edition `legacy` [loses the mass of this horizontal tail](corrected-edition.md#fix-t-tail): it stays at @{legacy_dc08:htp.mHtp|0} kg, and the empty mass comes out too low. If you use `legacy` for a T-tail, give `htp.mHtp` yourself.
+The formula gives about 620 kg for this tail. The empty mass then changes from @{legacy_dc08:aircraft.oEM|0} kg to @{legacy_dc08_mass:aircraft.oEM|0} kg, and the take-off mass from @{legacy_dc08:aircraft.mTOM|0} kg to @{legacy_dc08_mass:aircraft.mTOM|0} kg.
+:::
 
 :::{aircraft} dc08
 :title: The same requirements, with a T-tail.

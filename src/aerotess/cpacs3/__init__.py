@@ -1,4 +1,4 @@
-"""CPACS 2 -> CPACS 3.5.1 output (AT-0015, DEC-0040; AT-0016, DEC-0043). Needs lxml (the `cpacs` extra).
+"""CPACS 2 -> CPACS 3.5.1 output. Needs lxml (the `cpacs` extra).
 
 write(cpacs2_path, out_path, repairs_path, summary) transforms the CPACS 2 intermediate written by the core's own export
 layer into CPACS 3.5.1 (transform.py, rules H1...R1, mapping.csv), validates the result and writes
@@ -7,7 +7,7 @@ toolOutput_cpacs3.xml and cpacs3_repairs.json. Validation (validate.py):
     AEROTESS_CPACS_XSD, or <repository root>/cpacs_schema.xsd for a source checkout; the schema is not distributed;
   - IDREF integrity (XML Schema 1.0 cvc-id.1, not checked by libxml2): every reference resolves to a uID;
   - uID integrity: every uID is an NCName and unique.
-Owner-decided conventions (AT-0016): C1, mMRM = mTOM (transform.rule_mass_breakdown), flagged in the file
+Owner-decided conventions: C1, mMRM = mTOM (transform.rule_mass_breakdown), flagged in the file
 (mMRM/description), in cpacs3_repairs.json ("conventions") and in run_summary.json (cpacs3.conventions).
 """
 import json
@@ -61,17 +61,17 @@ def convert(cpacs2_path, meta):
 
 
 # U1: element names whose uID is optional in every 3.5.1 declaration that the transformation can produce (an empty
-# uID is removed instead of generated): point (pointType, @uID optional; e.g. model/reference/point) [VS];
-# location (AT-0016, mass breakdown: genericMassType/location is pointAbsRelType and elementMassType/location is
-# pointType, @uID optional in both; no other 3.5.1 element is named location) [VS]
+# uID is removed instead of generated): point (pointType, @uID optional; e.g. model/reference/point);
+# location (mass breakdown: genericMassType/location is pointAbsRelType and elementMassType/location is
+# pointType, @uID optional in both; no other 3.5.1 element is named location)
 OPTIONAL_UID_TAGS = ("point", "location")
 
 
 def write(cpacs2_path, out_path, repairs_path, summary, check=None):
-    """check: called just before each of the two files is opened (AT-0025, DEC-0080 (2): the run's interrupt check;
+    """check: called just before each of the two files is opened (the run's interrupt check;
     no result file is written after an interrupt has been recorded)."""
-    from aerotess import __version__, EDITION, SOURCE_DIGEST
-    meta = {"producer": "AeroTESS %s, edition %s, source digest %s" % (__version__, EDITION, SOURCE_DIGEST)}
+    from aerotess import __version__, editions
+    meta = {"producer": "AeroTESS %s, %s" % (__version__, editions.get(summary.get("edition")).text())}
     tree, repairs, origin, splits = convert(cpacs2_path, meta)
     origin_map, added, vector_splits = trace(tree, origin, splits)
     data = validate.serialize(tree)
@@ -84,7 +84,7 @@ def write(cpacs2_path, out_path, repairs_path, summary, check=None):
     for r in repairs:
         k = "%s %s" % (r["rule"], r["action"])
         counts[k] = counts.get(k, 0) + 1
-    doc = {"label": "AeroTESS CPACS 3.5.1 transformation record (AT-0015, AT-0016)", "producer": meta["producer"],
+    doc = {"label": "AeroTESS CPACS 3.5.1 transformation record", "producer": meta["producer"],
            "intermediate_sha256": summary.get("cpacs2_intermediate_sha256"), "output": os.path.basename(out_path),
            "validation": result, "counts": dict(sorted(counts.items())), "repairs": repairs,
            "conventions": transform.conventions(tree),

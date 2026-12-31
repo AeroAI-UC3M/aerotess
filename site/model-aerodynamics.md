@@ -1,10 +1,30 @@
 # Model: aerodynamics
 
-This page describes how AeroTESS @{version} calculates lift and drag. **The equations are written as the program evaluates them, errors included.** All known errors on this page are listed [at the end](#known-errors-in-lift-and-drag), and those of the whole program in
+:::{admonition} This page describes the edition `legacy`
+:class: important
+
+Without `--edition`, the program uses the edition [`corrected`](corrected-edition.md). These changes of `corrected` touch this page:
+
+- [Oswald factor](corrected-edition.md#fix-oswald-factor): `aircraft.oswald`
+- [Best lift in the take-off run](corrected-edition.md#fix-best-lift): `aircraft.cLROLL`
+- [Drag of the flaps](corrected-edition.md#fix-flap-drag): `flap.dCDTO`, `flap.dCDL`
+- [Drag of the landing gear](corrected-edition.md#fix-gear-drag): `landingGear.dCDextendedLG`
+- [Flap lift at take-off](corrected-edition.md#fix-flap-lift): `flap.dCLmaxTO`
+
+The other equations of this page are the same in both editions. In the text below, "the program" is the edition `legacy`.
+:::
+
+This page describes how the edition `legacy` of AeroTESS @{version} calculates lift and drag. **The equations are written as the program evaluates them, errors included.** All known errors on this page are listed [at the end](#known-errors-in-lift-and-drag), and those of the whole program in
 [Limitations](limitations.md).
 
-The equations were compared with the results of the program: written as below, they give its numbers. To repeat this with your own result, save {download}`check_model_aerodynamics.py <_static/downloads/check_model_aerodynamics.py>` in your folder and type `python check_model_aerodynamics.py results/aerotess.m`. It names every
-quantity that differs, also one that you fixed in the input.
+The equations were compared with the results of the program: written as below, they give its numbers. To repeat this with your own design, save {download}`check_model_aerodynamics.py <_static/downloads/check_model_aerodynamics.py>` in your folder and type:
+
+```sh
+aerotess run design.xml --out legacy_results --edition legacy
+python check_model_aerodynamics.py legacy_results/aerotess.m
+```
+
+The script names every quantity that differs, also one that you fixed in the input.
 
 ## How to read this page
 
@@ -105,7 +125,7 @@ cLL  = aircraft.cLMAX + dL           landing
 
 **Source.** Not stated.
 
-**Known error.** The value for take-off is too small. Raymer (p. 415) and Jenkinson et al. (p. 167) give 60 to 80 % of the landing value; the program uses 50 %. In the flight-test data of Torenbeek (1982), p. 220, Table 7-1, landing and take-off differ by 0.42 on average for 19 jet transports, against 0.60 in the program. The computed take-off thrust becomes too high.
+**[Known error](limitations.md#err-takeoff-lift), [corrected](corrected-edition.md#fix-flap-lift).** The value for take-off is too small. Raymer (p. 415) and Jenkinson et al. (p. 167) give 60 to 80 % of the landing value; the program uses 50 %. In the flight-test data of Torenbeek (1982), p. 220, Table 7-1, landing and take-off differ by 0.42 on average for 19 jet transports, against 0.60 in the program. The computed take-off thrust becomes too high.
 
 **Note.** Both values are the same for every aircraft. Flap type, flap span and flap angle have no influence. Give your own values if you know the high-lift system.
 
@@ -125,7 +145,7 @@ cLROLL = pi * AR * ew * mu / 2          mu = 0.025
 
 **Source.** Brüning, Hafer and Sachs, *Flugleistungen*, vol. 2, p. 291. Not checked. The equation follows from the parabolic drag polar: the derivative of `cD - mu*cL` with respect to cL is zero.
 
-**Known error.** The equation belongs to the drag of the whole aircraft, so it needs `aircraft.oswald`, not the factor of the wing alone.
+**[Known error](limitations.md#err-roll-lift), [corrected](corrected-edition.md#fix-best-lift).** The equation belongs to the drag of the whole aircraft, so it needs `aircraft.oswald`, not the factor of the wing alone.
 
 ## Friction drag
 
@@ -297,7 +317,7 @@ A result outside 0 to 1 is replaced by 0.9.
 
 **Source.** Niţă and Scholz (2012), p. 9, Eqs 39b and 40. Checked; the program departs from it.
 
-**Known error.** In the source the second term contains the factor pi * AR: `0.38 * cD0 * pi * AR`. The program leaves it out. The Oswald factor comes out too high, the drag due to lift too low, and the cruise fuel too low.
+**[Known error](limitations.md#err-oswald), [corrected](corrected-edition.md#fix-oswald-factor).** In the source the second term contains the factor pi * AR: `0.38 * cD0 * pi * AR`. The program leaves it out. The Oswald factor comes out too high, the drag due to lift too low, and the cruise fuel too low.
 
 **Note.** The source also has a factor for the influence of the Mach number (p. 10, Eq. 41). The program sets it to 1 and calculates the wave drag separately.
 
@@ -343,7 +363,7 @@ Sf    = (0.4469510166 * b + 0.08452485413 * S - 4.486871837) / 2
 
 **Source.** Flap drag: the program names Raymer, 1st ed. (1989), p. 286. Not checked. The 6th edition (p. 452, Eq. 12.61) has another equation: `0.0074 * (cf/c) * (Sfl/S) * (angle - 10)` for slotted flaps, where Sfl is the wing area in front of the flaps. Flap area: not stated; the program notes a range of 122 to 845 m2 of wing area and 34 to 80 m of span.
 
-**Known errors**
+**[Known errors](limitations.md#err-flap-drag), [corrected](corrected-edition.md#fix-flap-drag)**
 
 - The result is divided by the flap area in m2. It is a coefficient already, so the flap drag comes out far too low. It also depends on the unit of area.
 - The landing angle of 65 deg is too high. Jet transports use 30 to 55 deg in landing and 10 to 30 deg at take-off (Torenbeek 1982, p. 220, Table 7-1).
@@ -358,7 +378,7 @@ mG is `landingGear.mLandingGear`, the mass of the main gear, in kg.
 
 **Source.** Gollnick, *Flugzeugentwurf I*, lecture notes. Checked in a second source: Jenkinson et al. (1999), p. 173. That book gives 0.00093 for twin-wheel gears and 0.00157 for bogie gears with several wheels, not a limit of 100 t.
 
-**Known error.** The equation needs the landing mass of the aircraft, not the mass of the gear. The text of the second source is ambiguous: it names both. With the mass of the gear, the drag comes out about ten times too small. Compare Torenbeek (1982), p. 550, Eq. G-66: `7.0e-4 * mTOM^0.785 / S`, before a reduction for the lift of the flaps.
+**[Known error](limitations.md#err-gear-drag), [corrected](corrected-edition.md#fix-gear-drag).** The equation needs the landing mass of the aircraft, not the mass of the gear. The text of the second source is ambiguous: it names both. With the mass of the gear, the drag comes out about ten times too small. Compare Torenbeek (1982), p. 550, Eq. G-66: `7.0e-4 * mTOM^0.785 / S`, before a reduction for the lift of the flaps.
 
 ### Drag of a failed engine, `engine.dCDOEI`
 
@@ -385,14 +405,14 @@ cDL  = cD0 + dCDL  + dCDG + cLL  * offset + cLL^2  / (pi * AR * e)
 
 ## Known errors in lift and drag
 
-| Quantity | Error | Effect |
-|---|---|---|
-| `aircraft.oswald` | [factor pi * AR missing in the second term](limitations.md#err-oswald) | Oswald factor and lift-to-drag ratio too high, fuel too low |
-| `flap.dCLmaxTO` | [50 % of the landing value instead of 60 to 80 %](limitations.md#err-takeoff-lift) | computed take-off thrust too high |
-| `aircraft.cLROLL` | [Oswald factor of the wing instead of the aircraft](limitations.md#err-roll-lift) | a few per cent too high; in most designs a result for information |
-| `flap.dCDTO`, `flap.dCDL` | [divided by the flap area](limitations.md#err-flap-drag) | flap drag far too low |
-| `flap.dCDL` | [flap angle of 65 deg](limitations.md#err-flap-drag) | only in `aircraft.cDL` |
-| `landingGear.dCDextendedLG` | [mass of the landing gear instead of the landing mass](limitations.md#err-gear-drag) | gear drag about ten times too small |
+| Quantity | Error | Effect | In `corrected` |
+|---|---|---|---|
+| `aircraft.oswald` | [factor pi * AR missing in the second term](limitations.md#err-oswald) | Oswald factor and lift-to-drag ratio too high, fuel too low | [corrected](corrected-edition.md#fix-oswald-factor) |
+| `flap.dCLmaxTO` | [50 % of the landing value instead of 60 to 80 %](limitations.md#err-takeoff-lift) | computed take-off thrust too high | [corrected](corrected-edition.md#fix-flap-lift) |
+| `aircraft.cLROLL` | [Oswald factor of the wing instead of the aircraft](limitations.md#err-roll-lift) | a few per cent too high; in most designs a result for information | [corrected](corrected-edition.md#fix-best-lift) |
+| `flap.dCDTO`, `flap.dCDL` | [divided by the flap area](limitations.md#err-flap-drag) | flap drag far too low | [corrected](corrected-edition.md#fix-flap-drag) |
+| `flap.dCDL` | [flap angle of 65 deg](limitations.md#err-flap-drag) | only in `aircraft.cDL` | [corrected](corrected-edition.md#fix-flap-drag) |
+| `landingGear.dCDextendedLG` | [mass of the landing gear instead of the landing mass](limitations.md#err-gear-drag) | gear drag about ten times too small | [corrected](corrected-edition.md#fix-gear-drag) |
 
 ## References
 

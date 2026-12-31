@@ -1,10 +1,28 @@
 # Model: operating costs
 
-This page describes how AeroTESS @{version} calculates the direct operating costs. **The equations are written as the program evaluates them, errors included.** All known errors on this page are listed [at the end](#known-errors-in-the-costs), and those of the whole program in
+:::{admonition} This page describes the edition `legacy`
+:class: important
+
+Without `--edition`, the program uses the edition [`corrected`](corrected-edition.md). These changes of `corrected` touch this page:
+
+- [Price of fuel](corrected-edition.md#fix-fuel-price): `aircraft.priceFuel`
+- [Price of the engines](corrected-edition.md#fix-engine-price): `aircraft.costCap`
+- [Reserve fuel](corrected-edition.md#fix-reserve-fuel): `aircraft.costFuel`, `aircraft.costEmissionTrade`, `aircraft.costMaintenance`
+
+The other equations of this page are the same in both editions. In the text below, "the program" is the edition `legacy`.
+:::
+
+This page describes how the edition `legacy` of AeroTESS @{version} calculates the direct operating costs. **The equations are written as the program evaluates them, errors included.** All known errors on this page are listed [at the end](#known-errors-in-the-costs), and those of the whole program in
 [Limitations](limitations.md).
 
-The equations were compared with the results of the program: written as below, they give its numbers. To repeat this with your own result, save {download}`check_model_costs.py <_static/downloads/check_model_costs.py>` in your folder and type `python check_model_costs.py results/aerotess.m`. It names every
-quantity that differs, also one that you fixed in the input.
+The equations were compared with the results of the program: written as below, they give its numbers. To repeat this with your own design, save {download}`check_model_costs.py <_static/downloads/check_model_costs.py>` in your folder and type:
+
+```sh
+aerotess run design.xml --out legacy_results --edition legacy
+python check_model_costs.py legacy_results/aerotess.m
+```
+
+The script names every quantity that differs, also one that you fixed in the input.
 
 ## How to read this page
 
@@ -52,7 +70,7 @@ flightCycles = (8760 - 2748.8) / (tFlight + 1.83)
 
 8760 h is one year, 2748.8 h the time on the ground for maintenance and night closing, and 1.83 h the time on the ground for each flight.
 
-**[Known error](limitations.md#err-climb-speed).** The climb and descent times are too long; see [Model: performance and field lengths](model-performance.md#climb-and-descent). The flight time is therefore too long as well.
+**[Known error](limitations.md#err-climb-speed), [corrected](corrected-edition.md#fix-climb-speed).** The climb and descent times are too long; see [Model: performance and field lengths](model-performance.md#climb-and-descent). The flight time is therefore too long as well.
 
 ## Fixed costs
 
@@ -73,7 +91,7 @@ a = 0.05 * (1 - 0.1*w) / (1 - w)         w = (1/1.05)^14
 
 The prices are 1150 € per kg for the aircraft without engines and 2500 € per kg for the engines. The interest is 5 %, the depreciation period 14 years, the residual value 10 % and the insurance 0.5 % of the price per year.
 
-**[Known error](limitations.md#err-engine-capital).** The source multiplies the mass of **one** engine by the number of engines. The program does the same with the mass of all engines, so the engines are counted n times.
+**[Known error](limitations.md#err-engine-capital), [corrected](corrected-edition.md#fix-engine-price).** The source multiplies the mass of **one** engine by the number of engines. The program does the same with the mass of all engines, so the engines are counted n times.
 
 ### Crew, `aircraft.costCrew`
 
@@ -101,9 +119,9 @@ priceFuel = 1.94 / 3.78541 * 0.804
 
 **Source of the price.** U.S. Energy Information Administration and Bureau of Transportation Statistics. Not checked.
 
-**[Known error](limitations.md#err-fuel-price).** A price per litre must be **divided** by the density to give a price per kg. The program multiplies. It uses 0.412 $/kg; the correct value is 0.637 $/kg.
+**[Known error](limitations.md#err-fuel-price), [corrected](corrected-edition.md#fix-fuel-price).** A price per litre must be **divided** by the density to give a price per kg. The program multiplies. It uses 0.412 $/kg; the correct value is 0.637 $/kg.
 
-**[Known error](limitations.md#err-cost-reserves).** The method counts the fuel that the flight burns. The program counts the mission fuel, and that includes the reserves, which are normally not burnt. In the designs that were checked, the fuel cost is 14 to 31 % too high for this reason. `aircraft.costEmissionTrade` has the same error.
+**[Known error](limitations.md#err-cost-reserves), [corrected](corrected-edition.md#fix-reserve-fuel).** The method counts the fuel that the flight burns. The program counts the mission fuel, and that includes the reserves, which are normally not burnt. In the designs that were checked, the fuel cost is 14 to 31 % too high for this reason. `aircraft.costEmissionTrade` has the same error.
 
 **You can give your own price** with `aircraft.priceFuel` in dollars per kg.
 
@@ -142,7 +160,7 @@ ME = n * ( 1.5*Ts + 30.5*tFlight + 10.6 )
 
 50 € per hour is the labour rate, and 2 is the overhead as a multiple of the labour cost.
 
-**[Known error](limitations.md#err-cost-reserves).** The second sources have 57.5 instead of 57.7. The difference is 0.2 € per flight.
+**[Known error](limitations.md#err-cost-reserves), [corrected](corrected-edition.md#fix-reserve-fuel).** The second sources have 57.5 instead of 57.7. The difference is 0.2 € per flight.
 
 ## The second account: `aircraft.COO` and `aircraft.COC`
 
@@ -172,14 +190,14 @@ costInsurance    = 0.01 * priceAircraft / (tFlight*flights)
 
 ## Known errors in the costs
 
-| Quantity | Error | Effect |
-|---|---|---|
-| `aircraft.priceFuel` | [multiplied by the density instead of divided](limitations.md#err-fuel-price) | fuel cost 35 % too low |
-| `aircraft.costFuel`, `aircraft.costEmissionTrade` | [reserves counted as burnt](limitations.md#err-cost-reserves) | 14 to 31 % too high |
-| `aircraft.costCap` | [mass of all engines multiplied by the number of engines](limitations.md#err-engine-capital) | capital cost too high |
-| `aircraft.costMaintenance` | [57.7 instead of 57.5](limitations.md#err-cost-reserves) | 0.2 € per flight |
-| `aircraft.costDepreciation` | residual value used as interest rate: not decided | possibly 23 % too low; only `aircraft.COO` |
-| `aircraft.tFlight` | [climb and descent times too long](limitations.md#err-climb-speed) | all costs per hour slightly wrong |
+| Quantity | Error | Effect | In `corrected` |
+|---|---|---|---|
+| `aircraft.priceFuel` | [multiplied by the density instead of divided](limitations.md#err-fuel-price) | fuel cost 35 % too low | [corrected](corrected-edition.md#fix-fuel-price) |
+| `aircraft.costFuel`, `aircraft.costEmissionTrade` | [reserves counted as burnt](limitations.md#err-cost-reserves) | 14 to 31 % too high | [corrected](corrected-edition.md#fix-reserve-fuel) |
+| `aircraft.costCap` | [mass of all engines multiplied by the number of engines](limitations.md#err-engine-capital) | capital cost too high | [corrected](corrected-edition.md#fix-engine-price) |
+| `aircraft.costMaintenance` | [57.7 instead of 57.5](limitations.md#err-cost-reserves) | 0.2 € per flight | [corrected](corrected-edition.md#fix-reserve-fuel) |
+| `aircraft.costDepreciation` | residual value used as interest rate: not decided | possibly 23 % too low; only `aircraft.COO` | [the same](limitations.md#lim-depreciation) |
+| `aircraft.tFlight` | [climb and descent times too long](limitations.md#err-climb-speed) | all costs per hour slightly wrong | [corrected](corrected-edition.md#fix-climb-speed) |
 
 ## References
 

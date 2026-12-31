@@ -14,7 +14,7 @@
           var first = el.querySelector("dd");
           if (first) { text += " " + first.textContent; }
           el.querySelectorAll(".atp-src").forEach(function (s) { text += " " + s.textContent; });
-          return { el: el, text: text.toLowerCase(), status: el.dataset.s, err: "err" in el.dataset, nosrc: "nosrc" in el.dataset };
+          return { el: el, text: text.toLowerCase(), status: el.dataset.s, err: "err" in el.dataset, changed: "changed" in el.dataset, nosrc: "nosrc" in el.dataset };
         })
       };
     });
@@ -27,6 +27,7 @@
         var here = 0;
         s.entries.forEach(function (e) {
           var ok = (!wanted.length || wanted.indexOf(e.status) >= 0) && (!form.elements.err.checked || e.err) &&
+            (!form.elements.changed.checked || e.changed) &&
             (!form.elements.nosrc.checked || e.nosrc) && words.every(function (w) { return e.text.indexOf(w) >= 0; });
           e.el.hidden = !ok;
           if (ok) { here += 1; }

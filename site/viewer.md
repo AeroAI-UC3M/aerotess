@@ -40,9 +40,11 @@ What you see is a check, not a construction drawing:
 - The outer shape comes from the CPACS file. The page joins the sections with straight lines.
 - **The engine shape is schematic.** The program computes where the front of the engine is, its length and its diameter, and nothing else about its shape.
 - **The landing gear is not shown**, because the file does not contain it.
+- **The wing does not stand where the calculation has it.** With `corrected` it stands a quarter to a third of its mean chord too far forward, with `legacy` about a sixth too far aft: a [weak point](limitations.md#lim-drawn-wing) of the export. Its area and its sweep are right, and the calculation uses the right position.
+- If the mission fuel does not fit in the tanks, a note under the payload-range diagram says that three of its points do not belong to your design.
 - A design that did not converge has no aircraft to show. The command says so and stops.
 
-The command needs the file `toolOutput_cpacs3.xml`, which every run writes unless you use `--no-cpacs3`. It also reads the results of version 0.1.
+The command needs the file `toolOutput_cpacs3.xml`, which every run writes unless you use `--no-cpacs3`. It also reads the results of older versions.
 
 ## TiGLCreator
 

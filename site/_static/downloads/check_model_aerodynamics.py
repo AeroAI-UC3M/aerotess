@@ -1,6 +1,8 @@
 """Compare the equations printed on the page "Model: aerodynamics" with results of the program.
 
-    python check_model_aerodynamics.py results/aerotess.m [...]
+    python check_model_aerodynamics.py legacy_results/aerotess.m [...]
+
+The page describes the edition legacy: make the result with `aerotess run design.xml --out legacy_results --edition legacy`.
 
 Standard library only. Exit status 1 if any equation differs by more than TOL (relative). A quantity that the input fixes is reported
 as different: its value does not come from the equation.
@@ -16,6 +18,9 @@ G, TOL = 9.81, 2e-5
 def load(path):
     with open(path, encoding="utf-8", errors="replace") as f:
         text = f.read()
+    if re.search(r"^tool\.edition='corrected'", text, re.M):
+        raise SystemExit("%s: this result is of the edition corrected. The page describes the edition legacy: run the design with "
+                         "--edition legacy" % path)
     return {k: float(v) for k, v in re.findall(r"^([\w.]+)=([-+0-9.eE]+);", text, re.M)}
 
 

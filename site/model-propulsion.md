@@ -1,10 +1,30 @@
 # Model: propulsion
 
-This page describes how AeroTESS @{version} calculates the thrust, the fuel consumption and the size of the engines. **The equations are written as the program evaluates them, errors included.** All known errors on this page are listed [at the end](#known-errors-in-propulsion), and those of the whole program in
+:::{admonition} This page describes the edition `legacy`
+:class: important
+
+Without `--edition`, the program uses the edition [`corrected`](corrected-edition.md). These changes of `corrected` touch this page:
+
+- [Thrust on a hot day](corrected-edition.md#fix-hot-day): `engine.thrustTOISA`
+- [Air flow of the engine in cruise](corrected-edition.md#fix-air-flow): `engine.mDotEngine`
+- [Fuel consumption in climb](corrected-edition.md#fix-climb-consumption): `engine.sfcCLIMB`
+- [Installed engine](corrected-edition.md#fix-installed-engine): `engine.sfcCR`
+- [Checks of the input](corrected-edition.md#checks-of-the-input): `engine.bypassRatio` is required
+
+The other equations of this page are the same in both editions. In the text below, "the program" is the edition `legacy`.
+:::
+
+This page describes how the edition `legacy` of AeroTESS @{version} calculates the thrust, the fuel consumption and the size of the engines. **The equations are written as the program evaluates them, errors included.** All known errors on this page are listed [at the end](#known-errors-in-propulsion), and those of the whole program in
 [Limitations](limitations.md).
 
-The equations were compared with the results of the program: written as below, they give its numbers. To repeat this with your own result, save {download}`check_model_propulsion.py <_static/downloads/check_model_propulsion.py>` in your folder and type `python check_model_propulsion.py results/aerotess.m`. It names every
-quantity that differs, also one that you fixed in the input.
+The equations were compared with the results of the program: written as below, they give its numbers. To repeat this with your own design, save {download}`check_model_propulsion.py <_static/downloads/check_model_propulsion.py>` in your folder and type:
+
+```sh
+aerotess run design.xml --out legacy_results --edition legacy
+python check_model_propulsion.py legacy_results/aerotess.m
+```
+
+The script names every quantity that differs, also one that you fixed in the input.
 
 ## How to read this page
 
@@ -38,7 +58,7 @@ The program cites the 2nd edition of Raymer (1992). The pages below are those of
 | et | `engine.etaTurb`, turbine efficiency | 0.91 |
 | - | `engine.location` | 1, engines on the wing; 0 is the rear fuselage |
 
-**Always give the bypass ratio.** Without it, the program inverts the equation for the engine diameter. The inversion is wrong: for every airliner the result is negative, and the program replaces it by 4.0. Only a line in the log file says so ([more](limitations.md#care-bypass)).
+**Always give the bypass ratio.** Without it, the program inverts the equation for the engine diameter. The inversion is wrong: for every airliner the result is negative, and the program replaces it by 4.0. It prints a warning ([more](limitations.md#care-bypass)). The edition `corrected` [does not run without it](corrected-edition.md#checks-of-the-input).
 
 **Source.** The default values are not stated. They are typical of large turbofans of the 1990s.
 
@@ -76,7 +96,7 @@ Ts = Ta / ( pa/101325 * (1 - 2*(Tair - 288.15)/288.15) )
 
 **Source.** K. Kuhlmann, *Übungen im Fach Flugzeugbau*, RWTH Aachen (2006/2007), p. 10, Eq. 30. Not checked.
 
-**Known error.** Current turbofans are flat-rated: they keep their take-off thrust up to a limit temperature. In the engine data file of Jenkinson et al. this limit is 30 °C or a little more for most large turbofans, and 30 °C is the temperature that the program uses for its design. For such an engine the thrust loss does not exist, and the calculated engine is 11.6 % too large. You can avoid the loss with `atmosphere.deltaT` = 0, but then the field lengths are also those of a standard day.
+**[Known error](limitations.md#err-hot-day), [corrected](corrected-edition.md#fix-hot-day).** Current turbofans are flat-rated: they keep their take-off thrust up to a limit temperature. In the engine data file of Jenkinson et al. this limit is 30 °C or a little more for most large turbofans, and 30 °C is the temperature that the program uses for its design. For such an engine the thrust loss does not exist, and the calculated engine is 11.6 % too large. You can avoid the loss with `atmosphere.deltaT` = 0, but then the field lengths are also those of a standard day.
 
 ## Cruise
 
@@ -144,7 +164,7 @@ t is `engine.thrustCR` in kN. A negative result is replaced by 10 kg/s.
 
 **Source.** Not stated. The program says that the equation is a regression made at TU Delft with the program Eureqa. The data behind it are not named.
 
-**Known error.** The equation gives the air flow at **take-off**: with the take-off thrust of 22 large turbofans, away from its poles, it gives their published take-off flow within a standard deviation of 5.6 %, 2 % too high on average. The program inserts the thrust in **cruise**. The air flow is then too low, the jet too fast, and the propulsive efficiency too low. For 17 turbofans with published data the consumption in cruise comes out 21 % too high on average (standard deviation 5 %).
+**[Known error](limitations.md#err-engine-flow), [corrected](corrected-edition.md#fix-air-flow).** The equation gives the air flow at **take-off**: with the take-off thrust of 22 large turbofans, away from its poles, it gives their published take-off flow within a standard deviation of 5.6 %, 2 % too high on average. The program inserts the thrust in **cruise**. The air flow is then too low, the jet too fast, and the propulsive efficiency too low. For 17 turbofans with published data the consumption in cruise comes out 21 % too high on average (standard deviation 5 %).
 
 **Notes**
 
@@ -164,7 +184,7 @@ The original method can also interpolate the fuel flow in an engine performance 
 | Holding | fixed in the fuel equation | 0.04 | not stated |
 | Take-off | `engine.sfcCR` | as in cruise | see [Model: masses and fuel](model-masses.md#fuel) |
 
-**Note.** The value for the climb is lower than the consumption in cruise and near the value for loiter. No source supports it. It is probably too low, so the fuel for the climb is too low.
+**[Known error](limitations.md#err-climb-fuel), [corrected](corrected-edition.md#fix-climb-consumption).** The value for the climb is lower than the consumption in cruise and near the value for loiter. No source supports it. It is 22 to 35 % too low, and so is the fuel for the climb.
 
 ## Size of the engine
 
@@ -192,11 +212,12 @@ lEngine = 0.49 * Tk^0.4 * M^0.2
 
 ## Known errors in propulsion
 
-| Quantity | Error | Effect |
-|---|---|---|
-| `engine.thrustTOISA` | [thrust loss on a hot day also for flat-rated engines](limitations.md#err-hot-day) | engine 11.6 % too large at 30 °C, too heavy |
-| `engine.mDotEngine`, `engine.sfcCR` | [equation for the take-off flow, with the thrust in cruise](limitations.md#err-engine-flow) | consumption in cruise about 20 % too high |
-| `engine.bypassRatio`, not given | [wrong inversion of the diameter equation](limitations.md#care-bypass) | always 4.0 |
+| Quantity | Error | Effect | In `corrected` |
+|---|---|---|---|
+| `engine.thrustTOISA` | [thrust loss on a hot day also for flat-rated engines](limitations.md#err-hot-day) | engine 11.6 % too large at 30 °C, too heavy | [corrected](corrected-edition.md#fix-hot-day) |
+| `engine.mDotEngine`, `engine.sfcCR` | [equation for the take-off flow, with the thrust in cruise](limitations.md#err-engine-flow) | consumption in cruise about 20 % too high | [corrected](corrected-edition.md#fix-air-flow) |
+| `engine.sfcCLIMB` | [the same value for every engine](limitations.md#err-climb-fuel) | consumption in climb 22 to 35 % too low | [corrected](corrected-edition.md#fix-climb-consumption) |
+| `engine.bypassRatio`, not given | [wrong inversion of the diameter equation](limitations.md#care-bypass) | always 4.0 | [required](corrected-edition.md#checks-of-the-input) |
 
 ## References
 

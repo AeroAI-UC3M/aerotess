@@ -27,9 +27,10 @@ import subprocess
 import tempfile
 from pathlib import Path
 
-VERSION = "0.2.0"
+VERSION = "0.3.0"
+LEGACY = "legacy_"                                     # the runs with this prefix use --edition legacy, all others the default edition
 HERE = Path(__file__).resolve().parent
-SECONDS = re.compile(r"\(\d+(?:\.\d+)? s\)")             # the duration of a run differs every time
+SECONDS = re.compile(r"(?<=[(,] )\d+(?:\.\d+)? s(?=\))|(?<=\()\d+(?:\.\d+)? s(?=\))")             # the duration of a run differs every time
 
 
 def layout():
@@ -83,7 +84,8 @@ def inputs(examples, package):
     for run, case in (("case_a", "CASE_UC3MX_2018"), ("dc07", "DC07_strut"), ("dc08", "DC08_ttail")):
         found = sorted((cases / case / "ToolInput").glob("*.xml"))
         out[run] = found[0].read_text(encoding="utf-8")
-    out["dc08_mass"] = with_tail_mass(out["dc08"], 620)
+    out.update({LEGACY + run: out[run] for run in ("first", "second", "larger_wing", "case_a", "dc07", "dc08")})
+    out[LEGACY + "dc08_mass"] = with_tail_mass(out["dc08"], 620)
     return out
 
 
@@ -112,10 +114,14 @@ def do_runs(work, texts):
         source = "first_aircraft.xml" if run == "first" else run + ".xml"
         if run != "first":
             (work / source).write_text(texts[run], encoding="utf-8")
-        p = command(["-m", "aerotess", "run", source, "--out", run], work, expect=(0, 3))
+        edition = ["--edition", "legacy"] if run.startswith(LEGACY) else []
+        p = command(["-m", "aerotess", "run", source, "--out", run] + edition, work, expect=(0, 3))
         converged = p.returncode == 0
-        # the warnings (error stream) come before the last two lines
-        return run, {"exit": p.returncode, "console": SECONDS.sub("(… s)", p.stderr + p.stdout).strip(),
+        # the warnings (error stream) come before the last two lines; the line of a slow run ("still calculating", every 20 s) depends on the computer
+        console = "".join(line for line in (p.stderr + p.stdout).splitlines(True) if "still calculating" not in line)
+        names, corners = [r.split(";") for r in (work / run / "PRpoints.csv").read_text(encoding="utf-8").splitlines()] if converged else ([], [])
+        return run, {"exit": p.returncode, "console": SECONDS.sub("… s", console).strip(),
+                     "corners": dict(zip(names, map(float, corners))),
                      "results": results(work / run) if converged else {}}
     with concurrent.futures.ThreadPoolExecutor(max(2, min(8, (os.cpu_count() or 2) - 2))) as pool:
         return dict(pool.map(one, texts))
@@ -126,6 +132,10 @@ def derived(runs, study, after_step):
     def f(run, name):
         return float(runs[run]["results"][name])
     out = {}
+    for name in ("aircraft.mTOM", "aircraft.oEM", "fuel.mFM", "aircraft.loDCR", "engine.thrustTOISA", "aircraft.DOC"):
+        out["editions." + name] = 100 * (f("case_a", name) / f(LEGACY + "case_a", name) - 1)              # from legacy to corrected
+    for run in ("case_a", LEGACY + "case_a"):
+        out[run + ".point_a"] = runs[run]["corners"]["RangeA"]
     for run in ("first", "second", "larger_wing", "case_a", "dc07", "dc08"):
         out[run + ".sum"] = f(run, "aircraft.oEM") + f(run, "payload.mPayload") + f(run, "fuel.mFM")
         out[run + ".thrust_to_weight"] = f(run, "engine.nEngine") * f(run, "engine.thrustTO") / (f(run, "aircraft.mTOM") * 9.81)
@@ -177,9 +187,12 @@ def main(argv=None):
                     pool.submit(command, [str(src / "_ext/aerotess_parameters.py"), str(work / "first_aircraft.xml"), str(work / "parameters"),
                                           str(generated / "parameters.html"), str(generated / "parameters.json")], work)]
             runs, printed, _ = [job.result() for job in jobs]
-        for run, exit_code in (("first", 0), ("too_small", 3), ("larger_wing", 0), ("case_a", 0), ("dc07", 0), ("dc08", 0), ("dc08_mass", 0)):
-            if runs[run]["exit"] != exit_code:
-                raise SystemExit("%s ended with status %d" % (run, runs[run]["exit"]))
+        for run, r in runs.items():
+            if r["exit"] != (3 if run == "too_small" else 0):
+                raise SystemExit("%s ended with status %d" % (run, r["exit"]))
+            edition = json.loads((work / run / "run_summary.json").read_text(encoding="utf-8"))["edition"]
+            if edition != ("legacy" if run.startswith(LEGACY) else "corrected"):
+                raise SystemExit("%s used the edition %s" % (run, edition))
         console = {run: r["console"] for run, r in runs.items()}
         console["range_study"] = printed.stdout.rstrip()
         console["check_masses"] = command(["check_masses.py", "first"], work).stdout.rstrip()
@@ -208,7 +221,7 @@ def main(argv=None):
 
         # 3. the values for the pages
         day = release_date()
-        data = {"version": VERSION, "date": "%d %s" % (day.day, day.strftime("%B %Y")), "runs": {k: r["results"] for k, r in runs.items()}, "calc": derived(runs, study, after_step),
+        data = {"version": VERSION, "date": "%d %s" % (day.day, day.strftime("%B %Y")), "year": str(day.year), "runs": {k: r["results"] for k, r in runs.items()}, "calc": derived(runs, study, after_step),
                 "console": console, "study": study}
         (generated / "values.json").write_text(json.dumps(data, indent=1, sort_keys=True), encoding="utf-8")
 

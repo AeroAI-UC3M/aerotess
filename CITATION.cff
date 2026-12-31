@@ -3,10 +3,12 @@ message: "If you use AeroTESS, please cite it with these data."
 type: software
 title: "AeroTESS: Aeronautical Tool for Engineering Sizing and Synthesis"
 abstract: >-
-  Conceptual sizing of conventional transport aircraft from the command line, with CPACS 3.5.1 output. The models are those
-  of an older program: see the Acknowledgements of the README, https://github.com/AeroAI-UC3M/aerotess#acknowledgements.
-version: 0.2.0
-date-released: "2026-12-30"
+  Conceptual sizing of conventional transport aircraft from the command line, with CPACS 3.5.1 output. The method is that
+  of an older program, with the errors found in its formulas repaired (edition "corrected") or as they were (edition
+  "legacy"): see the Acknowledgements of the README, https://github.com/AeroAI-UC3M/aerotess#acknowledgements. Name the
+  version and the edition of your results.
+version: 0.3.0
+date-released: "2026-12-31"
 license: Apache-2.0
 authors:
   - family-names: Castellanos
