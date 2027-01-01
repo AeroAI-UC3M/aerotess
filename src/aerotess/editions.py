@@ -38,9 +38,9 @@ class Edition(object):
 EDITIONS = {
     "legacy": Edition("legacy", "aerotess.core", SOURCE_DIGEST, "4212d36a18fa4f9657f9859b40f9cfc6245440d8b1f1ec39fa28c8e9c1f93218",
                       "e1901f136fef90be8c1fe3d583cd938eafc20773d0c0c49290beafda27b8903b", 621),
-    "corrected": Edition("corrected", "aerotess.corrected", "dbc71ae22dcb352452ac708f255498d506b04147bc87112b96519b978308fabf",
-                         "368f779cf946b464233d2a3610a66b31d2f29a549bbdab6aa762c6078277b690",
-                         "a9cee6fd9d21c8948f7866bb7979f3f0f3e2f0643ecb53fe6b31d976fe0e6c9f", 623),
+    "corrected": Edition("corrected", "aerotess.corrected", "352995ef6b3b18e98d30b24bb0f7ace7d519f697911f9159962e029b0db3a578",
+                         "28a923ebb5ce90074b384541a6d8b5a68ad608b1554fe7434ae9a7d18ee6bcf2",
+                         "53e373edb681a36753b1af0737ba5c757a05381e97e0139b149a510d47e177ec", 624),
 }
 
 

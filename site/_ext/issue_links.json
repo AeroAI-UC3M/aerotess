@@ -311,6 +311,13 @@
    "label": "Air flow of the engine in cruise"
   }
  ],
+ "engine.nEngine": [
+  {
+   "anchor": "lim-more-engines",
+   "relation": "weak",
+   "label": "The CPACS file holds at most two engines"
+  }
+ ],
  "engine.sfcCLIMB": [
   {
    "anchor": "fix-climb-consumption",
@@ -358,7 +365,7 @@
   {
    "anchor": "lim-engine-position",
    "relation": "weak",
-   "label": "Engines on the wing stand too far forward"
+   "label": "The calculation has engines on the wing too far forward"
   }
  ],
  "flap.dCDL": [
@@ -510,6 +517,11 @@
    "anchor": "fix-fuselage-shape",
    "relation": "changed",
    "label": "Fuselage that is not circular"
+  },
+  {
+   "anchor": "lim-drawn-fuselage",
+   "relation": "weak",
+   "label": "Round in the CPACS file"
   }
  ],
  "fuselage.mStructure": [
@@ -531,6 +543,11 @@
    "anchor": "fix-fuselage-shape",
    "relation": "changed",
    "label": "Fuselage that is not circular"
+  },
+  {
+   "anchor": "lim-drawn-fuselage",
+   "relation": "weak",
+   "label": "Round in the CPACS file"
   }
  ],
  "htp.aspectRatio": [
@@ -686,6 +703,11 @@
    "anchor": "care-too-many-inputs",
    "relation": "care",
    "label": "The program does not check that too many inputs agree"
+  },
+  {
+   "anchor": "lim-slender-wing",
+   "relation": "weak",
+   "label": "A study does not find the best value: the wing mass bends down"
   }
  ],
  "wing.location": [
@@ -700,6 +722,11 @@
    "anchor": "lim-heavy",
    "relation": "weak",
    "label": "Very heavy long-range aircraft lie outside the data"
+  },
+  {
+   "anchor": "lim-slender-wing",
+   "relation": "weak",
+   "label": "Bends down for slender wings"
   }
  ],
  "wing.refArea": [
@@ -730,9 +757,9 @@
    "label": "Position of the wing"
   },
   {
-   "anchor": "lim-drawn-wing",
+   "anchor": "err-drawn-wing",
    "relation": "weak",
-   "label": "The wing in the CPACS file stands further forward than this value"
+   "label": "In the CPACS file of `legacy`, the wing stands further aft than this value"
   }
  ],
  "wing.yMAC": [

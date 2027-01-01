@@ -57,10 +57,12 @@ To update an older version: `python -m pip install --upgrade aerotess`.
 ```sh
 aerotess run path/to/toolInput.xml --out results
 aerotess view results
+aerotess export results
 ```
 
 The run ends with a line such as `aerotess: converged after 415 iterations; outputs in results (edition corrected, 3.8 s)`.
 With `--edition legacy` it uses the formulas of the older program. The second command shows the aircraft in the browser: 3D shape, three-view drawing, main results and payload-range diagram.
+The third one writes its shape for [other programs](https://aeroai-uc3m.github.io/aerotess/export.html): STEP, OpenVSP, STL, Nastran, Abaqus and Gmsh. It is a shape for early design, without pylons, fairings, control surfaces and structure.
 
 The input is a CPACS file with a `/cpacs/toolspecific/aerotess` block. Input files of version 0.1, with the block `vampZero`, still work; the program prints one line with the new name.
 A minimal input:
@@ -95,16 +97,21 @@ file-system error, 3 not converged (`ResultOnError.m`), 4 overflow, 5 calculatio
 kept run log; nothing published), 130 interrupted (Ctrl-C). A warning names every input that was not used (unknown name,
 value that is not a number, unknown status, wrong place in the file). `aerotess --help` lists the options.
 
-## Use from another program
-
-Call the command as a separate process, one per design. Processes can run in parallel, each with its own output folder;
-threads cannot, because a run changes the working directory of its process. There is no stable Python interface yet.
+## Use from Python
 
 ```python
-import subprocess, sys
-p = subprocess.run([sys.executable, "-m", "aerotess", "run", "design.xml", "--out", "results"])
-converged = p.returncode == 0
+import aerotess
+
+r = aerotess.run("design.xml", "results")
+print(r.outcome, r["aircraft.mTOM"], r.warnings)
+
+base = aerotess.read_input("design.xml")
+study = aerotess.run_many({a: base.changed({"wing.aspectRatio": a}) for a in (9, 10, 11)}, "study")
 ```
+
+Every design runs in a process of its own with `aerotess run`, so the numbers are those of the command line. A design that fails is a result with a message and
+does not stop the study. [Use AeroTESS from Python](https://aeroai-uc3m.github.io/aerotess/python.html) explains the rest. From another
+language, call the command as a separate process, one per design, each with its own output folder.
 
 ## What is verified where
 
@@ -122,6 +129,7 @@ self-contained check kit; the release notes state what was run on which platform
 
 ## Changes
 
+Version 0.4 keeps every number of 0.3. It adds `aerotess export` and the Python interface, and the wing in the CPACS file stands at its right place.
 Version 0.3 makes `corrected` the default edition, so the numbers change; it also has five new inputs, more warnings and a
 comparison with real aircraft. Version 0.2 gave new names to the result files, the input block and the calculation package. The [change log](https://github.com/AeroAI-UC3M/aerotess/blob/main/CHANGELOG.md) has the details.
 

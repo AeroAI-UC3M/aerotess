@@ -27,7 +27,7 @@ import subprocess
 import tempfile
 from pathlib import Path
 
-VERSION = "0.3.0"
+VERSION = "0.4.0"
 LEGACY = "legacy_"                                     # the runs with this prefix use --edition legacy, all others the default edition
 HERE = Path(__file__).resolve().parent
 SECONDS = re.compile(r"(?<=[(,] )\d+(?:\.\d+)? s(?=\))|(?<=\()\d+(?:\.\d+)? s(?=\))")             # the duration of a run differs every time
@@ -127,6 +127,24 @@ def do_runs(work, texts):
         return dict(pool.map(one, texts))
 
 
+PYTHON_PAGE = ("first", "name", "input", "failed", "legacy", "export")         # the code blocks of python.md, in their order
+
+
+def python_page(site, work):
+    """What the code blocks of the page on the Python interface print, run one after the other as a reader does it: {python_NAME: text}."""
+    blocks = re.findall(r"(?ms)^```python\n(.*?)^```$", (site / "python.md").read_text(encoding="utf-8"))
+    if len(blocks) != len(PYTHON_PAGE):
+        raise SystemExit("python.md has %d code blocks, not %d" % (len(blocks), len(PYTHON_PAGE)))
+    folder = work / "python_page"
+    folder.mkdir()
+    shutil.copy(work / "first_aircraft.xml", folder)
+    blocks[1] = "try:\n    %s\nexcept KeyError as error:\n    print('UnknownName:', error)\n" % blocks[1].strip()        # an interactive session prints it like this
+    (folder / "page.py").write_text("".join("print('=== %s')\n%s\n" % pair for pair in zip(PYTHON_PAGE, blocks)), encoding="utf-8")
+    printed = command(["page.py"], folder).stdout.replace(str(folder) + os.sep, "")
+    parts = re.split(r"(?m)^=== (\w+)\n", printed)[1:]
+    return {"python_" + name: text.rstrip() for name, text in zip(parts[::2], parts[1::2])}
+
+
 def derived(runs, study, after_step):
     """Values that the pages show and that are computed from the runs. after_step: the run of the study just above 5 550 km."""
     def f(run, name):
@@ -178,7 +196,7 @@ def main(argv=None):
 
         # 1. at the same time: the runs, the range study exactly as the reader gets it, and the list of the parameters
         texts = inputs(examples, package)
-        for script in ("check_masses.py", "range_study.py"):
+        for script in ("check_masses.py", "range_study.py", "aspect_ratio_study.py"):
             shutil.copy(downloads / script, work)
         (work / "first_aircraft.xml").write_text(texts["first"], encoding="utf-8")
         (work / "parameters").mkdir()
@@ -200,6 +218,9 @@ def main(argv=None):
         if len(summary["warnings"]) != 1 or "wing.aspectratio" not in console["misspelled"].splitlines()[0]:
             raise SystemExit("the misspelled input has the warnings %s" % summary["warnings"])
         console["payload_range"] = (work / "first/PRpoints.csv").read_text(encoding="utf-8").rstrip()
+        console["aspect_ratio"] = command(["aspect_ratio_study.py"], work).stdout.rstrip()
+        console.update(python_page(site, work))
+        console["export"] = command(["-m", "aerotess", "export", "first"], work).stdout.rstrip()
         study = (work / "range_study.csv").read_text(encoding="utf-8")
         after_step = results(work / "range_study/5600")
         shutil.copy(work / "range_study.png", src / "_static/range_study.png")

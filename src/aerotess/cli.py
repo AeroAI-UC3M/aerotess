@@ -1,6 +1,7 @@
 """Command line: `aerotess run INPUT.xml --out DIR [--edition legacy|corrected] [--config FILE] [--cpacs3 | --no-cpacs3] [--quiet]`,
 `aerotess selftest [--edition legacy|corrected|all] [--cases ID,...] [--tier 1|2|auto] [--keep DIR] [--quiet]`,
-`aerotess view RESULTS_DIR [--out FILE.html] [--title TEXT] [--note TEXT] [--no-open]` and `aerotess --version`.
+`aerotess view RESULTS_DIR [--out FILE.html] [--title TEXT] [--note TEXT] [--no-open]`,
+`aerotess export RESULTS [--to FORMAT,...] [--out DIR] [--size METRES]` and `aerotess --version`.
 If the `aerotess` command is not found (on Windows the Python Scripts folder is often not on PATH), the same commands
 run as `python -m aerotess ...` or, on Windows, `py -m aerotess ...`.
 
@@ -30,6 +31,7 @@ import errno
 import os
 import signal
 import sys
+import time
 
 from . import version_text
 
@@ -51,12 +53,16 @@ class Interrupts(object):
     interrupt; in the raising mode it also raises KeyboardInterrupt, as Python's own handler does, so an interrupt that
     is not swallowed stops the calculation at once. check() raises KeyboardInterrupt if any interrupt was counted,
     whether or not the frozen code swallowed it. In the holding mode (start-up, set-up, cleanup, publication) interrupts
-    are only counted, so every step completes. Not installed when SIGINT is ignored (SIG_IGN), when its handler was not
+    are only counted, so every step completes. One that follows another within PAUSE seconds is only counted as well: the first one is
+    already ending the calculation, and a second KeyboardInterrupt before hold() would skip the cleanup. Not installed when SIGINT is ignored (SIG_IGN), when its handler was not
     set from Python, or outside the main thread (signal.signal is not allowed there); the command then behaves as
     before."""
 
+    PAUSE = 0.5
+
     def __init__(self):
         self.count = 0
+        self.last = None                               # the time of the last interrupt that raised
         self.raising = False
         self.previous = None
         self.installed = False
@@ -65,7 +71,9 @@ class Interrupts(object):
 
     def handler(self, signum, frame):
         self.count += 1
-        if self.raising:
+        now = time.monotonic()
+        if self.raising and (self.last is None or now - self.last > self.PAUSE):
+            self.last = now
             raise KeyboardInterrupt
 
     def install(self):
@@ -241,6 +249,9 @@ def build_parser():
     from . import view
     view.add_arguments(sub.add_parser("view", help="show the results of one run in the browser", description=view.DESCRIPTION,
                                       epilog=view.EPILOG))
+    from . import export
+    export.add_arguments(sub.add_parser("export", help="write the aircraft of one run as files for CAD, mesh and aircraft design programs",
+                                        description=export.DESCRIPTION, epilog=export.EPILOG))
     return ap
 
 
@@ -304,18 +315,18 @@ def other_command(a, interrupted):
         except KeyboardInterrupt as e:             # Ctrl-C: one line, no traceback; selftest.main cleaned up
             sys.stderr.write("aerotess selftest: %s\n" % getattr(e, "text", "interrupted before any case was run"))
             return EXIT_INTERRUPTED
-    if a.cmd == "view":
-        from . import view
+    if a.cmd in ("view", "export"):
+        from . import export, view
         try:
             if interrupted:
                 raise KeyboardInterrupt
-            return view.run(a)
+            return (view if a.cmd == "view" else export).run(a)
         except KeyboardInterrupt:
             sys.stderr.write("aerotess: interrupted\n")
             return EXIT_INTERRUPTED
     ap = build_parser()
     ap.print_usage(sys.stderr)
-    sys.stderr.write("aerotess: error: a command is required (run, selftest or view)\n")
+    sys.stderr.write("aerotess: error: a command is required (run, selftest, view or export)\n")
     return EXIT_USAGE
 
 

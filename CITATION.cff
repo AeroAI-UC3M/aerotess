@@ -7,8 +7,8 @@ abstract: >-
   of an older program, with the errors found in its formulas repaired (edition "corrected") or as they were (edition
   "legacy"): see the Acknowledgements of the README, https://github.com/AeroAI-UC3M/aerotess#acknowledgements. Name the
   version and the edition of your results.
-version: 0.3.0
-date-released: "2026-12-31"
+version: 0.4.0
+date-released: "2027-01-01"
 license: Apache-2.0
 authors:
   - family-names: Castellanos

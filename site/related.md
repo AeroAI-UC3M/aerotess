@@ -10,4 +10,6 @@ AeroTESS works alone. These free programs help you to go further with its CPACS 
 
 All three are developed at the German Aerospace Center (DLR), and they are independent of AeroTESS. AeroTESS does not need them.
 
+[Use the aircraft in other programs](export.md) shows how to take a design to OpenVSP, Gmsh, SU2 and CAD programs, without CPACS.
+
 AeroTESS writes CPACS 3.5.1. A program for an older version of the format may refuse the file or warn you.

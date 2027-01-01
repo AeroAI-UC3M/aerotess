@@ -229,6 +229,11 @@ def _windows_process_exists(pid):
         k.CloseHandle(h)
 
 
+def is_link(path):
+    """A symbolic link or, on Windows, a junction: a second name of a folder that belongs to somebody else."""
+    return os.path.islink(path) or os.path.isjunction(path)
+
+
 def remove_stale_staging(out):
     """Staging folders left next to --out by an earlier run that could not clean up (killed with SIGKILL or the Task
     Manager, a power loss): removed when the process that created it no longer runs, else left in place. Nothing else
@@ -243,7 +248,7 @@ def remove_stale_staging(out):
     for n in names:
         m = pattern.match(n)
         p = os.path.join(parent, n)
-        if not m or os.path.islink(p) or not os.path.isdir(p):
+        if not m or is_link(p) or not os.path.isdir(p):
             continue
         if not process_exists(int(m.group(1))) and remove_workdir(p):
             removed.append(p)
@@ -258,7 +263,7 @@ WORKDIR_RE = re.compile(r"^aerotess_run_(\d+)_")
 
 def remove_stale_workdirs(tmpdir=None):
     """EMPTY private working folders aerotess_run_<pid>_* in the temporary directory whose process
-    no longer runs (left by a run killed with SIGKILL) are removed; a folder that is not empty, a symbolic link, a
+    no longer runs (left by a run killed with SIGKILL) are removed; a folder that is not empty, a symbolic link or a junction, a
     folder of a running process and a folder without a process id in its name are left alone.
     Never raises. Returns the removed paths."""
     tmpdir = tmpdir or tempfile.gettempdir()
@@ -271,7 +276,7 @@ def remove_stale_workdirs(tmpdir=None):
         m = WORKDIR_RE.match(n)
         p = os.path.join(tmpdir, n)
         try:
-            if not m or os.path.islink(p) or not os.path.isdir(p) or os.listdir(p):
+            if not m or is_link(p) or not os.path.isdir(p) or os.listdir(p):
                 continue
             if not process_exists(int(m.group(1))):
                 os.rmdir(p)
@@ -433,7 +438,7 @@ def _keep_run_log(staging):
         if n == "aerotess.log":
             continue
         p = os.path.join(staging, n)
-        if os.path.isdir(p) and not os.path.islink(p):
+        if os.path.isdir(p) and not is_link(p):
             if not remove_workdir(p):
                 return False
         else:

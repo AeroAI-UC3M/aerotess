@@ -144,3 +144,5 @@ class engine(component):
         massDescription = genericMassType(uID='engine_mass', mass=mass, parentUID=stringUIDBaseType(valueOf_='engine'), massInertia=massInertia)
         mEngines.set_massDescription(massDescription)
         super(engine, self).cpacsExport(CPACSObj)
+        from aerotess.corrected.Lib.CPACS.Export.Wing.place import shift
+        myEngine.get_transformation().get_translation().set_x(doubleBaseType(valueOf_=py2_str(self.xEngine.getValue() + shift(self))))

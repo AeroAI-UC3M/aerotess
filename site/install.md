@@ -90,6 +90,8 @@ aerotess --version
 aerotess selftest --cases A,DC01
 ```
 
+**From version 0.3 to 0.4. Every number stays the same.** Two things are new: [`aerotess export`](export.md) and [the Python interface](python.md). In the CPACS file the wing now stands at its right place. To draw or export an old design, run it again.
+
 **From version 0.2 to 0.3. The same command gives other numbers.** The errors that were found in the formulas are repaired: see [The corrected edition](corrected-edition.md). With `--edition legacy`
 you get the numbers of version 0.2 again. An input without the bypass ratio of the engine, `engine.bypassRatio`, no longer runs: add it.
 

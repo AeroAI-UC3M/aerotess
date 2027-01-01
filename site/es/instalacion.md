@@ -92,6 +92,8 @@ aerotess --version
 aerotess selftest --cases A,DC01
 ```
 
+**De la versión 0.3 a la 0.4. Todos los números son los mismos.** Hay dos cosas nuevas: [`aerotess export`](../export.md), que escribe el avión para otros programas, y [la interfaz de Python](../python.md) (las dos páginas, en inglés). En el fichero CPACS el ala está ahora en su sitio. Para dibujar o exportar un diseño antiguo, calcúlalo otra vez.
+
 **De la versión 0.2 a la 0.3. La misma orden da otros números.** Los errores que se encontraron en las fórmulas están corregidos: mira [The corrected edition](../corrected-edition.md) (en inglés). Con `--edition legacy`
 vuelves a obtener los números de la versión 0.2. Una entrada sin la relación de derivación del motor, `engine.bypassRatio`, ya no se calcula: añádela.
 

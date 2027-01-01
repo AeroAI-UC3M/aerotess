@@ -77,6 +77,18 @@ The AeroTESS project is responsible for the corrections, not DLR.
 | D27, D28, D30, D33 | export of the shape to CPACS: slats that reached beyond the tip; wings and tails with a level of detail that the export cannot write are left out with a warning; chords of the control surfaces |
 | R11 | text of the input is never executed as code |
 
+## The drawing in the CPACS file (since version 0.4 of AeroTESS)
+
+These two changes are in the export of the shape. **The calculation is that of version 0.3 of AeroTESS: every number of `aerotess.m`, `statuses.csv` and `PRpoints.csv` is the same.** Two versions of the edition
+have therefore the same results, and what the comparison with real aircraft says of the one holds for the other.
+
+| id | what the original does | what this edition does |
+|---|---|---|
+| D70 | The calculation finds the mean chord, the centre of gravity and the tails with a wing that is swept from the centre line of the aircraft. The drawn wing has a rectangle inside the fuselage and starts its sweep at the side of the fuselage, from the same point: it stands too far forward, by up to 3.2 m for a large airliner | the wing is drawn where the quarter point of its mean chord is `wing.xMAC25`; the strut and the engines under the wing move with it. Engines at the rear, tails and fuselage stay |
+| D75 | the whole wing is turned by its angle of incidence of 4 degrees about its foremost point. With sweep this also changes the dihedral, by up to 3.4 degrees | the angle stands in the sections of the wing; the drawn dihedral is `wing.dihedral` |
+
+Not changed: the area of the drawn wing, its span, its thickness and its twist. The position of the wing in the calculation itself is a wing without the rectangle (known limitation D71).
+
 ## Known limitations
 
 - Five places in the areas of the tails for take-off, cruise and landing (`htp.refAreaTakeOff`, `htp.refAreaCruise`, `htp.refAreaLanding`, `vtp.refAreaTakeOff`) still take the Oswald factor of the wing alone. They are outputs. Only `vtp.refAreaLanding` reads one of them (`vtp.refAreaTakeOff`), and it is an output too: no mass and no thrust depends on them.
@@ -86,12 +98,12 @@ The AeroTESS project is responsible for the corrections, not DLR.
 
 ## Digests of this directory
 
-Digest rule: SHA-256 over the lines `<sha256 of the file>  <path relative to src/>\n`, sorted by path, for the 623 `.py` files (127 unchanged, 492 modified, 4 new: `_physics.py`, `_software.py`, `_py3exp_compat.py`, `Lib/TIXI/_tixi_adapter.py`). This file and `__pycache__` folders are excluded.
+Digest rule: SHA-256 over the lines `<sha256 of the file>  <path relative to src/>\n`, sorted by path, for the 624 `.py` files (127 unchanged, 492 modified, 5 new: `_physics.py`, `_software.py`, `_py3exp_compat.py`, `Lib/TIXI/_tixi_adapter.py`, `Lib/CPACS/Export/Wing/place.py`). This file and `__pycache__` folders are excluded.
 
 | tree | digest |
 |---|---|
-| this directory (with the notice lines) | `dbc71ae22dcb352452ac708f255498d506b04147bc87112b96519b978308fabf` |
-| this directory with the notice lines removed (= generated tree) | `368f779cf946b464233d2a3610a66b31d2f29a549bbdab6aa762c6078277b690` |
-| record of the generated tree | `a9cee6fd9d21c8948f7866bb7979f3f0f3e2f0643ecb53fe6b31d976fe0e6c9f` |
+| this directory (with the notice lines) | `352995ef6b3b18e98d30b24bb0f7ace7d519f697911f9159962e029b0db3a578` |
+| this directory with the notice lines removed (= generated tree) | `28a923ebb5ce90074b384541a6d8b5a68ad608b1554fe7434ae9a7d18ee6bcf2` |
+| record of the generated tree | `53e373edb681a36753b1af0737ba5c757a05381e97e0139b149a510d47e177ec` |
 
 The notice line changes no code: without it, every file is the generated one, byte by byte.

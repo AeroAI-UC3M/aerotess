@@ -23,7 +23,9 @@ licence and the notices. It comes without any warranty.
 
 ## Changes
 
-**0.3.0** (@{date}): **the same command gives other numbers.** The default edition is now `corrected`, with 37 [changes](corrected-edition.md) in the formulas: 28 repaired errors, 6 choices and 3 changes of the calculation method. `--edition legacy` gives the numbers of 0.2.0.
+**0.4.0** (@{date}): every number is that of 0.3.0; the wing in the CPACS file is drawn at its right place. New: [`aerotess export`](export.md) for CAD, mesh and aircraft design programs, and [an interface for Python](python.md).
+
+**0.3.0** (31 December 2026): **the same command gives other numbers.** The default edition is now `corrected`, with 37 [changes](corrected-edition.md) in the formulas: 28 repaired errors, 6 choices and 3 changes of the calculation method. `--edition legacy` gives the numbers of 0.2.0.
 New: five inputs, warnings outside the range of a formula, and a [comparison with real aircraft](comparison.md). The bypass ratio of the engine is required.
 
 **0.2.0** (30 December 2026): new names for the result files, the input block and the package; `aerotess view`; warnings for values that are not used, for fuel that does not fit in the

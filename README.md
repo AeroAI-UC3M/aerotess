@@ -48,7 +48,7 @@ aerotess view first
 
 | folder | content |
 |---|---|
-| `src/` | the source of version 0.3.0, the same files as in the package on PyPI |
+| `src/` | the source of version 0.4.0, the same files as in the package on PyPI |
 | `examples/` | a first input, and the example case with its CPACS file |
 | `assets/logo/` | the logos and the icon |
 | `site/` | the sources of the documentation and the script that builds it |

@@ -8,7 +8,7 @@
         <creator>AeroTESS</creator>
         <timestamp>2010-12-31T12:00:00</timestamp>
         <cpacsVersion>3.5.1</cpacsVersion>
-        <description>CPACS 3.5.1 output of AeroTESS 0.3.0, edition corrected, source digest dbc71ae22dcb352452ac708f255498d506b04147bc87112b96519b978308fabf</description>
+        <description>CPACS 3.5.1 output of AeroTESS 0.4.0, edition corrected, source digest 352995ef6b3b18e98d30b24bb0f7ace7d519f697911f9159962e029b0db3a578</description>
       </versionInfo>
     </versionInfos>
   </header>
@@ -4157,11 +4157,11 @@
               </scaling>
               <rotation>
                 <x>0.0</x>
-                <y>4.0</y>
+                <y>0.0</y>
                 <z>0.0</z>
               </rotation>
               <translation refType="absGlobal">
-                <x>13.3199903158</x>
+                <x>14.3751090968</x>
                 <y>0.0</y>
                 <z>-1.64153798824</z>
               </translation>
@@ -4178,7 +4178,7 @@
                   </scaling>
                   <rotation>
                     <x>0.0</x>
-                    <y>0.0</y>
+                    <y>4.0</y>
                     <z>0.0</z>
                   </rotation>
                   <translation refType="absGlobal">
@@ -4223,7 +4223,7 @@
                   </scaling>
                   <rotation>
                     <x>0.0</x>
-                    <y>0.0</y>
+                    <y>4.0</y>
                     <z>0.0</z>
                   </rotation>
                   <translation refType="absGlobal">
@@ -4268,7 +4268,7 @@
                   </scaling>
                   <rotation>
                     <x>0.0</x>
-                    <y>-2.1</y>
+                    <y>1.9</y>
                     <z>0.0</z>
                   </rotation>
                   <translation refType="absGlobal">
@@ -4313,7 +4313,7 @@
                   </scaling>
                   <rotation>
                     <x>0.0</x>
-                    <y>-6.0</y>
+                    <y>-2.0</y>
                     <z>0.0</z>
                   </rotation>
                   <translation refType="absGlobal">
@@ -5187,7 +5187,7 @@
             <parentUID isLink="True">enginePylon</parentUID>
             <transformation>
               <translation refType="absGlobal">
-                <x>12.455372229</x>
+                <x>13.5104910101</x>
                 <y>5.16901828203</y>
                 <z>-2.90112735779</z>
               </translation>

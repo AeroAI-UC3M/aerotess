@@ -1,4 +1,4 @@
 # The AeroTESS whose results the site shows (the wheel of the release). Its dependencies are in requirements-site.txt.
 # Install: python -m pip install --no-deps --only-binary=:all: --require-hashes -r THIS_FILE
-aerotess==0.3.0 \
-    --hash=sha256:665e554b1506c6e8bdfaac672b8fa9b8df52b221419efc3046b31555b88cb120
+aerotess==0.4.0 \
+    --hash=sha256:a8255eac5d7c4194c2f584313cf4cfc0ba96c4cc27c8a27442fd9327e4ebedc2

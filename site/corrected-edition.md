@@ -3,6 +3,8 @@
 AeroTESS @{version} holds two editions of the calculation. **`legacy`** gives the results of the original program, errors included. **`corrected`**, the default, has the same method and the same inputs, with a few new ones; the errors that were found in its formulas are repaired.
 This page lists every change: what the old program does, what is right, and where that is written.
 
+**The calculation is the one of version 0.3.** Version 0.4 gives the same number for every quantity in `aerotess.m`. It changes only [the place of the wing in the drawing](#place-of-the-wing). So the [comparison with real aircraft](comparison.md), which was made with 0.3, holds for both.
+
 Use `legacy` to repeat old results:
 
 ```sh
@@ -331,6 +333,18 @@ These three changes act on the file `toolOutput_cpacs3.xml` and on the picture o
 
 **Effect:** no visible effect in this example.
 
+(place-of-the-wing)=
+## Place of the wing in the CPACS file, since version 0.4
+
+This correction is not one of the changes above. It acts on the drawing alone, and no number in `aerotess.m` changes.
+
+The old program draws the sweep of the wing from the side of the fuselage, but calculates with a sweep that starts in the middle. So the drawn wing does not stand where the calculation has it. It also turns the whole wing about its root to give it an angle of 4° to the fuselage. A swept wing lies behind this axis,
+so its tip goes down, and the dihedral is lost. In the files of `corrected` from version 0.3 the wing stood up to 3.2 m too far forward, and the drawn front edge had almost no dihedral or a negative one. Wings with a strut kept theirs.
+
+Now the quarter point of the drawn mean chord is at `wing.xMAC25`, and the front edge has the dihedral of `wing.dihedral`. The strut and the engines on the wing moved with it. The area, the span, the fuselage and the tails are as before. *Source:* geometry; the position is the one of the calculation.
+
+We compared both versions on 136 inputs: `aerotess.m`, `statuses.csv` and `PRpoints.csv` are the same, byte for byte. In every file with a wing, it stands within 2 cm of its place. The edition `legacy` keeps [its drawing](limitations.md#err-drawn-wing).
+
 ## Checks of the input
 
 These are not changes of a formula, but you notice them:
@@ -358,11 +372,13 @@ These points are left. Each one links to its line in [Limitations](limitations.m
 - **The engine thrust** still follows [from the take-off field length](limitations.md#lim-thrust) and from little else.
 - **The cycle of the engine.** Since [the change of the air flow](#fix-air-flow), the consumption [hardly depends on the bypass ratio](limitations.md#lim-bypass): it falls by 5 % from a ratio of 4.5 to 12, in `legacy` by 25 %.
 - **The formula for the volume of the tanks.** It gives [too little volume](limitations.md#lim-tanks) for most aircraft.
-- **The position of the wing in the CPACS file.** It stands [too far forward](limitations.md#lim-drawn-wing).
-- **The position of engines on the wing.** They stand [too far forward](limitations.md#lim-engine-position) too.
+- **The position of engines on the wing.** The calculation has them [too far forward](limitations.md#lim-engine-position). The CPACS file has them at the right place.
+- **The shape of the fuselage in the CPACS file.** It is [always round](limitations.md#lim-drawn-fuselage).
+- **The number of engines in the CPACS file.** It holds [at most two](limitations.md#lim-more-engines).
 - **The static margin.** There is [no calculation of it](limitations.md#lim-static-margin).
 - **The distance between lift-off and the safe climb speed** is missing in the [calculated field length](limitations.md#lim-field-length).
 - **The formula for the wing mass.** It was made for a wing loading of 450 to 750 kg/m²; [very heavy long-range aircraft](limitations.md#lim-heavy) lie above.
+- **The same formula for slender wings.** Above an aspect ratio of about 12 the mass [no longer grows](limitations.md#lim-slender-wing).
 - **The mass formulas of the handbook** were made for jets above 40 t: see [small aircraft](limitations.md#lim-small).
 - **The pylon mass of rear engines** looks wrong, but [its data are not published](limitations.md#lim-rear-pylon).
 - **The height of the wing** has [no effect on the landing gear](limitations.md#lim-gear-wing).

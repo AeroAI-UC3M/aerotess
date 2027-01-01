@@ -54,13 +54,14 @@ def createAdvDoubleTrapezoidWing(myWing, id, cTip, cRoot, span, Sref, dfus, phiL
     length1 = yfus
     length2 = (etakf * span / 2.0 - length1) / cos(sweep_rad) / cos(dihedral_rad)
     length3 = span / 2.0 * (1 - etakf) / cos(sweep_rad) / cos(dihedral_rad)
-    twist = twist - 4.0
+    incidenceAngle = 4.0
+    twist = twist - incidenceAngle
     twistgrad = twist / (span / 2.0)
     twist1 = twistgrad * length1
-    twist2 = twistgrad * etakf * (span / 2.0)
-    twist3 = twist
-    createWingSection(mySections, tcRoot / 0.09, 0.0, 0.0, 0.0, cRoot, 1.0, cRoot, 0.0, 0.0, 0.0, 'NACA0009', 1, strUID + '_Sec1', strUID + '_Sec1', strUID + '_Sec1')
-    createWingSection(mySections, tcRoot / 0.18, 0.0, 0.0, 0.0, cRoot, 1.0, cRoot, 0.0, 0.0, 0.0, 'NACA653218', 1, strUID + '_Sec2', strUID + '_Sec2', strUID + '_Sec2')
+    twist2 = twistgrad * etakf * (span / 2.0) + incidenceAngle
+    twist3 = twist + incidenceAngle
+    createWingSection(mySections, tcRoot / 0.09, 0.0, 0.0, 0.0, cRoot, 1.0, cRoot, 0.0, incidenceAngle, 0.0, 'NACA0009', 1, strUID + '_Sec1', strUID + '_Sec1', strUID + '_Sec1')
+    createWingSection(mySections, tcRoot / 0.18, 0.0, 0.0, 0.0, cRoot, 1.0, cRoot, 0.0, incidenceAngle, 0.0, 'NACA653218', 1, strUID + '_Sec2', strUID + '_Sec2', strUID + '_Sec2')
     createWingSection(mySections, tcTip / 0.18, 0.0, 0.0, 0.0, cKink, 1.0, cKink, 0.0, twist2, 0.0, 'NACA653218', 1, strUID + '_Sec3', strUID + '_Sec3', strUID + '_Sec3')
     createWingSection(mySections, tcTip / 0.18, 0.0, 0.0, 0.0, cTip, 1.0, cTip, 0.0, twist3, 0.0, 'NACA653218', 1, strUID + '_Sec4', strUID + '_Sec4', strUID + '_Sec4')
     createPositioning(myPositionings, str(id) + '_Pos1', None, str(id) + '_Sec1', 0.0, 0.0, 0.0, id)
@@ -82,7 +83,7 @@ def createAdvDoubleTrapezoidWing(myWing, id, cTip, cRoot, span, Sref, dfus, phiL
     tauK = cTip / cKink
     etar = dfus / span
     myWing.get_transformation().get_translation().set_x(doubleBaseType(valueOf_=py2_str(xRoot)))
-    myWing.get_transformation().get_rotation().set_y(doubleBaseType(valueOf_=py2_str(4.0)))
+    myWing.get_transformation().get_rotation().set_y(doubleBaseType(valueOf_=py2_str(0.0)))
 
 def calcWing(span, Sref, taperRatio, phiLE, etakf, dfus):
     """

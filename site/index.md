@@ -51,6 +51,8 @@ The second command checks the installation with two stored designs, called `A` a
 | know what the program does inside | [How it works](how-it-works.md) |
 | know what was corrected, and how good the results are | [The corrected edition](corrected-edition.md) and [Comparison with real aircraft](comparison.md) |
 | see the aircraft | [See your aircraft](viewer.md) |
+| open it in a CAD, mesh or aircraft design program | [Use the aircraft in other programs](export.md) |
+| run many designs with a script | [Use AeroTESS from Python](python.md) |
 
 **En español:** [Instalación](es/instalacion.md), [Tutorial](es/tutorial.md) y [Limitaciones](es/limitaciones.md).
 
@@ -70,6 +72,8 @@ input
 output
 parameters
 viewer
+export
+python
 examples
 ```
 

@@ -3,6 +3,7 @@ look. They change no number and no exit status. The texts go to the error stream
 import math
 
 from . import xmlinput
+from .names import spelling
 
 KNOWN_STATUS = ("fix", "calc", "init")
 TAILS = {"htp": "horizontal tail", "vtp": "vertical tail"}
@@ -54,6 +55,12 @@ def _lost(rec):
     return lost
 
 
+def _component(lost, rec):
+    """"component 'x'", with the right way to write it when aerotess.m or the program calls it like this."""
+    right = spelling(rec["component"])
+    return "component '%s'%s" % (shown(".".join(lost)), " (in the input file it is written %s)" % right if right else "")
+
+
 def about_input(rec):
     """The warning for one input line, or None when all of it was used."""
     failed = [a for a in rec["actions"] if " failed: " in a]
@@ -63,9 +70,9 @@ def about_input(rec):
         return "an input of %s was not used: it has no name" % (shown(rec["component"]) or "the file")
     if rec["name"] in lost or any(a.endswith("AttributeError") for a in failed):       # not a parameter: it takes no value
         where = lost[:-1] if rec["name"] in lost else lost
-        return "input %s was not used: there is no %s" % (name, "component '%s'" % shown(".".join(where)) if where else "parameter with this name")
+        return "input %s was not used: there is no %s" % (name, _component(where, rec) if where else "parameter with this name")
     if lost:
-        return "input %s: there is no component '%s'; the value went to %s" % (name, shown(".".join(lost)), rec["target"])
+        return "input %s: there is no %s; the value went to %s" % (name, _component(lost, rec), rec["target"])
     parts = []
     for a in failed:
         what, why = a.split(" failed: ")
@@ -103,8 +110,8 @@ def about_inputs(records, edition="legacy"):
                 out.append((lost, w))
         elif w:
             out.append((None, w))
-    out = [w if lost is None or len(same[lost]) == 1 else "%d inputs: there is no component '%s'; their values went to %s" % (
-        len(same[lost]), shown(lost), ", ".join(r["target"] for r in same[lost])) for lost, w in out]
+    out = [w if lost is None or len(same[lost]) == 1 else "%d inputs: there is no %s; their values went to %s" % (
+        len(same[lost]), _component([lost], same[lost][0]), ", ".join(r["target"] for r in same[lost])) for lost, w in out]
     given = {}
     for r in records:
         if r["actions"] and r["name"] and r.get("final_status") is not None:

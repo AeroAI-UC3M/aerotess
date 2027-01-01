@@ -45,9 +45,10 @@ def write_m(aircraft, path):
 
 def add_edition(path, name):
     """The last line of the results file of an edition other than `legacy`. The file of `legacy` has no such line: it is, byte by byte, the
-    file of the versions before 0.3."""
-    with open(path, "a", encoding="utf-8", newline="\n") as f:
-        f.write("tool.edition='%s';\n" % name)
+    file of the versions before 0.3. The line ends as the others of the file: the export layer writes the line ends of the computer."""
+    with open(path, "rb+") as f:
+        end = b"\r\n" if f.read().endswith(b"\r\n") else b"\n"
+        f.write(("tool.edition='%s';" % name).encode("utf-8") + end)
 
 
 def count_lines(path):

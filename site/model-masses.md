@@ -155,6 +155,7 @@ mWing = 0.0123 * f * S - 0.42 * f
 
 - The thickness ratio of the study is the one at the wing root (p. 112). The program inserts the average, which is lower. This is a departure from the source; at 25 deg sweep it changes the mass by up to about 5 %.
 - Taper ratio does not appear, because its effect was small in the study.
+- **Do not use the equation to find the best aspect ratio.** For the wing of Case A, with a thickness ratio of 0.126 and 25 deg sweep, the mass grows up to an aspect ratio of about 12.5 and falls after that. The bend comes from the fit, not from the structure: with the same area and load, a real wing gets heavier when it gets more slender. For thinner wings the bend comes earlier, at 10.7 for a thickness ratio of 0.10, inside the domain of the study.
 - **Do not use the equation to optimise the wing thickness.** At 25 deg sweep the mass has a maximum at a thickness ratio of about 0.10 for aspect ratio 8 and about 0.13 for aspect ratio 13. Below that value a thinner wing comes out lighter.
 
 ### Strut-braced wing, `wing.mWing` and `strut.mStrut`

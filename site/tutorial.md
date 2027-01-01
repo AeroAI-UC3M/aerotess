@@ -145,7 +145,8 @@ why?".
 
 ## 7. Study the range
 
-Now let a script do the work: the same aircraft, designed for ranges from 2 000 to 8 000 km. The script needs one more package, for the figure:
+Now let a script do the work. It calls the command `aerotess run`, as a script in any language can do; [Use AeroTESS from Python](python.md) shows a shorter way.
+Here is the same aircraft, designed for ranges from 2 000 to 8 000 km. The script needs one more package, for the figure:
 
 ```sh
 python -m pip install matplotlib

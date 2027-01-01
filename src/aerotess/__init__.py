@@ -5,9 +5,12 @@ of the German Aerospace Center (DLR), Apache-2.0, that runs under Python 3 with 
 core/MODIFICATIONS.md). `aerotess.corrected` (edition "corrected", the default) is the same program with corrections
 (corrected/MODIFICATIONS.md).
 The other modules read the input, run the original driver sequence and write the outputs; they contain no calculation code.
+
+From Python: aerotess.run, aerotess.read_input, aerotess.run_many, aerotess.Results and aerotess.Design (api.py; loaded when they
+are used first).
 """
 
-__version__ = "0.3.0"
+__version__ = "0.4.0"
 EDITION = "corrected"                                 # the edition of `aerotess run` and `aerotess selftest` without --edition
 # Digests of src/aerotess/core recorded when the source was frozen.
 # Rule: SHA-256 of the lines "<sha256 of the file>  <path relative to src/>\n" sorted by path, 621 .py files.
@@ -58,6 +61,20 @@ def _install_early():
 
 if is_command_process():
     _install_early()
+
+
+INTERFACE = ("run", "read_input", "run_many", "Results", "Design")
+
+
+def __getattr__(name):
+    if name in INTERFACE:
+        from . import api
+        return getattr(api, name)
+    raise AttributeError("module 'aerotess' has no attribute %r" % name)
+
+
+def __dir__():
+    return sorted(set(globals()) | set(INTERFACE))
 
 
 def version_text():

@@ -67,5 +67,7 @@ aerotess run high_wing_strut.xml --out strut
 aerotess view strut --out strut.html
 ```
 
+`aerotess export strut` writes the same shape for [other programs](export.md).
+
 They are ordinary inputs: change them and see what happens. The installed package contains the same three designs. The command `aerotess selftest` calls them `A`, `DC07` and
 `DC08`.

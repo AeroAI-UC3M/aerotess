@@ -27,6 +27,7 @@ CPACS_FILE, RESULT_FILE, ERROR_FILE = "toolOutput_cpacs3.xml", "aerotess.m", "Re
 OLD_RESULT_FILE = "VAMPzero.m"                        # the name in results of 0.1; still read
 RANGE_FILE, SUMMARY_FILE = "PRpoints.csv", "run_summary.json"
 DEFAULT_OUT = "aerotess_view.html"
+FAR = 0.05                                            # m: a wing in the file that stands farther from its place is worth a sentence
 MARKER = '<meta name="generator" content="AeroTESS result viewer">'    # a page of ours: may be replaced
 MAX_INPUT, MAX_PAGE = 50_000_000, 3_000_000                             # bytes
 MAX_COORD, MAX_SECTIONS, MAX_POINTS = 500.0, 400, 1000                  # m, per component, per profile
@@ -665,6 +666,78 @@ def checks(values, parts):
     return out
 
 
+def edges(rings):
+    """[(y, x of the leading edge, chord)]: the first point of a ring is the trailing edge, the leading edge is the one farthest from it."""
+    out = []
+    for ring in rings:
+        nose = max(ring, key=lambda p: math.dist(ring[0], p))
+        out.append((nose[1], nose[0], math.dist(ring[0], nose)))
+    return out
+
+
+def quarter_point(rings):
+    """x of the quarter point of the mean chord of a wing with straight edges between its sections (Simpson, exact)."""
+    s, area, moment = edges(rings), 0.0, 0.0
+    for a, b in zip(s, s[1:]):
+        for t, weight in ((0.0, 1.0), (0.5, 4.0), (1.0, 1.0)):
+            c = a[2] + t * (b[2] - a[2])
+            area += weight * (b[0] - a[0]) * c
+            moment += weight * (b[0] - a[0]) * c * (a[1] + t * (b[1] - a[1]) + 0.25 * c)
+    return moment / area if area else math.nan
+
+
+def wing_offset(parts, values):
+    """m; positive: the drawn wing stands behind its place in the calculation. None if it cannot be compared."""
+    wing, place = next((c for c in parts if c.uid == "wing"), None), value_of(values, "wing.xMAC25")
+    if wing is None or place is None:
+        return None
+    offset = quarter_point(wing.strips[0]) - place
+    return offset if math.isfinite(offset) else None
+
+
+def missing_engines(parts, values):
+    """A sentence if the file has fewer engines than the aircraft, else None."""
+    count, nacelle = value_of(values, "engine.nEngine"), next((c for c in parts if c.kind == "nacelle"), None)
+    if count is None:
+        return None
+    drawn = 0 if nacelle is None else 2 if nacelle.mirrored else 1
+    if count == drawn:
+        return None
+    return "The aircraft has %s engine%s; the file holds %s." % (fmt(count, 0 if count == int(count) else 1), "" if count == 1 else "s", drawn or "none")
+
+
+def folded(rings):
+    """A sentence if the sections of the fuselage do not follow each other from the nose to the tail, else None."""
+    x = [sum(p[0] for p in r) / len(r) for r in rings]
+    back = max((max(x[:i]) - v for i, v in enumerate(x) if i), default=0.)
+    return "The fuselage is too short for its diameter: its nose and its tail overlap by %.2f m." % back if back > 1e-3 else None
+
+
+def round_fuselage(parts, values):
+    """A sentence if the calculation has an oval fuselage: the file has a round one, with the mean diameter. Else None."""
+    height, width, mean = (value_of(values, "fuselage." + n) for n in ("height", "width", "dfus"))
+    if None in (height, width, mean) or abs(height - width) < 0.01 or not any(c.kind == "fuselage" for c in parts):
+        return None
+    return "The fuselage is %.2f m high and %.2f m wide in the calculation; the file has a round one of %.2f m." % (height, width, mean)
+
+
+def shape_notes(values, parts):
+    """What else the drawing does not show as the calculation has it."""
+    fuselage = next((c for c in parts if c.kind == "fuselage"), None)
+    return [text for text in (round_fuselage(parts, values), folded(fuselage.strips[0]) if fuselage else None) if text]
+
+
+def wing_note(values, parts):
+    """Where the drawn wing stands: files of the versions before 0.4 and of the edition legacy have it at another place than the calculation."""
+    offset = wing_offset(parts, values)
+    if offset is None:
+        return "The place of the wing could not be compared with the calculation."
+    if abs(offset) <= FAR:
+        return "The wing stands where the calculation has it."
+    return ("<strong>The wing stands %.1f m too far %s:</strong> the file has it at another place than the calculation. Its area and its sweep are right. "
+            "A new run with the edition corrected of version 0.4 or later puts it at its place." % (abs(offset), "aft" if offset > 0 else "forward"))
+
+
 def engine_note(values, parts):
     """What the drawn nacelles are, and what the file does not hold."""
     nacelle = next((c for c in parts if c.kind == "nacelle"), None)
@@ -751,6 +824,7 @@ def build_page(results_dir, *, title=None, note=None):
         "VERSION": "Computed with AeroTESS %s." % esc(version, 70) if version else "Computed with AeroTESS.",
         "HONEST": HONEST["corrected" if version and version.endswith("edition corrected") else None],
         "TOGGLES": toggles, "DRAWING": drawing(parts), "ENGINES": engine_note(values, parts),
+        "WING": " ".join([wing_note(values, parts)] + [esc(t, 300) for t in shape_notes(values, parts)]),
         "DIMENSIONS": table("Main dimensions", measured + result_rows(values, inputs, DIMENSIONS)),
         "INPUTS": '<p>Values marked <span class="in">input</span> were given by the user; the others come from the model.</p>'
                   if inputs else "",
@@ -911,7 +985,7 @@ PAGE = """<!DOCTYPE html>
 <section>
 <h2>What is drawn</h2>
 <p>Fuselage, wing and tail surfaces (and struts, if there are any) are the sections stored in the result file, joined with straight lines.</p>
-<p>The wing does not stand exactly where the calculation has it: a quarter to a third of its mean chord too far forward in the edition corrected, about a sixth too far aft in the edition legacy. Its area and its sweep are right.</p>
+<p>@@WING@@</p>
 <p>@@ENGINES@@</p>
 <p><b>Not drawn:</b> landing gear, engine pylons, flaps and other control surfaces.</p>
 </section>
@@ -1118,15 +1192,22 @@ def add_arguments(parser):
     parser.add_argument("--no-open", action="store_true", help="do not open the page in the browser")
 
 
+def is_our_page(path):
+    """A page that this program wrote: it may be replaced."""
+    try:
+        with open(path, "rb") as f:
+            return MARKER.encode("ascii") in f.read(2000)
+    except OSError:
+        return False
+
+
 def write_page(out, page):
     if out.is_dir():
         raise ViewError("%s is a folder; give a file name with --out" % clean(out, 300))
     try:
-        if out.exists():
-            with open(out, "rb") as f:
-                if MARKER.encode("ascii") not in f.read(2000):
-                    raise ViewError("%s exists and is not a page of this program; it was not changed. Give another name "
-                                    "with --out." % clean(out, 300))
+        if out.exists() and not is_our_page(out):
+            raise ViewError("%s exists and is not a page of this program; it was not changed. Give another name "
+                            "with --out." % clean(out, 300))
         with open(out, "wb") as f:
             f.write(page.encode("utf-8"))
     except OSError as error:
@@ -1142,6 +1223,10 @@ def run(args):
         print("aerotess view: %s" % error, file=sys.stderr)
         return 2
     print("aerotess view: page written to %s" % out)
+    parts, values = load_geometry(os.path.join(args.results_dir, CPACS_FILE)), read_results(args.results_dir)[0]
+    for note in [missing_engines(parts, values)] + shape_notes(values, parts):
+        if note:
+            print("aerotess view: %s" % note)
     if not args.no_open and not webbrowser.open(out.resolve().as_uri()):
         print("aerotess view: no browser found; open the file yourself")
     return 0

@@ -76,7 +76,7 @@ ANCHORS = (
     "fix-gear-mass", "fix-operator-items", "fix-fuselage-shape", "fix-t-tail", "fix-factors", "fix-tail-geometry", "fix-mean-chord",
     "fix-wing-position", "fix-centres-of-gravity", "fix-neutral-point", "fix-fuel-price", "fix-engine-price", "fix-reserve-fuel",
     "fix-strut-section", "fix-control-surfaces", "fix-file-parts",
-    "lim-thrust", "lim-bypass", "lim-tanks", "lim-drawn-wing", "lim-engine-position", "lim-static-margin", "lim-field-length", "lim-heavy",
+    "lim-thrust", "lim-bypass", "lim-tanks", "lim-more-engines", "lim-drawn-fuselage", "lim-slender-wing", "err-drawn-wing", "lim-engine-position", "lim-static-margin", "lim-field-length", "lim-heavy",
     "lim-small", "lim-rear-pylon", "lim-gear-wing", "lim-depreciation",
     "care-names", "care-factor", "care-bypass", "care-mach-altitude", "care-temperature", "care-thrust", "care-classes", "care-contingency",
     "care-fixed-mass", "care-field-length", "care-too-many-inputs", "care-slats", "care-twist", "care-wing-shape")

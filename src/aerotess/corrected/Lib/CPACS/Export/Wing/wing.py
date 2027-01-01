@@ -53,7 +53,8 @@ def createWing(CPACSObj=None, zeroWing=None, id='1', LoD=0.0):
     cpacsWing.set_symmetry('x-z-plane')
     cpacsWing.set_name(stringBaseType(valueOf_='wing'))
     cpacsWing.set_parentUID(stringUIDBaseType(isLink=True, valueOf_='fuselage'))
-    xRoot = zeroWing.xRoot.getValue()
+    from aerotess.corrected.Lib.CPACS.Export.Wing.place import shift
+    xRoot = zeroWing.xRoot.getValue() + shift(zeroWing)
     zRoot = zeroWing.zRoot.getValue()
     cRoot = zeroWing.cRoot.getValue()
     cTip = zeroWing.cTip.getValue()
