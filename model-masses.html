@@ -220,6 +220,8 @@
 <li class="toctree-l1"><a class="reference internal" href="output.html">Output</a></li>
 <li class="toctree-l1"><a class="reference internal" href="parameters.html">Parameters</a></li>
 <li class="toctree-l1"><a class="reference internal" href="viewer.html">See your aircraft</a></li>
+<li class="toctree-l1"><a class="reference internal" href="export.html">Use the aircraft in other programs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="python.html">Use AeroTESS from Python</a></li>
 <li class="toctree-l1"><a class="reference internal" href="examples.html">Examples</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Understand</span></p>
@@ -297,7 +299,7 @@
 </ul>
 <p>The other equations of this page are the same in both editions. In the text below, &quot;the program&quot; is the edition <code class="docutils literal notranslate"><span class="pre">legacy</span></code>.</p>
 </div>
-<p>This page describes how the edition <code class="docutils literal notranslate"><span class="pre">legacy</span></code> of AeroTESS 0.3.0 calculates the masses of an aircraft. <strong>The equations are written as the program evaluates them, errors included.</strong> All known errors on this page are listed <a class="reference internal" href="#known-errors-on-this-page">at the end</a>, and those of the whole program in <a class="reference internal" href="limitations.html"><span class="std std-doc">Limitations</span></a>.</p>
+<p>This page describes how the edition <code class="docutils literal notranslate"><span class="pre">legacy</span></code> of AeroTESS 0.4.0 calculates the masses of an aircraft. <strong>The equations are written as the program evaluates them, errors included.</strong> All known errors on this page are listed <a class="reference internal" href="#known-errors-on-this-page">at the end</a>, and those of the whole program in <a class="reference internal" href="limitations.html"><span class="std std-doc">Limitations</span></a>.</p>
 <p>The equations were compared with the results of the program: written as below, they give its numbers. To repeat this with your own design, save <a class="reference download internal" download="" href="_downloads/c9e4508da045ec63abb1edd22cc409f9/check_model_masses.py"><code class="xref download docutils literal notranslate"><span class="pre">check_model_masses.py</span></code></a> in your folder and type:</p>
 <div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>aerotess<span class="w"> </span>run<span class="w"> </span>design.xml<span class="w"> </span>--out<span class="w"> </span>legacy_results<span class="w"> </span>--edition<span class="w"> </span>legacy
 python<span class="w"> </span>check_model_masses.py<span class="w"> </span>legacy_results/aerotess.m
@@ -530,6 +532,7 @@ mWing = 0.0123 * f * S - 0.42 * f
 <ul class="simple">
 <li><p>The thickness ratio of the study is the one at the wing root (p. 112). The program inserts the average, which is lower. This is a departure from the source; at 25 deg sweep it changes the mass by up to about 5 %.</p></li>
 <li><p>Taper ratio does not appear, because its effect was small in the study.</p></li>
+<li><p><strong>Do not use the equation to find the best aspect ratio.</strong> For the wing of Case A, with a thickness ratio of 0.126 and 25 deg sweep, the mass grows up to an aspect ratio of about 12.5 and falls after that. The bend comes from the fit, not from the structure: with the same area and load, a real wing gets heavier when it gets more slender. For thinner wings the bend comes earlier, at 10.7 for a thickness ratio of 0.10, inside the domain of the study.</p></li>
 <li><p><strong>Do not use the equation to optimise the wing thickness.</strong> At 25 deg sweep the mass has a maximum at a thickness ratio of about 0.10 for aspect ratio 8 and about 0.13 for aspect ratio 13. Below that value a thinner wing comes out lighter.</p></li>
 </ul>
 </section>
@@ -1034,7 +1037,7 @@ mFuelCLIMB = (t/3600) * (F1 + F2)/2 * sfcCLIMB
 </div>
 <div class="bottom-of-page">
   <div class="left-details">
-    <div>AeroTESS 0.3.0 &#183; &#169; 2026 Rodrigo Castellanos &#183; Apache License 2.0</div>
+    <div>AeroTESS 0.4.0 &#183; &#169; 2026 Rodrigo Castellanos &#183; Apache License 2.0</div>
     <div>Made with Sphinx and Furo (<a href="_static/third-party.txt">licences</a>)</div>
   </div>
 </div>
@@ -1101,7 +1104,7 @@ mFuelCLIMB = (t/3600) * (F1 + F2)/2 * sfcCLIMB
       
     </aside>
   </div>
-</div><script src="_static/documentation_options.js?v=802ce435"></script>
+</div><script src="_static/documentation_options.js?v=0e7715fb"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/scripts/furo.js?v=46bd48cc"></script>

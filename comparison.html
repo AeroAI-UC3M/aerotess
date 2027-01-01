@@ -220,6 +220,8 @@
 <li class="toctree-l1"><a class="reference internal" href="output.html">Output</a></li>
 <li class="toctree-l1"><a class="reference internal" href="parameters.html">Parameters</a></li>
 <li class="toctree-l1"><a class="reference internal" href="viewer.html">See your aircraft</a></li>
+<li class="toctree-l1"><a class="reference internal" href="export.html">Use the aircraft in other programs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="python.html">Use AeroTESS from Python</a></li>
 <li class="toctree-l1"><a class="reference internal" href="examples.html">Examples</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Understand</span></p>
@@ -279,7 +281,7 @@
         <article role="main" id="furo-main-content">
           <section id="comparison-with-real-aircraft">
 <h1>Comparison with real aircraft<a class="headerlink" href="#comparison-with-real-aircraft" title="Link to this heading">¶</a></h1>
-<p>AeroTESS was run for 33 real airliners, and the results were compared with published values. This page says how, what came out, and what that is worth. The aircraft were computed with the formulas of version 0.3.0, on a standard day.</p>
+<p>AeroTESS was run for 33 real airliners, and the results were compared with published values. This page says how, what came out, and what that is worth. The aircraft were computed with the formulas of version 0.4.0, on a standard day.</p>
 <p><strong>It is a comparison, not a validation.</strong> It shows how far the program is from aircraft that exist. It does not promise the same accuracy for a design of your own.</p>
 <section id="how-it-was-done">
 <h2>How it was done<a class="headerlink" href="#how-it-was-done" title="Link to this heading">¶</a></h2>
@@ -378,6 +380,8 @@ Then the edition was closed. Then the ten aircraft were computed, once. Nothing 
 <li><p><strong>The 747-400 stays far off:</strong> empty mass 22 % and take-off mass 17 % too high.</p></li>
 <li><p><strong>The thrust hangs on the take-off field.</strong> The field length sets the thrust of all ten aircraft of the test. An error in a published length goes almost one to one into the thrust. For the DC-10-30 and the A320neo the published lengths differ by 5 to 7 %.</p></li>
 <li><p><strong>New engines with a very high bypass ratio use too much fuel in the program.</strong> For the 787-8 and the A330-900 the mission fuel comes out about 23 % higher than the published masses leave room for. The masses of these two aircraft are closer than that, so errors cancel.</p></li>
+<li><p><strong>Two inputs of the development set were not good, and both make the calculated fuel too high.</strong> Ten of the 23 aircraft cruise at 39 000 ft from the first minute, which an aircraft at full mass can hardly do (3 to 11 % more fuel than at 35 000 ft), and three of the 23 (A330-200, 747-400, 777-200ER) have a turbine temperature for which we know no source (5 to 6 % more fuel). The ten aircraft of the test have neither problem, and we leave the tables as they are, because the rules said that this comparison is made once.</p></li>
+<li><p><strong>The test itself has one input that was not good:</strong> for the A330-900 we used a range of 13 242 km from a fact sheet instead of the 12 576 km in the chart of the maker, and this makes its calculated fuel 6 to 7 points too high.</p></li>
 <li><p><strong>Some aircraft of the test are not strangers.</strong> The mass formulas of the program rest on data that include the MD-82, DC-10-30, MD-11 and 777-300ER. Published take-off data of the MD-82, DC-10-30 and MD-11 helped to choose between two formulas for the take-off field.
 And the A320neo, 737-8, A330-900, 777-300ER and MD-82 have relatives in the development set.</p></li>
 </ul>
@@ -440,7 +444,7 @@ For seven, the payload is the number of passengers times about 100 kg. The shape
 </div>
 <div class="bottom-of-page">
   <div class="left-details">
-    <div>AeroTESS 0.3.0 &#183; &#169; 2026 Rodrigo Castellanos &#183; Apache License 2.0</div>
+    <div>AeroTESS 0.4.0 &#183; &#169; 2026 Rodrigo Castellanos &#183; Apache License 2.0</div>
     <div>Made with Sphinx and Furo (<a href="_static/third-party.txt">licences</a>)</div>
   </div>
 </div>
@@ -476,7 +480,7 @@ For seven, the payload is the number of passengers times about 100 kg. The shape
       
     </aside>
   </div>
-</div><script src="_static/documentation_options.js?v=802ce435"></script>
+</div><script src="_static/documentation_options.js?v=0e7715fb"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/scripts/furo.js?v=46bd48cc"></script>

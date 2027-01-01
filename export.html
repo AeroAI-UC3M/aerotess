@@ -1,0 +1,569 @@
+<!doctype html>
+<html class="no-js" lang="en" data-content_root="./">
+  <head><meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="author" title="About these documents" href="about.html"><link rel="search" title="Search" href="search.html"><link rel="next" title="Use AeroTESS from Python" href="python.html"><link rel="prev" title="See your aircraft" href="viewer.html">
+        <link rel="prefetch" href="_static/logo-light.svg" as="image">
+        <link rel="prefetch" href="_static/logo-dark.svg" as="image">
+
+    <link rel="shortcut icon" href="_static/favicon.svg"><!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
+        <title>Use the aircraft in other programs - AeroTESS</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=d111a655" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/furo.css?v=7bdb33bb" />
+    <link rel="stylesheet" type="text/css" href="_static/styles/furo-extensions.css?v=8dab3a3b" />
+    <link rel="stylesheet" type="text/css" href="_static/site.css?v=59406304" />
+    <link rel="stylesheet" type="text/css" href="_static/params.css?v=18115647" />
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #f2f2f2;
+  --color-code-foreground: #1e1e1e;
+  --color-brand-primary: #011577;
+  --color-brand-content: #0b2bb0;
+  --color-brand-visited: #4a2f8f;
+  --color-accent: #EC6A1E;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  --color-brand-primary: #aebcff;
+  --color-brand-content: #9fb0ff;
+  --color-brand-visited: #c5b3ff;
+  --color-accent: #EC6A1E;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  --color-brand-primary: #aebcff;
+  --color-brand-content: #9fb0ff;
+  --color-brand-visited: #c5b3ff;
+  --color-accent: #EC6A1E;
+  
+      }
+    }
+  }
+</style></head>
+  <body>
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"/>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"/>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"/>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"/>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"/>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"/>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"/>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"/>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"/>
+      <circle cx="14.5" cy="9.55" r="3.6"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"/>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"/>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"/>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"/>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"/>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"/>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"/>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+      <path d="M13.5 6.5l4 4" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+      <path
+        d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation" aria-label="Toggle site navigation sidebar">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc" aria-label="Toggle table of contents sidebar">
+<label class="overlay sidebar-overlay" for="__navigation"></label>
+<label class="overlay toc-overlay" for="__toc"></label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+
+
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <span class="icon"><svg><use href="#svg-menu"></use></svg></span>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="index.html"><div class="brand">AeroTESS</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon" for="__toc">
+        <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><a class="sidebar-brand" href="index.html">
+  <div class="sidebar-logo-container">
+    <img class="sidebar-logo only-light" src="_static/logo-light.svg" alt="Light Logo"/>
+    <img class="sidebar-logo only-dark" src="_static/logo-dark.svg" alt="Dark Logo"/>
+  </div>
+  
+  
+</a><form class="sidebar-search-container" method="get" action="search.html" role="search">
+  <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
+  <p class="caption" role="heading"><span class="caption-text">Start</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="install.html">Install</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tutorial.html">Tutorial: your first aircraft</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Use</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="input.html">Input</a></li>
+<li class="toctree-l1"><a class="reference internal" href="output.html">Output</a></li>
+<li class="toctree-l1"><a class="reference internal" href="parameters.html">Parameters</a></li>
+<li class="toctree-l1"><a class="reference internal" href="viewer.html">See your aircraft</a></li>
+<li class="toctree-l1 current current-page"><a class="current reference internal" href="#">Use the aircraft in other programs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="python.html">Use AeroTESS from Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="examples.html">Examples</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">Understand</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="how-it-works.html">How it works</a></li>
+<li class="toctree-l1"><a class="reference internal" href="corrected-edition.html">The corrected edition</a></li>
+<li class="toctree-l1"><a class="reference internal" href="comparison.html">Comparison with real aircraft</a></li>
+<li class="toctree-l1"><a class="reference internal" href="limitations.html">Limitations</a></li>
+<li class="toctree-l1"><a class="reference internal" href="model-masses.html">Model: masses and fuel</a></li>
+<li class="toctree-l1"><a class="reference internal" href="model-aerodynamics.html">Model: aerodynamics</a></li>
+<li class="toctree-l1"><a class="reference internal" href="model-propulsion.html">Model: propulsion</a></li>
+<li class="toctree-l1"><a class="reference internal" href="model-performance.html">Model: performance and field lengths</a></li>
+<li class="toctree-l1"><a class="reference internal" href="model-stability.html">Model: tails, centre of gravity and stability</a></li>
+<li class="toctree-l1"><a class="reference internal" href="model-costs.html">Model: operating costs</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">En español</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="es/instalacion.html">Instalación</a></li>
+<li class="toctree-l1"><a class="reference internal" href="es/tutorial.html">Tutorial: tu primer avión</a></li>
+<li class="toctree-l1"><a class="reference internal" href="es/limitaciones.html">Limitaciones</a></li>
+</ul>
+<p class="caption" role="heading"><span class="caption-text">More</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="related.html">Related software</a></li>
+<li class="toctree-l1"><a class="reference internal" href="about.html">About</a></li>
+</ul>
+
+</div>
+</div>
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          <div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle" aria-label="Toggle Light / Dark / Auto color theme">
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon" for="__toc">
+            <span class="icon"><svg><use href="#svg-toc"></use></svg></span>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          <section id="use-the-aircraft-in-other-programs">
+<h1>Use the aircraft in other programs<a class="headerlink" href="#use-the-aircraft-in-other-programs" title="Link to this heading">¶</a></h1>
+<p><code class="docutils literal notranslate"><span class="pre">aerotess</span> <span class="pre">export</span></code> writes the shape of your aircraft as files for CAD programs, mesh programs and other tools for aircraft design. You need nothing more than AeroTESS and the folder of
+a finished run. If you have none yet, make one with <a class="reference download internal" download="" href="_downloads/72d507877c309fde742df7bb137b0592/first_aircraft.xml"><code class="xref download docutils literal notranslate"><span class="pre">first_aircraft.xml</span></code></a>:</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>aerotess<span class="w"> </span>run<span class="w"> </span>first_aircraft.xml<span class="w"> </span>--out<span class="w"> </span>first
+aerotess<span class="w"> </span><span class="nb">export</span><span class="w"> </span>first
+</pre></div>
+</div>
+<p>The second command prints:</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>aerotess export: 6 files written to first/export
+  aircraft.step        STEP (AP214) for CAD programs: one closed solid for each part
+  aircraft.vspscript   OpenVSP: a script that builds the aircraft from components that you can edit
+  aircraft.stl         STL: one closed surface of triangles for each part
+  aircraft.bdf         Nastran: surface mesh, one property number for each part
+  aircraft.inp         Abaqus: surface mesh, sets of nodes and elements for each part
+  aircraft.geo         Gmsh: a script that joins the parts of aircraft.step and meshes the air around them
+aerotess export: Not in the shape: pylons, fairings, control surfaces, the flow through the engine and the structure. It is a shape for early design: one airfoil family for every wing, closed nacelles.
+</pre></div>
+</div>
+<p>The files are in the folder <code class="docutils literal notranslate"><span class="pre">export</span></code> inside the folder of the run. <strong>The command only reads the results</strong>; it changes no number. If you run it again, it replaces its own files.
+It never replaces a file of yours, nor one of its own that you have changed: then it stops and writes nothing. If you want to change a file, save it under another name.</p>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>option</p></th>
+<th class="head"><p>meaning</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--to</span> <span class="pre">step,gmsh</span></code></p></td>
+<td><p>only these formats: <code class="docutils literal notranslate"><span class="pre">step</span></code>, <code class="docutils literal notranslate"><span class="pre">openvsp</span></code>, <code class="docutils literal notranslate"><span class="pre">stl</span></code>, <code class="docutils literal notranslate"><span class="pre">nastran</span></code>, <code class="docutils literal notranslate"><span class="pre">abaqus</span></code>, <code class="docutils literal notranslate"><span class="pre">gmsh</span></code>. Without the option, all of them</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--out</span> <span class="pre">DIR</span></code></p></td>
+<td><p>another folder for the files. One folder holds the files of one aircraft</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--size</span> <span class="pre">0.3</span></code></p></td>
+<td><p>the size of the elements of the meshes in metres, 0.5 if you give nothing. In the files <code class="docutils literal notranslate"><span class="pre">stl</span></code>, <code class="docutils literal notranslate"><span class="pre">nastran</span></code> and <code class="docutils literal notranslate"><span class="pre">abaqus</span></code> it is the longest step along the fuselage and along the span; around a section, the points are always the same</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>On the same computer, the same aircraft always gives the same files, byte for byte. That is why the date in the STEP file is a fixed one and not that of today. On another computer, numbers in the STEP file that are practically zero can have the other sign; the shape is the same.</p>
+<p>Instead of the folder you can give a CPACS file of AeroTESS: <code class="docutils literal notranslate"><span class="pre">aerotess</span> <span class="pre">export</span> <span class="pre">first/toolOutput_cpacs3.xml</span></code>.</p>
+<section id="which-file-for-which-program">
+<h2>Which file for which program<a class="headerlink" href="#which-file-for-which-program" title="Link to this heading">¶</a></h2>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p><code class="docutils literal notranslate"><span class="pre">--to</span></code></p></th>
+<th class="head"><p>file</p></th>
+<th class="head"><p>programs that read it</p></th>
+<th class="head"><p>what is in it</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">step</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">aircraft.step</span></code></p></td>
+<td><p>CAD programs, and mesh programs that accept CAD files</p></td>
+<td><p>one closed solid for each part, with smooth surfaces</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">openvsp</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">aircraft.vspscript</span></code></p></td>
+<td><p><a class="reference external" href="https://openvsp.org">OpenVSP</a>, a free program for the shape of aircraft</p></td>
+<td><p>a script that builds the aircraft from OpenVSP components, which you can then edit</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">gmsh</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">aircraft.geo</span></code>, with <code class="docutils literal notranslate"><span class="pre">aircraft.step</span></code></p></td>
+<td><p><a class="reference external" href="https://gmsh.info">Gmsh</a>, a free mesh program</p></td>
+<td><p>a script that joins the parts and meshes the air around one half of the aircraft</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">stl</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">aircraft.stl</span></code></p></td>
+<td><p>programs for meshes, viewers, 3D printing</p></td>
+<td><p>one closed surface of triangles for each part</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">nastran</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">aircraft.bdf</span></code></p></td>
+<td><p>Nastran and programs that read its files</p></td>
+<td><p>nodes and shell elements of the surface, one property number for each part</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">abaqus</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">aircraft.inp</span></code></p></td>
+<td><p>Abaqus and programs that read its files</p></td>
+<td><p>nodes and shell elements of the surface, one set for each part</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>All lengths are in metres: <em>x</em> to the tail, <em>y</em> to the right, <em>z</em> up. <strong>STL has no unit.</strong> If a program asks, choose metres; a program that expects millimetres shows an aircraft a few centimetres long.</p>
+<p><img alt="The solids of the STEP file: fuselage, wing, tails and two nacelles, each in its own colour" class="picture" src="_images/export_step.png" /></p>
+<p><em>The file <code class="docutils literal notranslate"><span class="pre">aircraft.step</span></code> of the aircraft of the tutorial. Each solid has its own colour here; the file has no colours.</em></p>
+</section>
+<section id="what-is-missing-in-the-shape">
+<h2>What is missing in the shape<a class="headerlink" href="#what-is-missing-in-the-shape" title="Link to this heading">¶</a></h2>
+<p>This is a <strong>shape for early design</strong>. It shows what the calculation knows, and that is not much:</p>
+<ul class="simple">
+<li><p>There are <strong>no pylons and no fairings</strong>. A pylon is the arm that holds an engine, and a fairing is a smooth cover where two parts meet. So the engines do not touch the wing, and the wing meets the fuselage without a transition.</p></li>
+<li><p>There are <strong>no control surfaces</strong>: flaps, slats, ailerons, elevators and the rudder are part of the wing and the tails.</p></li>
+<li><p><strong>Nothing flows through the engine.</strong> The file has only its nacelle, the housing around the engine, as a closed body with a schematic shape. Its position, length and diameter come from the calculation.</p></li>
+<li><p>There is <strong>no structure</strong>: no ribs, spars, tanks or cabin. The Nastran and Abaqus files hold nodes and elements only. Thickness, material, supports and loads are yours to add.</p></li>
+<li><p>All wings and tails have airfoils of one family. AeroTESS calculates their thickness, not their shape.</p></li>
+<li><p><strong>An aircraft with three or four engines has only two in the file.</strong> The command tells you.</p></li>
+<li><p><strong>The fuselage is round</strong>, also when the calculation has <a class="reference internal" href="limitations.html#lim-drawn-fuselage"><span class="std std-ref">another height than width</span></a>. The command tells you.</p></li>
+</ul>
+<p>Not every design has a shape that can be exported. In a small aircraft with a wide cabin, for example, the nose and the tail can be longer than the whole fuselage. Then the command says why and writes nothing.</p>
+<p>The parts overlap: the wing goes through the fuselage. In a CAD program, join the solids if you need one body. The Gmsh script does this by itself. The meshes for Nastran, Abaqus and STL are not joined.</p>
+</section>
+<section id="export-openvsp">
+<span id="openvsp"></span><h2>OpenVSP<a class="headerlink" href="#export-openvsp" title="Link to this heading">¶</a></h2>
+<ol class="arabic simple">
+<li><p>Write the file: <code class="docutils literal notranslate"><span class="pre">aerotess</span> <span class="pre">export</span> <span class="pre">first</span> <span class="pre">--to</span> <span class="pre">openvsp</span></code>.</p></li>
+<li><p>Start OpenVSP. Choose <em>File → Run Script…</em> and open <code class="docutils literal notranslate"><span class="pre">aircraft.vspscript</span></code>.</p></li>
+</ol>
+<p>Without the window, in the folder of the file:</p>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>vspscript<span class="w"> </span>-script<span class="w"> </span>aircraft.vspscript
+</pre></div>
+</div>
+<p>Both ways also write <code class="docutils literal notranslate"><span class="pre">aircraft.vsp3</span></code>, the file format of OpenVSP, into the current folder. The aircraft consists of a fuselage, wings and a closed body for each nacelle. They are normal components: change the span, the sweep or a section there. The changes
+do not come back to AeroTESS.</p>
+</section>
+<section id="export-gmsh">
+<span id="gmsh"></span><h2>Gmsh<a class="headerlink" href="#export-gmsh" title="Link to this heading">¶</a></h2>
+<ol class="arabic simple">
+<li><p>Write the files: <code class="docutils literal notranslate"><span class="pre">aerotess</span> <span class="pre">export</span> <span class="pre">first</span> <span class="pre">--to</span> <span class="pre">gmsh</span></code>. This gives <code class="docutils literal notranslate"><span class="pre">aircraft.geo</span></code> and <code class="docutils literal notranslate"><span class="pre">aircraft.step</span></code>. Keep both in the same folder.</p></li>
+<li><p>To see the shape, open <code class="docutils literal notranslate"><span class="pre">aircraft.geo</span></code> in Gmsh.</p></li>
+<li><p>To mesh the air around the aircraft, type in the folder of the files:</p></li>
+</ol>
+<div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>gmsh<span class="w"> </span>-3<span class="w"> </span>aircraft.geo<span class="w"> </span>-o<span class="w"> </span>aircraft.su2
+</pre></div>
+</div>
+<p>The script cuts the aircraft in the middle and puts the right half into a large box of air. Gmsh prints a line that starts with <code class="docutils literal notranslate"><span class="pre">volumes</span> <span class="pre">read</span></code>. <strong>Look at the number behind <code class="docutils literal notranslate"><span class="pre">bodies</span></code>:</strong> it must be 3: one body for
+fuselage, wing and tails, and one for each of the two nacelles in the file. That holds also for an aircraft with three or four engines. Another number means that the parts were not joined well; do not use that mesh.</p>
+<p><img alt="The mesh on the surface of the aircraft and in the plane of symmetry" class="picture" src="_images/export_gmsh.png" /></p>
+<p><em>The mesh that Gmsh makes from <code class="docutils literal notranslate"><span class="pre">aircraft.geo</span></code> for the aircraft of the tutorial, on the aircraft and in the plane of symmetry.</em></p>
+<p>The first lines of the script hold the sizes: <code class="docutils literal notranslate"><span class="pre">size_surface</span></code> for the elements on the aircraft, <code class="docutils literal notranslate"><span class="pre">size_far</span></code> for those at the outer boundary, and <code class="docutils literal notranslate"><span class="pre">radius</span></code> for the box. For a mesh of the surface only, type <code class="docutils literal notranslate"><span class="pre">gmsh</span> <span class="pre">-2</span> <span class="pre">aircraft.geo</span> <span class="pre">-o</span> <span class="pre">surface.stl</span></code>.</p>
+</section>
+<section id="export-su2">
+<span id="su2"></span><h2>SU2<a class="headerlink" href="#export-su2" title="Link to this heading">¶</a></h2>
+<p><a class="reference external" href="https://su2code.github.io">SU2</a> is a free program for flow calculations. It reads the mesh of the step above. The mesh has three <em>markers</em>, names for its boundaries:</p>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>marker</p></th>
+<th class="head"><p>boundary</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">aircraft</span></code></p></td>
+<td><p>the surface of the aircraft</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">symmetry</span></code></p></td>
+<td><p>the plane in the middle</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">farfield</span></code></p></td>
+<td><p>the outer boundary of the air</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<ol class="arabic simple">
+<li><p>Make the mesh <code class="docutils literal notranslate"><span class="pre">aircraft.su2</span></code> as above.</p></li>
+<li><p>Write a settings file, for example from one of the SU2 tutorials for a flow without friction. These lines belong to our mesh:</p></li>
+</ol>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>MESH_FILENAME= aircraft.su2
+MESH_FORMAT= SU2
+MARKER_EULER= ( aircraft )
+MARKER_SYM= ( symmetry )
+MARKER_FAR= ( farfield )
+</pre></div>
+</div>
+<ol class="arabic simple" start="3">
+<li><p>Start the calculation: <code class="docutils literal notranslate"><span class="pre">SU2_CFD</span> <span class="pre">settings.cfg</span></code>.</p></li>
+</ol>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p><strong>The mesh is a start, not a result.</strong> In our trial SU2 calculated to the end, but at some points of the nose of the fin, the wing root, the nacelle and the tail the pressure was higher than it can be in such a flow. The mesh must be finer there. Refine it, and repeat
+the calculation with finer meshes until the result no longer changes. Until then, do not use a force from it, and never take it for a property of your design.</p>
+</div>
+</section>
+<section id="which-programs-we-tried">
+<h2>Which programs we tried<a class="headerlink" href="#which-programs-we-tried" title="Link to this heading">¶</a></h2>
+<div class="table-wrapper colwidths-auto docutils container">
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>program</p></th>
+<th class="head"><p>version</p></th>
+<th class="head"><p>what we checked</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>OpenCASCADE, the geometry library behind several free CAD programs</p></td>
+<td><p>8.0.1</p></td>
+<td><p>the STEP files of 58 designs: every solid is valid and closed, and its volume agrees within 1 % with the sections of the CPACS file</p></td>
+</tr>
+<tr class="row-odd"><td><p>Gmsh</p></td>
+<td><p>5.0.0</p></td>
+<td><p>the script for the same designs: the parts join, and the mesh of the air is closed</p></td>
+</tr>
+<tr class="row-even"><td><p>pyNastran</p></td>
+<td><p>1.4.1</p></td>
+<td><p>the Nastran files of the same designs: all nodes and elements</p></td>
+</tr>
+<tr class="row-odd"><td><p>meshio</p></td>
+<td><p>5.3.5</p></td>
+<td><p>the Abaqus and STL files of the same designs: all nodes and elements</p></td>
+</tr>
+<tr class="row-even"><td><p>OpenVSP</p></td>
+<td><p>3.57.1</p></td>
+<td><p>the script for 33 designs: it runs without a message, and the surface agrees within a few centimetres</p></td>
+</tr>
+<tr class="row-odd"><td><p>SU2</p></td>
+<td><p>8.4.0</p></td>
+<td><p>one mesh, as described above</p></td>
+</tr>
+<tr class="row-even"><td><p>Abaqus</p></td>
+<td><p>2024</p></td>
+<td><p>the STEP and the Abaqus files of two designs: read without errors, and every solid is one valid cell. No calculation was run</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><strong>Not tried:</strong> SolidWorks, CATIA, Ansys, Nastran, Patran and HyperMesh. pyNastran reads the file format of Nastran, but that is not a trial of this program. If a file does not work in your program,
+<a class="reference external" href="https://github.com/AeroAI-UC3M/aerotess/issues">write to us</a>.</p>
+<p>From Python, the same command is <a class="reference internal" href="python.html#python-export"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">results.export()</span></code></span></a>.</p>
+</section>
+</section>
+
+        </article>
+      </div>
+      <footer>
+        
+<div class="related-pages">
+  <a class="next-page" href="python.html">
+    <div class="page-info"><div class="context"><span>Next</span></div><div class="title">Use AeroTESS from Python</div></div>
+    <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+  </a>
+  <a class="prev-page" href="viewer.html">
+    <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+    <div class="page-info"><div class="context"><span>Previous</span></div><div class="title">See your aircraft</div></div>
+  </a>
+</div>
+<div class="bottom-of-page">
+  <div class="left-details">
+    <div>AeroTESS 0.4.0 &#183; &#169; 2026 Rodrigo Castellanos &#183; Apache License 2.0</div>
+    <div>Made with Sphinx and Furo (<a href="_static/third-party.txt">licences</a>)</div>
+  </div>
+</div>
+
+      </footer>
+    </div>
+    <aside class="toc-drawer">
+      
+      
+      <div class="toc-sticky toc-scroll">
+        <div class="toc-title-container">
+          <span class="toc-title">
+            On this page
+          </span>
+        </div>
+        <div class="toc-tree-container">
+          <div class="toc-tree">
+            <ul>
+<li><a class="reference internal" href="#">Use the aircraft in other programs</a><ul>
+<li><a class="reference internal" href="#which-file-for-which-program">Which file for which program</a></li>
+<li><a class="reference internal" href="#what-is-missing-in-the-shape">What is missing in the shape</a></li>
+<li><a class="reference internal" href="#export-openvsp">OpenVSP</a></li>
+<li><a class="reference internal" href="#export-gmsh">Gmsh</a></li>
+<li><a class="reference internal" href="#export-su2">SU2</a></li>
+<li><a class="reference internal" href="#which-programs-we-tried">Which programs we tried</a></li>
+</ul>
+</li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+      
+      
+    </aside>
+  </div>
+</div><script src="_static/documentation_options.js?v=0e7715fb"></script>
+    <script src="_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="_static/scripts/furo.js?v=46bd48cc"></script>
+    <script src="_static/site.js?v=47bd50ba"></script>
+    <script src="_static/params.js?v=3b01e5f8"></script>
+    </body>
+</html>

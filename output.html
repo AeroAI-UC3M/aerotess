@@ -220,6 +220,8 @@
 <li class="toctree-l1 current current-page"><a class="current reference internal" href="#">Output</a></li>
 <li class="toctree-l1"><a class="reference internal" href="parameters.html">Parameters</a></li>
 <li class="toctree-l1"><a class="reference internal" href="viewer.html">See your aircraft</a></li>
+<li class="toctree-l1"><a class="reference internal" href="export.html">Use the aircraft in other programs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="python.html">Use AeroTESS from Python</a></li>
 <li class="toctree-l1"><a class="reference internal" href="examples.html">Examples</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Understand</span></p>
@@ -314,6 +316,9 @@
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">ResultOnError.m</span></code></p></td>
 <td><p>only when the design does not converge. <strong>Its numbers have no meaning</strong></p></td>
 </tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">export/</span></code></p></td>
+<td><p>only after the command <code class="docutils literal notranslate"><span class="pre">aerotess</span> <span class="pre">export</span></code>: the shape for <a class="reference internal" href="export.html"><span class="std std-doc">other programs</span></a>, <code class="docutils literal notranslate"><span class="pre">aircraft.step</span></code>, <code class="docutils literal notranslate"><span class="pre">aircraft.vspscript</span></code>, <code class="docutils literal notranslate"><span class="pre">aircraft.stl</span></code>, <code class="docutils literal notranslate"><span class="pre">aircraft.bdf</span></code>, <code class="docutils literal notranslate"><span class="pre">aircraft.inp</span></code> and <code class="docutils literal notranslate"><span class="pre">aircraft.geo</span></code></p></td>
+</tr>
 </tbody>
 </table>
 </div>
@@ -321,7 +326,14 @@
 </section>
 <section id="read-the-results-in-a-program">
 <h2>Read the results in a program<a class="headerlink" href="#read-the-results-in-a-program" title="Link to this heading">¶</a></h2>
-<p>In Python:</p>
+<p>In Python, in the environment of AeroTESS:</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">aerotess</span>
+
+<span class="n">results</span> <span class="o">=</span> <span class="n">aerotess</span><span class="o">.</span><span class="n">Results</span><span class="p">(</span><span class="s2">"first"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">results</span><span class="p">[</span><span class="s2">"aircraft.mTOM"</span><span class="p">])</span>
+</pre></div>
+</div>
+<p><a class="reference internal" href="python.html"><span class="std std-doc">Use AeroTESS from Python</span></a> shows more. In another Python, a few lines are enough:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
 
 <span class="n">results</span> <span class="o">=</span> <span class="p">{}</span>
@@ -394,7 +406,7 @@ more payload than your design. These three points do not belong to your design: 
 </table>
 </div>
 <p><strong>Status 0 means that the numbers stopped changing, not that the design is good.</strong> <a class="reference internal" href="tutorial.html#check-the-result"><span class="std std-ref">Check it</span></a> every time.</p>
-<p>To start AeroTESS from your own program, call the command once for each design. Several runs can work at the same time, each with its own output folder. The
+<p>To start AeroTESS from a Python script, use <a class="reference internal" href="python.html"><span class="std std-doc">its interface</span></a>. From another language, call the command once for each design. Several runs can work at the same time, each with its own output folder. The
 <a class="reference internal" href="tutorial.html#study-the-range"><span class="std std-ref">range study</span></a> of the tutorial shows how.</p>
 </section>
 <section id="what-the-cpacs-file-contains">
@@ -408,7 +420,8 @@ more payload than your design. These three points do not belong to your design: 
 </ul>
 <p>It leaves out what the calculation does not provide in the form that CPACS 3.5.1 requires: the inner structure and the fuel tanks, the spoilers, the landing gear and the
 aerodynamic tables. <code class="docutils literal notranslate"><span class="pre">cpacs3_repairs.json</span></code> lists every item. CPACS also asks for a maximum <em>ramp</em> mass, the mass at the gate. AeroTESS does not compute it, so the file repeats the take-off mass there and says so.</p>
-<p>You can open the file with the programs in <a class="reference internal" href="viewer.html"><span class="std std-doc">See your aircraft</span></a>.</p>
+<p>The wing stands where the calculation has it. This is so since version 0.4 and in the edition <code class="docutils literal notranslate"><span class="pre">corrected</span></code>; in older files, and in those of <code class="docutils literal notranslate"><span class="pre">legacy</span></code>, it stands <a class="reference internal" href="limitations.html#err-drawn-wing"><span class="std std-ref">in another place</span></a>.</p>
+<p>You can open the file with the programs in <a class="reference internal" href="viewer.html"><span class="std std-doc">See your aircraft</span></a>. For programs that do not read CPACS, use <a class="reference internal" href="export.html"><span class="std std-doc"><code class="docutils literal notranslate"><span class="pre">aerotess</span> <span class="pre">export</span></code></span></a>.</p>
 </section>
 </section>
 
@@ -428,7 +441,7 @@ aerodynamic tables. <code class="docutils literal notranslate"><span class="pre"
 </div>
 <div class="bottom-of-page">
   <div class="left-details">
-    <div>AeroTESS 0.3.0 &#183; &#169; 2026 Rodrigo Castellanos &#183; Apache License 2.0</div>
+    <div>AeroTESS 0.4.0 &#183; &#169; 2026 Rodrigo Castellanos &#183; Apache License 2.0</div>
     <div>Made with Sphinx and Furo (<a href="_static/third-party.txt">licences</a>)</div>
   </div>
 </div>
@@ -464,7 +477,7 @@ aerodynamic tables. <code class="docutils literal notranslate"><span class="pre"
       
     </aside>
   </div>
-</div><script src="_static/documentation_options.js?v=802ce435"></script>
+</div><script src="_static/documentation_options.js?v=0e7715fb"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/scripts/furo.js?v=46bd48cc"></script>

@@ -220,6 +220,8 @@
 <li class="toctree-l1"><a class="reference internal" href="../output.html">Output</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../parameters.html">Parameters</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../viewer.html">See your aircraft</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../export.html">Use the aircraft in other programs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../python.html">Use AeroTESS from Python</a></li>
 <li class="toctree-l1"><a class="reference internal" href="../examples.html">Examples</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Understand</span></p>
@@ -303,11 +305,17 @@ Las páginas sobre <a class="reference internal" href="../corrected-edition.html
 <tr class="row-even"><td><p><span id="lim-tanks"><strong>Los depósitos salen pequeños</strong></span> en la mayoría de los aviones: el combustible no cupo en 19 de 23 aviones comerciales</p></td>
 <td><p>El programa avisa con el combustible de la misión y la capacidad de los depósitos, <code class="docutils literal notranslate"><span class="pre">fuel.mFuelMAX</span></code>. El diseño conserva su combustible, pero el diagrama de carga de pago y alcance se corta en los depósitos, y sus puntos A, B y C no pertenecen a este diseño</p></td>
 </tr>
-<tr class="row-odd"><td><p><span id="lim-drawn-wing"><strong>El ala del fichero CPACS está demasiado adelante</strong></span>, entre un 25 y un 34 % de su cuerda media en cuatro aviones. En <code class="docutils literal notranslate"><span class="pre">legacy</span></code> está demasiado atrás, un 17 % en el Caso A</p></td>
-<td><p>El fichero CPACS y <code class="docutils literal notranslate"><span class="pre">aerotess</span> <span class="pre">view</span></code>. Su superficie y su flecha son correctas. Masas, resistencia y combustible usan la posición de <code class="docutils literal notranslate"><span class="pre">aerotess.m</span></code></p></td>
+<tr class="row-odd"><td><p><span id="lim-engine-position"><strong>El cálculo pone los motores del ala demasiado adelante</strong></span>, alrededor de 1 m en el Caso A y 3 m en el 747-400. En <code class="docutils literal notranslate"><span class="pre">legacy</span></code> los pone unos 0,7 m demasiado atrás en el Caso A</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">engine.xEngine</span></code> y, un poco, el equilibrio del avión. En el fichero CPACS de <code class="docutils literal notranslate"><span class="pre">corrected</span></code> los motores cuelgan en su sitio del ala, así que no están en <code class="docutils literal notranslate"><span class="pre">engine.xEngine</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p><span id="lim-engine-position"><strong>Los motores en el ala están demasiado adelante</strong></span>, alrededor de 1 m en el Caso A. En <code class="docutils literal notranslate"><span class="pre">legacy</span></code> están unos 0,7 m demasiado atrás</p></td>
-<td><p>El fichero CPACS y, un poco, el equilibrio del avión</p></td>
+<tr class="row-even"><td><p><span id="lim-more-engines"><strong>El fichero CPACS tiene como mucho dos motores</strong></span>, uno a cada lado</p></td>
+<td><p>Un avión de tres o cuatro motores se dibuja con dos. <code class="docutils literal notranslate"><span class="pre">aerotess</span> <span class="pre">view</span></code> y <code class="docutils literal notranslate"><span class="pre">aerotess</span> <span class="pre">export</span></code> lo dicen. Masas, resistencia y empuje los cuentan todos</p></td>
+</tr>
+<tr class="row-odd"><td><p><span id="lim-drawn-fuselage"><strong>El fuselaje del fichero CPACS es redondo</strong></span>, también si das una altura y una anchura distintas. Y si el fuselaje mide menos de unas 5 veces su diámetro, el morro y la cola se solapan</p></td>
+<td><p>Solo el fichero CPACS. <code class="docutils literal notranslate"><span class="pre">aerotess</span> <span class="pre">view</span></code> y <code class="docutils literal notranslate"><span class="pre">aerotess</span> <span class="pre">export</span></code> lo dicen. Si el morro y la cola se solapan, <code class="docutils literal notranslate"><span class="pre">aerotess</span> <span class="pre">export</span></code> no escribe ningún fichero</p></td>
+</tr>
+<tr class="row-even"><td><p><span id="lim-slender-wing"><strong>La masa de las alas esbeltas deja de crecer</strong></span>: en el Caso A solo crece hasta un alargamiento de unos 12,5, y después baja</p></td>
+<td><p>Un estudio del alargamiento no encuentra el mejor valor, o encuentra uno falso. <a class="reference internal" href="../python.html#study-the-aspect-ratio"><span class="std std-ref">Mira el estudio</span></a> (en inglés). <code class="docutils literal notranslate"><span class="pre">corrected</span></code> muestra una línea por encima de 13</p></td>
 </tr>
 <tr class="row-odd"><td><p><span id="lim-static-margin"><strong>No hay margen estático</strong></span>. Las colas se dimensionan con coeficientes estadísticos. <code class="docutils literal notranslate"><span class="pre">aircraft.static_margin</span></code> es una constante del programa, y <code class="docutils literal notranslate"><span class="pre">aircraft.posNP</span></code> no cuenta el fuselaje ni los motores</p></td>
 <td><p>No juzgues la estabilidad de tu avión con estos dos valores</p></td>
@@ -504,7 +512,11 @@ Las ecuaciones, con sus fuentes y sus errores, están (en inglés) en las págin
 <td><p>Hasta un 10 % en la cuerda. Con dos slats en la parte exterior del ala, el programa puede pararse al escribir el fichero</p></td>
 <td><p><a class="reference internal" href="../corrected-edition.html#fix-control-surfaces"><span class="std std-ref">Superficies móviles</span></a></p></td>
 </tr>
-<tr class="row-even"><td><p><span id="err-file-parts">Algunas formas detienen el programa al escribir el fichero CPACS</span>, por ejemplo <code class="docutils literal notranslate"><span class="pre">htp.LoD</span></code> 0 y 6 o <code class="docutils literal notranslate"><span class="pre">wing.LoD</span></code> 6</p></td>
+<tr class="row-even"><td><p><span id="err-drawn-wing">En el fichero CPACS, el ala está demasiado atrás</span>, un 17 % de su cuerda media en el Caso A, y pierde su diedro</p></td>
+<td><p>El fichero CPACS, <code class="docutils literal notranslate"><span class="pre">aerotess</span> <span class="pre">view</span></code> y <code class="docutils literal notranslate"><span class="pre">aerotess</span> <span class="pre">export</span></code>, que te dicen la distancia. La superficie y la flecha son correctas. Ningún resultado de <code class="docutils literal notranslate"><span class="pre">aerotess.m</span></code> usa esta posición. Los ficheros de <code class="docutils literal notranslate"><span class="pre">corrected</span></code> de la versión 0.3 tienen el ala hasta 3,2 m demasiado adelante</p></td>
+<td><p><a class="reference internal" href="../corrected-edition.html#place-of-the-wing"><span class="std std-ref">Posición del ala</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p><span id="err-file-parts">Algunas formas detienen el programa al escribir el fichero CPACS</span>, por ejemplo <code class="docutils literal notranslate"><span class="pre">htp.LoD</span></code> 0 y 6 o <code class="docutils literal notranslate"><span class="pre">wing.LoD</span></code> 6</p></td>
 <td><p>No obtienes ningún resultado</p></td>
 <td><p><a class="reference internal" href="../corrected-edition.html#fix-file-parts"><span class="std std-ref">Formas en el fichero</span></a></p></td>
 </tr>
@@ -543,7 +555,7 @@ Que la masa total sea razonable no demuestra que lo sea cada parte.</p>
 </div>
 <div class="bottom-of-page">
   <div class="left-details">
-    <div>AeroTESS 0.3.0 &#183; &#169; 2026 Rodrigo Castellanos &#183; Apache License 2.0</div>
+    <div>AeroTESS 0.4.0 &#183; &#169; 2026 Rodrigo Castellanos &#183; Apache License 2.0</div>
     <div>Hecho con Sphinx y Furo (<a href="../_static/third-party.txt">licencias</a>)</div>
   </div>
 </div>
@@ -578,7 +590,7 @@ Que la masa total sea razonable no demuestra que lo sea cada parte.</p>
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=802ce435"></script>
+</div><script src="../_static/documentation_options.js?v=0e7715fb"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>

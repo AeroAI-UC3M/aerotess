@@ -220,6 +220,8 @@
 <li class="toctree-l1"><a class="reference internal" href="output.html">Output</a></li>
 <li class="toctree-l1"><a class="reference internal" href="parameters.html">Parameters</a></li>
 <li class="toctree-l1"><a class="reference internal" href="viewer.html">See your aircraft</a></li>
+<li class="toctree-l1"><a class="reference internal" href="export.html">Use the aircraft in other programs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="python.html">Use AeroTESS from Python</a></li>
 <li class="toctree-l1"><a class="reference internal" href="examples.html">Examples</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Understand</span></p>
@@ -302,11 +304,17 @@
 <tr class="row-even"><td><p><span id="lim-tanks"><strong>The tanks are too small</strong></span> for most aircraft: the fuel did not fit in 19 of 23 airliners</p></td>
 <td><p>The program prints a warning with the mission fuel and the volume of the tanks, <code class="docutils literal notranslate"><span class="pre">fuel.mFuelMAX</span></code>. The design keeps its fuel, but the payload-range diagram is cut to the tanks, and its points A, B and C do not belong to this design</p></td>
 </tr>
-<tr class="row-odd"><td><p><span id="lim-drawn-wing"><strong>The wing in the CPACS file stands too far forward</strong></span>, by 25 to 34 % of its mean chord in four aircraft. In <code class="docutils literal notranslate"><span class="pre">legacy</span></code> it stands too far aft, by 17 % in Case A</p></td>
-<td><p>The CPACS file and <code class="docutils literal notranslate"><span class="pre">aerotess</span> <span class="pre">view</span></code>. Its area and its sweep are right. Masses, drag and fuel use the position in <code class="docutils literal notranslate"><span class="pre">aerotess.m</span></code></p></td>
+<tr class="row-odd"><td><p><span id="lim-engine-position"><strong>The calculation has the engines on the wing too far forward</strong></span>, about 1 m in Case A and 3 m in the 747-400. In <code class="docutils literal notranslate"><span class="pre">legacy</span></code> it has them about 0.7 m too far aft in Case A</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">engine.xEngine</span></code>, and a little the balance of the aircraft. In the CPACS file of <code class="docutils literal notranslate"><span class="pre">corrected</span></code> the engines hang at their right place on the wing, so they do not stand at <code class="docutils literal notranslate"><span class="pre">engine.xEngine</span></code></p></td>
 </tr>
-<tr class="row-even"><td><p><span id="lim-engine-position"><strong>The engines on the wing stand too far forward</strong></span>, about 1 m in Case A. In <code class="docutils literal notranslate"><span class="pre">legacy</span></code> they stand about 0.7 m too far aft</p></td>
-<td><p>The CPACS file, and a little the balance of the aircraft</p></td>
+<tr class="row-even"><td><p><span id="lim-more-engines"><strong>The CPACS file holds at most two engines</strong></span>, one on each side</p></td>
+<td><p>An aircraft with three or four engines is drawn with two. <code class="docutils literal notranslate"><span class="pre">aerotess</span> <span class="pre">view</span></code> and <code class="docutils literal notranslate"><span class="pre">aerotess</span> <span class="pre">export</span></code> say so. Masses, drag and thrust count all of them</p></td>
+</tr>
+<tr class="row-odd"><td><p><span id="lim-drawn-fuselage"><strong>The fuselage in the CPACS file is round</strong></span>, also when you give a height and a width that differ. And in a fuselage shorter than about 5 times its diameter, the nose and the tail overlap</p></td>
+<td><p>Only the CPACS file. <code class="docutils literal notranslate"><span class="pre">aerotess</span> <span class="pre">view</span></code> and <code class="docutils literal notranslate"><span class="pre">aerotess</span> <span class="pre">export</span></code> say so. When nose and tail overlap, <code class="docutils literal notranslate"><span class="pre">aerotess</span> <span class="pre">export</span></code> writes no file</p></td>
+</tr>
+<tr class="row-even"><td><p><span id="lim-slender-wing"><strong>The mass of slender wings bends down</strong></span>: in Case A it grows only up to an aspect ratio of about 12.5, and falls after that</p></td>
+<td><p>A study of the aspect ratio finds no best value, or a wrong one. <a class="reference internal" href="python.html#study-the-aspect-ratio"><span class="std std-ref">Look at the study</span></a>. <code class="docutils literal notranslate"><span class="pre">corrected</span></code> prints a line above 13</p></td>
 </tr>
 <tr class="row-odd"><td><p><span id="lim-static-margin"><strong>There is no static margin</strong></span>. The tails are sized with statistical coefficients. <code class="docutils literal notranslate"><span class="pre">aircraft.static_margin</span></code> is a constant of the program, and <code class="docutils literal notranslate"><span class="pre">aircraft.posNP</span></code> leaves out the fuselage and the engines</p></td>
 <td><p>Do not judge the stability of your aircraft with these two values</p></td>
@@ -503,7 +511,11 @@ The equations themselves, with their sources and errors, are on the pages on <a 
 <td><p>Up to 10 % in the chord. With two slats on the outer wing, the program can stop while it writes the file</p></td>
 <td><p><a class="reference internal" href="corrected-edition.html#fix-control-surfaces"><span class="std std-ref">Control surfaces</span></a></p></td>
 </tr>
-<tr class="row-even"><td><p><span id="err-file-parts">Some shapes stop the program while it writes the CPACS file</span>, for example <code class="docutils literal notranslate"><span class="pre">htp.LoD</span></code> 0 and 6 or <code class="docutils literal notranslate"><span class="pre">wing.LoD</span></code> 6</p></td>
+<tr class="row-even"><td><p><span id="err-drawn-wing">In the CPACS file, the wing stands too far aft</span>, by 17 % of its mean chord in Case A, and its dihedral is lost</p></td>
+<td><p>The CPACS file, <code class="docutils literal notranslate"><span class="pre">aerotess</span> <span class="pre">view</span></code> and <code class="docutils literal notranslate"><span class="pre">aerotess</span> <span class="pre">export</span></code>, which tell you the distance. Area and sweep are right. No result in <code class="docutils literal notranslate"><span class="pre">aerotess.m</span></code> uses this position. The files of <code class="docutils literal notranslate"><span class="pre">corrected</span></code> from version 0.3 have the wing up to 3.2 m too far forward</p></td>
+<td><p><a class="reference internal" href="corrected-edition.html#place-of-the-wing"><span class="std std-ref">Place of the wing</span></a></p></td>
+</tr>
+<tr class="row-odd"><td><p><span id="err-file-parts">Some shapes stop the program while it writes the CPACS file</span>, for example <code class="docutils literal notranslate"><span class="pre">htp.LoD</span></code> 0 and 6 or <code class="docutils literal notranslate"><span class="pre">wing.LoD</span></code> 6</p></td>
 <td><p>You get no result at all</p></td>
 <td><p><a class="reference internal" href="corrected-edition.html#fix-file-parts"><span class="std std-ref">Shapes in the file</span></a></p></td>
 </tr>
@@ -542,7 +554,7 @@ A reasonable total mass does not show that each part is reasonable.</p>
 </div>
 <div class="bottom-of-page">
   <div class="left-details">
-    <div>AeroTESS 0.3.0 &#183; &#169; 2026 Rodrigo Castellanos &#183; Apache License 2.0</div>
+    <div>AeroTESS 0.4.0 &#183; &#169; 2026 Rodrigo Castellanos &#183; Apache License 2.0</div>
     <div>Made with Sphinx and Furo (<a href="_static/third-party.txt">licences</a>)</div>
   </div>
 </div>
@@ -577,7 +589,7 @@ A reasonable total mass does not show that each part is reasonable.</p>
       
     </aside>
   </div>
-</div><script src="_static/documentation_options.js?v=802ce435"></script>
+</div><script src="_static/documentation_options.js?v=0e7715fb"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/scripts/furo.js?v=46bd48cc"></script>

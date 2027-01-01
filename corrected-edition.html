@@ -220,6 +220,8 @@
 <li class="toctree-l1"><a class="reference internal" href="output.html">Output</a></li>
 <li class="toctree-l1"><a class="reference internal" href="parameters.html">Parameters</a></li>
 <li class="toctree-l1"><a class="reference internal" href="viewer.html">See your aircraft</a></li>
+<li class="toctree-l1"><a class="reference internal" href="export.html">Use the aircraft in other programs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="python.html">Use AeroTESS from Python</a></li>
 <li class="toctree-l1"><a class="reference internal" href="examples.html">Examples</a></li>
 </ul>
 <p class="caption" role="heading"><span class="caption-text">Understand</span></p>
@@ -279,8 +281,9 @@
         <article role="main" id="furo-main-content">
           <section id="the-corrected-edition">
 <h1>The corrected edition<a class="headerlink" href="#the-corrected-edition" title="Link to this heading">¶</a></h1>
-<p>AeroTESS 0.3.0 holds two editions of the calculation. <strong><code class="docutils literal notranslate"><span class="pre">legacy</span></code></strong> gives the results of the original program, errors included. <strong><code class="docutils literal notranslate"><span class="pre">corrected</span></code></strong>, the default, has the same method and the same inputs, with a few new ones; the errors that were found in its formulas are repaired.
+<p>AeroTESS 0.4.0 holds two editions of the calculation. <strong><code class="docutils literal notranslate"><span class="pre">legacy</span></code></strong> gives the results of the original program, errors included. <strong><code class="docutils literal notranslate"><span class="pre">corrected</span></code></strong>, the default, has the same method and the same inputs, with a few new ones; the errors that were found in its formulas are repaired.
 This page lists every change: what the old program does, what is right, and where that is written.</p>
+<p><strong>The calculation is the one of version 0.3.</strong> Version 0.4 gives the same number for every quantity in <code class="docutils literal notranslate"><span class="pre">aerotess.m</span></code>. It changes only <a class="reference internal" href="#place-of-the-wing">the place of the wing in the drawing</a>. So the <a class="reference internal" href="comparison.html"><span class="std std-doc">comparison with real aircraft</span></a>, which was made with 0.3, holds for both.</p>
 <p>Use <code class="docutils literal notranslate"><span class="pre">legacy</span></code> to repeat old results:</p>
 <div class="highlight-sh notranslate"><div class="highlight"><pre><span></span>aerotess<span class="w"> </span>run<span class="w"> </span>design.xml<span class="w"> </span>--out<span class="w"> </span>results<span class="w"> </span>--edition<span class="w"> </span>legacy
 </pre></div>
@@ -571,6 +574,14 @@ different. &quot;No visible effect&quot; means less than 0.05 % in all three.</p
 <p><strong>Effect:</strong> no visible effect in this example.</p>
 </section>
 </section>
+<section id="place-of-the-wing">
+<span id="place-of-the-wing-in-the-cpacs-file-since-version-0-4"></span><span id="place-of-the-wing-in-the-cpacs-file-since-version-04"></span><h2>Place of the wing in the CPACS file, since version 0.4<a class="headerlink" href="#place-of-the-wing" title="Link to this heading">¶</a></h2>
+<p>This correction is not one of the changes above. It acts on the drawing alone, and no number in <code class="docutils literal notranslate"><span class="pre">aerotess.m</span></code> changes.</p>
+<p>The old program draws the sweep of the wing from the side of the fuselage, but calculates with a sweep that starts in the middle. So the drawn wing does not stand where the calculation has it. It also turns the whole wing about its root to give it an angle of 4° to the fuselage. A swept wing lies behind this axis,
+so its tip goes down, and the dihedral is lost. In the files of <code class="docutils literal notranslate"><span class="pre">corrected</span></code> from version 0.3 the wing stood up to 3.2 m too far forward, and the drawn front edge had almost no dihedral or a negative one. Wings with a strut kept theirs.</p>
+<p>Now the quarter point of the drawn mean chord is at <code class="docutils literal notranslate"><span class="pre">wing.xMAC25</span></code>, and the front edge has the dihedral of <code class="docutils literal notranslate"><span class="pre">wing.dihedral</span></code>. The strut and the engines on the wing moved with it. The area, the span, the fuselage and the tails are as before. <em>Source:</em> geometry; the position is the one of the calculation.</p>
+<p>We compared both versions on 136 inputs: <code class="docutils literal notranslate"><span class="pre">aerotess.m</span></code>, <code class="docutils literal notranslate"><span class="pre">statuses.csv</span></code> and <code class="docutils literal notranslate"><span class="pre">PRpoints.csv</span></code> are the same, byte for byte. In every file with a wing, it stands within 2 cm of its place. The edition <code class="docutils literal notranslate"><span class="pre">legacy</span></code> keeps <a class="reference internal" href="limitations.html#err-drawn-wing"><span class="std std-ref">its drawing</span></a>.</p>
+</section>
 <section id="checks-of-the-input">
 <h2>Checks of the input<a class="headerlink" href="#checks-of-the-input" title="Link to this heading">¶</a></h2>
 <p>These are not changes of a formula, but you notice them:</p>
@@ -633,11 +644,13 @@ different. &quot;No visible effect&quot; means less than 0.05 % in all three.</p
 <li><p><strong>The engine thrust</strong> still follows <a class="reference internal" href="limitations.html#lim-thrust"><span class="std std-ref">from the take-off field length</span></a> and from little else.</p></li>
 <li><p><strong>The cycle of the engine.</strong> Since <a class="reference internal" href="#fix-air-flow">the change of the air flow</a>, the consumption <a class="reference internal" href="limitations.html#lim-bypass"><span class="std std-ref">hardly depends on the bypass ratio</span></a>: it falls by 5 % from a ratio of 4.5 to 12, in <code class="docutils literal notranslate"><span class="pre">legacy</span></code> by 25 %.</p></li>
 <li><p><strong>The formula for the volume of the tanks.</strong> It gives <a class="reference internal" href="limitations.html#lim-tanks"><span class="std std-ref">too little volume</span></a> for most aircraft.</p></li>
-<li><p><strong>The position of the wing in the CPACS file.</strong> It stands <a class="reference internal" href="limitations.html#lim-drawn-wing"><span class="std std-ref">too far forward</span></a>.</p></li>
-<li><p><strong>The position of engines on the wing.</strong> They stand <a class="reference internal" href="limitations.html#lim-engine-position"><span class="std std-ref">too far forward</span></a> too.</p></li>
+<li><p><strong>The position of engines on the wing.</strong> The calculation has them <a class="reference internal" href="limitations.html#lim-engine-position"><span class="std std-ref">too far forward</span></a>. The CPACS file has them at the right place.</p></li>
+<li><p><strong>The shape of the fuselage in the CPACS file.</strong> It is <a class="reference internal" href="limitations.html#lim-drawn-fuselage"><span class="std std-ref">always round</span></a>.</p></li>
+<li><p><strong>The number of engines in the CPACS file.</strong> It holds <a class="reference internal" href="limitations.html#lim-more-engines"><span class="std std-ref">at most two</span></a>.</p></li>
 <li><p><strong>The static margin.</strong> There is <a class="reference internal" href="limitations.html#lim-static-margin"><span class="std std-ref">no calculation of it</span></a>.</p></li>
 <li><p><strong>The distance between lift-off and the safe climb speed</strong> is missing in the <a class="reference internal" href="limitations.html#lim-field-length"><span class="std std-ref">calculated field length</span></a>.</p></li>
 <li><p><strong>The formula for the wing mass.</strong> It was made for a wing loading of 450 to 750 kg/m²; <a class="reference internal" href="limitations.html#lim-heavy"><span class="std std-ref">very heavy long-range aircraft</span></a> lie above.</p></li>
+<li><p><strong>The same formula for slender wings.</strong> Above an aspect ratio of about 12 the mass <a class="reference internal" href="limitations.html#lim-slender-wing"><span class="std std-ref">no longer grows</span></a>.</p></li>
 <li><p><strong>The mass formulas of the handbook</strong> were made for jets above 40 t: see <a class="reference internal" href="limitations.html#lim-small"><span class="std std-ref">small aircraft</span></a>.</p></li>
 <li><p><strong>The pylon mass of rear engines</strong> looks wrong, but <a class="reference internal" href="limitations.html#lim-rear-pylon"><span class="std std-ref">its data are not published</span></a>.</p></li>
 <li><p><strong>The height of the wing</strong> has <a class="reference internal" href="limitations.html#lim-gear-wing"><span class="std std-ref">no effect on the landing gear</span></a>.</p></li>
@@ -680,7 +693,7 @@ different. &quot;No visible effect&quot; means less than 0.05 % in all three.</p
 </div>
 <div class="bottom-of-page">
   <div class="left-details">
-    <div>AeroTESS 0.3.0 &#183; &#169; 2026 Rodrigo Castellanos &#183; Apache License 2.0</div>
+    <div>AeroTESS 0.4.0 &#183; &#169; 2026 Rodrigo Castellanos &#183; Apache License 2.0</div>
     <div>Made with Sphinx and Furo (<a href="_static/third-party.txt">licences</a>)</div>
   </div>
 </div>
@@ -763,6 +776,7 @@ different. &quot;No visible effect&quot; means less than 0.05 % in all three.</p
 <li><a class="reference internal" href="#fix-file-parts">Shapes that the file cannot hold</a></li>
 </ul>
 </li>
+<li><a class="reference internal" href="#place-of-the-wing">Place of the wing in the CPACS file, since version 0.4</a></li>
 <li><a class="reference internal" href="#checks-of-the-input">Checks of the input</a></li>
 <li><a class="reference internal" href="#all-changes-together">All changes together</a></li>
 <li><a class="reference internal" href="#not-changed">What was not changed</a></li>
@@ -778,7 +792,7 @@ different. &quot;No visible effect&quot; means less than 0.05 % in all three.</p
       
     </aside>
   </div>
-</div><script src="_static/documentation_options.js?v=802ce435"></script>
+</div><script src="_static/documentation_options.js?v=0e7715fb"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/scripts/furo.js?v=46bd48cc"></script>
